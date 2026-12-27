@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 2,
+  "engineVersion": "0.1.0",
+  "id": "echoes-day",
+  "name": "Echoes of Carthage: the avenue by day",
+  "kind": "hybrid",
+  "settings": {
+    "simulation": {
+      "fixedStepHz": 60,
+      "seed": 1
+    },
+    "render2d": {
+      "virtualWidth": 960,
+      "virtualHeight": 540,
+      "displayAspect": "square",
+      "scaling": "fit"
+    },
+    "render3d": {
+      "preset": "clean-3d-retro",
+      "internalWidth": 1280,
+      "internalHeight": 720,
+      "fog": true
+    },
+    "look": {
+      "preset": "modern"
+    },
+    "input": {
+      "actions": {
+        "move": {
+          "keys": ["WASD", "Arrows"],
+          "gamepad": ["LeftStick", "DPad"]
+        },
+        "attack": {
+          "keys": ["KeyX"],
+          "gamepad": ["X"]
+        },
+        "pause": {
+          "keys": ["Escape"],
+          "gamepad": ["Start"]
+        },
+        "step": {
+          "keys": ["ShiftLeft", "KeyK"],
+          "gamepad": ["B"]
+        },
+        "crowd": {
+          "keys": ["KeyC"],
+          "gamepad": ["Y"]
+        }
+      }
+    }
+  },
+  "variables": [
+    {
+      "id": "crowd",
+      "type": "number",
+      "start": 24
+    },
+    {
+      "id": "traffic",
+      "type": "number",
+      "start": 6
+    }
+  ],
+  "assets": [
+    {
+      "id": "box",
+      "kind": "mesh",
+      "source": "builtin:cube"
+    },
+    {
+      "id": "motes",
+      "kind": "atlas",
+      "source": "builtin:particles",
+      "grid": {
+        "cell": [16, 16],
+        "columns": 8,
+        "frames": 8
+      }
+    },
+    {
+      "id": "letters",
+      "kind": "atlas",
+      "source": "builtin:letters",
+      "grid": {
+        "cell": [7, 12],
+        "columns": 16,
+        "frames": 244
+      },
+      "font": {
+        "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡£©ª«°·º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĄąĆćČčĎďĐđĘęĚěĞğİıŁłŃńŇňŐőŒœŘřŚśŞşŠšŤťŮůŰűŹźŻżŽžȘșȚț–—‘’‚“”„•…€←↑→↓▲▶▼◀★♥♪✓",
+        "widths": [
+          3, 1, 3, 5, 5, 5, 5, 1, 2, 2, 5, 5, 2, 3, 1, 4,
+          5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 1, 2, 4, 4, 4, 5,
+          5, 5, 5, 5, 5, 5, 5, 5, 5, 3, 5, 5, 5, 5, 5, 5,
+          5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 2, 4, 2, 3, 4,
+          2, 4, 4, 4, 4, 4, 3, 4, 4, 1, 2, 4, 2, 5, 4, 4,
+          4, 4, 3, 4, 3, 4, 5, 5, 5, 4, 4, 3, 1, 3, 5, 1,
+          5, 7, 3, 5, 3, 1, 3, 5, 5, 5, 5, 5, 5, 5, 5, 7,
+          5, 5, 5, 5, 5, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 5,
+          3, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 7,
+          4, 4, 4, 4, 4, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4,
+          5, 5, 4, 4, 4, 4, 4, 4, 4, 5, 4, 5, 4, 5, 4, 5,
+          6, 5, 4, 5, 4, 5, 4, 5, 4, 3, 1, 5, 2, 5, 4, 5,
+          4, 5, 4, 7, 7, 5, 3, 5, 4, 5, 4, 5, 4, 5, 5, 5,
+          4, 5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5, 3, 5, 7, 2,
+          2, 2, 5, 5, 5, 3, 5, 5, 6, 5, 6, 5, 7, 4, 7, 4,
+          7, 7, 5, 6
+        ],
+        "spacing": 1,
+        "lineHeight": 12
+      }
+    },
+    {
+      "id": "p-houses",
+      "kind": "texture",
+      "source": "assets/p-houses.png"
+    },
+    {
+      "id": "p-green",
+      "kind": "texture",
+      "source": "assets/p-green.png"
+    },
+    {
+      "id": "p-metal",
+      "kind": "texture",
+      "source": "assets/p-metal.png"
+    },
+    {
+      "id": "p-asphalt",
+      "kind": "texture",
+      "source": "assets/p-asphalt.png"
+    },
+    {
+      "id": "p-paving",
+      "kind": "texture",
+      "source": "assets/p-paving.png"
+    },
+    {
+      "id": "p-concrete",
+      "kind": "texture",
+      "source": "assets/p-concrete.png"
+    },
+    {
+      "id": "p-bands",
+      "kind": "texture",
+      "source": "assets/p-bands.png"
+    },
+    {
+      "id": "p-cathedral",
+      "kind": "texture",
+      "source": "assets/p-cathedral.png"
+    },
+    {
+      "id": "p-theatre",
+      "kind": "texture",
+      "source": "assets/p-theatre.png"
+    },
+    {
+      "id": "p-car3",
+      "kind": "texture",
+      "source": "assets/p-car3.png"
+    },
+    {
+      "id": "p-taxi3",
+      "kind": "texture",
+      "source": "assets/p-taxi3.png"
+    },
+    {
+      "id": "p-citadis",
+      "kind": "texture",
+      "source": "assets/p-citadis.png"
+    },
+    {
+      "id": "p-terrace",
+      "kind": "texture",
+      "source": "assets/p-terrace.png"
+    },
+    {
+      "id": "p-scholar",
+      "kind": "texture",
+      "source": "assets/p-scholar.png"
+    },
+    {
+      "id": "p-walls",
+      "kind": "texture",
+      "source": "assets/p-walls.png"
+    },
+    {
+      "id": "p-signs",
+      "kind": "texture",
+      "source": "assets/p-signs.png"
+    },
+    {
+      "id": "p-sky-day",
+      "kind": "texture",
+      "source": "assets/p-sky-day.png"
+    },
+    {
+      "id": "house-a",
+      "kind": "mesh",
+      "source": "assets/house-a/mesh.glb",
+      "imported": {
+        "file": "house-a.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "house-b",
+      "kind": "mesh",
+      "source": "assets/house-b/mesh.glb",
+      "imported": {
+        "file": "house-b.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "house-c",
+      "kind": "mesh",
+      "source": "assets/house-c/mesh.glb",
+      "imported": {
+        "file": "house-c.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "house-d",
+      "kind": "mesh",
+      "source": "assets/house-d/mesh.glb",
+      "imported": {
+        "file": "house-d.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "house-r",
+      "kind": "mesh",
+      "source": "assets/house-r/mesh.glb",
+      "imported": {
+        "file": "house-r.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "deco-a",
+      "kind": "mesh",
+      "source": "assets/deco-a/mesh.glb",
+      "imported": {
+        "file": "deco-a.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "deco-b",
+      "kind": "mesh",
+      "source": "assets/deco-b/mesh.glb",
+      "imported": {
+        "file": "deco-b.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "deco-c",
+      "kind": "mesh",
+      "source": "assets/deco-c/mesh.glb",
+      "imported": {
+        "file": "deco-c.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "hana",
+      "kind": "mesh",
+      "source": "assets/hana/mesh.glb",
+      "imported": {
+        "file": "hana.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "hana-foot",
+      "kind": "mesh",
+      "source": "assets/hana-foot/mesh.glb",
+      "imported": {
+        "file": "hana-foot.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "africa",
+      "kind": "mesh",
+      "source": "assets/africa/mesh.glb",
+      "imported": {
+        "file": "africa.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "africa-foot",
+      "kind": "mesh",
+      "source": "assets/africa-foot/mesh.glb",
+      "imported": {
+        "file": "africa-foot.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "hall",
+      "kind": "mesh",
+      "source": "assets/hall/mesh.glb",
+      "imported": {
+        "file": "hall.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-n0",
+      "kind": "mesh",
+      "source": "assets/city-n0/mesh.glb",
+      "imported": {
+        "file": "city-n0.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-n1",
+      "kind": "mesh",
+      "source": "assets/city-n1/mesh.glb",
+      "imported": {
+        "file": "city-n1.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-n2",
+      "kind": "mesh",
+      "source": "assets/city-n2/mesh.glb",
+      "imported": {
+        "file": "city-n2.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-n3",
+      "kind": "mesh",
+      "source": "assets/city-n3/mesh.glb",
+      "imported": {
+        "file": "city-n3.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-n4",
+      "kind": "mesh",
+      "source": "assets/city-n4/mesh.glb",
+      "imported": {
+        "file": "city-n4.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-n5",
+      "kind": "mesh",
+      "source": "assets/city-n5/mesh.glb",
+      "imported": {
+        "file": "city-n5.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-s0",
+      "kind": "mesh",
+      "source": "assets/city-s0/mesh.glb",
+      "imported": {
+        "file": "city-s0.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-s1",
+      "kind": "mesh",
+      "source": "assets/city-s1/mesh.glb",
+      "imported": {
+        "file": "city-s1.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-s2",
+      "kind": "mesh",
+      "source": "assets/city-s2/mesh.glb",
+      "imported": {
+        "file": "city-s2.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-s3",
+      "kind": "mesh",
+      "source": "assets/city-s3/mesh.glb",
+      "imported": {
+        "file": "city-s3.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-s4",
+      "kind": "mesh",
+      "source": "assets/city-s4/mesh.glb",
+      "imported": {
+        "file": "city-s4.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "city-s5",
+      "kind": "mesh",
+      "source": "assets/city-s5/mesh.glb",
+      "imported": {
+        "file": "city-s5.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "tree-a",
+      "kind": "mesh",
+      "source": "assets/tree-a/mesh.glb",
+      "imported": {
+        "file": "tree-a.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "tree-b",
+      "kind": "mesh",
+      "source": "assets/tree-b/mesh.glb",
+      "imported": {
+        "file": "tree-b.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "tree-far",
+      "kind": "mesh",
+      "source": "assets/tree-far/mesh.glb",
+      "imported": {
+        "file": "tree-far.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "palm-a",
+      "kind": "mesh",
+      "source": "assets/palm-a/mesh.glb",
+      "imported": {
+        "file": "palm-a.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "palm-b",
+      "kind": "mesh",
+      "source": "assets/palm-b/mesh.glb",
+      "imported": {
+        "file": "palm-b.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "lantern",
+      "kind": "mesh",
+      "source": "assets/lantern/mesh.glb",
+      "imported": {
+        "file": "lantern.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "mast",
+      "kind": "mesh",
+      "source": "assets/mast/mesh.glb",
+      "imported": {
+        "file": "mast.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "clocktower",
+      "kind": "mesh",
+      "source": "assets/clocktower/mesh.glb",
+      "imported": {
+        "file": "clocktower.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "basin",
+      "kind": "mesh",
+      "source": "assets/basin/mesh.glb",
+      "imported": {
+        "file": "basin.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "lawn",
+      "kind": "mesh",
+      "source": "assets/lawn/mesh.glb",
+      "imported": {
+        "file": "lawn.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "bench",
+      "kind": "mesh",
+      "source": "assets/bench/mesh.glb",
+      "imported": {
+        "file": "bench.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "hotel-lac",
+      "kind": "mesh",
+      "source": "assets/hotel-lac/mesh.glb",
+      "imported": {
+        "file": "hotel-lac.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "ground-way",
+      "kind": "mesh",
+      "source": "assets/ground-way/mesh.glb",
+      "imported": {
+        "file": "ground-way.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "ground-north",
+      "kind": "mesh",
+      "source": "assets/ground-north/mesh.glb",
+      "imported": {
+        "file": "ground-north.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "ground-south",
+      "kind": "mesh",
+      "source": "assets/ground-south/mesh.glb",
+      "imported": {
+        "file": "ground-south.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "ground-road",
+      "kind": "mesh",
+      "source": "assets/ground-road/mesh.glb",
+      "imported": {
+        "file": "ground-road.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "ground-square",
+      "kind": "mesh",
+      "source": "assets/ground-square/mesh.glb",
+      "imported": {
+        "file": "ground-square.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "ground-ring",
+      "kind": "mesh",
+      "source": "assets/ground-ring/mesh.glb",
+      "imported": {
+        "file": "ground-ring.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "marks",
+      "kind": "mesh",
+      "source": "assets/marks/mesh.glb",
+      "imported": {
+        "file": "marks.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "marks-ring",
+      "kind": "mesh",
+      "source": "assets/marks-ring/mesh.glb",
+      "imported": {
+        "file": "marks-ring.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "dome",
+      "kind": "mesh",
+      "source": "assets/dome/mesh.glb",
+      "imported": {
+        "file": "dome.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "cathedral",
+      "kind": "mesh",
+      "source": "assets/cathedral/mesh.glb",
+      "imported": {
+        "file": "cathedral.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "theatre",
+      "kind": "mesh",
+      "source": "assets/theatre/mesh.glb",
+      "imported": {
+        "file": "theatre.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "car3",
+      "kind": "mesh",
+      "source": "assets/car3/mesh.glb",
+      "imported": {
+        "file": "car3.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "taxi3",
+      "kind": "mesh",
+      "source": "assets/taxi3/mesh.glb",
+      "imported": {
+        "file": "taxi3.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "citadis",
+      "kind": "mesh",
+      "source": "assets/citadis/mesh.glb",
+      "imported": {
+        "file": "citadis.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "terrace",
+      "kind": "mesh",
+      "source": "assets/terrace/mesh.glb",
+      "imported": {
+        "file": "terrace.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "scholar",
+      "kind": "mesh",
+      "source": "assets/scholar/mesh.glb",
+      "imported": {
+        "file": "scholar.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "fill-walls",
+      "kind": "mesh",
+      "source": "assets/fill-walls/mesh.glb",
+      "imported": {
+        "file": "fill-walls.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "fill-roofs",
+      "kind": "mesh",
+      "source": "assets/fill-roofs/mesh.glb",
+      "imported": {
+        "file": "fill-roofs.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "tub",
+      "kind": "mesh",
+      "source": "assets/tub/mesh.glb",
+      "imported": {
+        "file": "tub.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "bin",
+      "kind": "mesh",
+      "source": "assets/bin/mesh.glb",
+      "imported": {
+        "file": "bin.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "bed",
+      "kind": "mesh",
+      "source": "assets/bed/mesh.glb",
+      "imported": {
+        "file": "bed.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "kiosk",
+      "kind": "mesh",
+      "source": "assets/kiosk/mesh.glb",
+      "imported": {
+        "file": "kiosk.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "signs",
+      "kind": "mesh",
+      "source": "assets/signs/mesh.glb",
+      "imported": {
+        "file": "signs.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "step",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "volume": 0.6,
+      "vary": 0.18,
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 7200,
+            "attack": 0.004,
+            "fall": 0.075,
+            "volume": 0.5,
+            "low": 1520,
+            "lowTo": 560
+          },
+          {
+            "wave": "sine",
+            "from": 76,
+            "to": 48,
+            "attack": 0.002,
+            "fall": 0.05,
+            "volume": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "air",
+      "kind": "sound",
+      "source": "builtin:tune",
+      "group": "ambience",
+      "volume": 0.55,
+      "tune": {
+        "tempo": 30,
+        "steps": 1,
+        "instruments": {
+          "low": {
+            "layers": [
+              {
+                "wave": "noise",
+                "from": 9000,
+                "attack": 2.4,
+                "fall": 3.6,
+                "volume": 0.9,
+                "low": 260,
+                "lowTo": 520
+              }
+            ]
+          },
+          "gust": {
+            "layers": [
+              {
+                "wave": "noise",
+                "from": 12000,
+                "attack": 1.8,
+                "fall": 3,
+                "volume": 0.5,
+                "low": 420,
+                "lowTo": 1100
+              }
+            ]
+          }
+        },
+        "tracks": [
+          {
+            "instrument": "low",
+            "pan": -0.3,
+            "notes": ["x x? x x? x x x? x"]
+          },
+          {
+            "instrument": "gust",
+            "pan": 0.4,
+            "notes": ["x? . x . x! . . x?"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "day",
+      "kind": "sound",
+      "source": "builtin:tune",
+      "group": "music",
+      "volume": 0.7,
+      "tune": {
+        "tempo": 78,
+        "steps": 2,
+        "instruments": {
+          "pluck": {
+            "layers": [
+              {
+                "wave": "string",
+                "from": 261.63,
+                "fall": 1.6,
+                "volume": 0.62
+              }
+            ]
+          },
+          "flute": {
+            "layers": [
+              {
+                "wave": "triangle",
+                "from": 261.63,
+                "attack": 0.06,
+                "fall": 0.16,
+                "volume": 0.3,
+                "vibrato": [5, 0.16]
+              },
+              {
+                "wave": "noise",
+                "from": 9000,
+                "attack": 0.03,
+                "fall": 0.08,
+                "volume": 0.025,
+                "low": 6000,
+                "high": 2500
+              }
+            ],
+            "sustain": true
+          },
+          "pad": {
+            "layers": [
+              {
+                "wave": "triangle",
+                "from": 261.63,
+                "attack": 0.5,
+                "fall": 0.9,
+                "volume": 0.17
+              },
+              {
+                "wave": "saw",
+                "from": 262.67652,
+                "attack": 0.7,
+                "fall": 0.8,
+                "volume": 0.09,
+                "low": 700
+              }
+            ],
+            "sustain": true
+          }
+        },
+        "tracks": [
+          {
+            "instrument": "pluck",
+            "volume": 0.8,
+            "pan": -0.2,
+            "notes": [
+              "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F4 A4 F4 D4 A3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3",
+              "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3 | C3 G3 C4 F4 G4 E4 C4 G3"
+            ]
+          },
+          {
+            "instrument": "flute",
+            "pan": 0.2,
+            "notes": [
+              "A5 - - - G5 - F5 - | G5 - - - E5 - C5 - | F5 - - - E5 - D5 - | D5 - - - . . F5 G5",
+              "A5 - - - C6 - A5 - | G5 - - - - - E5 - | F5 - - D5 F5 - G5 - | G5 - - - - - . ."
+            ]
+          },
+          {
+            "instrument": "pad",
+            "notes": ["F3,A3,C4 - - - - - - - | E3,G3,C4 - - - - - - - | D3,F3,A3 - - - - - - - | D3,F3,Bb3 - - - - - - -"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "youssef-image-0",
+      "kind": "texture",
+      "source": "assets/youssef/image-0.png",
+      "imported": {
+        "file": "youssef.glb",
+        "hash": "174dbef1"
+      }
+    },
+    {
+      "id": "youssef",
+      "kind": "mesh",
+      "source": "assets/youssef/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftHandThumb1",
+        "LeftHandThumb2",
+        "LeftHandThumb3",
+        "LeftHandThumb4",
+        "LeftHandPinky1",
+        "LeftHandPinky2",
+        "LeftHandPinky3",
+        "LeftHandPinky4",
+        "LeftHandRing1",
+        "LeftHandRing2",
+        "LeftHandRing3",
+        "LeftHandRing4",
+        "LeftHandMiddle1",
+        "LeftHandMiddle2",
+        "LeftHandMiddle3",
+        "LeftHand_End",
+        "LeftHandIndex1",
+        "LeftHandIndex2",
+        "LeftHandIndex3",
+        "LeftHandIndex4",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandThumb4",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3",
+        "RightHandPinky4",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandRing4",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHand_End",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandIndex4",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "youssef.glb",
+        "size": 1.1202980515642025,
+        "turn": true
+      }
+    },
+    {
+      "id": "walker",
+      "kind": "script",
+      "source": "scripts/walker.ts"
+    },
+    {
+      "id": "rania-image-0",
+      "kind": "texture",
+      "source": "assets/rania/image-0.png",
+      "imported": {
+        "file": "rania.glb",
+        "hash": "5bfb4451"
+      }
+    },
+    {
+      "id": "rania",
+      "kind": "mesh",
+      "source": "assets/rania/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "rania.glb",
+        "size": 1.0025602449221462,
+        "turn": true
+      }
+    },
+    {
+      "id": "mother-image-0",
+      "kind": "texture",
+      "source": "assets/mother/image-0.png",
+      "imported": {
+        "file": "mother.glb",
+        "hash": "7430cd39"
+      }
+    },
+    {
+      "id": "mother",
+      "kind": "mesh",
+      "source": "assets/mother/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "mother.glb",
+        "size": 1.00615330985863,
+        "turn": true
+      }
+    },
+    {
+      "id": "young-image-0",
+      "kind": "texture",
+      "source": "assets/young/image-0.png",
+      "imported": {
+        "file": "young.glb",
+        "hash": "eb3d0f55"
+      }
+    },
+    {
+      "id": "young",
+      "kind": "mesh",
+      "source": "assets/young/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "young.glb",
+        "size": 0.9931344987241908,
+        "turn": true
+      }
+    },
+    {
+      "id": "student-image-0",
+      "kind": "texture",
+      "source": "assets/student/image-0.png",
+      "imported": {
+        "file": "student.glb",
+        "hash": "8ff8fe43"
+      }
+    },
+    {
+      "id": "student",
+      "kind": "mesh",
+      "source": "assets/student/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "student.glb",
+        "size": 1.0039381941266892,
+        "turn": true
+      }
+    },
+    {
+      "id": "clerk-image-0",
+      "kind": "texture",
+      "source": "assets/clerk/image-0.png",
+      "imported": {
+        "file": "clerk.glb",
+        "hash": "0ca402e1"
+      }
+    },
+    {
+      "id": "clerk",
+      "kind": "mesh",
+      "source": "assets/clerk/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "clerk.glb",
+        "size": 1.0069140765031863,
+        "turn": true
+      }
+    },
+    {
+      "id": "friend-image-0",
+      "kind": "texture",
+      "source": "assets/friend/image-0.png",
+      "imported": {
+        "file": "friend.glb",
+        "hash": "06f359de"
+      }
+    },
+    {
+      "id": "friend",
+      "kind": "mesh",
+      "source": "assets/friend/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "friend.glb",
+        "size": 0.9961610927699117,
+        "turn": true
+      }
+    },
+    {
+      "id": "oldman-image-0",
+      "kind": "texture",
+      "source": "assets/oldman/image-0.png",
+      "imported": {
+        "file": "oldman.glb",
+        "hash": "8f51363d"
+      }
+    },
+    {
+      "id": "oldman",
+      "kind": "mesh",
+      "source": "assets/oldman/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "oldman.glb",
+        "size": 1.0009125714229916,
+        "turn": true
+      }
+    },
+    {
+      "id": "vendor-image-0",
+      "kind": "texture",
+      "source": "assets/vendor/image-0.png",
+      "imported": {
+        "file": "vendor.glb",
+        "hash": "39b25bc8"
+      }
+    },
+    {
+      "id": "vendor",
+      "kind": "mesh",
+      "source": "assets/vendor/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "vendor.glb",
+        "size": 0.998067931813767,
+        "turn": true
+      }
+    },
+    {
+      "id": "stroll",
+      "kind": "script",
+      "source": "scripts/stroll.ts"
+    },
+    {
+      "id": "stay",
+      "kind": "script",
+      "source": "scripts/stay.ts"
+    },
+    {
+      "id": "metro",
+      "kind": "script",
+      "source": "scripts/metro.ts"
+    },
+    {
+      "id": "sister",
+      "kind": "script",
+      "source": "scripts/sister.ts"
+    },
+    {
+      "id": "eye",
+      "kind": "script",
+      "source": "scripts/eye.ts"
+    }
+  ],
+  "scenes": ["main"],
+  "entryScene": "main",
+  "texts": {
+    "walk": "Arrow keys or stick: walk",
+    "more": "Shift: faster     C: more or fewer people",
+    "people": "Up to {n} people"
+  },
+  "publish": {
+    "key": "zzzjjy4dxypm",
+    "by": "returnzerohub",
+    "about": "A Saturday in September on the avenue in Tunis. Walk through it with Youssef and Rania. Map data © OpenStreetMap contributors."
+  },
+  "files": {
+    "assets/africa-foot/mesh.glb": "be72c0916f1c486daf162770af96d752",
+    "assets/africa/mesh.glb": "fbd0ac13b77011f3212ae2598d31e5c2",
+    "assets/basin/mesh.glb": "93f8d2f3ef354e6f6d579adc6dfe4871",
+    "assets/bed/mesh.glb": "1e80bf8e5651a5dd85d8f6b89289b975",
+    "assets/bench/mesh.glb": "a98ccf4fa99076865b73090e9761f597",
+    "assets/bin/mesh.glb": "c09a5687b2319a11e024a0c70efa1c83",
+    "assets/car3/mesh.glb": "b5a50a2943fc44835409182054e08534",
+    "assets/cathedral/mesh.glb": "b13b86b40b608c4a2b77d1b99a0003dc",
+    "assets/citadis/mesh.glb": "43c8ef1bdc63ce284299b4e31edc864a",
+    "assets/city-n0/mesh.glb": "c7a0a9d0a38fdfe7a3c3b44500b87b29",
+    "assets/city-n1/mesh.glb": "d8b94b16df7cff569747c2c086649785",
+    "assets/city-n2/mesh.glb": "921c980edd6ec4024e6505398fde6049",
+    "assets/city-n3/mesh.glb": "c96cda5bcbea068f7ec0db539c864617",
+    "assets/city-n4/mesh.glb": "633b28c70a665c7c0a60c63ae9a39b68",
+    "assets/city-n5/mesh.glb": "a0871e190c85f9db53531ab23769a3f6",
+    "assets/city-s0/mesh.glb": "f3250e955cb768c12a7a4410471cd63a",
+    "assets/city-s1/mesh.glb": "efb62d83de61129736b44a95c45bf6d1",
+    "assets/city-s2/mesh.glb": "5a91bc7ee958b1d89d69a2283fe8c039",
+    "assets/city-s3/mesh.glb": "15bac06f8cf9ee89085cc6adcd1f4cff",
+    "assets/city-s4/mesh.glb": "5b8cfb75cad9ef9436eaee91f93387cf",
+    "assets/city-s5/mesh.glb": "052f77d1394a56c7a982cd222d31be0b",
+    "assets/clerk/body.glb": "2eead0f32d567b3a9aae766e9262d6df",
+    "assets/clerk/image-0.png": "e357e1252d224e58a7dbdca0f8b3d7f1",
+    "assets/clocktower/mesh.glb": "5001a3acd1e368e051873e5b5eca3541",
+    "assets/deco-a/mesh.glb": "56d804443ad94b66556aa209d9cdacef",
+    "assets/deco-b/mesh.glb": "0fa55ed44e04ddb444ae4be07c7bc8b8",
+    "assets/deco-c/mesh.glb": "ca4404b75315e5ffb539b7a0fb841b55",
+    "assets/dome/mesh.glb": "1c04bb3aac1f8d981b4b622d0281feb9",
+    "assets/fill-roofs/mesh.glb": "b486dab076279593722554bf7d8b32bc",
+    "assets/fill-walls/mesh.glb": "81ca5329a03c4eca9828085ab0fac6c5",
+    "assets/friend/body.glb": "ae0ef318b9bed25150d3c358037c0fdf",
+    "assets/friend/image-0.png": "640400e3e9acee2ad50d7919a5ea9e2c",
+    "assets/ground-north/mesh.glb": "337418050f61c88a484c892474ed47b2",
+    "assets/ground-ring/mesh.glb": "492147a006971d9b5536d4c0303774b8",
+    "assets/ground-road/mesh.glb": "72ce74d4ede247c4b27b19d1481906f1",
+    "assets/ground-south/mesh.glb": "5230246a1f287abdd51452622953983a",
+    "assets/ground-square/mesh.glb": "6bfbfe7fa7a1bbb2d260bdd8397fc92f",
+    "assets/ground-way/mesh.glb": "38b0e66e686d1f02b4dc4990aafebf33",
+    "assets/hall/mesh.glb": "6b0cb3e2e09f314e92fa72e90ba8c94d",
+    "assets/hana-foot/mesh.glb": "7eee37f694b5fdec0402ec2bfa5703ac",
+    "assets/hana/mesh.glb": "af41895bd0e4b8c4e590fd5f747d16d1",
+    "assets/hotel-lac/mesh.glb": "841fa6d4f21d3f2da14b3347fe078399",
+    "assets/house-a/mesh.glb": "556e04f09f054ff1dceda1d9e2f00234",
+    "assets/house-b/mesh.glb": "db1e60f371ac7f351e9a0d915df3647c",
+    "assets/house-c/mesh.glb": "4150bcc73d5b2e169f93f3ffc8024663",
+    "assets/house-d/mesh.glb": "a61ea867a9f47343435a34eba8472aad",
+    "assets/house-r/mesh.glb": "be631476080e90a7a04b9a6c72439d85",
+    "assets/kiosk/mesh.glb": "9e28fbe15d2393f079335511c0d1ed1f",
+    "assets/lantern/mesh.glb": "2f649f20f11c44ca241402e70b6695c0",
+    "assets/lawn/mesh.glb": "ddb9d761323e25a52e4ff72cf3d7b546",
+    "assets/marks-ring/mesh.glb": "49acd959be44b01ded3fa8aef0120c1c",
+    "assets/marks/mesh.glb": "94d29acae392288b1c3dfd120d725b1c",
+    "assets/mast/mesh.glb": "5a9ee13cd07cb749215cc11e9039d311",
+    "assets/mother/body.glb": "7702c5331f395a1fc79be192e76b7708",
+    "assets/mother/image-0.png": "6bf5a3c7fdabfd44cc216f8d575a9813",
+    "assets/oldman/body.glb": "2c127cc68a03a16e6bc62a55203ee310",
+    "assets/oldman/image-0.png": "45a03ce95f58743e5a50c63caa909248",
+    "assets/p-asphalt.png": "b147e9747444d5aaa40cfc6ca953dcd2",
+    "assets/p-bands.png": "d6e2f9f865a535d178d25d68867eedc7",
+    "assets/p-car3.png": "64ea75e8d039688270e4efb21a061b2a",
+    "assets/p-cathedral.png": "e6d82cbd609f314594b36a6879d6f4c4",
+    "assets/p-citadis.png": "7b28e2163c5009497f2f50bb87a041ad",
+    "assets/p-concrete.png": "b9e862656950c98c6475343f3ede4072",
+    "assets/p-green.png": "c013934ddc2aefa84cf0d69081d4ca39",
+    "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",
+    "assets/p-metal.png": "d9a285fb3bc8adb9d75b4ba6991a0f2c",
+    "assets/p-paving.png": "954cfbb88d1344da3cfdca0c30902f52",
+    "assets/p-scholar.png": "ca57d42a31414f73979957433c0412b8",
+    "assets/p-signs.png": "27387bfb020b900b745d4e2fe7ab8c99",
+    "assets/p-sky-day.png": "9df65cb3c5e998d5ceaed54775524890",
+    "assets/p-taxi3.png": "8d1befbca8954eae6786ffdcf13620bd",
+    "assets/p-terrace.png": "ea03c2b4a396001598b4bf74bfd4f91d",
+    "assets/p-theatre.png": "809a5a4d0786d9a43b68d755de298d1f",
+    "assets/p-walls.png": "1e7b44b79e4219be0d7298881b8c79d7",
+    "assets/palm-a/mesh.glb": "bc192e31d9c0015ae5d6e6f60445558a",
+    "assets/palm-b/mesh.glb": "cf2f95e01f3d84e863a8a37ef7983347",
+    "assets/rania/body.glb": "197c75333af4fd5bf9e2cc2cfe725da1",
+    "assets/rania/image-0.png": "cba3c43498795313257e065dffbff0f2",
+    "assets/scholar/mesh.glb": "41af2fb79269daecf5a35989f228196e",
+    "assets/signs/mesh.glb": "5cc6bdfb9d3cdec6d02a8a242cd1d320",
+    "assets/student/body.glb": "8ef6e362576361d8c3d870121d4b0035",
+    "assets/student/image-0.png": "3816101a2f05997c1c97592d41a22d5c",
+    "assets/taxi3/mesh.glb": "c128e0e199329ebe3020e87e381da916",
+    "assets/terrace/mesh.glb": "57c4d71c6db5652d2f934bbb8d0e228d",
+    "assets/theatre/mesh.glb": "70c78246578d195b1e1f2b3829e87e27",
+    "assets/tree-a/mesh.glb": "7c48d691f7088f350357ef85721b6467",
+    "assets/tree-b/mesh.glb": "22cd74e5d001ffed2c4988220a7b7b1e",
+    "assets/tree-far/mesh.glb": "a0391864e2c8d9c88458bce67b91d6fc",
+    "assets/tub/mesh.glb": "7f4aad7fdd42798b6485f517b612cc08",
+    "assets/vendor/body.glb": "fb0d0a0a5dc8edbefdacbd0b454d84a1",
+    "assets/vendor/image-0.png": "e04f5159a8223422cce8d56463132c12",
+    "assets/young/body.glb": "4ebf2795906c349c8014616e36bc4a20",
+    "assets/young/image-0.png": "0b4c75eb5db708438f60686962807e4d",
+    "assets/youssef/body.glb": "7b9175a43be1697a78fa92c9a08695de",
+    "assets/youssef/image-0.png": "e51b4f46db1ae7ac7c372bc00f36da87"
+  }
+}
