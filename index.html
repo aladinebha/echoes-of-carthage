@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Carthage</title>
+<meta name="description" content="A story game set in Tunis, in the browser. Two places can be walked through.">
+<link rel="icon" href="avenue/icon.png">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; padding: clamp(1.5rem, 5vw, 4rem); background: #0c0b10; color: #f1ece2; font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 72rem; margin: auto; }
+h1 { font: 600 clamp(2.2rem, 6vw, 4rem)/1.05 Georgia, serif; text-wrap: balance; }
+.lead { max-width: 38rem; margin: 1rem 0 2.5rem; color: #b9b2a6; }
+.places { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+article { display: flex; flex-direction: column; }
+article img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: .6rem; }
+h2 { margin: 1rem 0 .25rem; font: 600 1.5rem/1.2 Georgia, serif; }
+article p { color: #b9b2a6; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
+a { color: #e9c98a; }
+.play { display: inline-block; min-height: 3rem; padding: .7rem 1.8rem; border-radius: .5rem; background: #e9c98a; color: #17130a; font-weight: 700; text-decoration: none; }
+.play:hover { background: #f6dba6; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+footer { max-width: 44rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2c2933; color: #b9b2a6; }
+footer p + p { margin-top: .6rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Echoes of Carthage</h1>
+<p class="lead">A story game set in Tunis, being made in the open. These two places can be walked through now. They are unfinished.</p>
+<div class="places">
+<article>
+<img src="avenue.jpg" alt="The avenue on a sunny day, with trees, people and yellow taxis">
+<h2>The avenue by day</h2>
+<p>A normal afternoon on Avenue Habib Bourguiba. About 39 MB.</p>
+<div class="go"><a class="play" href="avenue/">Play</a><a href="avenue-speed/">Measure its speed on this device</a></div>
+</article>
+<article>
+<img src="reflection.jpg" alt="The drowned city under a dark violet sky, with a second city hanging above it">
+<h2>The Reflection</h2>
+<p>The same avenue, on the other side of the water. The heavier of the two. About 37 MB.</p>
+<div class="go"><a class="play" href="reflection/">Play</a><a href="reflection-speed/">Measure its speed on this device</a></div>
+</article>
+</div>
+<footer>
+<p>Walk with the arrow keys or WASD, and hold Shift to go faster. In the Reflection, Space looks up. On a phone, use the buttons on the screen.</p>
+<p>If it is slow, open the menu Picture on the title page. It names the graphics card that draws, and tells how to change it.</p>
+</footer>
+</main>
+</body>
+</html>
