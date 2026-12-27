@@ -13,8 +13,8 @@
 | Grok | Criticism, 40 references, 6 moving previews, voices of players | `from-grok/` | open |
 | Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `game/avenue-by-day/` | done, the director said yes. Not timed on a real device |
-| Claude | The Reflection with the city overhead | `from-claude/` | being made |
-| Claude | Church, vaults and caves as plain rooms with their riddles | `from-claude/` | open |
+| Claude | The Reflection with the city overhead | `game/reflection/` | done, the director said yes. Not timed on a real device |
+| Claude | Church, vaults and caves as plain rooms with their riddles | `from-claude/` | being made |
 | Director | The speed test on both devices | | open |
 
 What is not known: how fast the avenue runs on a real phone or computer.

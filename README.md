@@ -14,6 +14,7 @@ A story game that runs in a browser. A brother and a sister from Tunis: one is i
 | `from-claude/` | Rooms and scenes to judge, before they come into the game | Claude |
 | `game/avenue/` | The avenue in its best picture, as a tour of seven views. It cannot be played yet | Claude |
 | `game/avenue-by-day/` | The avenue on a Saturday afternoon, with people. It can be walked through as Youssef | Claude |
+| `game/reflection/` | The avenue under the water, with the real city overhead, up to the cathedral. It can be walked through | Claude |
 | `game/older-evening/` | The evening on the avenue in the older street. It can be played, 3 to 4 minutes | Claude |
 | `notes/` | The first draft of the story, and what we know about the look and the models | Claude |
 
