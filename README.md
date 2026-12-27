@@ -1,0 +1,29 @@
+# Echoes of Carthage
+
+A story game that runs in a browser. A brother and a sister from Tunis: one is in the real city, the other in its reflection under the water. It is made with the engine [Retro32](https://github.com/aladinebha/Retro32).
+
+**Careful, this gives everything away.** The repository is public while the game is being made, and it holds the whole story, the end included. If you want to play the game one day without knowing it, do not open `team/` and `notes/`.
+
+## Where things are
+
+| Folder | What | Who writes there |
+|---|---|---|
+| `team/` | The story and its rules, and the list of tasks for each AI. Start with [1-story-and-rules.md](team/1-story-and-rules.md) | Claude, after a yes from the director |
+| `from-chatgpt/` | Dialogue, pictures, sounds, notebook entries | ChatGPT |
+| `from-grok/` | Criticism, references, moving previews. Nothing from here goes into the game | Grok |
+| `from-claude/` | Rooms and scenes to judge, before they come into the game | Claude |
+| `game/avenue/` | The avenue in its best picture, as a tour of seven views. It cannot be played yet | Claude |
+| `game/older-evening/` | The evening on the avenue in the older street. It can be played, 3 to 4 minutes | Claude |
+| `notes/` | The first draft of the story, and what we know about the look and the models | Claude |
+
+How everybody works at the same time is in [AGENTS.md](AGENTS.md). Where the work stands is in [STATUS.md](STATUS.md).
+
+## To play it
+
+Get the engine, build it as its README says, then open a folder with `project.json` as a project in the editor. To check one: `node tools/src/retro32.ts check <folder>`.
+
+Finished pages to play are not kept here, because they are larger than GitHub allows for one file. The raw models from Meshy are not here either (about 115 MB). Both are in the files of the Claude project.
+
+## Rights
+
+Map data © OpenStreetMap contributors, ODbL. Models were made with the director's own Meshy account. Some signs still carry names of real places: they have to be cleared or changed before anything is sold. There is no licence on this repository: everybody can read it, but all rights to the story, the figures, the pictures and the game stay with its owner. The engine is free for everybody, and it has its own repository.
