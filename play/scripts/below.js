@@ -42,13 +42,19 @@ var Below = class extends Behavior {
   flow = 0;
   stone = 0;
   told = 0;
-  ended = 0;
+  glad = 0;
+  face = 0;
+  turned = 0;
+  aimX = 0;
+  aimZ = 0;
   onStart() {
     saves.save();
     audio.ambience("air", { volume: 0.12 });
     audio.music(void 0, { fade: 5 });
     audio.echo(3.6, 0.5);
     vars.set("busy", 0);
+    vars.set("view", 0);
+    vars.set("prompted", 0);
     if (vars.get("spring")) [this.flow, this.stone] = [this.all() ? 1 : 0, 1];
     this.up = GATES.map((_, i) => vars.get(`gate_${i + 1}`) ? 1 : 0);
     this.show();
@@ -132,19 +138,22 @@ var Below = class extends Behavior {
     if (before === 0 && this.flow > 0) audio.play("spring", { at: world.find("Water of the spring") ?? this.entity, far: 40 });
     if (this.flow >= 1 && !vars.get("spring")) {
       vars.set("spring", true);
+      vars.set("word_done", true);
+      this.glad = 2.5;
       audio.play("scrape", { at: world.find("Stone in the way") ?? this.entity, far: 40 });
     }
     if (vars.get("spring")) this.stone = math.clamp(this.stone + dt * 0.45, 0, 1);
     if (hero.z < -28 && hero.z > -58) this.show();
     if (say === " " && far(STONE.x, STONE.z) < 2 && this.stone < 0.5) say = texts.get("church_shut");
     if (this.told > 0 && !all && nearest < 0) say = texts.get("church_dry");
-    if (say === " " && far(POOL.x, POOL.z) < 4.6) say = texts.get("church_pool");
+    if (this.glad > 0) {
+      this.glad -= dt;
+      if (this.glad <= 0 && vars.get("met_writer") === true) world.find("Talk")?.dialogue?.play("ch1-s6-below", "word-after");
+    }
     if (far(LADDER.x, LADDER.z) < 1.8) {
-      say = texts.get("church_end");
-      if (use) {
-        saves.forget();
-        world.newGame();
-      }
+      const done = vars.get("boy_done") === true;
+      say = texts.get(done ? "to_ladder" : "not_yet");
+      if (use && done) world.loadScene("ladder");
     }
     if (hero.z > 1.6 && this.since > 1) world.loadScene("church", "At the low door");
     if (say === " " && this.since < 6) say = texts.get("church_walk");
@@ -161,6 +170,30 @@ var Below = class extends Behavior {
     const high = most(me.y, ground(z)) + 1.62 + (3.4 - (z - me.z)) * 0.18;
     const s = this.since < 0.1 ? 1 : math.clamp(dt * 7, 0, 1);
     [camera.offsetX, camera.offsetY, camera.offsetZ] = [math.lerp(camera.offsetX, x - me.x, s), math.lerp(camera.offsetY, high - me.y, s), math.lerp(camera.offsetZ, z - me.z, s)];
+    const aim = Number(vars.get("aim"));
+    const talks = world.find("Talk")?.dialogue?.playing === true;
+    if (aim > 0) {
+      vars.set("aim", aim - 1);
+      [this.aimX, this.aimZ] = [Number(vars.get("aim_x")), Number(vars.get("aim_z"))];
+    }
+    this.turned += math.clamp((talks && aim > 0 ? 1 : 0) - this.turned, -dt * 1.1, dt * 0.8);
+    if (this.turned > 0) {
+      const t = this.turned * this.turned * (3 - 2 * this.turned);
+      const [dx, dz] = [this.aimX - hero.x, this.aimZ - hero.z];
+      const long = most(math.sqrt(dx * dx + dz * dz), 0.5);
+      const side = dx > 0 ? -1 : 1;
+      const [ox, oz] = [hero.x - dx / long * 1.8 - dz / long * 0.8 * side, hero.z - dz / long * 1.8 + dx / long * 0.8 * side];
+      const [cx, cy, cz] = [math.lerp(me.x + camera.offsetX, ox, t), math.lerp(me.y + camera.offsetY, hero.y + 1.62, t), math.lerp(me.z + camera.offsetZ, oz, t)];
+      [me.x, me.y, me.z] = [math.lerp(me.x, math.lerp(hero.x, this.aimX, 0.7), t), math.lerp(me.y, hero.y - 0.1, t), math.lerp(me.z, math.lerp(hero.z, this.aimZ, 0.7), t)];
+      [camera.offsetX, camera.offsetY, camera.offsetZ] = [cx - me.x, cy - me.y, cz - me.z];
+    }
+    this.face += math.clamp((Number(vars.get("view")) > 0 ? 1 : 0) - this.face, -dt * 0.8, dt * 0.6);
+    if (this.face > 0) {
+      const n = this.face * this.face * (3 - 2 * this.face);
+      [me.y, me.z] = [math.lerp(me.y, Y2 - 0.6, n * 0.5), math.lerp(me.z, POOL.z + 2.2, n * 0.5)];
+      camera.offsetY += 1.5 * n * 0.5;
+    }
+    if (world.find("Talk")?.dialogue?.playing || say === " " && Number(vars.get("prompted")) > 0) say = " ";
     const line = world.find("Words")?.text2D;
     if (line && line.text !== say) line.text = say;
   }

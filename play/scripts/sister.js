@@ -22,10 +22,10 @@ var Sister = class extends Behavior {
   still = 0;
   onUpdate(dt) {
     const [me, hero, a] = [this.entity.transform3D, world.find("Youssef")?.transform3D, this.entity.animation];
-    if (!me || !hero || !a) return;
+    if (!me || !hero || !a || Number(vars.get("busy")) > 0) return;
     if (hero.x > 1.6) this.side = -1;
     else if (hero.x < -1.6) this.side = 1;
-    const [x, z] = [math.clamp(hero.x + (this.props.beside ?? 1.1) * this.side, -3.3, 3.3), hero.z - 0.35];
+    const [x, z] = [math.clamp(hero.x + (this.props.beside ?? 1.1) * this.side, -(this.props.room ?? 3.3), this.props.room ?? 3.3), hero.z - 0.35];
     const [dx, dz] = [x - me.x, z - me.z];
     const far = math.sqrt(dx * dx + dz * dz);
     const pace = far > 0.3 ? math.clamp(far * 2.4, 0, 4.4) : 0;

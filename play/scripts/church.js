@@ -49,6 +49,11 @@ var Church = class extends Behavior {
     if (leaf) leaf.yaw = part * 1.75;
     if (stop) stop.y = part > 0.5 ? -40 : 1.4;
   }
+  onDialogueEvent(name) {
+    if (name !== "pull" || vars.get("bench")) return;
+    this.pull = 0;
+    vars.set("busy", 1);
+  }
   onUpdate(dt) {
     const [me, hero, camera] = [this.entity.transform3D, world.find("Youssef")?.transform3D, world.find("Camera")?.camera3D];
     const [rania, a] = [world.find("Rania in the water")?.transform3D, world.find("Rania in the water")?.animation];
@@ -59,10 +64,10 @@ var Church = class extends Behavior {
     const atBasin = away < 1.75;
     const atDoor = math.sqrt((hero.x - DOOR.x) * (hero.x - DOOR.x) + (hero.z - DOOR.z) * (hero.z - DOOR.z)) < 2.9;
     const use = input.pressed("use");
-    if (atBasin && use && this.pull < 0 && !vars.get("bench")) {
-      this.pull = 0;
-      vars.set("busy", 1);
+    const talk = world.find("Talk")?.dialogue;
+    if (atBasin && use && this.pull < 0 && talk && !talk.playing) {
       audio.play("drop", { at: world.find("Basin water") ?? this.entity });
+      talk.play("ch1-s5-church", "basin");
     }
     if (this.pull >= 0) {
       const before = this.pull;
@@ -74,6 +79,7 @@ var Church = class extends Behavior {
         this.pull = -1;
         vars.set("bench", true);
         vars.set("busy", 0);
+        talk?.play("ch1-s5-church", "church-woman");
       }
     }
     if (atDoor && use && !vars.get("down")) {
@@ -108,7 +114,8 @@ var Church = class extends Behavior {
     const line = world.find("Words")?.text2D;
     if (!line) return;
     let say = " ";
-    if (this.hint > 0) say = texts.get("church_heavy");
+    if (talk?.playing) say = " ";
+    else if (this.hint > 0) say = texts.get("church_heavy");
     else if (this.pull >= 0) say = " ";
     else if (atBasin && !vars.get("bench")) say = texts.get("church_ask");
     else if (atDoor && !vars.get("down")) say = vars.get("bench") ? texts.get("church_open") : texts.get("church_push");
