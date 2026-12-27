@@ -14,8 +14,8 @@
 | Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `game/avenue-by-day/` | done, the director said yes. Not timed on a real device |
 | Claude | The Reflection with the city overhead | `game/reflection/` | done, the director said yes. Not timed on a real device |
-| Claude | Church, vaults and caves as plain rooms with their riddles | `game/under-the-church/` | done, as plain rooms without anybody but the two. The director said to go on without waiting, so they are in the game before the director has judged them. Missing: the three people below, their words, the lamp that must not shake, the boy, the creatures at the steps. Not timed on a real device |
-| Claude | The three places joined into one game | `game/chapter-1/` | done, without the words of the figures |
+| Claude | Church, vaults and caves as plain rooms with their riddles | `game/under-the-church/` | done, as plain rooms without anybody but the two. The director said to go on without waiting, so they are in the game before the director has judged them. Missing: the three people below, their words, the lamp that must not shake and the boy. Not timed on a real device |
+| Claude | The three places joined into one game | `game/chapter-1/` | done, without the words of the figures. With the first fight, the key and the three that stop at the steps. The director has not judged the fight yet |
 | Claude | The game on a website | branch `gh-pages` | done: the whole way, and each place alone |
 | Director | The speed test on both devices | | put off by the director for now |
 

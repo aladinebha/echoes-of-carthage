@@ -149,6 +149,60 @@
    "type": "bool",
    "start": false,
    "label": "The water has run, and the way on is open"
+  },
+  {
+   "id": "beat",
+   "type": "number",
+   "start": 0,
+   "label": "0 no bar, 1 bar, 2 it comes, 3 fight, 4 it is down, 5 key"
+  },
+  {
+   "id": "hands",
+   "type": "number",
+   "start": 0,
+   "label": "The button: 0 look up, 1 pull the bar, 2 strike, 3 other"
+  },
+  {
+   "id": "hurts",
+   "type": "number",
+   "start": 0,
+   "label": "How often he was hit"
+  },
+  {
+   "id": "blow",
+   "type": "number",
+   "start": 0,
+   "label": "1 when somebody has hit him"
+  },
+  {
+   "id": "struck",
+   "type": "number",
+   "start": 0,
+   "label": "The number of the creature that he has hit"
+  },
+  {
+   "id": "chase",
+   "type": "number",
+   "start": 0,
+   "label": "1 when the three come after him on the square"
+  },
+  {
+   "id": "tries",
+   "type": "number",
+   "start": 0,
+   "label": "How often he began again"
+  },
+  {
+   "id": "safe",
+   "type": "bool",
+   "start": false,
+   "label": "Nobody can hit him now"
+  },
+  {
+   "id": "key",
+   "type": "bool",
+   "start": false,
+   "label": "He has the house key"
   }
  ],
  "assets": [
@@ -2670,6 +2724,724 @@
    "id": "below",
    "kind": "script",
    "source": "scripts/below.ts"
+  },
+  {
+   "id": "bar",
+   "kind": "mesh",
+   "source": "assets/bar/image-0.glb",
+   "imported": {
+    "file": "bar.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bar-image-0",
+   "kind": "texture",
+   "source": "assets/bar/image-0.png",
+   "imported": {
+    "file": "bar.glb",
+    "hash": "eb27960f"
+   }
+  },
+  {
+   "id": "silt",
+   "kind": "mesh",
+   "source": "assets/silt/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "silt.glb",
+    "size": 0.9905677854715411,
+    "turn": true
+   }
+  },
+  {
+   "id": "silt-image-0",
+   "kind": "texture",
+   "source": "assets/silt/image-0.png",
+   "imported": {
+    "file": "silt.glb",
+    "hash": "af1e2611"
+   }
+  },
+  {
+   "id": "silt-glow",
+   "kind": "texture",
+   "source": "assets/silt-glow.png"
+  },
+  {
+   "id": "slash",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.12,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9600,
+      "attack": 0.0585,
+      "fall": 0.195,
+      "volume": 0.8,
+      "low": 1080,
+      "lowTo": 5400,
+      "high": 540
+     },
+     {
+      "wave": "noise",
+      "from": 4200,
+      "attack": 0.039,
+      "fall": 0.13,
+      "volume": 0.35,
+      "low": 840,
+      "high": 180
+     }
+    ]
+   }
+  },
+  {
+   "id": "thud",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.1,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9800,
+      "attack": 0.0015,
+      "fall": 0.165,
+      "volume": 0.75,
+      "low": 4550,
+      "lowTo": 350
+     },
+     {
+      "wave": "triangle",
+      "from": 147,
+      "to": 36.4,
+      "attack": 0.0015,
+      "hold": 0.015,
+      "fall": 0.255,
+      "volume": 0.9
+     },
+     {
+      "wave": "square",
+      "from": 66.5,
+      "to": 28,
+      "attack": 0.0015,
+      "fall": 0.09,
+      "volume": 0.35,
+      "low": 630
+     }
+    ]
+   }
+  },
+  {
+   "id": "clang",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.08,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 12800,
+      "attack": 0.001,
+      "fall": 0.03,
+      "volume": 0.6,
+      "high": 2000
+     },
+     {
+      "wave": "sine",
+      "from": 1496,
+      "attack": 0.001,
+      "fall": 0.55,
+      "volume": 0.26
+     },
+     {
+      "wave": "sine",
+      "from": 2170.4,
+      "attack": 0.001,
+      "fall": 0.42,
+      "volume": 0.24
+     },
+     {
+      "wave": "sine",
+      "from": 3157.6,
+      "attack": 0.001,
+      "fall": 0.3,
+      "volume": 0.2
+     },
+     {
+      "wave": "sine",
+      "from": 4188.8,
+      "attack": 0.001,
+      "fall": 0.2,
+      "volume": 0.15
+     },
+     {
+      "wave": "square",
+      "from": 512,
+      "to": 472,
+      "attack": 0.001,
+      "fall": 0.05,
+      "volume": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "take",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.08,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 16000,
+      "attack": 0.001,
+      "fall": 0.03,
+      "volume": 0.6,
+      "high": 2750
+     },
+     {
+      "wave": "sine",
+      "from": 2057,
+      "attack": 0.001,
+      "fall": 0.55,
+      "volume": 0.26
+     },
+     {
+      "wave": "sine",
+      "from": 2984.3,
+      "attack": 0.001,
+      "fall": 0.42,
+      "volume": 0.24
+     },
+     {
+      "wave": "sine",
+      "from": 4341.7,
+      "attack": 0.001,
+      "fall": 0.3,
+      "volume": 0.2
+     },
+     {
+      "wave": "sine",
+      "from": 5759.6,
+      "attack": 0.001,
+      "fall": 0.2,
+      "volume": 0.15
+     },
+     {
+      "wave": "square",
+      "from": 704,
+      "to": 649,
+      "attack": 0.001,
+      "fall": 0.05,
+      "volume": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "hurt",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "saw",
+      "from": 266,
+      "to": 91,
+      "attack": 0.002,
+      "hold": 0.03,
+      "fall": 0.2,
+      "volume": 0.45,
+      "low": 1820
+     },
+     {
+      "wave": "noise",
+      "from": 4200,
+      "attack": 0.001,
+      "fall": 0.08,
+      "volume": 0.35,
+      "low": 1750
+     }
+    ]
+   }
+  },
+  {
+   "id": "rush",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "volume": 0.4,
+   "vary": 0.03,
+   "tone": {
+    "layers": [
+     {
+      "wave": "square",
+      "from": 84,
+      "to": 224,
+      "attack": 0.005,
+      "hold": 0.04,
+      "fall": 0.14,
+      "volume": 0.32,
+      "duty": 0.25,
+      "low": 2000
+     }
+    ]
+   }
+  },
+  {
+   "id": "grunt",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "group": "voice",
+   "volume": 0.5,
+   "vary": 0.09,
+   "tone": {
+    "layers": [
+     {
+      "wave": "square",
+      "from": 185,
+      "attack": 0.003,
+      "hold": 0.02,
+      "fall": 0.045,
+      "volume": 0.4,
+      "low": 1500
+     }
+    ]
+   }
+  },
+  {
+   "id": "wake",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 6000,
+      "attack": 0.0132,
+      "fall": 0.88,
+      "volume": 0.7,
+      "low": 2750,
+      "lowTo": 350
+     },
+     {
+      "wave": "sine",
+      "from": 210,
+      "to": 475,
+      "at": 0.154,
+      "attack": 0.0088,
+      "fall": 0.154,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 260,
+      "to": 600,
+      "at": 0.374,
+      "attack": 0.0088,
+      "fall": 0.132,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "slam",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9600,
+      "attack": 0.0012,
+      "hold": 0.048,
+      "fall": 0.66,
+      "volume": 1,
+      "low": 4000,
+      "lowTo": 72
+     },
+     {
+      "wave": "sine",
+      "from": 88,
+      "to": 22.4,
+      "attack": 0.0012,
+      "hold": 0.03,
+      "fall": 0.42,
+      "volume": 0.9
+     },
+     {
+      "wave": "noise",
+      "from": 1200,
+      "attack": 0.006,
+      "hold": 0.06,
+      "fall": 0.3,
+      "volume": 0.5,
+      "low": 320
+     }
+    ]
+   }
+  },
+  {
+   "id": "stomp",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.08,
+   "tone": {
+    "layers": [
+     {
+      "wave": "sine",
+      "from": 78,
+      "to": 28.8,
+      "attack": 0.0032,
+      "fall": 0.224,
+      "volume": 0.8
+     },
+     {
+      "wave": "noise",
+      "from": 3000,
+      "attack": 0.0016,
+      "fall": 0.112,
+      "volume": 0.45,
+      "low": 540
+     }
+    ]
+   }
+  },
+  {
+   "id": "growl",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 630,
+      "attack": 0.064,
+      "hold": 0.36,
+      "fall": 0.2,
+      "volume": 0.9,
+      "low": 490
+     },
+     {
+      "wave": "saw",
+      "from": 40.6,
+      "to": 49.7,
+      "attack": 0.04,
+      "hold": 0.32,
+      "fall": 0.16,
+      "volume": 0.4,
+      "vibrato": [
+       13,
+       1.2
+      ],
+      "low": 294
+     },
+     {
+      "wave": "sine",
+      "from": 73.5,
+      "to": 29.4,
+      "at": 0.544,
+      "attack": 0.0016,
+      "fall": 0.176,
+      "volume": 0.9
+     },
+     {
+      "wave": "noise",
+      "from": 4200,
+      "at": 0.544,
+      "attack": 0.0016,
+      "fall": 0.08,
+      "volume": 0.4,
+      "low": 770
+     }
+    ]
+   }
+  },
+  {
+   "id": "sink",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 4800,
+      "attack": 0.018,
+      "fall": 1.2,
+      "volume": 0.7,
+      "low": 2200,
+      "lowTo": 280
+     },
+     {
+      "wave": "sine",
+      "from": 168,
+      "to": 380,
+      "at": 0.21,
+      "attack": 0.012,
+      "fall": 0.21,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 208,
+      "to": 480,
+      "at": 0.51,
+      "attack": 0.012,
+      "fall": 0.18,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "toll",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "sine",
+      "from": 293.5,
+      "attack": 0.004,
+      "fall": 5.2,
+      "volume": 0.42
+     },
+     {
+      "wave": "sine",
+      "from": 589,
+      "attack": 0.004,
+      "fall": 3.4,
+      "volume": 0.24
+     },
+     {
+      "wave": "sine",
+      "from": 704.5,
+      "attack": 0.004,
+      "fall": 2.4,
+      "volume": 0.17
+     },
+     {
+      "wave": "sine",
+      "from": 880,
+      "attack": 0.004,
+      "fall": 1.8,
+      "volume": 0.13
+     },
+     {
+      "wave": "sine",
+      "from": 1468,
+      "attack": 0.002,
+      "fall": 0.8,
+      "volume": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "battle",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "music",
+   "volume": 0.7,
+   "tune": {
+    "tempo": 158,
+    "steps": 2,
+    "instruments": {
+     "brass": {
+      "layers": [
+       {
+        "wave": "saw",
+        "from": 261.63,
+        "attack": 0.02,
+        "fall": 0.1,
+        "volume": 0.24,
+        "vibrato": [
+         5,
+         0.1
+        ],
+        "low": 3200
+       },
+       {
+        "wave": "square",
+        "from": 261.63,
+        "attack": 0.02,
+        "fall": 0.1,
+        "volume": 0.12,
+        "low": 1800
+       }
+      ],
+      "sustain": true
+     },
+     "growl": {
+      "layers": [
+       {
+        "wave": "saw",
+        "from": 261.63,
+        "attack": 0.003,
+        "fall": 0.05,
+        "volume": 0.42,
+        "low": 1100
+       }
+      ],
+      "sustain": true
+     },
+     "soft": {
+      "layers": [
+       {
+        "wave": "square",
+        "from": 261.63,
+        "attack": 0.004,
+        "fall": 0.06,
+        "volume": 0.22,
+        "duty": 0.5,
+        "low": 1400
+       }
+      ],
+      "sustain": true
+     },
+     "kick": {
+      "layers": [
+       {
+        "wave": "sine",
+        "from": 150,
+        "to": 44,
+        "attack": 0.001,
+        "fall": 0.2,
+        "volume": 0.72
+       },
+       {
+        "wave": "noise",
+        "from": 8000,
+        "attack": 0.001,
+        "fall": 0.015,
+        "volume": 0.25,
+        "low": 3000
+       }
+      ]
+     },
+     "snare": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 15000,
+        "attack": 0.001,
+        "fall": 0.15,
+        "volume": 0.42,
+        "low": 8000,
+        "high": 1100
+       },
+       {
+        "wave": "triangle",
+        "from": 210,
+        "to": 150,
+        "attack": 0.001,
+        "fall": 0.08,
+        "volume": 0.38
+       }
+      ]
+     },
+     "hat": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 16000,
+        "attack": 0.001,
+        "fall": 0.04,
+        "volume": 0.24,
+        "high": 6500
+       }
+      ]
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "brass",
+      "notes": [
+       "E5 - - F#5 G5 - F#5 E5 | B4 - - - E5 - D5 - | C5 - - D5 E5 - G5 - | F#5 - - - D5 - A4 -",
+       "G5 - - A5 B5 - A5 G5 | D5 - G5 - B5 - - - | C6 - B5 A5 G5 - E5 - | F#5 - D#5 - B4 - D#5 F#5"
+      ]
+     },
+     {
+      "instrument": "growl",
+      "notes": [
+       "E2 E2 E3 E2 G2 E2 D3 E2 | E2 E2 E3 E2 G2 E2 B2 D3 | C2 C2 C3 C2 E2 C2 G2 C2 | D2 D2 D3 D2 F#2 D2 A2 D2",
+       "E2 E2 E3 E2 G2 E2 D3 E2 | G2 G2 G3 G2 B2 G2 D3 G2 | C2 C2 C3 C2 E2 C2 G2 C2 | B2 B2 B3 B2 D#3 B2 F#3 B2"
+      ]
+     },
+     {
+      "instrument": "soft",
+      "volume": 0.7,
+      "pan": 0.4,
+      "notes": [
+       "E4 B4 G4 B4 E4 B4 G4 B4 | E4 B4 G4 B4 E4 B4 G4 B4 | E4 C5 G4 C5 E4 C5 G4 C5 | F#4 D5 A4 D5 F#4 D5 A4 D5",
+       "E4 B4 G4 B4 E4 B4 G4 B4 | D4 B4 G4 B4 D4 B4 G4 B4 | E4 C5 G4 C5 E4 C5 G4 C5 | D#4 B4 F#4 B4 D#4 B4 F#4 B4"
+      ]
+     },
+     {
+      "instrument": "kick",
+      "notes": [
+       "x . x . x . x . | x . x . x . x x"
+      ]
+     },
+     {
+      "instrument": "snare",
+      "notes": [
+       ". . x . . . x . | . . x . . . x x?"
+      ]
+     },
+     {
+      "instrument": "hat",
+      "pan": -0.3,
+      "notes": [
+       "x? x x? x x? x x? x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fence",
+   "kind": "mesh",
+   "source": "assets/fence.glb"
+  },
+  {
+   "id": "key",
+   "kind": "mesh",
+   "source": "assets/key.glb"
+  },
+  {
+   "id": "silt-walks",
+   "kind": "script",
+   "source": "scripts/silt.ts"
   }
  ],
  "scenes": [
@@ -2699,7 +3471,10 @@
   "church_end": "The ladder comes later.     E: begin again",
   "day_look": "E: look into the water",
   "day_past": "The dark puddle is behind you.",
-  "ref_enter": "E: go in"
+  "ref_enter": "E: go in",
+  "ref_loose": "E: pull the bar loose",
+  "ref_fight": "E: strike     Shift: step aside",
+  "ref_key": "E: take the key"
  },
  "publish": {
   "key": "echoesofcarthage",
@@ -2875,7 +3650,14 @@
   "assets/caves-wood/mesh.glb": "b80f38c4bd22760173b908cff7506960",
   "assets/caves-slabs/mesh.glb": "31362062953de0dd2506fd4176d6ddf8",
   "assets/caves-names/mesh.glb": "54ee3eef0f80fe943f76b2d511fc88d1",
-  "assets/caves-metal/mesh.glb": "12ecedd8180b175fed721ad95047c7c8"
+  "assets/caves-metal/mesh.glb": "12ecedd8180b175fed721ad95047c7c8",
+  "assets/bar/image-0.glb": "bae7a81696536c2530a5857e8fa8e7a6",
+  "assets/bar/image-0.png": "3cf8e4fa348087d9d0d0de5063c9a361",
+  "assets/silt/body.glb": "eeaf33f4bb62a211cd85d63de84b4e00",
+  "assets/silt/image-0.png": "e8c31181b24ece223e0c3dd7da3572b9",
+  "assets/silt-glow.png": "0571dbcf1650617250d27070d0afa0c8",
+  "assets/fence.glb": "400cc7ef95c1e26525200b78ffdace31",
+  "assets/key.glb": "4e09f612f6d4357dc7bd65e511e594b0"
  },
  "cinematics": [
   "under"
