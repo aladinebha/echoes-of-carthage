@@ -19,7 +19,7 @@ export default class Walker extends Behavior<{
     body.enabled = false;
     const stick = input.axis('move');
     const push = math.clamp(math.sqrt(stick.x * stick.x + stick.y * stick.y), 0, 1);
-    const top = input.down('step') ? (this.props.hurry ?? 3.9) : (this.props.walk ?? 1.75);
+    const top = input.down('faster') ? (this.props.hurry ?? 3.9) : (this.props.walk ?? 1.75);
     let pace = 0;
     if (push > 0.12) {
       [body.velocityX, body.velocityZ] = [stick.x * top, -stick.y * top];

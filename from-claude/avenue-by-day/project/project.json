@@ -27,22 +27,24 @@
     "input": {
       "actions": {
         "move": {
-          "keys": ["WASD", "Arrows"],
+          "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
+          "axis": {
+            "left": ["ArrowLeft", "KeyA"],
+            "right": ["ArrowRight", "KeyD"],
+            "up": ["ArrowUp", "KeyW"],
+            "down": ["ArrowDown", "KeyS"]
+          },
           "gamepad": ["LeftStick", "DPad"]
-        },
-        "attack": {
-          "keys": ["KeyX"],
-          "gamepad": ["X"]
         },
         "pause": {
           "keys": ["Escape"],
           "gamepad": ["Start"]
         },
-        "step": {
+        "faster": {
           "keys": ["ShiftLeft", "KeyK"],
           "gamepad": ["B"]
         },
-        "crowd": {
+        "people": {
           "keys": ["KeyC"],
           "gamepad": ["Y"]
         }
@@ -1381,12 +1383,12 @@
   "scenes": ["main"],
   "entryScene": "main",
   "texts": {
-    "walk": "Arrow keys or stick: walk",
+    "walk": "Arrow keys, WASD or stick: walk",
     "more": "Shift: faster     C: more or fewer people",
     "people": "Up to {n} people"
   },
   "publish": {
-    "key": "zzzjjy4dxypm",
+    "key": "35kk6wgqjghb",
     "by": "returnzerohub",
     "about": "A Saturday in September on the avenue in Tunis. Walk through it with Youssef and Rania. Map data © OpenStreetMap contributors."
   },

@@ -10,8 +10,8 @@ try {
   await call('project.open', {}); await call('runtime.run');
   await step(150); await shot('1-start'); console.log('youssef', await at('Youssef'), 'rania', await at('Rania'));
   await step(240, { move: [0, 127] }); await shot('2-walk'); console.log('youssef', await at('Youssef'), 'rania', await at('Rania'), 'metro', await at('Metro'));
-  await step(600, { move: [0, 127], buttons: ['step'] }); await shot('3-run'); console.log('youssef', await at('Youssef'), 'rania', await at('Rania'));
+  await step(600, { move: [0, 127], buttons: ['faster'] }); await shot('3-run'); console.log('youssef', await at('Youssef'), 'rania', await at('Rania'));
   await step(120); await shot('4-stand'); await step(300, { move: [127, 0] }); await shot('5-edge'); console.log('edge', await at('Youssef'));
-  await step(2, { buttons: ['crowd'] }); await step(30); await shot('6-more'); await step(1500, { move: [-20, 127], buttons: ['step'] }); await shot('7-metro'); console.log('youssef', await at('Youssef'), 'rania', await at('Rania'), 'metro', await at('Metro'));
-  await step(1500, { move: [0, 127], buttons: ['step'] }); await shot('8-end'); console.log('end', await at('Youssef'));
+  await step(2, { buttons: ['people'] }); await step(30); await shot('6-more'); await step(1500, { move: [-20, 127], buttons: ['faster'] }); await shot('7-metro'); console.log('youssef', await at('Youssef'), 'rania', await at('Rania'), 'metro', await at('Metro'));
+  await step(1500, { move: [0, 127], buttons: ['faster'] }); await shot('8-end'); console.log('end', await at('Youssef'));
 } catch (e: any) { console.log(e.message, JSON.stringify(e.data ?? '').slice(0, 900)); } finally { await host.close(); } process.exit(0);

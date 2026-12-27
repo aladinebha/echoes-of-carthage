@@ -21,7 +21,7 @@ export default class Eye extends Behavior {
     this.said -= dt;
     me.x = math.lerp(me.x, hero.x * 0.8, math.clamp(dt * 4, 0, 1));
     me.z = math.lerp(me.z, hero.z, math.clamp(dt * 6, 0, 1));
-    if (input.pressed('crowd')) {
+    if (input.pressed('people')) {
       const now = CROWDS.indexOf(Number(vars.get('crowd')));
       vars.set('crowd', CROWDS[(now + 1) % CROWDS.length] ?? 24);
       this.said = 2.5;
