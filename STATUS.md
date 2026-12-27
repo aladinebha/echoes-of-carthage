@@ -11,7 +11,7 @@
 | ChatGPT | The other seven scenes | `from-chatgpt/` | after a yes to the first two |
 | ChatGPT | 12 key pictures, 24 sounds, 3 tunes, 10 notebook entries | `from-chatgpt/` | open |
 | Grok | Criticism, 40 references, 6 moving previews, voices of players | `from-grok/` | open |
-| Claude | Smaller pictures, so that the avenue loads faster | the engine, `game/avenue/` | open |
+| Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `from-claude/` | open |
 | Claude | The Reflection with the city overhead | `from-claude/` | open |
 | Claude | Church, vaults and caves as plain rooms with their riddles | `from-claude/` | open |
