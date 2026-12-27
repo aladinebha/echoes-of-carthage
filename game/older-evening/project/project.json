@@ -35,7 +35,12 @@
     "input": {
       "actions": {
         "move": {
-          "keys": ["WASD", "Arrows"],
+          "axis": {
+            "left": ["ArrowLeft", "KeyA"],
+            "right": ["ArrowRight", "KeyD"],
+            "up": ["ArrowUp", "KeyW"],
+            "down": ["ArrowDown", "KeyS"]
+          },
           "gamepad": ["LeftStick", "DPad"]
         },
         "attack": {
