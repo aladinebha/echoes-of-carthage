@@ -13,6 +13,7 @@ export default class Eye extends Behavior {
 
   onStart(): void {
     vars.set('crowd', 40);
+    vars.set('busy', 0);
     vars.set('traffic', 8);
     saves.save();
     audio.ambience('air', { volume: 0.22 });

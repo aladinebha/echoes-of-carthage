@@ -45,7 +45,7 @@ os.makedirs(out+'/cinematics',exist_ok=True);c=json.load(open(src[1]+'/cinematic
 S=out+'/scripts/'
 swap(S+'eye.ts',("import { audio, Behavior, input, math, texts, vars, world } from 'retro32';","import { audio, Behavior, input, math, saves, texts, vars, world } from 'retro32';"),
 ("/** How many people there can be, for judging: the key C goes from one to the next. */\nconst CROWDS = [12, 24, 36, 0];\n","/** The puddle that should not be there: it has not rained since spring. */\nconst PUDDLE = { x: 0.9, z: 176 };\n"),
-("  said = 0;\n","  /** Seconds since he has touched the water, or -1. */\n  gone = -1;\n"),("    this.said -= dt;\n",""),
+("  said = 0;\n","  /** Seconds since he has touched the water, or -1. */\n  gone = -1;\n  /** Where the camera's aim was at that moment. */\n  x = 0;\n  z = 0;\n"),("    this.said -= dt;\n",""),
 ("    audio.ambience('air'","    vars.set('crowd', 24);\n    vars.set('traffic', 6);\n    if (saves.exists && !world.entered) saves.forget();\n    audio.ambience('air'"),
 ("""    if (input.pressed('people')) {
       const now = CROWDS.indexOf(Number(vars.get('crowd')));
@@ -60,11 +60,37 @@ swap(S+'eye.ts',("import { audio, Behavior, input, math, texts, vars, world } fr
       this.gone = 0;
       audio.play('drop');
       audio.play('spring', { volume: 0.8 });
-      world.loadScene('reflection');
+      vars.set('busy', 1);
+      [this.x, this.z] = [me.x, me.z];
     }
+    if (this.gone >= 0) this.lean(dt, me);
     const say = this.gone >= 0 ? ' ' : near ? texts.get('day_look') : past ? texts.get('day_past') : this.since < 6 ? texts.get('day_walk') : this.since < 11 ? texts.get('day_more') : ' ';
+"""),("  onUpdate(dt: number): void {\n","""  /** The camera goes over his shoulder and down to the water, until there is nothing else. */
+  lean(dt: number, me: { x: number; y: number; z: number }): void {
+    const camera = world.find('Camera')?.camera3D;
+    const before = this.gone;
+    this.gone += dt;
+    const t = math.clamp(this.gone / 3, 0, 1);
+    const u = t * t * (3 - 2 * t);
+    // The aim lies 0.25 to the side, 1.25 above and 0.6 before this figure.
+    [me.x, me.y, me.z] = [math.lerp(this.x, PUDDLE.x - 0.25, u), -1.25 * u, math.lerp(this.z, PUDDLE.z + 0.6, u)];
+    if (camera) {
+      const high = math.lerp(1.35, 0.5, u) + 1.7 * math.sin(math.PI * u);
+      [camera.offsetX, camera.offsetY, camera.offsetZ] = [math.lerp(0.55, 0.25, u), high - me.y, math.lerp(3.7, -0.35, u)];
+    }
+    if (before < 2.3 && this.gone >= 2.3) world.loadScene('reflection');
+  }
+
+  onUpdate(dt: number): void {
 """))
-swap(S+'ref-eye.ts',("import { audio, Behavior, input, math, texts, vars, world } from 'retro32';","import { audio, Behavior, input, math, saves, texts, vars, world } from 'retro32';"),("  onStart(): void {\n","  onStart(): void {\n    vars.set('crowd', 40);\n    vars.set('traffic', 8);\n    saves.save();\n"),("texts.get('","texts.get('ref_"),
+swap(S+'walker.ts',("audio, Behavior, input, math, world }","audio, Behavior, input, math, vars, world }"),("const stick = input.axis('move');","const stick = Number(vars.get('busy')) > 0 ? { x: 0, y: 0 } : input.axis('move');"),("    } else [body.velocityX, body.velocityZ] = [0, 0];","""    } else [body.velocityX, body.velocityZ] = [0, 0];
+    const me = this.entity.transform3D;
+    if (me && Number(vars.get('busy')) > 0) {
+      // He turns to the water.
+      const turn = math.atan2(me.x - PUDDLE.x, me.z - PUDDLE.z) - body.yaw;
+      body.yaw += math.clamp(math.atan2(math.sin(turn), math.cos(turn)), -dt * 4, dt * 4);
+    }"""),("/** Youssef on the avenue","/** The dark puddle, as in `eye.ts`. */\nconst PUDDLE = { x: 0.9, z: 176 };\n\n/** Youssef on the avenue"))
+swap(S+'ref-eye.ts',("import { audio, Behavior, input, math, texts, vars, world } from 'retro32';","import { audio, Behavior, input, math, saves, texts, vars, world } from 'retro32';"),("  onStart(): void {\n","  onStart(): void {\n    vars.set('crowd', 40);\n    vars.set('busy', 0);\n    vars.set('traffic', 8);\n    saves.save();\n"),("texts.get('","texts.get('ref_"),
 ("    const say = this.since","    // The only lit door.\n    const door = hero.x < DOOR.x + 6.5 && hero.z > DOOR.z - 5 && hero.z < DOOR.z + 5;\n    if (door && input.pressed('use')) {\n      audio.play('creak');\n      world.loadScene('church');\n    }\n    const say = door ? texts.get('ref_enter') : this.since"),
 ("const goal = input.down('overhead') ? 1 : 0;","const goal = input.down('use') && !(hero.x < DOOR.x + 6.5) ? 1 : 0;"),("const HIGH = 1.3;","const HIGH = 1.3;\nconst DOOR = { x: -31.5, z: 305.5 };"))
 swap(S+'ref-walker.ts',("input.down('overhead')","input.down('use')"))

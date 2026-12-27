@@ -8,6 +8,9 @@ export default class Eye extends Behavior {
   since = 0;
   /** Seconds since he has touched the water, or -1. */
   gone = -1;
+  /** Where the camera's aim was at that moment. */
+  x = 0;
+  z = 0;
 
   onStart(): void {
     vars.set('crowd', 24);
@@ -16,6 +19,22 @@ export default class Eye extends Behavior {
     audio.ambience('air', { volume: 0.3 });
     audio.music('day', { fade: 3, volume: 0.35 });
     audio.echo(0.7, 0.06);
+  }
+
+  /** The camera goes over his shoulder and down to the water, until there is nothing else. */
+  lean(dt: number, me: { x: number; y: number; z: number }): void {
+    const camera = world.find('Camera')?.camera3D;
+    const before = this.gone;
+    this.gone += dt;
+    const t = math.clamp(this.gone / 3, 0, 1);
+    const u = t * t * (3 - 2 * t);
+    // The aim lies 0.25 to the side, 1.25 above and 0.6 before this figure.
+    [me.x, me.y, me.z] = [math.lerp(this.x, PUDDLE.x - 0.25, u), -1.25 * u, math.lerp(this.z, PUDDLE.z + 0.6, u)];
+    if (camera) {
+      const high = math.lerp(1.35, 0.5, u) + 1.7 * math.sin(math.PI * u);
+      [camera.offsetX, camera.offsetY, camera.offsetZ] = [math.lerp(0.55, 0.25, u), high - me.y, math.lerp(3.7, -0.35, u)];
+    }
+    if (before < 2.3 && this.gone >= 2.3) world.loadScene('reflection');
   }
 
   onUpdate(dt: number): void {
@@ -31,8 +50,10 @@ export default class Eye extends Behavior {
       this.gone = 0;
       audio.play('drop');
       audio.play('spring', { volume: 0.8 });
-      world.loadScene('reflection');
+      vars.set('busy', 1);
+      [this.x, this.z] = [me.x, me.z];
     }
+    if (this.gone >= 0) this.lean(dt, me);
     const say = this.gone >= 0 ? ' ' : near ? texts.get('day_look') : past ? texts.get('day_past') : this.since < 6 ? texts.get('day_walk') : this.since < 11 ? texts.get('day_more') : ' ';
     if (line.text !== say) line.text = say;
   }

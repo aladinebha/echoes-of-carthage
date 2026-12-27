@@ -10,6 +10,13 @@ const go = async (x: number, z: number, first: 'x' | 'z' = 'x', fast = true) => 
 const use = async () => { await step(3, { buttons: ['use'] }); await step(3); };
 try {
   await call('project.open', {}); await call('runtime.run'); await step(30);
+  if (part === 'lean') {
+    await go(0.4, 181, 'z'); await go(0.7, 178, 'z'); await step(40); await use();
+    for (let i = 0; i < 26; i++) { await step(i < 12 ? 14 : 24, { move: [0, 127] }); await shot('l'); } console.log(JSON.stringify(await state()));
+  }
+  if (part === 'land') {
+    await go(0.4, 181, 'z'); await go(0.7, 178, 'z'); await step(40); await use(); await step(70); await shot('l'); await step(700); await shot('l'); console.log(JSON.stringify(await state())); await step(90, { move: [0, 127] }); await shot('l'); console.log(JSON.stringify(await state()));
+  }
   if (part === 'all') {
     await go(0.4, 181, 'z'); await step(40); await shot('puddle far'); await go(0.7, 178, 'z'); await step(60); await shot('puddle'); console.log(JSON.stringify(await state())); await use(); await step(110); await shot('gone'); await step(560); await shot('reflection'); console.log(JSON.stringify(await state()));
     await step(120, { buttons: ['use'] }); await shot('up'); await step(90); await go(0, 311, 'z'); console.log(JSON.stringify(await state()));
