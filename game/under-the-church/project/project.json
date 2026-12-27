@@ -1,0 +1,1360 @@
+{
+  "schemaVersion": 2,
+  "engineVersion": "0.1.0",
+  "id": "echoes-church",
+  "name": "Echoes of Carthage: under the church",
+  "kind": "hybrid",
+  "settings": {
+    "simulation": {
+      "fixedStepHz": 60,
+      "seed": 1
+    },
+    "render2d": {
+      "virtualWidth": 960,
+      "virtualHeight": 540,
+      "displayAspect": "square",
+      "scaling": "fit"
+    },
+    "render3d": {
+      "preset": "clean-3d-retro",
+      "internalWidth": 1280,
+      "internalHeight": 720,
+      "fog": true
+    },
+    "look": {
+      "preset": "modern"
+    },
+    "input": {
+      "actions": {
+        "move": {
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "axis": {
+            "left": [
+              "ArrowLeft",
+              "KeyA"
+            ],
+            "right": [
+              "ArrowRight",
+              "KeyD"
+            ],
+            "up": [
+              "ArrowUp",
+              "KeyW"
+            ],
+            "down": [
+              "ArrowDown",
+              "KeyS"
+            ]
+          },
+          "gamepad": [
+            "LeftStick",
+            "DPad"
+          ]
+        },
+        "pause": {
+          "keys": [
+            "Escape"
+          ],
+          "gamepad": [
+            "Start"
+          ]
+        },
+        "faster": {
+          "keys": [
+            "ShiftLeft",
+            "KeyK"
+          ],
+          "gamepad": [
+            "B"
+          ]
+        },
+        "use": {
+          "keys": [
+            "KeyE",
+            "Space",
+            "Enter"
+          ],
+          "gamepad": [
+            "A"
+          ]
+        }
+      }
+    }
+  },
+  "variables": [
+    {
+      "id": "busy",
+      "type": "number",
+      "start": 0,
+      "label": "More than 0 while he stands still for something"
+    },
+    {
+      "id": "bench",
+      "type": "bool",
+      "start": false,
+      "label": "Rania has moved the bench"
+    },
+    {
+      "id": "down",
+      "type": "bool",
+      "start": false,
+      "label": "The low door is open"
+    },
+    {
+      "id": "lamp",
+      "type": "bool",
+      "start": false,
+      "label": "He carries the lamp"
+    },
+    {
+      "id": "gate_1",
+      "type": "bool",
+      "start": false,
+      "label": "The left channel is open"
+    },
+    {
+      "id": "gate_2",
+      "type": "bool",
+      "start": true,
+      "label": "The channel in the middle is open"
+    },
+    {
+      "id": "gate_3",
+      "type": "bool",
+      "start": false,
+      "label": "The right channel is open"
+    },
+    {
+      "id": "spring",
+      "type": "bool",
+      "start": false,
+      "label": "The water has run, and the way on is open"
+    }
+  ],
+  "assets": [
+    {
+      "id": "box",
+      "kind": "mesh",
+      "source": "builtin:cube"
+    },
+    {
+      "id": "round",
+      "kind": "mesh",
+      "source": "builtin:cylinder"
+    },
+    {
+      "id": "ball",
+      "kind": "mesh",
+      "source": "builtin:sphere"
+    },
+    {
+      "id": "motes",
+      "kind": "atlas",
+      "source": "builtin:particles",
+      "grid": {
+        "cell": [
+          16,
+          16
+        ],
+        "columns": 8,
+        "frames": 8
+      }
+    },
+    {
+      "id": "letters",
+      "kind": "atlas",
+      "source": "builtin:letters",
+      "grid": {
+        "cell": [
+          7,
+          12
+        ],
+        "columns": 16,
+        "frames": 244
+      },
+      "font": {
+        "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡£©ª«°·º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĄąĆćČčĎďĐđĘęĚěĞğİıŁłŃńŇňŐőŒœŘřŚśŞşŠšŤťŮůŰűŹźŻżŽžȘșȚț–—‘’‚“”„•…€←↑→↓▲▶▼◀★♥♪✓",
+        "widths": [
+          3,
+          1,
+          3,
+          5,
+          5,
+          5,
+          5,
+          1,
+          2,
+          2,
+          5,
+          5,
+          2,
+          3,
+          1,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          1,
+          2,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          4,
+          2,
+          3,
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          1,
+          2,
+          4,
+          2,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          3,
+          4,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          1,
+          3,
+          5,
+          1,
+          5,
+          7,
+          3,
+          5,
+          3,
+          1,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          7,
+          5,
+          5,
+          5,
+          5,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          7,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          6,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          3,
+          1,
+          5,
+          2,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          7,
+          7,
+          5,
+          3,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          5,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          3,
+          5,
+          7,
+          2,
+          2,
+          2,
+          5,
+          5,
+          5,
+          3,
+          5,
+          5,
+          6,
+          5,
+          6,
+          5,
+          7,
+          4,
+          7,
+          4,
+          7,
+          7,
+          5,
+          6
+        ],
+        "spacing": 1,
+        "lineHeight": 12
+      }
+    },
+    {
+      "id": "plane",
+      "kind": "mesh",
+      "source": "builtin:plane"
+    },
+    {
+      "id": "t-limestone",
+      "kind": "texture",
+      "source": "assets/t-limestone.png"
+    },
+    {
+      "id": "t-plaster",
+      "kind": "texture",
+      "source": "assets/t-plaster.png"
+    },
+    {
+      "id": "t-floor",
+      "kind": "texture",
+      "source": "assets/t-floor.png"
+    },
+    {
+      "id": "t-slabs",
+      "kind": "texture",
+      "source": "assets/t-slabs.png"
+    },
+    {
+      "id": "t-rock",
+      "kind": "texture",
+      "source": "assets/t-rock.png"
+    },
+    {
+      "id": "t-wood",
+      "kind": "texture",
+      "source": "assets/t-wood.png"
+    },
+    {
+      "id": "t-gold",
+      "kind": "texture",
+      "source": "assets/t-gold.png"
+    },
+    {
+      "id": "t-glass",
+      "kind": "texture",
+      "source": "assets/t-glass.png"
+    },
+    {
+      "id": "t-names",
+      "kind": "texture",
+      "source": "assets/t-names.png"
+    },
+    {
+      "id": "t-metal",
+      "kind": "texture",
+      "source": "assets/t-metal.png"
+    },
+    {
+      "id": "t-water",
+      "kind": "texture",
+      "source": "assets/t-water.png"
+    },
+    {
+      "id": "pool",
+      "kind": "texture",
+      "source": "assets/pool.png"
+    },
+    {
+      "id": "church-floor",
+      "kind": "mesh",
+      "source": "assets/church-floor/mesh.glb",
+      "imported": {
+        "file": "church-floor.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-limestone",
+      "kind": "mesh",
+      "source": "assets/church-limestone/mesh.glb",
+      "imported": {
+        "file": "church-limestone.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-plaster",
+      "kind": "mesh",
+      "source": "assets/church-plaster/mesh.glb",
+      "imported": {
+        "file": "church-plaster.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-glass",
+      "kind": "mesh",
+      "source": "assets/church-glass/mesh.glb",
+      "imported": {
+        "file": "church-glass.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-wood",
+      "kind": "mesh",
+      "source": "assets/church-wood/mesh.glb",
+      "imported": {
+        "file": "church-wood.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-slabs",
+      "kind": "mesh",
+      "source": "assets/church-slabs/mesh.glb",
+      "imported": {
+        "file": "church-slabs.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-gold",
+      "kind": "mesh",
+      "source": "assets/church-gold/mesh.glb",
+      "imported": {
+        "file": "church-gold.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "church-metal",
+      "kind": "mesh",
+      "source": "assets/church-metal/mesh.glb",
+      "imported": {
+        "file": "church-metal.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "vaults-slabs",
+      "kind": "mesh",
+      "source": "assets/vaults-slabs/mesh.glb",
+      "imported": {
+        "file": "vaults-slabs.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "vaults-limestone",
+      "kind": "mesh",
+      "source": "assets/vaults-limestone/mesh.glb",
+      "imported": {
+        "file": "vaults-limestone.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "vaults-plaster",
+      "kind": "mesh",
+      "source": "assets/vaults-plaster/mesh.glb",
+      "imported": {
+        "file": "vaults-plaster.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "vaults-names",
+      "kind": "mesh",
+      "source": "assets/vaults-names/mesh.glb",
+      "imported": {
+        "file": "vaults-names.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-rock",
+      "kind": "mesh",
+      "source": "assets/caves-rock/mesh.glb",
+      "imported": {
+        "file": "caves-rock.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-limestone",
+      "kind": "mesh",
+      "source": "assets/caves-limestone/mesh.glb",
+      "imported": {
+        "file": "caves-limestone.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-dark",
+      "kind": "mesh",
+      "source": "assets/caves-dark/mesh.glb",
+      "imported": {
+        "file": "caves-dark.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-wood",
+      "kind": "mesh",
+      "source": "assets/caves-wood/mesh.glb",
+      "imported": {
+        "file": "caves-wood.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-slabs",
+      "kind": "mesh",
+      "source": "assets/caves-slabs/mesh.glb",
+      "imported": {
+        "file": "caves-slabs.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-names",
+      "kind": "mesh",
+      "source": "assets/caves-names/mesh.glb",
+      "imported": {
+        "file": "caves-names.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "caves-metal",
+      "kind": "mesh",
+      "source": "assets/caves-metal/mesh.glb",
+      "imported": {
+        "file": "caves-metal.glb",
+        "size": 1
+      }
+    },
+    {
+      "id": "step",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "volume": 0.6,
+      "vary": 0.18,
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 7650,
+            "attack": 0.004,
+            "fall": 0.075,
+            "volume": 0.5,
+            "low": 1615,
+            "lowTo": 595
+          },
+          {
+            "wave": "sine",
+            "from": 80.8,
+            "to": 51,
+            "attack": 0.002,
+            "fall": 0.05,
+            "volume": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "air",
+      "kind": "sound",
+      "source": "builtin:tune",
+      "group": "ambience",
+      "volume": 0.55,
+      "tune": {
+        "tempo": 30,
+        "steps": 1,
+        "instruments": {
+          "low": {
+            "layers": [
+              {
+                "wave": "noise",
+                "from": 9000,
+                "attack": 2.4,
+                "fall": 3.6,
+                "volume": 0.9,
+                "low": 260,
+                "lowTo": 520
+              }
+            ]
+          },
+          "gust": {
+            "layers": [
+              {
+                "wave": "noise",
+                "from": 12000,
+                "attack": 1.8,
+                "fall": 3,
+                "volume": 0.5,
+                "low": 420,
+                "lowTo": 1100
+              }
+            ]
+          }
+        },
+        "tracks": [
+          {
+            "instrument": "low",
+            "pan": -0.3,
+            "notes": [
+              "x x? x x? x x x? x"
+            ]
+          },
+          {
+            "instrument": "gust",
+            "pan": 0.4,
+            "notes": [
+              "x? . x . x! . . x?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "under",
+      "kind": "sound",
+      "source": "builtin:tune",
+      "group": "music",
+      "volume": 0.7,
+      "tune": {
+        "tempo": 78,
+        "steps": 2,
+        "instruments": {
+          "pluck": {
+            "layers": [
+              {
+                "wave": "string",
+                "from": 261.63,
+                "fall": 1.6,
+                "volume": 0.62
+              }
+            ]
+          },
+          "flute": {
+            "layers": [
+              {
+                "wave": "triangle",
+                "from": 261.63,
+                "attack": 0.06,
+                "fall": 0.16,
+                "volume": 0.3,
+                "vibrato": [
+                  5,
+                  0.16
+                ]
+              },
+              {
+                "wave": "noise",
+                "from": 9000,
+                "attack": 0.03,
+                "fall": 0.08,
+                "volume": 0.025,
+                "low": 6000,
+                "high": 2500
+              }
+            ],
+            "sustain": true
+          },
+          "pad": {
+            "layers": [
+              {
+                "wave": "triangle",
+                "from": 261.63,
+                "attack": 0.5,
+                "fall": 0.9,
+                "volume": 0.17
+              },
+              {
+                "wave": "saw",
+                "from": 262.67652,
+                "attack": 0.7,
+                "fall": 0.8,
+                "volume": 0.09,
+                "low": 700
+              }
+            ],
+            "sustain": true
+          }
+        },
+        "tracks": [
+          {
+            "instrument": "pluck",
+            "volume": 0.8,
+            "pan": -0.2,
+            "notes": [
+              "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F4 A4 F4 D4 A3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3",
+              "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3 | C3 G3 C4 F4 G4 E4 C4 G3"
+            ]
+          },
+          {
+            "instrument": "flute",
+            "pan": 0.2,
+            "notes": [
+              "A5 - - - G5 - F5 - | G5 - - - E5 - C5 - | F5 - - - E5 - D5 - | D5 - - - . . F5 G5",
+              "A5 - - - C6 - A5 - | G5 - - - - - E5 - | F5 - - D5 F5 - G5 - | G5 - - - - - . ."
+            ]
+          },
+          {
+            "instrument": "pad",
+            "notes": [
+              "F3,A3,C4 - - - - - - - | E3,G3,C4 - - - - - - - | D3,F3,A3 - - - - - - - | D3,F3,Bb3 - - - - - - -"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scrape",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 6600,
+            "attack": 0.002,
+            "hold": 0.08,
+            "fall": 1.1,
+            "volume": 1,
+            "low": 2750,
+            "lowTo": 49.5
+          },
+          {
+            "wave": "sine",
+            "from": 60.5,
+            "to": 15.4,
+            "attack": 0.002,
+            "hold": 0.05,
+            "fall": 0.7,
+            "volume": 0.9
+          },
+          {
+            "wave": "noise",
+            "from": 825,
+            "attack": 0.01,
+            "hold": 0.1,
+            "fall": 0.5,
+            "volume": 0.5,
+            "low": 220
+          }
+        ]
+      }
+    },
+    {
+      "id": "creak",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 540,
+            "attack": 0.08,
+            "hold": 0.45,
+            "fall": 0.25,
+            "volume": 0.9,
+            "low": 420
+          },
+          {
+            "wave": "saw",
+            "from": 34.8,
+            "to": 42.6,
+            "attack": 0.05,
+            "hold": 0.4,
+            "fall": 0.2,
+            "volume": 0.4,
+            "vibrato": [
+              13,
+              1.2
+            ],
+            "low": 252
+          },
+          {
+            "wave": "sine",
+            "from": 63,
+            "to": 25.2,
+            "at": 0.68,
+            "attack": 0.002,
+            "fall": 0.22,
+            "volume": 0.9
+          },
+          {
+            "wave": "noise",
+            "from": 3600,
+            "at": 0.68,
+            "attack": 0.002,
+            "fall": 0.1,
+            "volume": 0.4,
+            "low": 660
+          }
+        ]
+      }
+    },
+    {
+      "id": "knock",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "vary": 0.1,
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 7000,
+            "attack": 0.001,
+            "fall": 0.11,
+            "volume": 0.75,
+            "low": 3250,
+            "lowTo": 250
+          },
+          {
+            "wave": "triangle",
+            "from": 105,
+            "to": 26,
+            "attack": 0.001,
+            "hold": 0.01,
+            "fall": 0.17,
+            "volume": 0.9
+          },
+          {
+            "wave": "square",
+            "from": 47.5,
+            "to": 20,
+            "attack": 0.001,
+            "fall": 0.06,
+            "volume": 0.35,
+            "low": 450
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 15600,
+            "attack": 0.006,
+            "fall": 0.4,
+            "volume": 0.7,
+            "low": 7150,
+            "lowTo": 910
+          },
+          {
+            "wave": "sine",
+            "from": 546,
+            "to": 1235,
+            "at": 0.07,
+            "attack": 0.004,
+            "fall": 0.07,
+            "volume": 0.3
+          },
+          {
+            "wave": "sine",
+            "from": 676,
+            "to": 1560,
+            "at": 0.17,
+            "attack": 0.004,
+            "fall": 0.06,
+            "volume": 0.22
+          }
+        ]
+      }
+    },
+    {
+      "id": "spark",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "group": "interface",
+      "tone": {
+        "layers": [
+          {
+            "wave": "square",
+            "from": 1100,
+            "attack": 0.001,
+            "fall": 0.03,
+            "volume": 0.25,
+            "duty": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "spring",
+      "kind": "sound",
+      "source": "builtin:tone",
+      "tone": {
+        "layers": [
+          {
+            "wave": "noise",
+            "from": 7200,
+            "attack": 0.006,
+            "fall": 0.4,
+            "volume": 0.7,
+            "low": 3300,
+            "lowTo": 420
+          },
+          {
+            "wave": "sine",
+            "from": 252,
+            "to": 570,
+            "at": 0.07,
+            "attack": 0.004,
+            "fall": 0.07,
+            "volume": 0.3
+          },
+          {
+            "wave": "sine",
+            "from": 312,
+            "to": 720,
+            "at": 0.17,
+            "attack": 0.004,
+            "fall": 0.06,
+            "volume": 0.22
+          }
+        ]
+      }
+    },
+    {
+      "id": "deep",
+      "kind": "sound",
+      "source": "builtin:tune",
+      "group": "music",
+      "volume": 0.5,
+      "tune": {
+        "tempo": 66,
+        "steps": 2,
+        "instruments": {
+          "bells": {
+            "layers": [
+              {
+                "wave": "sine",
+                "from": 261.63,
+                "attack": 0.003,
+                "fall": 1.8,
+                "volume": 0.32
+              },
+              {
+                "wave": "sine",
+                "from": 1046.52,
+                "attack": 0.002,
+                "fall": 0.5,
+                "volume": 0.09
+              }
+            ]
+          },
+          "pad": {
+            "layers": [
+              {
+                "wave": "triangle",
+                "from": 261.63,
+                "attack": 0.5,
+                "fall": 0.9,
+                "volume": 0.17
+              },
+              {
+                "wave": "saw",
+                "from": 262.67652,
+                "attack": 0.7,
+                "fall": 0.8,
+                "volume": 0.09,
+                "low": 700
+              }
+            ],
+            "sustain": true
+          },
+          "bass": {
+            "layers": [
+              {
+                "wave": "triangle",
+                "from": 261.63,
+                "attack": 0.004,
+                "fall": 0.06,
+                "volume": 0.5
+              },
+              {
+                "wave": "square",
+                "from": 261.63,
+                "attack": 0.004,
+                "fall": 0.05,
+                "volume": 0.14,
+                "low": 700
+              }
+            ],
+            "sustain": true
+          }
+        },
+        "tracks": [
+          {
+            "instrument": "bells",
+            "pan": 0.25,
+            "notes": [
+              ". . A5 . F5 . . E5 | D5 . . . . A4 . . | . . Bb4 . D5 . G5 . | F5 . . E5 . . C#5 .",
+              ". . A5 . F5 . . G5 | A5 . . . . D5 . . | . . D5 . Bb4 . G4 . | A4 . . . . . . ."
+            ]
+          },
+          {
+            "instrument": "pad",
+            "notes": [
+              "D3,A3,F4 - - - - - - - | D3,Bb3,F4 - - - - - - - | D3,Bb3,G4 - - - - - - - | C#3,A3,E4 - - - - - - -"
+            ]
+          },
+          {
+            "instrument": "bass",
+            "volume": 0.55,
+            "notes": [
+              "D2 - - - - - . . | Bb2 - - - - - . . | G2 - - - - - . . | A2 - - - - - . ."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "walker",
+      "kind": "script",
+      "source": "scripts/walker.ts"
+    },
+    {
+      "id": "church",
+      "kind": "script",
+      "source": "scripts/church.ts"
+    },
+    {
+      "id": "below",
+      "kind": "script",
+      "source": "scripts/below.ts"
+    },
+    {
+      "id": "rania-image-0",
+      "kind": "texture",
+      "source": "assets/rania/image-0.png",
+      "imported": {
+        "file": "rania.glb",
+        "hash": "5bfb4451"
+      }
+    },
+    {
+      "id": "rania",
+      "kind": "mesh",
+      "source": "assets/rania/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "rania.glb",
+        "size": 1.0025602449221462,
+        "turn": true
+      }
+    },
+    {
+      "id": "youssef-image-0",
+      "kind": "texture",
+      "source": "assets/youssef/image-0.png",
+      "imported": {
+        "file": "youssef.glb",
+        "hash": "174dbef1"
+      }
+    },
+    {
+      "id": "youssef",
+      "kind": "mesh",
+      "source": "assets/youssef/body.glb",
+      "joints": [
+        "Hips",
+        "Spine02",
+        "Spine01",
+        "Spine",
+        "neck",
+        "Head",
+        "head_end",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftHandThumb1",
+        "LeftHandThumb2",
+        "LeftHandThumb3",
+        "LeftHandThumb4",
+        "LeftHandPinky1",
+        "LeftHandPinky2",
+        "LeftHandPinky3",
+        "LeftHandPinky4",
+        "LeftHandRing1",
+        "LeftHandRing2",
+        "LeftHandRing3",
+        "LeftHandRing4",
+        "LeftHandMiddle1",
+        "LeftHandMiddle2",
+        "LeftHandMiddle3",
+        "LeftHand_End",
+        "LeftHandIndex1",
+        "LeftHandIndex2",
+        "LeftHandIndex3",
+        "LeftHandIndex4",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandThumb4",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3",
+        "RightHandPinky4",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandRing4",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHand_End",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandIndex4",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ],
+      "imported": {
+        "file": "youssef.glb",
+        "size": 1.1202980515642025,
+        "turn": true
+      }
+    }
+  ],
+  "scenes": [
+    "main",
+    "below"
+  ],
+  "entryScene": "main",
+  "texts": {
+    "walk": "Arrow keys or WASD: walk     Shift: faster",
+    "ask": "E: call her in the water",
+    "moved": "It scrapes over the floor, far left in front.",
+    "heavy": "It does not move. Not from this side.",
+    "push": "E: push the bench away",
+    "open": "E: open the door",
+    "take": "E: take the lamp",
+    "raise": "E: raise the stone",
+    "close": "E: let the stone down",
+    "dry": "All three are dry.",
+    "shut": "A stone stands in the way. Water has worn its foot.",
+    "pool": "The rim is too high to drink from.",
+    "end": "The ladder comes later.     E: back to the church"
+  },
+  "publish": {
+    "key": "echoeschurch",
+    "by": "returnzerohub",
+    "about": "The only lit door leads into the church, and from there down: the vaults, and the caves with one spring and three channels."
+  },
+  "files": {
+    "assets/caves-dark/mesh.glb": "f3d40511f517658bcaa2056edd2cecd5",
+    "assets/caves-limestone/mesh.glb": "038dc89ea22276afdbad61d6b6d76802",
+    "assets/caves-metal/mesh.glb": "12ecedd8180b175fed721ad95047c7c8",
+    "assets/caves-names/mesh.glb": "54ee3eef0f80fe943f76b2d511fc88d1",
+    "assets/caves-rock/mesh.glb": "26627bd58fd5401c4a88b90ef5228b2b",
+    "assets/caves-slabs/mesh.glb": "31362062953de0dd2506fd4176d6ddf8",
+    "assets/caves-wood/mesh.glb": "b80f38c4bd22760173b908cff7506960",
+    "assets/church-floor/mesh.glb": "27b413fb5f272561e5103ea7ac32dda5",
+    "assets/church-glass/mesh.glb": "fa9c245ca38f9191f44a14d4fd0de288",
+    "assets/church-gold/mesh.glb": "a218f05d669276f50052c2ae64cc9e48",
+    "assets/church-limestone/mesh.glb": "554b41080ea70368e43f4106ccaf6543",
+    "assets/church-metal/mesh.glb": "2197336e6539a6caca2661bcc4d92d3a",
+    "assets/church-plaster/mesh.glb": "224c14b10653d10cca4752e903589c43",
+    "assets/church-slabs/mesh.glb": "ad6bc5bf6d308fd86c258536789cbfa2",
+    "assets/church-wood/mesh.glb": "f17ca439beaef3d60daff28dfdf6a096",
+    "assets/pool.png": "eff284354b746a5a0b8bc8f25f49ccf6",
+    "assets/rania/body.glb": "197c75333af4fd5bf9e2cc2cfe725da1",
+    "assets/rania/image-0.png": "cba3c43498795313257e065dffbff0f2",
+    "assets/t-floor.png": "85891d319bfca3f31a54c5999ccee00b",
+    "assets/t-glass.png": "962eb84bbe733aab04bf943f5cca9c87",
+    "assets/t-gold.png": "d54f0dd018ad9ec6c7f60d4640e6e42a",
+    "assets/t-limestone.png": "2cb6f79ec7cf00cf5a6510cf2f726b5d",
+    "assets/t-metal.png": "59fdbd221ed75c1c4c99deb6aebc07fd",
+    "assets/t-names.png": "8150e5cddabbef19542e1d68555f8771",
+    "assets/t-plaster.png": "eb3ad01f36b271a3b33d775250131e13",
+    "assets/t-rock.png": "48c1d6fbaced1734eef74055d0a742dc",
+    "assets/t-slabs.png": "788792eec2861e2ab68602bfead84254",
+    "assets/t-water.png": "b19d6b78c5f00cbf707f404ec3fc9166",
+    "assets/t-wood.png": "1029c121764a2ab43e745196224c0f9c",
+    "assets/vaults-limestone/mesh.glb": "66e9a413fcc21d8d5150072523bc7965",
+    "assets/vaults-names/mesh.glb": "6024565025769170e5af02bf295f6f86",
+    "assets/vaults-plaster/mesh.glb": "f83a0851fd78c26f061999579c6a1923",
+    "assets/vaults-slabs/mesh.glb": "00b7bdb8c8fc086793987bcd7a27aa4b",
+    "assets/youssef/body.glb": "7b9175a43be1697a78fa92c9a08695de",
+    "assets/youssef/image-0.png": "e51b4f46db1ae7ac7c372bc00f36da87"
+  }
+}
