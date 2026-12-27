@@ -1,0 +1,157 @@
+{
+  "id": "ch1-s8-herald",
+  "passages": [
+    {
+      "id": "meeting",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.y62an",
+          "who": "youssef",
+          "text": "Rania! Rania?"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.2c4e4",
+          "who": "herald",
+          "text": "Which name are you calling?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.u79ws",
+          "who": "youssef",
+          "text": "My sister's."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.28uoc",
+          "who": "herald",
+          "text": "Always the same one."
+        },
+        {
+          "type": "event",
+          "name": "begin"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.tv617",
+          "who": "herald",
+          "text": "Every hour you come. Every hour."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "echoes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.dph2l",
+          "who": "herald",
+          "text": "I have struck this blow before. So have you."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.s989r",
+          "who": "rania",
+          "text": "Youssef! The puddle by the tower! Come to the puddle!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "watch-in",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.4szju",
+          "who": "rania",
+          "text": "I put the watch in. Go! It stands still!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The bar has broken."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.nqigi",
+          "who": "herald",
+          "text": "You came back too early."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.btm7u",
+          "who": "youssef",
+          "text": "That voice."
+        },
+        {
+          "type": "event",
+          "name": "gone"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.q0536",
+          "who": "rania",
+          "text": "Youssef!"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch1-s8-herald.2c1mk",
+          "who": "rania",
+          "text": "Youssef, here! Come to my voice!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "id": "ch1-s6-below",
+  "passages": [
+    {
+      "id": "wall",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.oztde",
+          "who": "youssef",
+          "text": "Names. A whole wall. This was a cemetery."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.5
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.1hcn9",
+          "who": "youssef",
+          "text": "And the other wall is empty."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.4ja28",
+          "who": "youssef",
+          "text": "Nobody forgot to write here. Somebody decided not to."
+        },
+        {
+          "type": "note",
+          "text": "The quiet of the church ends here."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.gh4a7",
+          "who": "youssef",
+          "text": "Rania? ...No water. Right."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "word_done",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "word-after"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.4hd63",
+          "who": "writer",
+          "text": "One. No. Three. No! Not three like three goats."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.ugy3p",
+          "who": "writer",
+          "text": "You there. Is there a word for three that are one?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.2p0qc",
+          "who": "youssef",
+          "text": "A tripod?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.88w5k",
+          "who": "writer",
+          "text": "A tripod! He says a tripod. Write that down. No, don't."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.ieck9",
+          "who": "rania",
+          "text": "Youssef, who is that? He speaks like my Latin teacher."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.4wxkx",
+          "who": "writer",
+          "text": "Take the water. The spring, the river, the stream."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.8bowg",
+          "who": "writer",
+          "text": "Cut one off, and tell me which of them still runs."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.n51ne",
+          "who": "youssef",
+          "text": "That's not our faith, Rania."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.q171c",
+          "who": "rania",
+          "text": "You can listen to a neighbour without moving into his house."
+        },
+        {
+          "type": "set",
+          "var": "met_writer",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "word-again",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "word_done",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "word-after"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "var": "word_help_2",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "word-help-3"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "var": "word_help_1",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "word-help-2"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.qqmr3",
+          "who": "writer",
+          "text": "You close one, so the others get more. Clever. And?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.h3nst",
+          "who": "youssef",
+          "text": "And all three are dry."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.bdf0m",
+          "who": "writer",
+          "text": "Then you have learned something. I have to walk now."
+        },
+        {
+          "type": "set",
+          "var": "word_help_1",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "word-help-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.qxgnz",
+          "who": "writer",
+          "text": "Is the stream the enemy of the river?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.smllr",
+          "who": "youssef",
+          "text": "No?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.p09x7",
+          "who": "writer",
+          "text": "Then why do you treat them so?"
+        },
+        {
+          "type": "set",
+          "var": "word_help_2",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "word-help-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.vuhsu",
+          "who": "writer",
+          "text": "Open. All. Three. I say it slowly, for the goats."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "word-after",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.qmwyi",
+          "who": "writer",
+          "text": "Trinitas! It hisses a little. Never mind. It will be used."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.b9em8",
+          "who": "youssef",
+          "text": "He's happy."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.17jvb",
+          "who": "rania",
+          "text": "He has just made a word. Let him."
+        },
+        {
+          "type": "set",
+          "var": "word_said",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "diary-1",
+      "steps": [
+        {
+          "type": "note",
+          "text": "She writes. The light of his lamp lies on the page."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.vv688",
+          "who": "perpetua",
+          "text": "Hold it a little lower. Thank you."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.bqmrs",
+          "who": "perpetua",
+          "text": "They let me have my son today. He drank, and he slept."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.9679m",
+          "who": "perpetua",
+          "text": "And so the prison was a palace. I'll write that."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "father",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.3x25p",
+          "who": "father",
+          "text": "Look at me. I am grey. I carried you on this arm."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.5tyw1",
+          "who": "father",
+          "text": "Say one sentence. One. Then you go home."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.juyex",
+          "who": "perpetua",
+          "text": "Father. Do you see this pitcher?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.sbz4l",
+          "who": "father",
+          "text": "Don't."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.nayh4",
+          "who": "perpetua",
+          "text": "Can I call it anything but what it is?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.y1dsu",
+          "who": "father",
+          "text": "I can. For you I would call it a horse."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.9
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.2rbzz",
+          "who": "perpetua",
+          "text": "I know you would."
+        },
+        {
+          "type": "event",
+          "name": "father-goes"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "diary-2",
+      "steps": [
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch1-s6-below.zveng",
+              "text": "Your father is right.",
+              "go": "diary-right"
+            },
+            {
+              "id": "ch1-s6-below.aelul",
+              "text": "Your father is afraid.",
+              "go": "diary-afraid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diary-right",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.1ba2y",
+          "who": "perpetua",
+          "text": "Yes. That is why it hurts."
+        },
+        {
+          "type": "go",
+          "to": "diary-name"
+        }
+      ]
+    },
+    {
+      "id": "diary-afraid",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.9x49d",
+          "who": "perpetua",
+          "text": "So am I. One can be afraid and still write."
+        },
+        {
+          "type": "go",
+          "to": "diary-name"
+        }
+      ]
+    },
+    {
+      "id": "diary-name",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.obqxo",
+          "who": "perpetua",
+          "text": "There. That is the day."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.yyvn4",
+          "who": "perpetua",
+          "text": "Dinocrates."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.mdj97",
+          "who": "youssef",
+          "text": "Sorry?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.qarxs",
+          "who": "perpetua",
+          "text": "My brother. He was seven. I haven't said it in years."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.ddkif",
+          "who": "perpetua",
+          "text": "Why did I say it now?"
+        },
+        {
+          "type": "set",
+          "var": "diary_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "lamp-shakes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.pbo83",
+          "who": "perpetua",
+          "text": "The light shakes. I'll wait."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.q72mg",
+          "who": "youssef",
+          "text": "Hey. Hey, little man. Are you lost?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.jktif",
+          "who": "boy",
+          "text": "It's too high."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.hbdpb",
+          "who": "youssef",
+          "text": "Wait. I'll help you."
+        },
+        {
+          "type": "set",
+          "var": "met_boy",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "boy_done",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "look-back"
+            }
+          ]
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch1-s6-below.ornbo",
+              "text": "Lift him up",
+              "go": "lift"
+            },
+            {
+              "id": "ch1-s6-below.gpwoj",
+              "text": "Carry water in your hands",
+              "go": "hands"
+            },
+            {
+              "id": "ch1-s6-below.9pvx6",
+              "text": "Break a stone out of the rim",
+              "go": "stone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The rim rises with him."
+        },
+        {
+          "type": "event",
+          "name": "lift"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.htu7k",
+          "who": "youssef",
+          "text": "It went up. The wall went up with you."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.fxmq6",
+          "who": "boy",
+          "text": "It always does."
+        },
+        {
+          "type": "set",
+          "var": "tried_lift",
+          "value": true
+        },
+        {
+          "type": "go",
+          "to": "tried"
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "steps": [
+        {
+          "type": "event",
+          "name": "hands"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "note",
+          "text": "They are empty when he gets there."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.ksukw",
+          "who": "youssef",
+          "text": "I had it. I had it right here."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.cs0as",
+          "who": "boy",
+          "text": "Your sleeves are wet. That's nice."
+        },
+        {
+          "type": "set",
+          "var": "tried_hands",
+          "value": true
+        },
+        {
+          "type": "go",
+          "to": "tried"
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "steps": [
+        {
+          "type": "event",
+          "name": "stone"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "note",
+          "text": "The water sinks by the same measure."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.rbxb7",
+          "who": "youssef",
+          "text": "Now it's lower. And so is the water."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.986uw",
+          "who": "boy",
+          "text": "You broke it very politely."
+        },
+        {
+          "type": "set",
+          "var": "tried_stone",
+          "value": true
+        },
+        {
+          "type": "go",
+          "to": "tried"
+        }
+      ]
+    },
+    {
+      "id": "tried",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "not": {
+              "var": "tried_lift",
+              "equals": true
+            }
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "not-yet"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "not": {
+              "var": "tried_hands",
+              "equals": true
+            }
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "not-yet"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "not": {
+              "var": "tried_stone",
+              "equals": true
+            }
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "not-yet"
+            }
+          ]
+        },
+        {
+          "type": "go",
+          "to": "how-long"
+        }
+      ]
+    },
+    {
+      "id": "not-yet",
+      "steps": [
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "how-long",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s6-below.cw8b9",
+          "who": "youssef",
+          "text": "How long have you been standing here?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.u50dg",
+          "who": "boy",
+          "text": "What day is it?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.b2yqc",
+          "who": "youssef",
+          "text": "Saturday."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.y3cdk",
+          "who": "boy",
+          "text": "Then not long."
+        },
+        {
+          "type": "event",
+          "name": "her-face"
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.85ixp",
+          "who": "rania",
+          "text": "Who are you talking to?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.zftj8",
+          "who": "youssef",
+          "text": "To him."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.at7yg",
+          "who": "rania",
+          "text": "Youssef. There is nobody there."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.e7wsp",
+          "who": "boy",
+          "text": "It's all right. The others couldn't see me either."
+        },
+        {
+          "type": "event",
+          "name": "breath"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.sdbqy",
+          "who": "boy",
+          "text": "You should go now. When they wake up, I'm not so small."
+        },
+        {
+          "type": "note",
+          "text": "Youssef takes the jasmine from behind his ear and lays it on the rim."
+        },
+        {
+          "type": "event",
+          "name": "jasmine"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.xapng",
+          "who": "boy",
+          "text": "Is that for me?"
+        },
+        {
+          "type": "set",
+          "var": "boy_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch1-s6-below.ecl0y",
+          "who": "youssef",
+          "text": "..."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

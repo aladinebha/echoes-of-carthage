@@ -1,16 +1,29 @@
-# Chapter 1, the whole way
+# Chapter 1, complete
 
-The avenue by day, the Reflection, the church and what lies below it, as one game (`project/`, opens in the engine). Four scenes: `avenue`, `reflection`, `church`, `below`.
+Nine scenes as one game (`project/`, opens in the engine), from the watchmaker in the medina to the kitchen: `medina`, `avenue`, `evening`, `reflection`, `church`, `below`, `ladder`, `herald`, `kitchen`.
 
-The way through them:
+1. **Medina.** The watch that runs backwards, the perfume seller, the gold lane, the jasmine.
+2. **Avenue by day.** The dancer, the building site, a ball out of the crowd (E kicks it back), and the envelope at the café.
+3. **Evening.** The quarrel, the drum in the water, and the ground that opens.
+4. **Reflection.** The bar in the fence, the first fight, the key, the dry puddles and the three that chase him to the lit door.
+5. **Church.** The basin, and the bench that has to be pulled from two sides.
+6. **Below.** The lamp, the wall of names, the writer who looks for a word, the riddle of the three channels, the diary and the father, and the boy at the pool. The lamp has to be found, or she cannot write.
+7. **Ladder.** The writing on the rung, the head of the serpent, and eleven rows of blades. A touch makes him slide down a part of the way.
+8. **The Herald.** Three parts, then the watch in the puddle, the cup and the name.
+9. **Kitchen.** The coffee, the basil, the film and the street.
 
-1. On the avenue, about 70 metres ahead of the start, there is a dark puddle on the dry street. It does not show the sky. E bends the picture down to the water until nothing else is left, and on the other side it begins with the real street overhead. Whoever walks past it reads that it is behind them.
-2. In the Reflection a fence of the building site stands across the promenade. He pulls a loose bar out of it, and the panel falls. Then the Siltbound climbs out of the water: the first fight. Three blows end it, four blows end him, and then it goes dark and he stands at the fence again. Where it sinks, a house key stands in the mud.
-3. On the square three more climb out and come after him. They stop where the light of the church door begins.
-4. Before the lit door of the cathedral, E leads into the church.
+The game is saved at the start of every place, so a fight that is lost begins again there and not at the start.
 
-The game is saved at the start of the Reflection, after the first fight, in the church and in the vaults. At the ladder it ends for now, and E begins again.
+## The words
 
-`build-scripts/join.py` makes this project out of `game/avenue-by-day`, `game/reflection` and `game/under-the-church`. `build-scripts/fight/fight.py` then puts the fight in, with the moves and sounds of `game/older-evening`. So a place is changed in its own folder, and the whole is joined again afterwards. The project holds 58.4 million pixels of pictures and needs an engine from 27 December 2026 or later, with the higher limit.
+ChatGPT had not delivered the dialogues, and the director said to go on without waiting. So every line in `build-scripts/talk/` is a **first version by Claude**. The parts that were finished in the story (puddle, above, makloub, pool, foot, meeting) stand word for word. To replace a talk, change its text file and build again; nothing else depends on the wording, only on the names in square brackets and on the headings.
 
-Still missing: every word of the figures, the people below, and how Rania's voice breaks off while the puddles dry.
+## How it was tested
+
+A program played every part on the engine without a screen, and from the watchmaker to the foot of the ladder in one single run; ladder, Herald and kitchen in a second one. In a real browser (Chrome, drawing without a graphics card) only the start was played with real keys: walking and the talk with the watchmaker. Not tested: Safari, Firefox, a phone, touch, and how fast it runs.
+
+## How it is built
+
+`build-scripts/make1.sh` makes the project out of the older joined game and a folder with the new figures, rooms, pictures, sounds and talks (`lab.ts`, `lab1.json`). `scene.py` and `build1.py` put the scenes together, `game/` holds the scripts. The paths in them are those of the computer it was built on. It needs an engine from 27 December 2026 or later.
+
+The small boy is made from Youssef's own figure, smaller and with a larger head: the service that makes the figures refuses pictures of children.

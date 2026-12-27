@@ -3,7 +3,7 @@
 27 December 2026.
 
 - **The story:** the director has said yes to the new story, and chapters 3 and 4 play in Utica and Bizerte again. It is version 3 in `team/1-story-and-rules.md`. Nobody has read chapters 3 and 4 in this form yet.
-- **Round 1, chapter 1:** can begin. No part waits for another.
+- **Chapter 1:** playable from start to end, with first words. **Chapter 2:** in work. The director said to go on without waiting for the others.
 
 | Who | Task | Where it will be | State |
 |---|---|---|---|
@@ -14,8 +14,8 @@
 | Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `game/avenue-by-day/` | done, the director said yes. Not timed on a real device |
 | Claude | The Reflection with the city overhead | `game/reflection/` | done, the director said yes. Not timed on a real device |
-| Claude | Church, vaults and caves as plain rooms with their riddles | `game/under-the-church/` | done, as plain rooms without anybody but the two. The director said to go on without waiting, so they are in the game before the director has judged them. Missing: the three people below, their words, the lamp that must not shake and the boy. Not timed on a real device |
-| Claude | The three places joined into one game | `game/chapter-1/` | done, without the words of the figures. With the first fight, the key and the three that stop at the steps. The director has not judged the fight yet |
+| Claude | Church, vaults and caves as plain rooms with their riddles | `game/under-the-church/` | done; the people, the lamp and the boy are in `game/chapter-1/` |
+| Claude | Chapter 1 as one game, all nine scenes | `game/chapter-1/` | done, playable from the medina to the kitchen. The words are a first version by Claude, because none had come; they can be replaced one by one. The director has not judged them |
 | Claude | The game on a website | branch `gh-pages` | done: the whole way, and each place alone |
 | Director | The speed test on both devices | | put off by the director for now |
 

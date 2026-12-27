@@ -1,0 +1,232 @@
+{
+  "id": "ch1-s5-church",
+  "passages": [
+    {
+      "id": "door",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s5-church.m5bw7",
+          "who": "youssef",
+          "text": "They stop at the steps. All three."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.82g5q",
+          "who": "youssef",
+          "text": "Fine. I'm not proud."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "basin",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "at_basin",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "basin-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.w9fdh",
+          "who": "youssef",
+          "text": "Rania?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.zvvn3",
+          "who": "rania",
+          "text": "Here. I'm here. I ran all the way."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.kegff",
+          "who": "youssef",
+          "text": "You're in the church."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.2f69a",
+          "who": "rania",
+          "text": "The lady was locking up. She looked at my shoes."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.powka",
+          "who": "rania",
+          "text": "Then she brought me a chair."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.4
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.f8ql0",
+          "who": "youssef",
+          "text": "Mum's watch. Look at it."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.li7z7",
+          "who": "rania",
+          "text": "It runs forward."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.lehc5",
+          "who": "youssef",
+          "text": "Only in the water."
+        },
+        {
+          "type": "go",
+          "to": "makloub"
+        }
+      ]
+    },
+    {
+      "id": "makloub",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s5-church.mizlk",
+          "who": "youssef",
+          "text": "El Makloub."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.an3ab",
+          "who": "rania",
+          "text": "That's a sandwich."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.ylzjn",
+          "who": "youssef",
+          "text": "It's upside down and I'm hungry."
+        },
+        {
+          "type": "note",
+          "text": "She has to laugh, although she does not want to."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.t3k58",
+          "who": "youssef",
+          "text": "There's a door on my left. A bench stands in front of it."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.n14du",
+          "who": "rania",
+          "text": "Here too."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.sk5du",
+          "who": "youssef",
+          "text": "I can't move it. Not from this side."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.1052k",
+          "who": "rania",
+          "text": "Then I will."
+        },
+        {
+          "type": "set",
+          "var": "at_basin",
+          "value": true
+        },
+        {
+          "type": "event",
+          "name": "pull"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "basin-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s5-church.5i0hs",
+          "who": "youssef",
+          "text": "Still there?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.pr6k7",
+          "who": "rania",
+          "text": "Still there. The lady has made tea."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "church-woman",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s5-church.0gi60",
+          "who": "rania",
+          "text": "She asked nothing. She said, sit, my knees are old too."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s5-church.5qiln",
+          "who": "youssef",
+          "text": "It goes down. A long way."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.v0pi0",
+          "who": "rania",
+          "text": "Is there water?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.1e95i",
+          "who": "youssef",
+          "text": "I can hear some."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s5-church.rweq7",
+          "who": "rania",
+          "text": "Then go where you hear it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

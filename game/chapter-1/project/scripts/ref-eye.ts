@@ -26,12 +26,15 @@ export default class Eye extends Behavior {
     vars.set('crowd', 40);
     vars.set('busy', 0);
     vars.set('traffic', 8);
+    vars.set('prompted', 0);
     for (const name of ['hands', 'hurts', 'blow', 'struck', 'chase', 'tries']) vars.set(name, 0);
     vars.set('safe', false);
     vars.set('view', 0);
     if (world.entered === 'After the fight') {
       vars.set('beat', 5);
       [this.since, this.last, this.part] = [20, 5, 9];
+      vars.set('dry', false);
+      vars.set('heard_dry', false);
       this.open(true);
     } else {
       vars.set('beat', 0);
@@ -93,8 +96,13 @@ export default class Eye extends Behavior {
       vars.set('beat', 5);
       saves.save('After the fight');
     }
-    const say = door ? texts.get('ref_enter') : loose ? texts.get('ref_loose') : key ? texts.get('ref_key') : (beat === 3 && this.part < 12) || (chased && this.part < 200 && this.low === 0 && Number(vars.get('hurts')) > 0) ? texts.get('ref_fight') : beat > 0 ? ' ' : this.since < 7 ? texts.get('ref_walk') : this.since < 14 ? texts.get('ref_up') : ' ';
+    const say = world.find('Talk')?.dialogue?.playing ? ' ' : door ? texts.get('ref_enter') : loose ? texts.get('ref_loose') : key ? texts.get('ref_key') : (beat === 3 && this.part < 12) || (chased && this.part < 200 && this.low === 0 && Number(vars.get('hurts')) > 0) ? texts.get('ref_fight') : beat > 0 ? ' ' : this.since < 7 ? texts.get('ref_walk') : this.since < 14 ? texts.get('ref_up') : ' ';
     if (line.text !== say) line.text = say;
+  }
+
+  say(name: string, steps: number): void {
+    vars.set('caption', texts.get(name));
+    vars.set('captioned', steps);
   }
 
   /** The panel of the fence whose bar he has pulled out: it falls, and the way is open. */
@@ -130,6 +138,12 @@ export default class Eye extends Behavior {
     }
     this.part += dt;
     if (beat === 1 && this.part > 1.6) vars.set('beat', 2);
+    // What she calls, and what he answers, while it goes on.
+    const was = this.part - dt;
+    if (beat === 2 && was < 0.6 && this.part >= 0.6) this.say('call_rises', 150);
+    if (beat === 2 && was < 3 && this.part >= 3) this.say('call_what', 130);
+    if (beat === 3 && was < 6 && this.part >= 6) this.say('call_behind', 120);
+    if (beat === 5 && was < 4.2 && this.part >= 4.2) world.find('Talk')?.dialogue?.play('ch1-s4-siltbound', 'key');
     // What is left of it when it has sunk away.
     if (beat === 4 && this.part > 3.4) {
       const [key, foe] = [world.find('Key')?.transform3D, world.find('Siltbound 1')?.transform3D];

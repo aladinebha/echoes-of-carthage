@@ -1,0 +1,6 @@
+step 540
+say word_done
+talk
+use
+step 40
+shot writer

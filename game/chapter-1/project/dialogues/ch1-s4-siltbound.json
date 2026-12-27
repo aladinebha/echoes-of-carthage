@@ -1,0 +1,137 @@
+{
+  "id": "ch1-s4-siltbound",
+  "passages": [
+    {
+      "id": "before",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.8fama",
+          "who": "rania",
+          "text": "There's a fence. Can you get round it?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.jsxv2",
+          "who": "youssef",
+          "text": "It's a fence. It's very good at its job."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "rises",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.whpkd",
+          "who": "youssef",
+          "text": "Rania? The mud is standing up."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.gz901",
+          "who": "rania",
+          "text": "What do you mean, standing up?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fight-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.nb0et",
+          "who": "rania",
+          "text": "Behind you!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.ts92m",
+          "who": "youssef",
+          "text": "It fell apart. There was a key in it."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.a7hnk",
+          "who": "rania",
+          "text": "What kind of key?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.ex6e5",
+          "who": "youssef",
+          "text": "A house key. An old one. Somebody's door."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.5
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.xw2ul",
+          "who": "rania",
+          "text": "Leave it there."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.fx8b6",
+          "who": "youssef",
+          "text": "No."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "voice-breaks",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.hhupp",
+          "who": "rania",
+          "text": "Youssef, the puddles up here are dry..."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.1qgdg",
+          "who": "youssef",
+          "text": "Say that again?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.g51of",
+          "who": "rania",
+          "text": "...find water that doesn't..."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch1-s4-siltbound.crqd7",
+          "who": "youssef",
+          "text": "That doesn't what?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

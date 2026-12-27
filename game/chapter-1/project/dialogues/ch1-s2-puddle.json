@@ -1,0 +1,112 @@
+{
+  "id": "ch1-s2-puddle",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Scene 2, word for word from the story file."
+        }
+      ]
+    },
+    {
+      "id": "puddle",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.x2d9n",
+          "who": "youssef",
+          "text": "When?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.j6k8v",
+          "who": "rania",
+          "text": "January."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.6mg33",
+          "who": "youssef",
+          "text": "And I hear it from an envelope."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.g9cyg",
+          "who": "rania",
+          "text": "I wanted to tell you at home."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.ddw0m",
+          "who": "youssef",
+          "text": "You wanted to tell me at the airport."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.yqd4c",
+          "who": "rania",
+          "text": "It's two years, Youssef. People come back."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.taw4q",
+          "who": "youssef",
+          "text": "Dad said he'd be home before I woke up."
+        },
+        {
+          "type": "note",
+          "text": "She has no answer to that."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.j3ydq",
+          "who": "youssef",
+          "text": "Then go."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "event",
+          "name": "drum"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "drum",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.kn981",
+          "who": "rania",
+          "text": "Do you hear that? The drum."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.6jq13",
+          "who": "youssef",
+          "text": "He stands there. He isn't playing."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s2-puddle.9lzpe",
+          "who": "rania",
+          "text": "It comes from the water."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

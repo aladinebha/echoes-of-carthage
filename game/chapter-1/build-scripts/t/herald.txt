@@ -1,0 +1,8 @@
+shot start
+go 2.5 -308.5 z
+step 30
+shot meeting
+talk
+step 120
+shot fight
+say dread hurts

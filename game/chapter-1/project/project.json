@@ -203,6 +203,308 @@
    "type": "bool",
    "start": false,
    "label": "He has the house key"
+  },
+  {
+   "id": "word_done",
+   "type": "bool",
+   "start": false,
+   "label": "The spring has run in all three channels"
+  },
+  {
+   "id": "jasmine",
+   "type": "bool",
+   "start": false,
+   "label": "He wears jasmine behind his ear"
+  },
+  {
+   "id": "jasmine_left",
+   "type": "bool",
+   "start": false,
+   "label": "The jasmine lies on the rim of the pool"
+  },
+  {
+   "id": "prompt",
+   "type": "text",
+   "start": "",
+   "label": "What a press does here"
+  },
+  {
+   "id": "prompted",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "caption",
+   "type": "text",
+   "start": "",
+   "label": "What somebody calls, while the game goes on"
+  },
+  {
+   "id": "captioned",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "heard_jasmine",
+   "type": "bool",
+   "start": false,
+   "label": "He has called them"
+  },
+  {
+   "id": "heard_dancer",
+   "type": "bool",
+   "start": false,
+   "label": "He has called them"
+  },
+  {
+   "id": "heard_pump",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_gold",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_cafe",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_puddle",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_drum",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_above",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_run_1",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_run_2",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_before",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_dry",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_door",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_lady",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_down",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_wall",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_empty",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_pool",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_foot",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_coffee",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "dry",
+   "type": "bool",
+   "start": false,
+   "label": "The puddles have dried up after the fight"
+  },
+  {
+   "id": "trod",
+   "type": "bool",
+   "start": false,
+   "label": "He has stepped on the head of the serpent"
+  },
+  {
+   "id": "dread",
+   "type": "number",
+   "start": 0,
+   "label": "The Herald: 1 clock, 2 echoes, 3 watch, 4 stands still, 5 gone"
+  },
+  {
+   "id": "cup",
+   "type": "bool",
+   "start": false,
+   "label": "He has the cup"
+  },
+  {
+   "id": "chapter_1",
+   "type": "bool",
+   "start": false,
+   "label": "The first chapter is done"
+  },
+  {
+   "id": "met_watchmaker",
+   "type": "bool"
+  },
+  {
+   "id": "met_perfume",
+   "type": "bool"
+  },
+  {
+   "id": "saw_goldsmiths",
+   "type": "bool"
+  },
+  {
+   "id": "met_mahrez",
+   "type": "bool"
+  },
+  {
+   "id": "met_dancer",
+   "type": "bool"
+  },
+  {
+   "id": "saw_pump",
+   "type": "bool"
+  },
+  {
+   "id": "kicked",
+   "type": "bool"
+  },
+  {
+   "id": "envelope",
+   "type": "bool"
+  },
+  {
+   "id": "at_basin",
+   "type": "bool"
+  },
+  {
+   "id": "met_writer",
+   "type": "bool"
+  },
+  {
+   "id": "word_help_2",
+   "type": "bool"
+  },
+  {
+   "id": "word_help_1",
+   "type": "bool"
+  },
+  {
+   "id": "word_said",
+   "type": "bool"
+  },
+  {
+   "id": "diary_done",
+   "type": "bool"
+  },
+  {
+   "id": "met_boy",
+   "type": "bool"
+  },
+  {
+   "id": "boy_done",
+   "type": "bool"
+  },
+  {
+   "id": "tried_lift",
+   "type": "bool"
+  },
+  {
+   "id": "tried_hands",
+   "type": "bool"
+  },
+  {
+   "id": "tried_stone",
+   "type": "bool"
+  },
+  {
+   "id": "at_ladder",
+   "type": "bool"
+  },
+  {
+   "id": "had_coffee",
+   "type": "bool"
+  },
+  {
+   "id": "watered",
+   "type": "bool"
+  },
+  {
+   "id": "saw_film",
+   "type": "bool"
+  },
+  {
+   "id": "aim",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_x",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_z",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
   }
  ],
  "assets": [
@@ -3442,22 +3744,739 @@
    "id": "silt-walks",
    "kind": "script",
    "source": "scripts/silt.ts"
+  },
+  {
+   "id": "noria",
+   "kind": "texture",
+   "source": "assets/noria.png"
+  },
+  {
+   "id": "envelope",
+   "kind": "texture",
+   "source": "assets/envelope.png"
+  },
+  {
+   "id": "t-herald-glow",
+   "kind": "texture",
+   "source": "assets/t-herald-glow.png"
+  },
+  {
+   "id": "medina-slabs",
+   "kind": "mesh",
+   "source": "assets/medina-slabs/mesh.glb",
+   "imported": {
+    "file": "medina-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "medina-plaster",
+   "kind": "mesh",
+   "source": "assets/medina-plaster/mesh.glb",
+   "imported": {
+    "file": "medina-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "medina-limestone",
+   "kind": "mesh",
+   "source": "assets/medina-limestone/mesh.glb",
+   "imported": {
+    "file": "medina-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "medina-wood",
+   "kind": "mesh",
+   "source": "assets/medina-wood/mesh.glb",
+   "imported": {
+    "file": "medina-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "medina-metal",
+   "kind": "mesh",
+   "source": "assets/medina-metal/mesh.glb",
+   "imported": {
+    "file": "medina-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "medina-gold",
+   "kind": "mesh",
+   "source": "assets/medina-gold/mesh.glb",
+   "imported": {
+    "file": "medina-gold.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "kitchen-floor",
+   "kind": "mesh",
+   "source": "assets/kitchen-floor/mesh.glb",
+   "imported": {
+    "file": "kitchen-floor.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "kitchen-plaster",
+   "kind": "mesh",
+   "source": "assets/kitchen-plaster/mesh.glb",
+   "imported": {
+    "file": "kitchen-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "kitchen-wood",
+   "kind": "mesh",
+   "source": "assets/kitchen-wood/mesh.glb",
+   "imported": {
+    "file": "kitchen-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "kitchen-limestone",
+   "kind": "mesh",
+   "source": "assets/kitchen-limestone/mesh.glb",
+   "imported": {
+    "file": "kitchen-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "kitchen-metal",
+   "kind": "mesh",
+   "source": "assets/kitchen-metal/mesh.glb",
+   "imported": {
+    "file": "kitchen-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "shaft-rock",
+   "kind": "mesh",
+   "source": "assets/shaft-rock/mesh.glb",
+   "imported": {
+    "file": "shaft-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "shaft-metal",
+   "kind": "mesh",
+   "source": "assets/shaft-metal/mesh.glb",
+   "imported": {
+    "file": "shaft-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "blades-metal",
+   "kind": "mesh",
+   "source": "assets/blades-metal/mesh.glb",
+   "imported": {
+    "file": "blades-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "serpent-rock",
+   "kind": "mesh",
+   "source": "assets/serpent-rock/mesh.glb",
+   "imported": {
+    "file": "serpent-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "cup-metal",
+   "kind": "mesh",
+   "source": "assets/cup-metal/mesh.glb",
+   "imported": {
+    "file": "cup-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "basil-limestone",
+   "kind": "mesh",
+   "source": "assets/basil-limestone/mesh.glb",
+   "imported": {
+    "file": "basil-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "basil-plaster",
+   "kind": "mesh",
+   "source": "assets/basil-plaster/mesh.glb",
+   "imported": {
+    "file": "basil-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "rim-limestone",
+   "kind": "mesh",
+   "source": "assets/rim-limestone/mesh.glb",
+   "imported": {
+    "file": "rim-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jasmine-plaster",
+   "kind": "mesh",
+   "source": "assets/jasmine-plaster/mesh.glb",
+   "imported": {
+    "file": "jasmine-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jasmine-wood",
+   "kind": "mesh",
+   "source": "assets/jasmine-wood/mesh.glb",
+   "imported": {
+    "file": "jasmine-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "dancer-image-0",
+   "kind": "texture",
+   "source": "assets/dancer/image-0.png",
+   "imported": {
+    "file": "dancer.glb",
+    "hash": "f2142248"
+   }
+  },
+  {
+   "id": "dancer",
+   "kind": "mesh",
+   "source": "assets/dancer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "dancer.glb",
+    "size": 1.0361443366646228,
+    "turn": true
+   }
+  },
+  {
+   "id": "writer-image-0",
+   "kind": "texture",
+   "source": "assets/writer/image-0.png",
+   "imported": {
+    "file": "writer.glb",
+    "hash": "259648e1"
+   }
+  },
+  {
+   "id": "writer",
+   "kind": "mesh",
+   "source": "assets/writer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "writer.glb",
+    "size": 1.0044762502273659,
+    "turn": true
+   }
+  },
+  {
+   "id": "perpetua-image-0",
+   "kind": "texture",
+   "source": "assets/perpetua/image-0.png",
+   "imported": {
+    "file": "perpetua.glb",
+    "hash": "c65fe936"
+   }
+  },
+  {
+   "id": "perpetua",
+   "kind": "mesh",
+   "source": "assets/perpetua/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "perpetua.glb",
+    "size": 1.041710637491145,
+    "turn": true
+   }
+  },
+  {
+   "id": "father-image-0",
+   "kind": "texture",
+   "source": "assets/father/image-0.png",
+   "imported": {
+    "file": "father.glb",
+    "hash": "92f8d5c1"
+   }
+  },
+  {
+   "id": "father",
+   "kind": "mesh",
+   "source": "assets/father/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "father.glb",
+    "size": 0.9988356016352294,
+    "turn": true
+   }
+  },
+  {
+   "id": "herald-image-0",
+   "kind": "texture",
+   "source": "assets/herald/image-0.png",
+   "imported": {
+    "file": "herald.glb",
+    "hash": "7e5749ed"
+   }
+  },
+  {
+   "id": "herald",
+   "kind": "mesh",
+   "source": "assets/herald/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "herald.glb",
+    "size": 1.0936546798789817,
+    "turn": true
+   }
+  },
+  {
+   "id": "older-image-0",
+   "kind": "texture",
+   "source": "assets/older/image-0.png",
+   "imported": {
+    "file": "older.glb",
+    "hash": "148792cf"
+   }
+  },
+  {
+   "id": "older",
+   "kind": "mesh",
+   "source": "assets/older/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "older.glb",
+    "size": 1.0084422237489463,
+    "turn": true
+   }
+  },
+  {
+   "id": "drum",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.1,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 4480,
+      "attack": 0.001,
+      "fall": 0.11,
+      "volume": 0.75,
+      "low": 2080,
+      "lowTo": 160
+     },
+     {
+      "wave": "triangle",
+      "from": 67.2,
+      "to": 16.6,
+      "attack": 0.001,
+      "hold": 0.01,
+      "fall": 0.17,
+      "volume": 0.9
+     },
+     {
+      "wave": "square",
+      "from": 30.4,
+      "to": 12.8,
+      "attack": 0.001,
+      "fall": 0.06,
+      "volume": 0.35,
+      "low": 288
+     }
+    ]
+   }
+  },
+  {
+   "id": "breath",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "volume": 0.5,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 3000,
+      "attack": 0.006,
+      "fall": 0.4,
+      "volume": 0.7,
+      "low": 1375,
+      "lowTo": 175
+     },
+     {
+      "wave": "sine",
+      "from": 105,
+      "to": 237.5,
+      "at": 0.07,
+      "attack": 0.004,
+      "fall": 0.07,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 130,
+      "to": 300,
+      "at": 0.17,
+      "attack": 0.004,
+      "fall": 0.06,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "crack",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9600,
+      "attack": 0.002,
+      "hold": 0.08,
+      "fall": 1.1,
+      "volume": 1,
+      "low": 4000,
+      "lowTo": 72
+     },
+     {
+      "wave": "sine",
+      "from": 88,
+      "to": 22.4,
+      "attack": 0.002,
+      "hold": 0.05,
+      "fall": 0.7,
+      "volume": 0.9
+     },
+     {
+      "wave": "noise",
+      "from": 1200,
+      "attack": 0.01,
+      "hold": 0.1,
+      "fall": 0.5,
+      "volume": 0.5,
+      "low": 320
+     }
+    ]
+   }
+  },
+  {
+   "id": "ticks",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "group": "interface",
+   "tone": {
+    "layers": [
+     {
+      "wave": "square",
+      "from": 770,
+      "attack": 0.001,
+      "fall": 0.03,
+      "volume": 0.25,
+      "duty": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "dialogue-look",
+   "kind": "atlas",
+   "source": "assets/dialogue-look.png",
+   "rects": [
+    [
+     0,
+     0,
+     456,
+     62
+    ],
+    [
+     0,
+     63,
+     240,
+     18
+    ],
+    [
+     241,
+     63,
+     9,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "folk",
+   "kind": "script",
+   "source": "scripts/folk.ts"
+  },
+  {
+   "id": "cue",
+   "kind": "script",
+   "source": "scripts/cue.ts"
+  },
+  {
+   "id": "way",
+   "kind": "script",
+   "source": "scripts/way.ts"
+  },
+  {
+   "id": "prompt",
+   "kind": "script",
+   "source": "scripts/prompt.ts"
+  },
+  {
+   "id": "follow",
+   "kind": "script",
+   "source": "scripts/follow.ts"
+  },
+  {
+   "id": "ball-rolls",
+   "kind": "script",
+   "source": "scripts/ball-rolls.ts"
+  },
+  {
+   "id": "tells",
+   "kind": "script",
+   "source": "scripts/tells.ts"
+  },
+  {
+   "id": "worn",
+   "kind": "script",
+   "source": "scripts/worn.ts"
+  },
+  {
+   "id": "caption",
+   "kind": "script",
+   "source": "scripts/caption.ts"
+  },
+  {
+   "id": "evening",
+   "kind": "script",
+   "source": "scripts/evening.ts"
+  },
+  {
+   "id": "dry",
+   "kind": "script",
+   "source": "scripts/dry.ts"
+  },
+  {
+   "id": "cell",
+   "kind": "script",
+   "source": "scripts/cell.ts"
+  },
+  {
+   "id": "pool-boy",
+   "kind": "script",
+   "source": "scripts/pool-boy.ts"
+  },
+  {
+   "id": "herald-fights",
+   "kind": "script",
+   "source": "scripts/herald-fights.ts"
+  },
+  {
+   "id": "herald-eye",
+   "kind": "script",
+   "source": "scripts/herald-eye.ts"
+  },
+  {
+   "id": "climb",
+   "kind": "script",
+   "source": "scripts/climb.ts"
+  },
+  {
+   "id": "kitchen",
+   "kind": "script",
+   "source": "scripts/kitchen.ts"
   }
  ],
  "scenes": [
+  "medina",
   "avenue",
+  "evening",
   "reflection",
   "church",
-  "below"
+  "below",
+  "ladder",
+  "herald",
+  "kitchen"
  ],
- "entryScene": "avenue",
+ "entryScene": "medina",
  "texts": {
   "day_walk": "Arrow keys, WASD or stick: walk",
   "day_more": "Shift: faster",
   "ref_walk": "Arrow keys, WASD or stick: walk",
   "ref_up": "Hold E: look up     Shift: faster",
   "church_walk": "Arrow keys or WASD: walk     Shift: faster",
-  "church_ask": "E: call her in the water",
   "church_moved": "It scrapes over the floor, far left in front.",
   "church_heavy": "It does not move. Not from this side.",
   "church_push": "E: push the bench away",
@@ -3467,19 +4486,47 @@
   "church_close": "E: let the stone down",
   "church_dry": "All three are dry.",
   "church_shut": "A stone stands in the way. Water has worn its foot.",
-  "church_pool": "The rim is too high to drink from.",
-  "church_end": "The ladder comes later.     E: begin again",
-  "day_look": "E: look into the water",
-  "day_past": "The dark puddle is behind you.",
   "ref_enter": "E: go in",
   "ref_loose": "E: pull the bar loose",
   "ref_fight": "E: strike     Shift: step aside",
-  "ref_key": "E: take the key"
+  "ref_key": "E: take the key",
+  "talk": "E: talk",
+  "talk_watch": "E: ask about the watch",
+  "talk_perfume": "E: talk to the perfume seller",
+  "watch_first": "The watch first. It is still with the watchmaker.",
+  "kick": "E: kick it back",
+  "call_rises": "Youssef: Rania? The mud is standing up.",
+  "call_what": "Rania: What do you mean, standing up?",
+  "call_behind": "Rania: Behind you!",
+  "hold_light": "Stand still: she writes by your lamp.",
+  "too_dark": "It is too dark here to write. The lamp stands in the vaults.",
+  "shakes": "Perpetua: The light shakes. I'll wait.",
+  "help": "E: help him",
+  "look_back": "E: look at the pool",
+  "to_ladder": "E: go to the ladder",
+  "not_yet": "There is still somebody at the pool.",
+  "tread": "E: step on its head",
+  "climb": "Up: climb     Left, right: change sides     Shift: faster",
+  "no_use": "It does not feel it. It knows every blow.",
+  "twice": "Every blow comes twice now.",
+  "runs_again": "The watch runs again.",
+  "watch_puddle": "E: call her in the water",
+  "take_cup": "E: take the cup",
+  "to_her": "E: go to her voice",
+  "to_puddle": "To the puddle by the tower!",
+  "hear_her": "Her voice comes out of the puddle by the tower.",
+  "water_basil": "E: water the basil",
+  "go_basil": "The basil in the window has no water.",
+  "go_her": "Rania wants to show you something.",
+  "see_film": "E: look at the film",
+  "chapter_over": "End of chapter 1",
+  "begin_again": "E: begin again",
+  "church_ask": "E: call her in the water"
  },
  "publish": {
   "key": "echoesofcarthage",
   "by": "returnzerohub",
-  "about": "A Saturday on the avenue in Tunis, and a puddle that should not be there. Chapter 1, unfinished. Map data © OpenStreetMap contributors."
+  "about": "A Saturday in Tunis: the medina, the avenue, an envelope, and a puddle that should not be there. Chapter 1. Map data © OpenStreetMap contributors."
  },
  "files": {
   "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",
@@ -3657,9 +4704,126 @@
   "assets/silt/image-0.png": "e8c31181b24ece223e0c3dd7da3572b9",
   "assets/silt-glow.png": "0571dbcf1650617250d27070d0afa0c8",
   "assets/fence.glb": "400cc7ef95c1e26525200b78ffdace31",
-  "assets/key.glb": "4e09f612f6d4357dc7bd65e511e594b0"
+  "assets/key.glb": "4e09f612f6d4357dc7bd65e511e594b0",
+  "assets/noria.png": "94f532440c80d21c79925fd20b098a06",
+  "assets/envelope.png": "595f8ff123cde4b7bdad0f3969234482",
+  "assets/t-herald-glow.png": "5d2ca85b22b041146c79314685921e7c",
+  "assets/medina-slabs/mesh.glb": "99d8ca253e7198138e85400fd4c15a78",
+  "assets/medina-plaster/mesh.glb": "9302e8ad47585dc6c44a633a92aa7df1",
+  "assets/medina-limestone/mesh.glb": "79bf633b3ebf292f94bfcb62f1362a92",
+  "assets/medina-wood/mesh.glb": "9c55d281355c028c53ecdb9b4b3d2d03",
+  "assets/medina-metal/mesh.glb": "52bbcdc447bcdca68e5b07c4a6205eb8",
+  "assets/medina-gold/mesh.glb": "c68c1c0a3b937118c61ff83b4299d17c",
+  "assets/kitchen-floor/mesh.glb": "0e53a780f05b8ee9702ea520d00023da",
+  "assets/kitchen-plaster/mesh.glb": "724929e377564f79db24f965be845d31",
+  "assets/kitchen-wood/mesh.glb": "beb7ff7b20d924f7c2388839b68c5a85",
+  "assets/kitchen-limestone/mesh.glb": "2f886e0b67867febe816f0c49ae41ac0",
+  "assets/kitchen-metal/mesh.glb": "ed2502cba7a0307d9738195d47cbf119",
+  "assets/shaft-rock/mesh.glb": "09756e9e905646362cd769efce2d3e1e",
+  "assets/shaft-metal/mesh.glb": "d50b9fb12920033387be0cfbfc809210",
+  "assets/blades-metal/mesh.glb": "988fe3f77a665e5d9203eb6cb7c39240",
+  "assets/serpent-rock/mesh.glb": "f7719b10b1da7603c6cb0f4e418807e8",
+  "assets/cup-metal/mesh.glb": "89cf030cb2dfac5945ce0712639c94b9",
+  "assets/basil-limestone/mesh.glb": "6383f4ac25939269b1693a84996df852",
+  "assets/basil-plaster/mesh.glb": "c1fe2ed0917b04daa4200b9ef5cc6ca6",
+  "assets/rim-limestone/mesh.glb": "54acf1ea34bffeb36579c312caec998f",
+  "assets/jasmine-plaster/mesh.glb": "ab488c8763514d4eec0406a66808ade0",
+  "assets/jasmine-wood/mesh.glb": "3ae87e796074451b5d47003094e8914f",
+  "assets/dancer/image-0.png": "8bc306835c5265962bdc4589817be05c",
+  "assets/dancer/body.glb": "6819fc5ea3ff49eeab1a1b79d1317d9d",
+  "assets/writer/image-0.png": "b4f1d26b13041c0b4ab583a6e634351a",
+  "assets/writer/body.glb": "4b15b74daa2275fdac5c84780b05e3e9",
+  "assets/perpetua/image-0.png": "8730f1faa801e4d63c8d74614283120b",
+  "assets/perpetua/body.glb": "10b31806ea4fcfaf900ddd752335b184",
+  "assets/father/image-0.png": "52020e7377c9f476af219bf104e1e904",
+  "assets/father/body.glb": "87d2686bcc0ccf676785b895078036a1",
+  "assets/herald/image-0.png": "a6b29013094dc11f6e0059ec315a37e5",
+  "assets/herald/body.glb": "94161b1e14d1de50ce8e07b28fe8ab3c",
+  "assets/older/image-0.png": "ace8e539eadd2e157e535fa5cafe4426",
+  "assets/older/body.glb": "4c0effd3dec17437e0bd968618844640",
+  "assets/dialogue-look.png": "8b6993656184cdbf43baa0cb9b3a8c51"
  },
  "cinematics": [
   "under"
- ]
+ ],
+ "story": {
+  "characters": [
+   {
+    "id": "youssef",
+    "name": "Youssef",
+    "color": "#9fd8a8"
+   },
+   {
+    "id": "rania",
+    "name": "Rania",
+    "color": "#ffc98a"
+   },
+   {
+    "id": "watchmaker",
+    "name": "Watchmaker",
+    "color": "#d8cfae"
+   },
+   {
+    "id": "perfume-seller",
+    "name": "Perfume Seller",
+    "color": "#f0b0c8"
+   },
+   {
+    "id": "mahrez",
+    "name": "Mahrez",
+    "color": "#fff3b0"
+   },
+   {
+    "id": "dancer",
+    "name": "Dancer",
+    "color": "#ff9a70"
+   },
+   {
+    "id": "writer",
+    "name": "Writer",
+    "color": "#e8d2a0"
+   },
+   {
+    "id": "perpetua",
+    "name": "Perpetua",
+    "color": "#f4e2d0"
+   },
+   {
+    "id": "father",
+    "name": "Father",
+    "color": "#c8c0b8"
+   },
+   {
+    "id": "boy",
+    "name": "Boy",
+    "color": "#a8e4e8"
+   },
+   {
+    "id": "herald",
+    "name": "Herald",
+    "color": "#ff5a5a"
+   },
+   {
+    "id": "neighbour",
+    "name": "Neighbour",
+    "color": "#d0c8f0"
+   },
+   {
+    "id": "older-youssef",
+    "name": "Older Youssef",
+    "color": "#9fb8a8"
+   }
+  ],
+  "dialogues": [
+   "ch1-s1-saturday",
+   "ch1-s2-puddle",
+   "ch1-s3-fall",
+   "ch1-s4-siltbound",
+   "ch1-s5-church",
+   "ch1-s6-below",
+   "ch1-s7-ladder",
+   "ch1-s8-herald",
+   "ch1-s9-morning"
+  ]
+ }
 }

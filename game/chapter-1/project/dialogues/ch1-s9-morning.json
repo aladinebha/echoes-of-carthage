@@ -1,0 +1,242 @@
+{
+  "id": "ch1-s9-morning",
+  "passages": [
+    {
+      "id": "coffee",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "had_coffee",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "coffee-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.o33pe",
+          "who": "rania",
+          "text": "Sugar?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.t60cm",
+          "who": "youssef",
+          "text": "You know how much."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.zrlca",
+          "who": "rania",
+          "text": "I know how much you had when you were twelve."
+        },
+        {
+          "type": "note",
+          "text": "The envelope lies between them. Both look past it."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.fyh1b",
+          "who": "youssef",
+          "text": "That cup. Down there it was gold."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.662pm",
+          "who": "rania",
+          "text": "It's tin. It has a dent."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.lxdrg",
+          "who": "rania",
+          "text": "You kept it. The jasmine."
+        },
+        {
+          "type": "note",
+          "text": "He puts his hand to his ear."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.dkmnu",
+          "who": "youssef",
+          "text": "I left that at the pool."
+        },
+        {
+          "type": "set",
+          "var": "had_coffee",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "coffee-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.zr9qc",
+          "who": "rania",
+          "text": "It gets cold."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "basil",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.iq5mq",
+          "who": "rania",
+          "text": "The basil. Somebody has to."
+        },
+        {
+          "type": "event",
+          "name": "water"
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "set",
+          "var": "watered",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.rxhxy",
+          "who": "rania",
+          "text": "Come here. I want to show you the dancer."
+        },
+        {
+          "type": "event",
+          "name": "film"
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.ueojj",
+          "who": "youssef",
+          "text": "They're clapping."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.ct6qv",
+          "who": "rania",
+          "text": "Yes."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.78tfk",
+          "who": "youssef",
+          "text": "For whom?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.2dwfs",
+          "who": "rania",
+          "text": "He was in the middle. I filmed his feet."
+        },
+        {
+          "type": "set",
+          "var": "saw_film",
+          "value": true
+        },
+        {
+          "type": "go",
+          "to": "neighbour"
+        }
+      ]
+    },
+    {
+      "id": "neighbour",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.yhpfy",
+          "who": "rania",
+          "text": "Madame Zohra! The dancer yesterday, on the avenue?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.3ztaz",
+          "who": "neighbour",
+          "text": "What dancer, my dear?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.dbdau",
+          "who": "rania",
+          "text": "I never got his name."
+        },
+        {
+          "type": "note",
+          "text": "Youssef says nothing."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "event",
+          "name": "street"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.7p6e5",
+          "who": "older-youssef",
+          "text": "Not this time."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

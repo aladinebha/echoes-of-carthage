@@ -43,6 +43,12 @@ export default class Church extends Behavior {
     if (stop) stop.y = part > 0.5 ? -40 : 1.4;
   }
 
+  onDialogueEvent(name: string): void {
+    if (name !== 'pull' || vars.get('bench')) return;
+    this.pull = 0;
+    vars.set('busy', 1);
+  }
+
   onUpdate(dt: number): void {
     const [me, hero, camera] = [this.entity.transform3D, world.find('Youssef')?.transform3D, world.find('Camera')?.camera3D];
     const [rania, a] = [world.find('Rania in the water')?.transform3D, world.find('Rania in the water')?.animation];
@@ -55,10 +61,10 @@ export default class Church extends Behavior {
     const use = input.pressed('use');
 
     // She pulls. Six seconds: she goes, it scrapes, she is back.
-    if (atBasin && use && this.pull < 0 && !vars.get('bench')) {
-      this.pull = 0;
-      vars.set('busy', 1);
+    const talk = world.find('Talk')?.dialogue;
+    if (atBasin && use && this.pull < 0 && talk && !talk.playing) {
       audio.play('drop', { at: world.find('Basin water') ?? this.entity });
+      talk.play('ch1-s5-church', 'basin');
     }
     if (this.pull >= 0) {
       const before = this.pull;
@@ -70,6 +76,7 @@ export default class Church extends Behavior {
         this.pull = -1;
         vars.set('bench', true);
         vars.set('busy', 0);
+        talk?.play('ch1-s5-church', 'church-woman');
       }
     }
     if (atDoor && use && !vars.get('down')) {
@@ -110,7 +117,8 @@ export default class Church extends Behavior {
     const line = world.find('Words')?.text2D;
     if (!line) return;
     let say = ' ';
-    if (this.hint > 0) say = texts.get('church_heavy');
+    if (talk?.playing) say = ' ';
+    else if (this.hint > 0) say = texts.get('church_heavy');
     else if (this.pull >= 0) say = ' ';
     else if (atBasin && !vars.get('bench')) say = texts.get('church_ask');
     else if (atDoor && !vars.get('down')) say = vars.get('bench') ? texts.get('church_open') : texts.get('church_push');

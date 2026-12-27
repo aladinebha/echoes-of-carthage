@@ -1,9 +1,11 @@
-import { Behavior, math, world } from 'retro32';
+import { Behavior, math, vars, world } from 'retro32';
 
 /** Rania beside her brother. She starts a little later than he does and stops a little later, as people do. */
 export default class Sister extends Behavior<{
   /** Metres beside him. @min 0 @max 5 */
   beside?: number;
+  /** How far to the sides there is room. @min 0 @max 9 */
+  room?: number;
 }> {
   yaw = 0;
   side = 1;
@@ -11,10 +13,10 @@ export default class Sister extends Behavior<{
 
   onUpdate(dt: number): void {
     const [me, hero, a] = [this.entity.transform3D, world.find('Youssef')?.transform3D, this.entity.animation];
-    if (!me || !hero || !a) return;
+    if (!me || !hero || !a || Number(vars.get('busy')) > 0) return;
     if (hero.x > 1.6) this.side = -1;
     else if (hero.x < -1.6) this.side = 1;
-    const [x, z] = [math.clamp(hero.x + (this.props.beside ?? 1.1) * this.side, -3.3, 3.3), hero.z - 0.35];
+    const [x, z] = [math.clamp(hero.x + (this.props.beside ?? 1.1) * this.side, -(this.props.room ?? 3.3), this.props.room ?? 3.3), hero.z - 0.35];
     const [dx, dz] = [x - me.x, z - me.z];
     const far = math.sqrt(dx * dx + dz * dz);
     const pace = far > 0.3 ? math.clamp(far * 2.4, 0, 4.4) : 0;

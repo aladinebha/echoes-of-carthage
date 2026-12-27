@@ -1,0 +1,72 @@
+{
+  "id": "ch1-s7-ladder",
+  "passages": [
+    {
+      "id": "foot",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.fmx93",
+          "who": "rania",
+          "text": "There was something written on the rim. On the inside."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.4wsec",
+          "who": "youssef",
+          "text": "I didn't see anything."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.026rj",
+          "who": "rania",
+          "text": "And I didn't see him."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.cy1oi",
+          "who": "youssef",
+          "text": "What does it say?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.ztrpr",
+          "who": "rania",
+          "text": "I can read the letters. Not the words."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.7qht6",
+          "who": "rania",
+          "text": "Youssef."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s7-ladder.5y66q",
+          "who": "youssef",
+          "text": "If I fall, you can have my room."
+        },
+        {
+          "type": "note",
+          "text": "It does not work."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "set",
+          "var": "at_ladder",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "ch1-s3-fall",
+  "passages": [
+    {
+      "id": "hand",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The ground breaks. She holds him by the hand."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.0wjec",
+          "who": "rania",
+          "text": "I've got you. Don't move."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.zzvsw",
+          "who": "youssef",
+          "text": "You're sliding."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.hkaxo",
+          "who": "rania",
+          "text": "I said don't move!"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch1-s3-fall.auy0m",
+              "text": "Let go of her hand",
+              "go": "let-go"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "let-go",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.iako7",
+          "who": "youssef",
+          "text": "Coffee's on you."
+        },
+        {
+          "type": "event",
+          "name": "let-go"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "above",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.kkxyc",
+          "who": "rania",
+          "text": "What is it like?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.7mdci",
+          "who": "youssef",
+          "text": "Like here. Only the sky is missing."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.6evoe",
+          "who": "rania",
+          "text": "What's above you?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.ncl58",
+          "who": "youssef",
+          "text": "You."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "run-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.uw94h",
+          "who": "rania",
+          "text": "Stay where the water is! I lose you between the puddles!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "run-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.7t4e7",
+          "who": "youssef",
+          "text": "The tram runs up there. On its wheels. I think I'm the one who's wrong."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s3-fall.anwy0",
+          "who": "rania",
+          "text": "Keep talking."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

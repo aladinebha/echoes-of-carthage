@@ -1,0 +1,696 @@
+{
+  "id": "ch1-s1-saturday",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Scene 1, a Saturday. First version by Claude, until the one from ChatGPT comes."
+        }
+      ]
+    },
+    {
+      "id": "watchmaker",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_watchmaker",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "watchmaker-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.o5xgx",
+          "who": "watchmaker",
+          "text": "It runs backwards. I have repaired it three times."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.d97mm",
+          "who": "rania",
+          "text": "So it's broken."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.e0wts",
+          "who": "watchmaker",
+          "text": "No. Broken things don't do the same thing every time."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch1-s1-saturday.ozmib",
+              "text": "What do we owe you?",
+              "go": "watchmaker-pay"
+            },
+            {
+              "id": "ch1-s1-saturday.idcd9",
+              "text": "Can't you just stop it?",
+              "go": "watchmaker-stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watchmaker-stop",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.c9ks2",
+          "who": "watchmaker",
+          "text": "Of course. Then you have a stopped watch."
+        },
+        {
+          "type": "go",
+          "to": "watchmaker-pay"
+        }
+      ]
+    },
+    {
+      "id": "watchmaker-pay",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.bjqb0",
+          "who": "watchmaker",
+          "text": "Nothing. I did nothing. That is what bothers me."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.5
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.7ei2h",
+          "who": "watchmaker",
+          "text": "Your mother never complained about it."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.b02ca",
+          "who": "rania",
+          "text": "She said it was early for tomorrow."
+        },
+        {
+          "type": "set",
+          "var": "met_watchmaker",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "watchmaker-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.ow18q",
+          "who": "watchmaker",
+          "text": "Still backwards?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.j316s",
+          "who": "rania",
+          "text": "Still."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "perfume",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_perfume",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "perfume-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.dsdag",
+          "who": "perfume-seller",
+          "text": "Wait. Don't tell me. Leila's two."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.fkkrh",
+          "who": "rania",
+          "text": "You remember her?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.lf4lq",
+          "who": "perfume-seller",
+          "text": "Faces, no. I remember what people take."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.4zslk",
+          "who": "perfume-seller",
+          "text": "Orange blossom, and one drop of something bitter."
+        },
+        {
+          "type": "note",
+          "text": "Youssef had forgotten it. He knows it at once."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch1-s1-saturday.kxy9k",
+              "text": "Can I smell it again?",
+              "go": "perfume-scent"
+            },
+            {
+              "id": "ch1-s1-saturday.ua1fh",
+              "text": "She smelled of soap.",
+              "go": "perfume-soap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perfume-soap",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.z1chq",
+          "who": "rania",
+          "text": "On Mondays."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.optnp",
+          "who": "youssef",
+          "text": "And the kitchen, the other days."
+        },
+        {
+          "type": "go",
+          "to": "perfume-scent"
+        }
+      ]
+    },
+    {
+      "id": "perfume-scent",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.ecl0y",
+          "who": "youssef",
+          "text": "..."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.6p1zi",
+          "who": "rania",
+          "text": "What?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.1ld6p",
+          "who": "youssef",
+          "text": "Nothing. The corridor. When she came home."
+        },
+        {
+          "type": "set",
+          "var": "met_perfume",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "perfume-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.bkduq",
+          "who": "perfume-seller",
+          "text": "The bottle is open. Smelling costs nothing."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "goldsmiths",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.zrjyq",
+          "who": "youssef",
+          "text": "Gold, gold, gold. Who buys all this?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.0qoj5",
+          "who": "rania",
+          "text": "People who marry. Before that they sold people here."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.pkq35",
+          "who": "youssef",
+          "text": "Here? Where the earrings are?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.i2fce",
+          "who": "rania",
+          "text": "Until 1846. My notebook has eleven names. There were more."
+        },
+        {
+          "type": "set",
+          "var": "saw_goldsmiths",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "jasmine",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_mahrez",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "jasmine-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.0e3ir",
+          "who": "mahrez",
+          "text": "Jasmine! Picked this morning by my own aunt."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.p44lu",
+          "who": "youssef",
+          "text": "You said that last week."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.ejm0g",
+          "who": "mahrez",
+          "text": "She is very hard-working, my aunt."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch1-s1-saturday.eqvlb",
+              "text": "Two, please.",
+              "go": "jasmine-two"
+            },
+            {
+              "id": "ch1-s1-saturday.2o69t",
+              "text": "One is enough.",
+              "go": "jasmine-one"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jasmine-one",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.v660y",
+          "who": "rania",
+          "text": "Two. One is for the photograph."
+        },
+        {
+          "type": "go",
+          "to": "jasmine-two"
+        }
+      ]
+    },
+    {
+      "id": "jasmine-two",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.3flap",
+          "who": "mahrez",
+          "text": "One for the ear, one for the lady on the wall. I know."
+        },
+        {
+          "type": "sound",
+          "sound": "take"
+        },
+        {
+          "type": "event",
+          "name": "jasmine"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.80ymf",
+          "who": "youssef",
+          "text": "How do I look?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.23mn3",
+          "who": "rania",
+          "text": "Like Dad on a Saturday."
+        },
+        {
+          "type": "set",
+          "var": "met_mahrez",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "jasmine-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.nf6g5",
+          "who": "mahrez",
+          "text": "Behind the ear, not in it. We are not tourists."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "dancer",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_dancer",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "dancer-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.64wno",
+          "who": "dancer",
+          "text": "You, with the green jacket! Have you seen my daughter?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.rg7hz",
+          "who": "rania",
+          "text": "What does she look like?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.qirwo",
+          "who": "dancer",
+          "text": "Like every girl who doesn't turn round."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.q6wb8",
+          "who": "youssef",
+          "text": "He asks everybody that. It's the dance."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.irsv1",
+          "who": "dancer",
+          "text": "My father asked it too. And his father. Good knees, no luck."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.1i8mw",
+          "who": "rania",
+          "text": "May I film you?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.shtrx",
+          "who": "dancer",
+          "text": "Film the feet. The feet are the good part."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.vynlg",
+          "who": "rania",
+          "text": "What's your name? Your real one, I mean."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.b4a2h",
+          "who": "dancer",
+          "text": "Bou Saadia is not a name. It only says whose father I am."
+        },
+        {
+          "type": "note",
+          "text": "He laughs, and takes a breath."
+        },
+        {
+          "type": "event",
+          "name": "breath"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.1
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.72gue",
+          "who": "youssef",
+          "text": "Rania. The shop is closing."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.rngks",
+          "who": "dancer",
+          "text": "Another time."
+        },
+        {
+          "type": "set",
+          "var": "met_dancer",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "dancer-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.x6e4m",
+          "who": "dancer",
+          "text": "Walk with a beat, boy. The street is free."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.f1n49",
+          "who": "youssef",
+          "text": "\"NORIA. Water for tomorrow.\" And today?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.8zfut",
+          "who": "rania",
+          "text": "Today they dig up the pavement."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.nsowy",
+          "who": "youssef",
+          "text": "Dad would have looked through the fence for an hour."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.gkgtc",
+          "who": "rania",
+          "text": "Dad would have climbed over it."
+        },
+        {
+          "type": "set",
+          "var": "saw_pump",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "steps": [
+        {
+          "type": "sound",
+          "sound": "step"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.mv1ju",
+          "who": "rania",
+          "text": "Who was that?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.e5hgy",
+          "who": "youssef",
+          "text": "Some kid."
+        },
+        {
+          "type": "set",
+          "var": "kicked",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.dguia",
+          "who": "youssef",
+          "text": "I'll pay for the coffee. Do you have change?"
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.z4iqc",
+          "who": "rania",
+          "text": "In the bag. In front."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.v3itg",
+          "who": "youssef",
+          "text": "There's only paper in here."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.y62m1",
+          "who": "rania",
+          "text": "Youssef. Wait."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "go",
+          "to": "envelope"
+        }
+      ]
+    },
+    {
+      "id": "envelope",
+      "steps": [
+        {
+          "type": "note",
+          "text": "He holds a long envelope with a foreign stamp."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.qr406",
+          "who": "youssef",
+          "text": "London. \"We are happy to offer you.\""
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.k5vvc",
+          "who": "rania",
+          "text": "Give it to me."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.ov8z1",
+          "who": "youssef",
+          "text": "\"For a period of two years.\""
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch1-s1-saturday.p98zb",
+          "who": "rania",
+          "text": "Your coffee gets cold."
+        },
+        {
+          "type": "set",
+          "var": "envelope",
+          "value": true
+        },
+        {
+          "type": "event",
+          "name": "evening"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

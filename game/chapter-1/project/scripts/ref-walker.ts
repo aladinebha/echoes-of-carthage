@@ -1,7 +1,7 @@
 import { audio, Behavior, input, math, vars, world } from 'retro32';
 
 /** The creatures, by their names in the scene. */
-const FOES = ['Siltbound 1', 'Siltbound 2', 'Siltbound 3', 'Siltbound 4'];
+const FOES = ['Siltbound 1', 'Siltbound 2', 'Siltbound 3', 'Siltbound 4', 'Herald'];
 
 /**
  * Youssef in the Reflection: he walks where the stick points, seen from wherever the camera stands.
@@ -129,7 +129,7 @@ export default class Walker extends Behavior<{
       if (!this.landed && t > 1.52) {
         this.landed = true;
         const ahead = foe.far > 0.01 ? (-math.sin(body.yaw) * foe.x - math.cos(body.yaw) * foe.z) / foe.far : 0;
-        if (foe.n && foe.far < 2.35 && ahead > 0.35) vars.set('struck', foe.n);
+        if (foe.n && foe.far < (foe.n === 5 ? 2.9 : 2.35) && ahead > 0.35) vars.set('struck', foe.n);
         else {
           audio.play('clang', { at: this.entity });
           world.shake(0.03, 0.2);

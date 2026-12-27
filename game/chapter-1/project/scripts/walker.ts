@@ -1,8 +1,5 @@
 import { audio, Behavior, input, math, vars, world } from 'retro32';
 
-/** The dark puddle, as in `eye.ts`. */
-const PUDDLE = { x: 0.9, z: 176 };
-
 /** Youssef on the avenue: he walks where the stick points. */
 export default class Walker extends Behavior<{
   /** Metres a second: walking, and in a hurry. @min 0 @max 10 */
@@ -30,12 +27,6 @@ export default class Walker extends Behavior<{
       const turn = math.atan2(-stick.x, stick.y) - body.yaw;
       body.yaw += math.clamp(math.atan2(math.sin(turn), math.cos(turn)), -dt * 9, dt * 9);
     } else [body.velocityX, body.velocityZ] = [0, 0];
-    const me = this.entity.transform3D;
-    if (me && Number(vars.get('busy')) > 0) {
-      // He turns to the water.
-      const turn = math.atan2(me.x - PUDDLE.x, me.z - PUDDLE.z) - body.yaw;
-      body.yaw += math.clamp(math.atan2(math.sin(turn), math.cos(turn)), -dt * 4, dt * 4);
-    }
     a.blend = 0.2;
     a.speed = pace < 0.15 ? 1 : pace > 2.5 ? pace / 4 : pace / 1.45;
     a.play(pace < 0.15 ? 'calm' : pace > 2.5 ? 'run' : 'walk');
