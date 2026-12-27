@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Echoes of Carthage</title>
-<meta name="description" content="A story game set in Tunis, in the browser. Three places can be walked through.">
+<meta name="description" content="A story game set in Tunis, in the browser. The way of chapter 1 can be walked, from the avenue to the pool under the church.">
 <link rel="icon" href="avenue/icon.png">
 <style>
 :root { color-scheme: dark; }
@@ -13,10 +13,17 @@ body { min-height: 100vh; padding: clamp(1.5rem, 5vw, 4rem); background: #0c0b10
 main { max-width: 72rem; margin: auto; }
 h1 { font: 600 clamp(2.2rem, 6vw, 4rem)/1.05 Georgia, serif; text-wrap: balance; }
 .lead { max-width: 38rem; margin: 1rem 0 2.5rem; color: #b9b2a6; }
-.places { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.whole { display: grid; gap: 1.5rem 2.5rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-bottom: 3.5rem; }
+.whole img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: .6rem; }
+.whole p { color: #b9b2a6; }
+.whole h2 { margin-top: 0; font-size: 2rem; }
+.whole p + p { margin-top: .75rem; }
+.part { margin-bottom: 1.25rem; font: 600 1.5rem/1.2 Georgia, serif; }
+.places { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 article { display: flex; flex-direction: column; }
 article img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: .6rem; }
 h2 { margin: 1rem 0 .25rem; font: 600 1.5rem/1.2 Georgia, serif; }
+h3 { margin: 1rem 0 .25rem; font: 600 1.25rem/1.2 Georgia, serif; }
 article p { color: #b9b2a6; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
 a { color: #e9c98a; }
@@ -30,29 +37,39 @@ footer p + p { margin-top: .6rem; }
 <body>
 <main>
 <h1>Echoes of Carthage</h1>
-<p class="lead">A story game set in Tunis, being made in the open. These three places can be walked through now. They are unfinished.</p>
+<p class="lead">A story game set in Tunis, being made in the open. Chapter 1 is unfinished: the way can be walked, and the words of the figures are still missing.</p>
+<section class="whole">
+<img src="reflection.jpg" alt="The drowned city under a dark violet sky, with a second city hanging above it">
+<div>
+<h2>Chapter 1</h2>
+<p>A Saturday on the avenue. There is a puddle on the dry street, and it does not show the sky. Follow it to the city on the other side of the water, to the only lit door, and down below the church.</p>
+<p>It loads about 46 MB before it starts, so a good connection helps. It remembers how far you came.</p>
+<div class="go"><a class="play" href="play/">Play</a></div>
+</div>
+</section>
+<h2 class="part">Or only one place</h2>
 <div class="places">
 <article>
 <img src="avenue.jpg" alt="The avenue on a sunny day, with trees, people and yellow taxis">
-<h2>The avenue by day</h2>
+<h3>The avenue by day</h3>
 <p>A normal afternoon on Avenue Habib Bourguiba. About 39 MB.</p>
 <div class="go"><a class="play" href="avenue/">Play</a><a href="avenue-speed/">Measure its speed on this device</a></div>
 </article>
 <article>
 <img src="reflection.jpg" alt="The drowned city under a dark violet sky, with a second city hanging above it">
-<h2>The Reflection</h2>
+<h3>The Reflection</h3>
 <p>The same avenue, on the other side of the water. The heaviest of the three. About 37 MB.</p>
 <div class="go"><a class="play" href="reflection/">Play</a><a href="reflection-speed/">Measure its speed on this device</a></div>
 </article>
 <article>
 <img src="church.jpg" alt="A quiet church with coloured windows, and a stone basin whose water shows another church">
-<h2>Under the church</h2>
+<h3>Under the church</h3>
 <p>The only lit door. A basin, the vaults, and a riddle with one spring and three channels. About 11 MB.</p>
 <div class="go"><a class="play" href="church/">Play</a><a href="church-speed/">Measure its speed on this device</a></div>
 </article>
 </div>
 <footer>
-<p>Walk with the arrow keys or WASD, and hold Shift to go faster. In the Reflection, Space looks up. Under the church, E does what the line at the bottom says. On a phone, use the buttons on the screen.</p>
+<p>Walk with the arrow keys or WASD, and hold Shift to go faster. E does what the line on the screen says. In the place called The Reflection, Space looks up. On a phone, use the buttons on the screen.</p>
 <p>If it is slow, open the menu Picture on the title page. It names the graphics card that draws, and tells how to change it.</p>
 </footer>
 </main>
