@@ -1,0 +1,90 @@
+{
+  "description": "Up to the picture on the title page.",
+  "simulation": {
+    "fixedStepHz": 60,
+    "seed": 1
+  },
+  "inputs": [
+    {
+      "steps": 1092
+    }
+  ],
+  "hashes": [
+    {
+      "step": 60,
+      "hash": "f9a74280eceb0689"
+    },
+    {
+      "step": 120,
+      "hash": "8d0117f3c59ed4d9"
+    },
+    {
+      "step": 180,
+      "hash": "af217344e5b8b7d1"
+    },
+    {
+      "step": 240,
+      "hash": "92a06e2734cfda12"
+    },
+    {
+      "step": 300,
+      "hash": "179a12a15ce98dd6"
+    },
+    {
+      "step": 360,
+      "hash": "d6114bc53e695191"
+    },
+    {
+      "step": 420,
+      "hash": "bd78965b7dd964ab"
+    },
+    {
+      "step": 480,
+      "hash": "aef2c844d4fa841b"
+    },
+    {
+      "step": 540,
+      "hash": "a49f39ab20cc5888"
+    },
+    {
+      "step": 600,
+      "hash": "d51c85b50ada1bb2"
+    },
+    {
+      "step": 660,
+      "hash": "8373aa21dcfb831a"
+    },
+    {
+      "step": 720,
+      "hash": "bb1879dbdf2aac33"
+    },
+    {
+      "step": 780,
+      "hash": "d08e9db9cd34d269"
+    },
+    {
+      "step": 840,
+      "hash": "5e69027dcc23ac44"
+    },
+    {
+      "step": 900,
+      "hash": "9436bb01bee63fd0"
+    },
+    {
+      "step": 960,
+      "hash": "af2dde76264e0c7c"
+    },
+    {
+      "step": 1020,
+      "hash": "14fdd0b8bb3b543a"
+    },
+    {
+      "step": 1080,
+      "hash": "23ab432a03df9c4a"
+    },
+    {
+      "step": 1092,
+      "hash": "b5205b900ac7a33c"
+    }
+  ]
+}

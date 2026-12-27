@@ -1,0 +1,438 @@
+{
+  "id": "evening",
+  "scene": "avenue",
+  "seconds": 22.4,
+  "opens": true,
+  "once": "film_seen",
+  "skippable": true,
+  "skipHint": 558,
+  "bars": 0.2,
+  "tracks": [
+    {
+      "id": "camera",
+      "type": "camera",
+      "view": "3d",
+      "back": 0.01,
+      "shots": [
+        {
+          "time": 0,
+          "keys": [
+            {
+              "time": 0,
+              "eye": [6, 17.5, 124],
+              "target": [-0.8, 2.6, 74],
+              "fovY": 50
+            },
+            {
+              "time": 7.4,
+              "eye": [2.5, 9, 119],
+              "target": [-0.6, 2.2, 88],
+              "fovY": 50
+            }
+          ]
+        },
+        {
+          "time": 7.4,
+          "shake": {
+            "strength": 0.02,
+            "speed": 0.7
+          },
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "eye": [0.5, 1.5, 104.15446428571428],
+              "target": [-0.2, 1.35, 95.75446428571428],
+              "fovY": 46
+            },
+            {
+              "time": 7.8,
+              "eye": [0.1, 1.45, 93.18214285714286],
+              "target": [-0.1, 1.4, 85.48214285714286],
+              "fovY": 46
+            }
+          ]
+        },
+        {
+          "time": 15.2,
+          "shake": {
+            "strength": 0.015,
+            "speed": 0.7
+          },
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "eye": [0.35, 1.5, 87.98214285714286],
+              "target": [-0.05, 1.42, 90.48214285714286],
+              "fovY": 38
+            },
+            {
+              "time": 7.199999999999999,
+              "eye": [-0.3, 1.48, 78.7],
+              "target": [0, 1.42, 81],
+              "fovY": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "youssef",
+      "type": "move",
+      "entity": 193,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-0.5, 0, 110.5],
+          "rotation": [0, 0, 0]
+        },
+        {
+          "time": 22.4,
+          "position": [-0.5, 0, 81],
+          "rotation": [0, 0, 0]
+        }
+      ]
+    },
+    {
+      "id": "rania",
+      "type": "move",
+      "entity": 261,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [0.45, 0, 110.2],
+          "rotation": [0, 0, 0]
+        },
+        {
+          "time": 22.4,
+          "position": [0.45, 0, 80.7],
+          "rotation": [0, 0, 0]
+        }
+      ]
+    },
+    {
+      "id": "steps-y",
+      "type": "clip",
+      "entity": 193,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 0.93
+        }
+      ]
+    },
+    {
+      "id": "steps-r",
+      "type": "clip",
+      "entity": 261,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 0.97
+        },
+        {
+          "time": 14,
+          "clip": "phone",
+          "speed": 1.1,
+          "blend": 0.4
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "show",
+      "entity": 369,
+      "items": [
+        {
+          "time": 0,
+          "visible": false
+        },
+        {
+          "time": 14,
+          "visible": true
+        },
+        {
+          "time": 22.349999999999998,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "tram",
+      "type": "move",
+      "entity": 505,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-6.1, 1.75, -30]
+        },
+        {
+          "time": 22.4,
+          "position": [-6.1, 1.75, 82]
+        }
+      ]
+    },
+    {
+      "id": "taxi-0",
+      "type": "move",
+      "entity": 506,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-40, 0.81, -54.6]
+        },
+        {
+          "time": 22.4,
+          "position": [40, 0.81, -54.6]
+        }
+      ]
+    },
+    {
+      "id": "taxi-1",
+      "type": "move",
+      "entity": 507,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [40, 0.81, -51.4]
+        },
+        {
+          "time": 22.4,
+          "position": [-44, 0.81, -51.4]
+        }
+      ]
+    },
+    {
+      "id": "taxi-2",
+      "type": "move",
+      "entity": 508,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-10, 0.81, -54.6]
+        },
+        {
+          "time": 22.4,
+          "position": [44, 0.81, -54.6]
+        }
+      ]
+    },
+    {
+      "id": "passer-0",
+      "type": "move",
+      "entity": 370,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-3.6, 0, 88]
+        },
+        {
+          "time": 22.4,
+          "position": [-3.6, 0, 57.760000000000005]
+        }
+      ]
+    },
+    {
+      "id": "passer-1",
+      "type": "move",
+      "entity": 397,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [3.6, 0, 60]
+        },
+        {
+          "time": 22.4,
+          "position": [3.6, 0, 83.52]
+        }
+      ]
+    },
+    {
+      "id": "passer-2",
+      "type": "move",
+      "entity": 424,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [2.6, 0, 96]
+        },
+        {
+          "time": 22.4,
+          "position": [2.6, 0, 66.88]
+        }
+      ]
+    },
+    {
+      "id": "passer-3",
+      "type": "move",
+      "entity": 451,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-2.8, 0, 40]
+        },
+        {
+          "time": 22.4,
+          "position": [-2.8, 0, 72.47999999999999]
+        }
+      ]
+    },
+    {
+      "id": "passer-4",
+      "type": "move",
+      "entity": 478,
+      "interpolation": "linear",
+      "keys": [
+        {
+          "time": 0,
+          "position": [-3.9, 0, 104]
+        },
+        {
+          "time": 22.4,
+          "position": [-3.9, 0, 78.24000000000001]
+        }
+      ]
+    },
+    {
+      "id": "passer-clip-0",
+      "type": "clip",
+      "entity": 370,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 0.96
+        }
+      ]
+    },
+    {
+      "id": "passer-clip-1",
+      "type": "clip",
+      "entity": 397,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 0.75
+        }
+      ]
+    },
+    {
+      "id": "passer-clip-2",
+      "type": "clip",
+      "entity": 424,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 0.93
+        }
+      ]
+    },
+    {
+      "id": "passer-clip-3",
+      "type": "clip",
+      "entity": 451,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 1.04
+        }
+      ]
+    },
+    {
+      "id": "passer-clip-4",
+      "type": "clip",
+      "entity": 478,
+      "items": [
+        {
+          "time": 0,
+          "clip": "walk",
+          "speed": 0.82
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "entity": 557,
+      "items": [
+        {
+          "time": 1.6,
+          "seconds": 4.4,
+          "text": "Tunis\nAn evening after the rain"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "entity": 553,
+      "items": [
+        {
+          "time": 7.9,
+          "seconds": 2,
+          "who": "youssef",
+          "text": "You said we were going home."
+        },
+        {
+          "time": 10.2,
+          "seconds": 1.3,
+          "who": "rania",
+          "text": "We are."
+        },
+        {
+          "time": 11.8,
+          "seconds": 2.8,
+          "who": "youssef",
+          "text": "We're walking in the opposite direction."
+        },
+        {
+          "time": 15.7,
+          "seconds": 2.3,
+          "who": "rania",
+          "text": "I need to check something."
+        },
+        {
+          "time": 18.4,
+          "seconds": 3,
+          "who": "youssef",
+          "text": "You always need to check something."
+        }
+      ],
+      "speaker": 554
+    },
+    {
+      "id": "look",
+      "type": "look",
+      "keys": [
+        {
+          "time": 0,
+          "fade": 1
+        },
+        {
+          "time": 1.4,
+          "fade": 0
+        },
+        {
+          "time": 22.4,
+          "fade": 0
+        }
+      ]
+    }
+  ]
+}

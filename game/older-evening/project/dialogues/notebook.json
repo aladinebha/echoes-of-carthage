@@ -1,0 +1,167 @@
+{
+  "id": "notebook",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "found_avenue",
+                  "equals": true
+                }
+              },
+              {
+                "not": {
+                  "var": "found_hide",
+                  "equals": true
+                }
+              },
+              {
+                "not": {
+                  "var": "found_water",
+                  "equals": true
+                }
+              },
+              {
+                "not": {
+                  "var": "found_lid",
+                  "equals": true
+                }
+              }
+            ]
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "empty"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "notebook.8df90",
+          "text": "What we have heard this evening:"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "notebook.kzqsw",
+              "text": "The avenue (fact)",
+              "when": {
+                "var": "found_avenue",
+                "equals": true
+              },
+              "go": "avenue"
+            },
+            {
+              "id": "notebook.zzu5n",
+              "text": "The water of Zaghouan (fact)",
+              "when": {
+                "var": "found_water",
+                "equals": true
+              },
+              "go": "water"
+            },
+            {
+              "id": "notebook.af6j9",
+              "text": "The ox hide (legend)",
+              "when": {
+                "var": "found_hide",
+                "equals": true
+              },
+              "go": "hide"
+            },
+            {
+              "id": "notebook.rvgtm",
+              "text": "The sign in the lid (invented)",
+              "when": {
+                "var": "found_lid",
+                "equals": true
+              },
+              "go": "lid"
+            },
+            {
+              "id": "notebook.xzpnw",
+              "text": "Close it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook.scbaa",
+          "text": "The notebook is empty. People on the avenue know more than one thinks."
+        }
+      ]
+    },
+    {
+      "id": "avenue",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook.96ww9",
+          "who": "fact",
+          "text": "First it was the Promenade de la Marine, a road of mud in winter and dust in summer. Shortly before the First World War it was named after Jules Ferry, and with independence in 1956 after Habib Bourguiba."
+        },
+        {
+          "type": "go",
+          "to": "start"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook.q9ifk",
+          "who": "fact",
+          "text": "At the beginning of the 2nd century the Romans built an aqueduct of 132 kilometres. It brought water from springs at Zaghouan to the cisterns of La Maalga in Carthage, and from there to the baths by the sea."
+        },
+        {
+          "type": "go",
+          "to": "start"
+        }
+      ]
+    },
+    {
+      "id": "hide",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook.59w3v",
+          "who": "legend",
+          "text": "Elissa, whom the Romans call Dido, may have as much land as one ox hide covers. She cuts it into thin strips, and they go round a whole hill: Byrsa, in Carthage. Virgil tells it like that."
+        },
+        {
+          "type": "go",
+          "to": "start"
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook.qg3ys",
+          "who": "invention",
+          "text": "It exists only in this story. Do not look for it on the real avenue."
+        },
+        {
+          "type": "go",
+          "to": "start"
+        }
+      ]
+    }
+  ]
+}

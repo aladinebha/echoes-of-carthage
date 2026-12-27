@@ -1,0 +1,74 @@
+== vendor
+[if found_hide] -> vendor-again
+Mahrez: Jasmine for the lady? The rain took the rest.
+Youssef: We are only passing.
+Mahrez: Everybody passes. Look at the gutter, that is what I look at. Tonight the water runs up the street.
+- Up? Water does not run up. -> vendor-up
+- You sell flowers in this weather? -> vendor-hide
+
+== vendor-up
+Mahrez: Tell that to the water.
+Rania: Since when?
+Mahrez: Since the bell. The clock struck, and it turned round.
+-> vendor-hide
+
+== vendor-hide
+Mahrez: My grandfather stood here before me. He used to say that this country was once bought with one ox hide. You only have to cut it thin enough.
+Rania: Elissa. He told it well.
+[sound page]
+[set found_hide]
+legend: The ox hide. Elissa, whom the Romans call Dido, may have as much land as one ox hide covers. She cuts it into thin strips, and they go round a whole hill: Byrsa, in Carthage. Virgil tells it like that.
+
+== vendor-again
+Mahrez: Go home, you two. The water is still running up.
+
+== oldman
+[if found_avenue] -> oldman-again
+Salah: You walk too fast, young man. My father walked here in his good shoes, and he had another name for it.
+- What did he call it? -> oldman-names
+- We are in a hurry.
+  Rania: We have a minute.
+  -> oldman-names
+
+== oldman-names
+Salah: Jules Ferry. And his father called it the Marine, and came home with mud up to his knees.
+Youssef: And now there is water up to our ankles.
+Salah: Then it remembers.
+[sound page]
+[set found_avenue]
+fact: The avenue. First it was the Promenade de la Marine, a road of mud in winter and dust in summer. Shortly before the First World War it was named after Jules Ferry, and with independence in 1956 after Habib Bourguiba.
+
+== oldman-again
+Salah: Look down when you walk. People here always look up at the clock.
+
+== student
+[if found_water] -> student-again
+Ines: No, I am telling you, it comes OUT of the drains. Wait, there is somebody. Did you see it too?
+- See what? -> student-drains
+- We have not seen anything.
+  Rania: We have.
+  -> student-drains
+
+== student-drains
+Ines: The water. It smells of stone, like in the old cisterns. I am studying them, I know that smell.
+Rania: The water of Zaghouan.
+Youssef: Does everybody here know something that I do not?
+[sound page]
+[set found_water]
+fact: The water of Zaghouan. At the beginning of the 2nd century the Romans built an aqueduct of 132 kilometres. It brought water from springs at Zaghouan to the cisterns of La Maalga in Carthage, and from there to the baths by the sea.
+
+== student-again
+Ines: I am staying here until somebody from the city comes. Somebody has to write it down.
+
+== lid
+[if found_lid] -> lid-again
+Youssef: That does not belong to the water works.
+Rania: No. Father drew this sign. In the margins, again and again.
+Youssef: You never told me that.
+Rania: I am telling you now.
+[sound page]
+[set found_lid]
+invention: The sign in the lid. It exists only in this story. Do not look for it on the real avenue.
+
+== lid-again
+Youssef: It is warm. Why is it warm?

@@ -1,0 +1,392 @@
+{
+  "id": "evening",
+  "passages": [
+    {
+      "id": "vendor",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "found_hide",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "vendor-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "evening.wuf8j",
+          "who": "mahrez",
+          "text": "Jasmine for the lady? The rain took the rest."
+        },
+        {
+          "type": "say",
+          "id": "evening.nuqh8",
+          "who": "youssef",
+          "text": "We are only passing."
+        },
+        {
+          "type": "say",
+          "id": "evening.dgrzy",
+          "who": "mahrez",
+          "text": "Everybody passes. Look at the gutter, that is what I look at. Tonight the water runs up the street."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "evening.vkhpz",
+              "text": "Up? Water does not run up.",
+              "go": "vendor-up"
+            },
+            {
+              "id": "evening.denmp",
+              "text": "You sell flowers in this weather?",
+              "go": "vendor-hide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vendor-up",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.sgibh",
+          "who": "mahrez",
+          "text": "Tell that to the water."
+        },
+        {
+          "type": "say",
+          "id": "evening.ypqqb",
+          "who": "rania",
+          "text": "Since when?"
+        },
+        {
+          "type": "say",
+          "id": "evening.iaavp",
+          "who": "mahrez",
+          "text": "Since the bell. The clock struck, and it turned round."
+        },
+        {
+          "type": "go",
+          "to": "vendor-hide"
+        }
+      ]
+    },
+    {
+      "id": "vendor-hide",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.ospj1",
+          "who": "mahrez",
+          "text": "My grandfather stood here before me. He used to say that this country was once bought with one ox hide. You only have to cut it thin enough."
+        },
+        {
+          "type": "say",
+          "id": "evening.3xeia",
+          "who": "rania",
+          "text": "Elissa. He told it well."
+        },
+        {
+          "type": "sound",
+          "sound": "page"
+        },
+        {
+          "type": "set",
+          "var": "found_hide",
+          "value": true
+        },
+        {
+          "type": "say",
+          "id": "evening.box1g",
+          "who": "legend",
+          "text": "The ox hide. Elissa, whom the Romans call Dido, may have as much land as one ox hide covers. She cuts it into thin strips, and they go round a whole hill: Byrsa, in Carthage. Virgil tells it like that."
+        }
+      ]
+    },
+    {
+      "id": "vendor-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.vbcgl",
+          "who": "mahrez",
+          "text": "Go home, you two. The water is still running up."
+        }
+      ]
+    },
+    {
+      "id": "oldman",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "found_avenue",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "oldman-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "evening.2de6v",
+          "who": "salah",
+          "text": "You walk too fast, young man. My father walked here in his good shoes, and he had another name for it."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "evening.8u21p",
+              "text": "What did he call it?",
+              "go": "oldman-names"
+            },
+            {
+              "id": "evening.ixu9p",
+              "text": "We are in a hurry.",
+              "steps": [
+                {
+                  "type": "say",
+                  "id": "evening.qdl6a",
+                  "who": "rania",
+                  "text": "We have a minute."
+                },
+                {
+                  "type": "go",
+                  "to": "oldman-names"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oldman-names",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.2041u",
+          "who": "salah",
+          "text": "Jules Ferry. And his father called it the Marine, and came home with mud up to his knees."
+        },
+        {
+          "type": "say",
+          "id": "evening.w8rs5",
+          "who": "youssef",
+          "text": "And now there is water up to our ankles."
+        },
+        {
+          "type": "say",
+          "id": "evening.bf3cd",
+          "who": "salah",
+          "text": "Then it remembers."
+        },
+        {
+          "type": "sound",
+          "sound": "page"
+        },
+        {
+          "type": "set",
+          "var": "found_avenue",
+          "value": true
+        },
+        {
+          "type": "say",
+          "id": "evening.gs1qk",
+          "who": "fact",
+          "text": "The avenue. First it was the Promenade de la Marine, a road of mud in winter and dust in summer. Shortly before the First World War it was named after Jules Ferry, and with independence in 1956 after Habib Bourguiba."
+        }
+      ]
+    },
+    {
+      "id": "oldman-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.ywvfl",
+          "who": "salah",
+          "text": "Look down when you walk. People here always look up at the clock."
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "found_water",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "student-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "evening.ugpj4",
+          "who": "ines",
+          "text": "No, I am telling you, it comes OUT of the drains. Wait, there is somebody. Did you see it too?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "evening.42cst",
+              "text": "See what?",
+              "go": "student-drains"
+            },
+            {
+              "id": "evening.i0biw",
+              "text": "We have not seen anything.",
+              "steps": [
+                {
+                  "type": "say",
+                  "id": "evening.3a5g1",
+                  "who": "rania",
+                  "text": "We have."
+                },
+                {
+                  "type": "go",
+                  "to": "student-drains"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "student-drains",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.h0jjn",
+          "who": "ines",
+          "text": "The water. It smells of stone, like in the old cisterns. I am studying them, I know that smell."
+        },
+        {
+          "type": "say",
+          "id": "evening.jk654",
+          "who": "rania",
+          "text": "The water of Zaghouan."
+        },
+        {
+          "type": "say",
+          "id": "evening.6ritt",
+          "who": "youssef",
+          "text": "Does everybody here know something that I do not?"
+        },
+        {
+          "type": "sound",
+          "sound": "page"
+        },
+        {
+          "type": "set",
+          "var": "found_water",
+          "value": true
+        },
+        {
+          "type": "say",
+          "id": "evening.yoj1u",
+          "who": "fact",
+          "text": "The water of Zaghouan. At the beginning of the 2nd century the Romans built an aqueduct of 132 kilometres. It brought water from springs at Zaghouan to the cisterns of La Maalga in Carthage, and from there to the baths by the sea."
+        }
+      ]
+    },
+    {
+      "id": "student-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.h7lxm",
+          "who": "ines",
+          "text": "I am staying here until somebody from the city comes. Somebody has to write it down."
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "found_lid",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "lid-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "evening.1k7xk",
+          "who": "youssef",
+          "text": "That does not belong to the water works."
+        },
+        {
+          "type": "say",
+          "id": "evening.j9n4t",
+          "who": "rania",
+          "text": "No. Father drew this sign. In the margins, again and again."
+        },
+        {
+          "type": "say",
+          "id": "evening.dfbvg",
+          "who": "youssef",
+          "text": "You never told me that."
+        },
+        {
+          "type": "say",
+          "id": "evening.o23yo",
+          "who": "rania",
+          "text": "I am telling you now."
+        },
+        {
+          "type": "sound",
+          "sound": "page"
+        },
+        {
+          "type": "set",
+          "var": "found_lid",
+          "value": true
+        },
+        {
+          "type": "say",
+          "id": "evening.x3wio",
+          "who": "invention",
+          "text": "The sign in the lid. It exists only in this story. Do not look for it on the real avenue."
+        }
+      ]
+    },
+    {
+      "id": "lid-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "evening.3ero1",
+          "who": "youssef",
+          "text": "It is warm. Why is it warm?"
+        }
+      ]
+    }
+  ]
+}

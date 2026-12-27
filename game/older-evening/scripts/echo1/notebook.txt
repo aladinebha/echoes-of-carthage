@@ -1,0 +1,27 @@
+== start
+[if not found_avenue and not found_hide and not found_water and not found_lid] -> empty
+What we have heard this evening:
+- [if found_avenue] The avenue (fact) -> avenue
+- [if found_water] The water of Zaghouan (fact) -> water
+- [if found_hide] The ox hide (legend) -> hide
+- [if found_lid] The sign in the lid (invented) -> lid
+- Close it
+
+== empty
+The notebook is empty. People on the avenue know more than one thinks.
+
+== avenue
+fact: First it was the Promenade de la Marine, a road of mud in winter and dust in summer. Shortly before the First World War it was named after Jules Ferry, and with independence in 1956 after Habib Bourguiba.
+-> start
+
+== water
+fact: At the beginning of the 2nd century the Romans built an aqueduct of 132 kilometres. It brought water from springs at Zaghouan to the cisterns of La Maalga in Carthage, and from there to the baths by the sea.
+-> start
+
+== hide
+legend: Elissa, whom the Romans call Dido, may have as much land as one ox hide covers. She cuts it into thin strips, and they go round a whole hill: Byrsa, in Carthage. Virgil tells it like that.
+-> start
+
+== lid
+invention: It exists only in this story. Do not look for it on the real avenue.
+-> start
