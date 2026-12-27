@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob:; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Echoes of Carthage: under the church</title>
+    <meta name="description" content="The only lit door leads into the church, and from there down: the vaults, and the caves with one spring and three channels." />
+    <meta name="theme-color" content="#060609" />
+    <link rel="icon" href="icon.png?v=13b8cfed38" />
+    <link rel="stylesheet" href="player.css?v=13b8cfed38" />
+  </head>
+  <body class="still">
+    <div id="stage">
+      <canvas id="view" tabindex="0" aria-label="Echoes of Carthage: under the church"></canvas>
+      <div id="fingers"></div>
+    </div>
+    <button id="pause" type="button" hidden></button>
+    <main id="title">
+      <img id="cover" src="cover.png?v=13b8cfed38" alt="" />
+      <div id="words">
+      <h1>Echoes of Carthage: under the church</h1>
+      <p id="by">by returnzerohub</p>
+      <p id="about">The only lit door leads into the church, and from there down: the vaults, and the caves with one spring and three channels.</p>
+      <div id="start"><p id="old">This game needs JavaScript and a current version of Chrome, Edge, Firefox or Safari. If you have opened it from a folder on your computer: it only runs on a website. Ask for the single file instead.</p></div>
+      </div>
+    </main>
+    <div id="over" role="dialog" aria-modal="true" hidden></div>
+    <p id="note" role="status" hidden></p>
+    <script type="application/json" id="game">{"key":"echoeschurch","build":"13b8cfed38","files":{"core.wasm":726156,"worker.js":56760,"game.json":430261,"scripts/walker.js":1701,"scripts/church.js":5012,"scripts/below.js":7734,"assets/caves-dark/mesh.glb":1288,"assets/caves-limestone/mesh.glb":190676,"assets/caves-metal/mesh.glb":29212,"assets/caves-names/mesh.glb":11140,"assets/caves-rock/mesh.glb":419512,"assets/caves-slabs/mesh.glb":8772,"assets/caves-wood/mesh.glb":14716,"assets/church-floor/mesh.glb":91260,"assets/church-glass/mesh.glb":6740,"assets/church-gold/mesh.glb":21508,"assets/church-limestone/mesh.glb":866828,"assets/church-metal/mesh.glb":20436,"assets/church-plaster/mesh.glb":514992,"assets/church-slabs/mesh.glb":8900,"assets/church-wood/mesh.glb":253280,"assets/pool.png":21596,"assets/rania/body.glb":609176,"assets/rania/image-0.png":766716,"assets/t-floor.webp":161696,"assets/t-glass.webp":48360,"assets/t-gold.webp":52052,"assets/t-limestone.webp":191248,"assets/t-metal.webp":25966,"assets/t-names.webp":202768,"assets/t-plaster.png":1122914,"assets/t-rock.webp":314740,"assets/t-slabs.webp":246224,"assets/t-water.webp":21470,"assets/t-wood.webp":42112,"assets/vaults-limestone/mesh.glb":226232,"assets/vaults-names/mesh.glb":7420,"assets/vaults-plaster/mesh.glb":107372,"assets/vaults-slabs/mesh.glb":51692,"assets/youssef/body.glb":1053364,"assets/youssef/image-0.png":688202},"first":["assets/t-limestone.webp","assets/t-plaster.png","assets/t-floor.webp","assets/t-slabs.webp","assets/t-wood.webp","assets/t-gold.webp","assets/t-glass.webp","assets/t-metal.webp","assets/pool.png","assets/church-floor/mesh.glb","assets/church-limestone/mesh.glb","assets/church-plaster/mesh.glb","assets/church-glass/mesh.glb","assets/church-wood/mesh.glb","assets/church-slabs/mesh.glb","assets/church-gold/mesh.glb","assets/church-metal/mesh.glb","assets/rania/image-0.png","assets/rania/body.glb","assets/youssef/image-0.png","assets/youssef/body.glb"],"small":{"assets/t-limestone.png":[1024,1024,0],"assets/t-floor.png":[1024,1024,0],"assets/t-slabs.png":[1024,1024,0],"assets/t-rock.png":[1024,1024,0],"assets/t-wood.png":[512,512,0],"assets/t-gold.png":[512,512,0],"assets/t-glass.png":[512,512,0],"assets/t-names.png":[1024,1024,0],"assets/t-metal.png":[256,256,0],"assets/t-water.png":[512,512,0]},"actions":["move","look","faster","use"]}</script>
+    <script src="player.js?v=13b8cfed38" defer></script>
+  </body>
+</html>
