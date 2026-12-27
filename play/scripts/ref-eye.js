@@ -25,6 +25,7 @@ var Eye = class extends Behavior {
   view = 0;
   onStart() {
     vars.set("crowd", 40);
+    vars.set("busy", 0);
     vars.set("traffic", 8);
     saves.save();
     audio.ambience("air", { volume: 0.22 });
