@@ -1,0 +1,46 @@
+# Chapter 4, scene 2: a house in the quarter that people from Andalusia built.
+== woman
+[if met_key] -> woman-again
+Woman of the House: Come in, the cool is getting out.
+Woman of the House: Hatem had his coffee here. There, under the key.
+Youssef: What does it open?
+Woman of the House: Our house in Spain.
+-> woman-2
+
+== woman-2
+Youssef: And where is the door?
+Woman of the House: There is no door any more.
+Youssef: Then what is the key for?
+Woman of the House: So that the children know there was one.
+[wait 1.4]
+-> woman-3
+
+== woman-3
+Youssef: I've got one too. I found it in the mud.
+Woman of the House: Then somebody is standing in front of a door.
+[set met_key]
+[end]
+
+== woman-again
+Woman of the House: The fountain? The tap is behind the lemon tree. It sticks.
+[end]
+
+== photo
+Rania: The clock of Testour. It runs backwards.
+Youssef: Like Mum's watch.
+Woman of the House: Its builder came from Andalusia too. They say he was homesick.
+Youssef: Did it help?
+Woman of the House: It's still going.
+[set saw_photo]
+[end]
+
+== tap
+Rania: Now it's getting still. Wait for the last ring.
+[end]
+
+== goes
+Rania: Say it back to me.
+Youssef: Low, lamp. Level, bell. High, horn.
+Rania: And then you come back.
+Youssef: And then you call me.
+[end]

@@ -1,0 +1,47 @@
+step 60
+talk
+go -7.2 11 x
+use
+talk
+go -5.6 9 x
+go -5.6 0 z
+go -7.4 -1.4 z
+use
+talk
+go 7.4 -4.4 x
+use
+talk
+step 200
+shot rise1
+step 300
+shot rise2
+step 250
+shot rise3
+step 60
+talk
+step 100
+say letters flood busy
+go 5.6 1 x
+shot terrace
+go 5.6 7 z
+shot down
+go 4.2 7 x
+go 1.0 7.9 z
+say letters
+step 300
+say letters
+use
+step 30
+say letters
+shot touch
+to 2.6 9.8
+say letters
+step 30
+shot older
+use
+step 700
+shot cup
+talk
+step 330
+shot over
+say chapter_6

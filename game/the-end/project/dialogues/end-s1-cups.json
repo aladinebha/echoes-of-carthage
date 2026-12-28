@@ -1,0 +1,179 @@
+{
+  "id": "end-s1-cups",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The end, scene 1: three cups from one spring. One inside, one outside, and one between them."
+        }
+      ]
+    },
+    {
+      "id": "begins",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s1-cups.6lqwr",
+          "who": "rania",
+          "text": "Youssef? There's a spring here. A small one."
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.ivs6a",
+          "who": "youssef",
+          "text": "Here too. It's the same one."
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.ncb0h",
+          "who": "older-youssef",
+          "text": "I tried to fill a cup from it. It was empty before I drank."
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.6h7v9",
+          "who": "rania",
+          "text": "Because you were alone."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.0rnol",
+          "who": "youssef",
+          "text": "Three cups, one spring. You count."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s1-cups.jcmdk",
+          "who": "rania",
+          "text": "It stays in. Mine is full."
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.6tyw2",
+          "who": "older-youssef",
+          "text": "Mine too."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.ksmzi",
+          "who": "voices",
+          "text": "Three cups."
+        },
+        {
+          "type": "wait",
+          "seconds": 2.2
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.rzuee",
+          "who": "voices",
+          "text": "And we are so many."
+        },
+        {
+          "type": "event",
+          "name": "rise"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 2.6
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.7coii",
+          "who": "youssef",
+          "text": "They've stopped."
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.98rgs",
+          "who": "older-youssef",
+          "text": "You've stopped."
+        },
+        {
+          "type": "wait",
+          "seconds": 2.2
+        },
+        {
+          "type": "note",
+          "text": "He lays the bar into the water. Nobody asks him to."
+        },
+        {
+          "type": "event",
+          "name": "bar"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.4
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.5d4n3",
+          "who": "voices",
+          "text": "We were only thirsty."
+        },
+        {
+          "type": "go",
+          "to": "quiet-2"
+        }
+      ]
+    },
+    {
+      "id": "quiet-2",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.ck8a5",
+          "who": "rania",
+          "text": "Youssef. Behind them somebody is breathing. Very quietly."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "end-s1-cups.0t34l",
+          "who": "youssef",
+          "text": "I know where that is."
+        },
+        {
+          "type": "event",
+          "name": "over"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

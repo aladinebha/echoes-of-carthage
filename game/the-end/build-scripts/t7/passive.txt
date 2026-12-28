@@ -1,0 +1,17 @@
+step 80
+talk
+go 0.8 10 z
+use
+step 60
+use
+step 20
+say prompt
+rings
+step 60
+talk
+wait stopped true 60
+say downs hurts
+step 420
+talk
+wait scene rim
+say

@@ -1,0 +1,48 @@
+step 60
+talk
+go -7.2 11 x
+use
+talk
+go -5.6 9 x
+go -5.6 0 z
+go -7.4 -1.4 z
+use
+talk
+go 7.4 -4.4 x
+use
+talk
+step 200
+step 550
+step 60
+talk
+step 60
+go 5.6 1 x
+go 5.6 5.5 z
+say letters
+step 30
+say letters
+move -1 0 20 faster
+say letters
+move -1 0 20 faster
+say letters
+move -1 0 30 faster
+say letters
+talk
+say letters
+to 2.6 9.8
+use
+step 90
+use
+step 90
+use
+step 90
+use
+step 90
+use
+step 90
+use 
+step 90
+shot cup
+talk
+step 330
+shot over

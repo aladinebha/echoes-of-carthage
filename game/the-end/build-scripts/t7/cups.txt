@@ -1,0 +1,28 @@
+step 80
+shot begin
+talk
+say prompt
+go 0.8 10 z
+shot near
+use
+step 110
+shot rings
+rings
+step 60
+talk
+step 200
+shot rise
+say downs hurts beat hands
+silts
+say downs hurts
+shot fight
+step 200
+shot calm
+wait stopped true 40
+step 100
+shot stills
+step 260
+talk
+shot quiet
+wait scene rim
+say

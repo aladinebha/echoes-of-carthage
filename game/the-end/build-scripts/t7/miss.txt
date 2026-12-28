@@ -1,0 +1,13 @@
+step 80
+talk
+go 0.8 10 z
+use
+step 100
+use
+step 3
+say
+step 330
+say
+step 60
+rings
+say cups_filled

@@ -1,0 +1,38 @@
+# The end, scene 1: three cups from one spring. One inside, one outside, and one between them.
+== begins
+Rania: Youssef? There's a spring here. A small one.
+Youssef: Here too. It's the same one.
+Older Youssef: I tried to fill a cup from it. It was empty before I drank.
+Rania: Because you were alone.
+[wait 1.4]
+Youssef: Three cups, one spring. You count.
+[end]
+
+== full
+Rania: It stays in. Mine is full.
+Older Youssef: Mine too.
+[wait 2]
+Voices: Three cups.
+[wait 2.2]
+Voices: And we are so many.
+[event rise]
+[end]
+
+== quiet
+[wait 2.6]
+Youssef: They've stopped.
+Older Youssef: You've stopped.
+[wait 2.2]
+# He lays the bar into the water. Nobody asks him to.
+[event bar]
+[wait 2.4]
+Voices: We were only thirsty.
+-> quiet-2
+
+== quiet-2
+[wait 1.6]
+Rania: Youssef. Behind them somebody is breathing. Very quietly.
+[wait 1.8]
+Youssef: I know where that is.
+[event over]
+[end]

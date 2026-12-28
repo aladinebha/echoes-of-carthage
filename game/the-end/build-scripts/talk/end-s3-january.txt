@@ -1,0 +1,52 @@
+# The end, scene 3: January, the avenue, a table, a suitcase.
+== table
+[if had_coffee] -> table-again
+Rania: They've sent me a number. No picture, only a number.
+Youssef: The stone.
+Rania: It lies there in two halves. Nobody comes to see it.
+Youssef: Then it'll be glad about you.
+[wait 1.4]
+Rania: Did you see the time?
+-> watch
+
+== watch
+Youssef: Mum's watch. It's four minutes slow.
+Rania: Slow. So it runs forward.
+Youssef: So it's broken.
+Rania: No. It's only old.
+[set had_coffee]
+[end]
+
+== table-again
+Rania: You're walking up and down.
+Youssef: I'm warming up.
+[end]
+
+== dancer
+[if met_dancer] -> dancer-again
+Dancer: Look who it is! The one who asked.
+Youssef: How's the new drum?
+Dancer: Listen to her. She's faster than my feet.
+Youssef: And what does she say?
+Dancer: That I should stop talking and dance.
+[set met_dancer]
+[end]
+
+== dancer-again
+Dancer: Ask me again. I like hearing it.
+[end]
+
+== go
+# These lines are finished in the story.
+Rania: I'll call you when I land.
+Youssef: You'd better.
+[wait 2.4]
+Youssef: Go. You'll miss it.
+[event leaves]
+[end]
+
+== ball
+# He looks up.
+Youssef: What's your name?
+[event end]
+[end]

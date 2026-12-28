@@ -1,0 +1,153 @@
+step 80
+shot begin
+talk
+say prompt
+go 0.8 10 z
+shot near
+use
+step 110
+shot rings
+rings
+step 60
+talk
+step 200
+shot rise
+say downs hurts beat hands
+silts
+say downs hurts
+shot fight
+step 200
+shot calm
+wait stopped true 40
+step 100
+shot stills
+step 260
+talk
+shot quiet
+wait scene rim
+say
+
+step 60
+shot begin
+go 4.7 -75.6 z
+step 60
+shot there
+talk
+go 4.7 -76.6 z
+say
+use
+step 60
+shot kneel1
+step 130
+shot kneel2
+use
+step 110
+shot cup
+use
+step 60
+shot ask
+step 200
+shot answer
+talk
+step 130
+shot after
+say
+to 7.4 -76.6
+step 40
+say
+shot who1
+use
+step 80
+shot name1
+talk
+to 5 -76.8
+to 1.6 -78.4
+use
+step 80
+shot name2
+talk
+to 4 -76.8
+to 8 -78.6
+to 9.0 -79.6
+use
+step 80
+shot name3
+talk
+to 8.2 -80.4
+say
+use
+talk
+step 40
+use
+talk
+step 40
+use
+step 200
+shot two
+talk
+step 40
+use
+talk
+step 80
+talk
+say names_said
+to 8 -77.6
+to 4.7 -77.4
+step 20
+use
+talk
+step 100
+shot comes
+step 200
+shot comes2
+step 200
+talk
+step 60
+shot goes1
+step 300
+shot goes2
+wait scene january 60
+say
+
+step 60
+shot begin
+say
+go 1.4 220.4 z
+step 20
+shot table
+use
+step 100
+shot sits
+talk
+go -2.6 217.4 z
+step 20
+shot dancer
+use
+step 60
+shot dancer2
+talk
+go 0.9 218.6 x
+use
+step 100
+shot go
+talk
+step 100
+shot leaves
+step 200
+shot leaves2
+step 660
+say
+shot ball
+wait busy 3
+step 60
+shot foot
+use
+step 150
+shot look
+step 60
+talk
+step 300
+shot fade
+step 200
+shot end
+say the_end

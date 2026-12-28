@@ -1,0 +1,42 @@
+step 60
+shot begin
+say
+go 1.4 220.4 z
+step 20
+shot table
+use
+step 100
+shot sits
+talk
+go -2.6 217.4 z
+step 20
+shot dancer
+use
+step 60
+shot dancer2
+talk
+go 0.9 218.6 x
+use
+step 100
+shot go
+talk
+step 100
+shot leaves
+step 200
+shot leaves2
+step 660
+say
+shot ball
+wait busy 3
+step 60
+shot foot
+use
+step 150
+shot look
+step 60
+talk
+step 300
+shot fade
+step 200
+shot end
+say the_end

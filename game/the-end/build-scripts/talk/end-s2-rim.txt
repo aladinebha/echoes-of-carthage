@@ -1,0 +1,140 @@
+# The end, scene 2: the basin of the first night. What the player does here is the ending. Nobody explains it.
+== there
+[wait 1.4]
+Boy: You came back.
+Youssef: You're still waiting.
+Boy: It's still too high.
+[end]
+
+== older
+[if older_said] -> older-again
+Older Youssef: I've walked past here for seventeen years.
+[wait 1.4]
+Older Youssef: Who are you talking to?
+[wait 1.2]
+Older Youssef: I never stopped.
+[set older_said]
+[end]
+
+== older-again
+Older Youssef: Take your time. I never did.
+[end]
+
+== call
+# The first way: he calls only for her. The lines are finished in the story.
+Youssef: Rania! Come out!
+[event comes]
+[wait 3.6]
+Rania: You came for me.
+Youssef: Of course I did.
+Rania: Then why are you crying?
+[event tragic]
+[end]
+
+== stay
+# The second way: he takes the place of the boy. The last two lines are finished in the story.
+Youssef: Go and play. I'll keep your place.
+Boy: You have to wait a long time here.
+Youssef: I'm staying anyway.
+[event stay]
+[wait 5]
+Rania: Are you still there?
+Youssef: Always.
+[event sacrifice]
+[end]
+
+== ask
+# The third way. The answer is not heard.
+Youssef: What is your name?
+[event answer]
+[wait 4.6]
+Youssef: That's a good name.
+[event drink]
+[wait 4]
+Boy: It's cold.
+-> ask-2
+
+== ask-2
+[event runs]
+[wait 5]
+Rania: Youssef. There are more of them. They're standing in a line.
+[wait 1.4]
+Youssef: Do you have enough paper?
+Rania: Ask.
+[event others]
+[end]
+
+== name-1
+Youssef: What's your name?
+Stonemason: Rogatus. I carried stones, for the water.
+[end]
+
+== name-2
+Youssef: And yours?
+Woman from Bizerte: Zohra. That's our key you've got there.
+[end]
+
+== name-3
+Youssef: And you?
+Net Mender: Slim. The needle is mine. I'm left-handed.
+[end]
+
+== name-4
+Youssef: And yours?
+# Nobody is seen. One hears her.
+Voice of a Woman: Mbarka. I kept the other earring.
+[end]
+
+== name-5
+Rania: This one is wearing only one shoe.
+[wait 1]
+Voice of a Child: Felix. I tied the knot myself.
+[end]
+
+== name-6
+Youssef: And you two?
+[wait 3.4]
+Rania: I already have those two.
+[wait 2.6]
+Youssef: I know.
+[end]
+
+== name-7
+Rania: The next one is laughing. I can't write like this.
+[wait 1.6]
+Youssef: Another time, he said.
+Rania: He says: now.
+[event answer]
+[wait 3.4]
+Youssef: So that's what he's called.
+[end]
+
+== line
+Rania: One line was still free. She's filled it in herself.
+[wait 1.6]
+Rania: The notebook is full.
+[event full]
+[end]
+
+== home
+Youssef: Rania!
+[event back]
+[end]
+
+== back
+Rania: I'm wet.
+Youssef: You're really wet.
+Rania: And you look terrible. Both of you.
+[wait 2.2]
+Rania: Who calls you, when I go home?
+-> farewell
+
+== farewell
+# These lines are finished in the story.
+[wait 1.6]
+Older Youssef: Nobody is outside for me.
+Youssef: I am. I'll say your name.
+Older Youssef: It's yours.
+Youssef: Then I won't forget it.
+[event goes]
+[end]

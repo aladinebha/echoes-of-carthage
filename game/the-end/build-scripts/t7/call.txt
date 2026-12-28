@@ -1,0 +1,19 @@
+go 4.7 -75.6 z
+step 60
+talk
+to 7.4 -77
+to 7.9 -79.6
+say
+shot water
+use
+step 200
+shot came
+talk
+step 200
+shot dark
+step 260
+shot end
+say
+use
+step 100
+say

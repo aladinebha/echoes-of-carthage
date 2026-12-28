@@ -1,0 +1,130 @@
+step 100
+shot start
+talk
+say heard_basin
+go 0 9.4 z
+say
+shot rim
+use
+talk
+shot after
+go 4.0 11 x
+go 4.0 10.2 z
+say
+use
+talk
+shot nader
+step 200
+go -3 10.4 z
+go -3.2 9 z
+say
+use
+talk
+go 5.6 9 x
+go 5.6 3 z
+shot stairs
+go 5.6 0 z
+say letters
+go 0.7 0 x
+go 0.7 -21 z
+go 0.7 -21.4 z
+say
+shot door
+use
+talk
+wait scene gallery
+say
+step 60
+shot start
+step 60
+talk
+say letters
+go -0.8 -10.6 z
+say letters
+shot wheel
+use
+step 60
+shot turning
+step 60
+talk
+go -0.8 -28 z
+say letters
+use
+step 120
+talk
+shot water
+go -0.8 -45 z
+use
+step 120
+talk
+go 0.8 -57 z
+wait scene chamber
+say letters
+step 70
+shot start
+say letters
+go -5.4 5 x
+go -5.6 -3 z
+go -1.6 -6.8 z
+say
+go -0.4 -6.8 x
+shot gate
+use
+step 40
+shot gatetalk
+talk
+step 200
+shot comes
+calls
+wait scene flood
+say
+step 60
+talk
+go -7.2 11 x
+use
+talk
+go -5.6 9 x
+go -5.6 0 z
+go -7.4 -1.4 z
+use
+talk
+go 7.4 -4.4 x
+use
+talk
+step 200
+shot rise1
+step 300
+shot rise2
+step 250
+shot rise3
+step 60
+talk
+step 100
+say letters flood busy
+go 5.6 1 x
+shot terrace
+go 5.6 7 z
+shot down
+go 4.2 7 x
+go 1.0 7.9 z
+say letters
+step 300
+say letters
+use
+step 30
+say letters
+shot touch
+to 2.6 9.8
+say letters
+step 30
+shot older
+use
+step 700
+shot cup
+talk
+step 330
+shot over
+say chapter_6
+use
+step 60
+say heard_basin chapter_6

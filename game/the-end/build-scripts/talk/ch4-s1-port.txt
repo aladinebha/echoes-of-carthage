@@ -1,0 +1,82 @@
+# Chapter 4, scene 1: the old harbour of Bizerte, in the afternoon.
+== arrive
+Rania: I was thirteen. They told me somebody had to close it.
+Rania: And that it takes two.
+[wait 1]
+Youssef: You've known for ten years.
+Rania: I've had dinner with you for ten years. It never fitted in.
+[wait 1]
+Youssef: The next picture is a bridge.
+-> arrive-2
+
+== arrive-2
+Rania: That one. Dad worked here in his last week.
+Youssef: Then somebody saw him last.
+[end]
+
+== fisher
+[if met_fisher] -> fisher-again
+Fisherman: You stand like Hatem. As if the quay might leave.
+Youssef: You knew our father?
+Fisherman: He measured my harbour for a week. His boots are still here.
+Fisherman: He said he'd fetch them tomorrow.
+[wait 1.2]
+Rania: That's ten years ago.
+Fisherman: I've got room.
+-> fisher-2
+
+== fisher-2
+[event swell]
+[wait 0.8]
+Fisherman: There. Since that pump on the lake. It tears at my three.
+- We'll loosen their ropes. -> fisher-yes
+- Is that bad? -> fisher-bad
+
+== fisher-bad
+Fisherman: For a rope? Ask it when the water is low.
+-> fisher-yes
+
+== fisher-yes
+Fisherman: Only when the rope hangs. A tight one takes fingers.
+[set met_fisher]
+[end]
+
+== fisher-again
+Fisherman: When the water is high, the rope hangs. Then.
+[end]
+
+== boots
+Fisherman: Take them. They never fitted me.
+Youssef: There's paper in the left one.
+[wait 0.8]
+Rania: That's his writing. "Two waters, one lock."
+Rania: "Low: lamp. Level: bell. High: horn."
+Youssef: And on the back?
+-> boots-2
+
+== boots-2
+Rania: "Bread. Milk. Shoes for Youssef, 31."
+[wait 1.8]
+Youssef: I did need shoes.
+[set has_note]
+[end]
+
+== nader
+Nader: You're far from home.
+Youssef: Your pump is tearing the boats off.
+Nader: Forty villages drink since Sunday. How many boats?
+Youssef: Three.
+[wait 0.8]
+Nader: Those boots. Where did you get them?
+-> nader-2
+
+== nader-2
+Youssef: They're my father's.
+[wait 1.6]
+Nader: Good boots.
+[set saw_boots]
+[end]
+
+== nader-early
+Nader: Careful with the ropes. The lake gives and takes a metre.
+[end]

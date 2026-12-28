@@ -1,0 +1,8 @@
+step 120
+talk
+step 900
+step 900
+step 900
+say letters
+talk
+say letters

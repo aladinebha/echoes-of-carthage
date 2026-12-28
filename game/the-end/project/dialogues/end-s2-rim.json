@@ -1,0 +1,614 @@
+{
+  "id": "end-s2-rim",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The end, scene 2: the basin of the first night. What the player does here is the ending. Nobody explains it."
+        }
+      ]
+    },
+    {
+      "id": "there",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.4lgbv",
+          "who": "boy",
+          "text": "You came back."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.24xbe",
+          "who": "youssef",
+          "text": "You're still waiting."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.99j0o",
+          "who": "boy",
+          "text": "It's still too high."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "older_said",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "older-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.g9j7k",
+          "who": "older-youssef",
+          "text": "I've walked past here for seventeen years."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.up6gx",
+          "who": "older-youssef",
+          "text": "Who are you talking to?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.bzs15",
+          "who": "older-youssef",
+          "text": "I never stopped."
+        },
+        {
+          "type": "set",
+          "var": "older_said",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "older-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.2evlo",
+          "who": "older-youssef",
+          "text": "Take your time. I never did."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The first way: he calls only for her. The lines are finished in the story."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.92b2a",
+          "who": "youssef",
+          "text": "Rania! Come out!"
+        },
+        {
+          "type": "event",
+          "name": "comes"
+        },
+        {
+          "type": "wait",
+          "seconds": 3.6
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.jjdmz",
+          "who": "rania",
+          "text": "You came for me."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.ih7mv",
+          "who": "youssef",
+          "text": "Of course I did."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.ezhf7",
+          "who": "rania",
+          "text": "Then why are you crying?"
+        },
+        {
+          "type": "event",
+          "name": "tragic"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "stay",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The second way: he takes the place of the boy. The last two lines are finished in the story."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.s8991",
+          "who": "youssef",
+          "text": "Go and play. I'll keep your place."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.5pf2e",
+          "who": "boy",
+          "text": "You have to wait a long time here."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.ppzr3",
+          "who": "youssef",
+          "text": "I'm staying anyway."
+        },
+        {
+          "type": "event",
+          "name": "stay"
+        },
+        {
+          "type": "wait",
+          "seconds": 5
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.5hz50",
+          "who": "rania",
+          "text": "Are you still there?"
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.9vh78",
+          "who": "youssef",
+          "text": "Always."
+        },
+        {
+          "type": "event",
+          "name": "sacrifice"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The third way. The answer is not heard."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.ljg4d",
+          "who": "youssef",
+          "text": "What is your name?"
+        },
+        {
+          "type": "event",
+          "name": "answer"
+        },
+        {
+          "type": "wait",
+          "seconds": 4.6
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.i55ro",
+          "who": "youssef",
+          "text": "That's a good name."
+        },
+        {
+          "type": "event",
+          "name": "drink"
+        },
+        {
+          "type": "wait",
+          "seconds": 4
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.zddce",
+          "who": "boy",
+          "text": "It's cold."
+        },
+        {
+          "type": "go",
+          "to": "ask-2"
+        }
+      ]
+    },
+    {
+      "id": "ask-2",
+      "steps": [
+        {
+          "type": "event",
+          "name": "runs"
+        },
+        {
+          "type": "wait",
+          "seconds": 5
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.zu1cq",
+          "who": "rania",
+          "text": "Youssef. There are more of them. They're standing in a line."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.74saw",
+          "who": "youssef",
+          "text": "Do you have enough paper?"
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.qdjfs",
+          "who": "rania",
+          "text": "Ask."
+        },
+        {
+          "type": "event",
+          "name": "others"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.7rexn",
+          "who": "youssef",
+          "text": "What's your name?"
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.yu3nw",
+          "who": "stonemason",
+          "text": "Rogatus. I carried stones, for the water."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.yrzye",
+          "who": "youssef",
+          "text": "And yours?"
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.mk3tf",
+          "who": "woman-from-bizerte",
+          "text": "Zohra. That's our key you've got there."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.3gbfq",
+          "who": "youssef",
+          "text": "And you?"
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.6ved2",
+          "who": "net-mender",
+          "text": "Slim. The needle is mine. I'm left-handed."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-4",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.xglyo",
+          "who": "youssef",
+          "text": "And yours?"
+        },
+        {
+          "type": "note",
+          "text": "Nobody is seen. One hears her."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.lsvzn",
+          "who": "voice-of-a-woman",
+          "text": "Mbarka. I kept the other earring."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-5",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.hkcdj",
+          "who": "rania",
+          "text": "This one is wearing only one shoe."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.x9tdl",
+          "who": "voice-of-a-child",
+          "text": "Felix. I tied the knot myself."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-6",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.dz34h",
+          "who": "youssef",
+          "text": "And you two?"
+        },
+        {
+          "type": "wait",
+          "seconds": 3.4
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.nk6qd",
+          "who": "rania",
+          "text": "I already have those two."
+        },
+        {
+          "type": "wait",
+          "seconds": 2.6
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.kuk1a",
+          "who": "youssef",
+          "text": "I know."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "name-7",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.ghxll",
+          "who": "rania",
+          "text": "The next one is laughing. I can't write like this."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.64lv2",
+          "who": "youssef",
+          "text": "Another time, he said."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.4tely",
+          "who": "rania",
+          "text": "He says: now."
+        },
+        {
+          "type": "event",
+          "name": "answer"
+        },
+        {
+          "type": "wait",
+          "seconds": 3.4
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.ry5rh",
+          "who": "youssef",
+          "text": "So that's what he's called."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.3ne45",
+          "who": "rania",
+          "text": "One line was still free. She's filled it in herself."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.0s0mx",
+          "who": "rania",
+          "text": "The notebook is full."
+        },
+        {
+          "type": "event",
+          "name": "full"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.um7bz",
+          "who": "youssef",
+          "text": "Rania!"
+        },
+        {
+          "type": "event",
+          "name": "back"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s2-rim.wc8j7",
+          "who": "rania",
+          "text": "I'm wet."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.ycg9l",
+          "who": "youssef",
+          "text": "You're really wet."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.sopmf",
+          "who": "rania",
+          "text": "And you look terrible. Both of you."
+        },
+        {
+          "type": "wait",
+          "seconds": 2.2
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.eyaax",
+          "who": "rania",
+          "text": "Who calls you, when I go home?"
+        },
+        {
+          "type": "go",
+          "to": "farewell"
+        }
+      ]
+    },
+    {
+      "id": "farewell",
+      "steps": [
+        {
+          "type": "note",
+          "text": "These lines are finished in the story."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.6v3tk",
+          "who": "older-youssef",
+          "text": "Nobody is outside for me."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.m1u7r",
+          "who": "youssef",
+          "text": "I am. I'll say your name."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.42tgu",
+          "who": "older-youssef",
+          "text": "It's yours."
+        },
+        {
+          "type": "say",
+          "id": "end-s2-rim.1hk9d",
+          "who": "youssef",
+          "text": "Then I won't forget it."
+        },
+        {
+          "type": "event",
+          "name": "goes"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

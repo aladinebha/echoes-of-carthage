@@ -1,0 +1,339 @@
+{
+ "pictures": {
+  "t-net": "p-net",
+  "t-tile": "p-tile",
+  "t-setts": "p-setts",
+  "t-lime": "p-lime",
+  "t-lattice": "p-lattice",
+  "t-studs": "p-studs",
+  "t-rust": "p-rust",
+  "p-blueboat": "p-blueboat",
+  "p-steamer": "p-steamer",
+  "t-photo": "p-testour"
+ },
+ "rooms": [
+  "port",
+  "across",
+  "bridge",
+  "leaf",
+  "patio",
+  "lock",
+  "bell",
+  "planks",
+  "pier",
+  "bollard",
+  "chain",
+  "bowl",
+  "boots",
+  "case",
+  "blueboat",
+  "steamer",
+  "rope",
+  "pump",
+  "felucca",
+  "wave"
+ ],
+ "figures": [
+  [
+   "fisher",
+   "fisher",
+   1.7
+  ],
+  [
+   "keywoman",
+   "keywoman",
+   1.6
+  ],
+  [
+   "waiter",
+   "waiter",
+   1.78
+  ],
+  [
+   "pilgrim",
+   "pilgrim",
+   1.62
+  ],
+  [
+   "nader",
+   "nader",
+   1.8
+  ],
+  [
+   "admiral",
+   "admiral",
+   6.4
+  ],
+  [
+   "older",
+   "older",
+   1.78
+  ]
+ ],
+ "sounds": [],
+ "people": [
+  [
+   "fisherman",
+   "Fisherman",
+   "#a8c8e8"
+  ],
+  [
+   "nader",
+   "Nader",
+   "#b8d0a0"
+  ],
+  [
+   "woman-of-the-house",
+   "Woman of the House",
+   "#e8b8a0"
+  ],
+  [
+   "man-on-the-quay",
+   "Man on the Quay",
+   "#e0d0a8"
+  ],
+  [
+   "abyssal-admiral",
+   "Abyssal Admiral",
+   "#f0c870"
+  ],
+  [
+   "pilgrim",
+   "Pilgrim",
+   "#e8e4d8"
+  ],
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "older-youssef",
+   "Older Youssef",
+   "#9fb8a8"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
+  ]
+ ],
+ "talks": [
+  "ch4-s1-port",
+  "ch4-s2-key",
+  "ch4-s3-quay",
+  "ch4-s4-admiral",
+  "ch4-s5-bridge",
+  "notebook4"
+ ],
+ "variables": [
+  [
+   "met_fisher",
+   "bool",
+   false,
+   "He has met the fisherman"
+  ],
+  [
+   "ropes_done",
+   "bool",
+   false,
+   "All three ropes are loose"
+  ],
+  [
+   "has_boots",
+   "bool",
+   false,
+   "The boots may be fetched"
+  ],
+  [
+   "has_note",
+   "bool",
+   false,
+   "He has read the note in the boot"
+  ],
+  [
+   "saw_boots",
+   "bool",
+   false,
+   "Nader has seen the boots"
+  ],
+  [
+   "met_key",
+   "bool",
+   false,
+   "He has heard about the key"
+  ],
+  [
+   "saw_photo",
+   "bool",
+   false,
+   "He has seen the photograph of the clock"
+  ],
+  [
+   "met_waiter",
+   "bool",
+   false,
+   "He has met the man on the quay"
+  ],
+  [
+   "way_up",
+   "bool",
+   false,
+   "The way across the water has come up"
+  ],
+  [
+   "chapter_4",
+   "bool",
+   false,
+   "The fourth chapter is done"
+  ],
+  [
+   "post_1",
+   "bool",
+   false,
+   "The chain lies round the first post"
+  ],
+  [
+   "post_2",
+   "bool",
+   false,
+   "The chain lies round the second post"
+  ],
+  [
+   "post_3",
+   "bool",
+   false,
+   "The chain lies round the third post"
+  ],
+  [
+   "alone",
+   "bool",
+   false,
+   "Rania stays where she is"
+  ],
+  [
+   "heard_port",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_ships",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_lock",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "jasmine",
+   "bool",
+   false,
+   "He wears jasmine behind his ear"
+  ],
+  [
+   "lake",
+   "number",
+   0,
+   "The Admiral, step by step: 1 is the fight, 8 is gone"
+  ],
+  [
+   "caught",
+   "number",
+   0,
+   "On which post the chain has caught"
+  ],
+  [
+   "posts",
+   "number",
+   0,
+   "How many posts are taken"
+  ],
+  [
+   "held_chain",
+   "number",
+   0,
+   "He holds the chain"
+  ],
+  [
+   "talk_chain",
+   "number",
+   0,
+   "Which line the Admiral says next"
+  ],
+  [
+   "chain_x",
+   "number",
+   0,
+   "Where the end of the chain lies"
+  ],
+  [
+   "chain_z",
+   "number",
+   0,
+   "Where the end of the chain lies"
+  ],
+  [
+   "holding",
+   "number",
+   0,
+   "In his hand: 6 the bowl of wood"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
+  ],
+  [
+   "admiral_lands",
+   "bool",
+   false,
+   "The Admiral has landed"
+  ],
+  [
+   "last_post",
+   "number",
+   0,
+   "On which post the last chain lies"
+  ]
+ ],
+ "files": {
+  "horn": {},
+  "bell": {},
+  "chain": {}
+ }
+}

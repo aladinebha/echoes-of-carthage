@@ -1,0 +1,257 @@
+{
+  "id": "end-s3-january",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The end, scene 3: January, the avenue, a table, a suitcase."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "had_coffee",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "table-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.isbu4",
+          "who": "rania",
+          "text": "They've sent me a number. No picture, only a number."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.g3hip",
+          "who": "youssef",
+          "text": "The stone."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.c9run",
+          "who": "rania",
+          "text": "It lies there in two halves. Nobody comes to see it."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.s09dt",
+          "who": "youssef",
+          "text": "Then it'll be glad about you."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.1u4zg",
+          "who": "rania",
+          "text": "Did you see the time?"
+        },
+        {
+          "type": "go",
+          "to": "watch"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s3-january.veku5",
+          "who": "youssef",
+          "text": "Mum's watch. It's four minutes slow."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.4zo3f",
+          "who": "rania",
+          "text": "Slow. So it runs forward."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.oagk3",
+          "who": "youssef",
+          "text": "So it's broken."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.ifu55",
+          "who": "rania",
+          "text": "No. It's only old."
+        },
+        {
+          "type": "set",
+          "var": "had_coffee",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "table-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s3-january.ptd4y",
+          "who": "rania",
+          "text": "You're walking up and down."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.1bthd",
+          "who": "youssef",
+          "text": "I'm warming up."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "dancer",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_dancer",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "dancer-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.949xm",
+          "who": "dancer",
+          "text": "Look who it is! The one who asked."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.g1p6k",
+          "who": "youssef",
+          "text": "How's the new drum?"
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.giow9",
+          "who": "dancer",
+          "text": "Listen to her. She's faster than my feet."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.gyw1c",
+          "who": "youssef",
+          "text": "And what does she say?"
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.igaf6",
+          "who": "dancer",
+          "text": "That I should stop talking and dance."
+        },
+        {
+          "type": "set",
+          "var": "met_dancer",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "dancer-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "end-s3-january.vd10e",
+          "who": "dancer",
+          "text": "Ask me again. I like hearing it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "steps": [
+        {
+          "type": "note",
+          "text": "These lines are finished in the story."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.klqty",
+          "who": "rania",
+          "text": "I'll call you when I land."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.slfaa",
+          "who": "youssef",
+          "text": "You'd better."
+        },
+        {
+          "type": "wait",
+          "seconds": 2.4
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.974t7",
+          "who": "youssef",
+          "text": "Go. You'll miss it."
+        },
+        {
+          "type": "event",
+          "name": "leaves"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "steps": [
+        {
+          "type": "note",
+          "text": "He looks up."
+        },
+        {
+          "type": "say",
+          "id": "end-s3-january.7rexn",
+          "who": "youssef",
+          "text": "What's your name?"
+        },
+        {
+          "type": "event",
+          "name": "end"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

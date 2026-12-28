@@ -1,0 +1,83 @@
+# Chapter 6, scene 3: the chamber of the spring. The older Youssef. The lines after the fight are finished in the story and stand word for word.
+== gate
+Rania: Youssef. There's a gate here.
+Youssef: Here too. Iron. No handle.
+Rania: On my side there's a bolt.
+[wait 2]
+Rania: Two people shut it. It's heavy.
+# Neither of them says what both of them know.
+Youssef: So it was closed from inside.
+-> gate-2
+
+== gate-2
+[wait 2.6]
+Rania: There are two names here. Scratched, very small, like on the lid.
+[wait 2.2]
+Rania: I've written them down.
+[wait 1.6]
+Youssef: Good.
+-> gate-3
+
+== gate-3
+[event steps]
+[wait 1.6]
+Older Youssef: Move away from the gate.
+[end]
+
+== meets
+Older Youssef: When it's empty, nothing can hide her any more.
+Youssef: You turned the pumps up.
+Older Youssef: I break the gate, I go in, I carry her out.
+Youssef: And if she isn't ready?
+Older Youssef: Out of my way.
+Youssef: No.
+[event duel]
+[end]
+
+== in-1
+Older Youssef: She's down here. Come.
+[end]
+
+== in-2
+Older Youssef: You're standing there and shouting. That's all you do?
+[end]
+
+== in-3
+Older Youssef: Come in, coward! She's your sister!
+[end]
+
+== answer-1
+Rania: Here. Three hundred and ninety.
+[end]
+
+== answer-2
+Rania: Here. I'm fine. Stay where you are.
+[end]
+
+== answer-3
+Rania: Here, Youssef.
+[wait 1.6]
+Older Youssef: She answers you.
+[end]
+
+== followed
+Older Youssef: That's how it begins.
+[end]
+
+== seventeen
+Older Youssef: I called her for seventeen years.
+Youssef: From inside.
+[event quiet]
+[wait 3.4]
+Youssef: You went in after her. Nobody was left outside.
+[wait 3]
+[event sits]
+-> seventeen-2
+
+== seventeen-2
+Older Youssef: I thought I had to be faster.
+[wait 2]
+Youssef: Can you still walk?
+Older Youssef: Walk, yes.
+Youssef: Then help me with the pumps.
+[end]

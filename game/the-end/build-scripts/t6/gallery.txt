@@ -1,0 +1,26 @@
+step 60
+shot start
+step 60
+talk
+say letters
+go -0.8 -10.6 z
+say letters
+shot wheel
+use
+step 60
+shot turning
+step 60
+talk
+go -0.8 -28 z
+say letters
+use
+step 120
+talk
+shot water
+go -0.8 -45 z
+use
+step 120
+talk
+go 0.8 -57 z
+wait scene chamber
+say letters

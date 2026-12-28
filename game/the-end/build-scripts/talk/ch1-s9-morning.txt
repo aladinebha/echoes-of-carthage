@@ -1,0 +1,56 @@
+== coffee
+[if had_coffee] -> coffee-again
+Rania: Sugar?
+Youssef: You know how much.
+Rania: I know how much you had when you were twelve.
+# The envelope lies between them. Both look past it.
+[wait 0.8]
+Youssef: There's salt on my shoes.
+Rania: It's red. Leave them outside.
+[wait 0.6]
+Youssef: That cup. Down there it was gold.
+Rania: It's tin. It has a dent.
+Rania: You kept it. The jasmine.
+# He puts his hand to his ear.
+[wait 1]
+Youssef: I left that at the pool.
+[set had_coffee]
+[end]
+
+== coffee-again
+Rania: It gets cold.
+[end]
+
+== basil
+Rania: The basil. Somebody has to.
+[event water]
+[wait 2]
+[set watered]
+[end]
+
+== film
+Rania: Come here. I want to show you the dancer.
+[event film]
+[wait 1]
+Youssef: They're clapping.
+Rania: Yes.
+Youssef: For whom?
+[wait 1.4]
+Rania: He was in the middle. I filmed his feet.
+Rania: Zohra has seen him dance for thirty years. I'll ask her.
+[set saw_film]
+-> neighbour
+
+== neighbour
+Rania: Madame Zohra! The dancer yesterday, on the avenue?
+Neighbour: What dancer, my dear?
+[wait 1.4]
+Rania: I never got his name.
+# Youssef says nothing.
+[wait 1.2]
+[event street]
+[end]
+
+== street
+Older Youssef: Not this time.
+[end]

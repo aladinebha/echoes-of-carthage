@@ -1,0 +1,272 @@
+{
+ "pictures": {
+  "t-lime": "p-lime",
+  "t-rust": "p-rust",
+  "t-crag": "p-crag",
+  "t-rubble": "p-rubble",
+  "t-blue": "p-blue"
+ },
+ "rooms": [
+  "watertemple",
+  "crag",
+  "engine",
+  "jug",
+  "can",
+  "claycup",
+  "bowl",
+  "suitcase",
+  "ripple"
+ ],
+ "figures": [
+  [
+   "youssef7",
+   "youssef7",
+   1.78
+  ],
+  [
+   "older6",
+   "older",
+   1.78
+  ],
+  [
+   "rania7",
+   "rania7",
+   1.66
+  ],
+  [
+   "leila",
+   "leila",
+   1.66
+  ],
+  [
+   "hatem",
+   "hatem",
+   1.8
+  ],
+  [
+   "farmer",
+   "farmer",
+   1.7
+  ],
+  [
+   "fisher",
+   "fisher",
+   1.7
+  ],
+  [
+   "keywoman",
+   "keywoman",
+   1.6
+  ],
+  [
+   "pilgrim",
+   "pilgrim",
+   1.62
+  ],
+  [
+   "rider",
+   "rider",
+   1.75
+  ]
+ ],
+ "sounds": [],
+ "files": {
+  "pencil": {}
+ },
+ "variables": [
+  [
+   "letters",
+   "number",
+   5,
+   "How many letters of her name are on his hand"
+  ],
+  [
+   "player",
+   "text",
+   "Youssef",
+   "Whom one plays"
+  ],
+  [
+   "holding",
+   "number",
+   0,
+   "In the hand"
+  ],
+  [
+   "alone",
+   "bool",
+   false,
+   "She stays where she is"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
+  ],
+  [
+   "cups_filled",
+   "bool",
+   false,
+   "The three cups are full"
+  ],
+  [
+   "stopped",
+   "bool",
+   false,
+   "He has stopped striking"
+  ],
+  [
+   "downs",
+   "number",
+   0,
+   "How many he has struck down"
+  ],
+  [
+   "calm",
+   "number",
+   0,
+   "How quiet it has become, 0 to 1"
+  ],
+  [
+   "kneels",
+   "number",
+   0,
+   "He kneels; another script moves him"
+  ],
+  [
+   "names_said",
+   "number",
+   0,
+   "How many have said their name"
+  ],
+  [
+   "older_said",
+   "bool",
+   false,
+   "The older one has spoken at the basin"
+  ],
+  [
+   "had_coffee",
+   "bool",
+   false,
+   "They have talked at the table"
+  ],
+  [
+   "met_dancer",
+   "bool",
+   false,
+   "He has talked to the dancer"
+  ],
+  [
+   "the_end",
+   "bool",
+   false,
+   "The story is over"
+  ],
+  [
+   "names_known",
+   "bool",
+   false,
+   "All have said their names"
+  ],
+  [
+   "pumps",
+   "number",
+   0,
+   "How fast the pumps run"
+  ]
+ ],
+ "people": [
+  [
+   "voices",
+   "Voices",
+   "#a8b8e0"
+  ],
+  [
+   "older-youssef",
+   "Older Youssef",
+   "#9fb8a8"
+  ],
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
+  ],
+  [
+   "boy",
+   "Boy",
+   "#a8e4e8"
+  ],
+  [
+   "stonemason",
+   "Stonemason",
+   "#d8c8a8"
+  ],
+  [
+   "woman-from-bizerte",
+   "Woman from Bizerte",
+   "#e8b8b0"
+  ],
+  [
+   "net-mender",
+   "Net Mender",
+   "#a8c8d8"
+  ],
+  [
+   "voice-of-a-woman",
+   "Voice of a Woman",
+   "#d8b8e0"
+  ],
+  [
+   "voice-of-a-child",
+   "Voice of a Child",
+   "#b8e8c8"
+  ],
+  [
+   "dancer",
+   "Dancer",
+   "#ff9a70"
+  ]
+ ],
+ "talks": [
+  "end-s1-cups",
+  "end-s2-rim",
+  "end-s3-january",
+  "notebook7"
+ ]
+}

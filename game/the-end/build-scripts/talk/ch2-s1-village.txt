@@ -1,0 +1,103 @@
+# Chapter 2, scene 1: the white village. First version by Claude, until one by somebody else comes.
+== lid
+Rania: I asked eleven people on the avenue. Nobody remembers him.
+Youssef: He danced there every Saturday.
+Rania: Where he stood there's red salt now.
+- Then we go down and fetch him. -> lid-down
+- Why do we still know him? -> lid-why
+
+== lid-why
+Rania: We looked into that water. The others didn't.
+-> lid-down
+
+== lid-down
+Rania: And then? I call you by your name, and you come.
+Rania: What do I call him?
+[wait 0.8]
+-> lid-signs
+
+== lid-signs
+Rania: But I got the lid of Mum's watch open. Look.
+Youssef: Six little pictures. Was she bored?
+Rania: She repaired things for a living. She never scratched one.
+Youssef: This one's a bird. With a line under it.
+Rania: The line is water. And it's a door. Those dots are nails.
+[end]
+
+== seller
+[if met_seller] -> seller-again
+Doughnut Seller: Bambalouni! Hot! Blow first, complain later.
+Youssef: That's what Mum always said.
+Doughnut Seller: She had it from me. She paid for five.
+Youssef: There were four of us.
+Doughnut Seller: The fifth was for whoever came by.
+- One for each of us, please. -> seller-two
+- Three, please. -> seller-three
+
+== seller-two
+Doughnut Seller: Two. And a napkin. You are your father's son.
+-> seller-name
+
+== seller-three
+Doughnut Seller: Three!
+[wait 0.6]
+Doughnut Seller: Somebody has taught you something.
+-> seller-name
+
+== seller-name
+Rania: What's your name, uncle?
+Doughnut Seller: Salah. With an h at the end, to breathe out.
+[set met_seller]
+[end]
+
+== seller-again
+Doughnut Seller: Still hot. That goes for the next hour.
+[end]
+
+== sea
+Youssef: You can see all the way to the other side.
+Rania: That's a cloud.
+Youssef: It's a nice other side.
+[end]
+
+== fish
+Youssef: Nails. A fish.
+Rania: No line under it. Not ours.
+[end]
+
+== hand
+Youssef: A hand. Against the evil eye.
+Rania: Against the eye, yes. Not against thirst.
+[end]
+
+== bird
+Youssef: A bird. And a line under it.
+Rania: Knock.
+Youssef: You knock. You're the polite one.
+[sound knock]
+[wait 0.9]
+[set knocked]
+Woman with the Keys: You're looking at my nails.
+Rania: Who made the bird?
+Woman with the Keys: My grandmother's carpenter. Nobody ever asks.
+-> bird-2
+
+== bird-2
+Rania: Our mother drew it. In a watch.
+Woman with the Keys: Leila. So you're the two who come too seldom.
+- We're here now. -> bird-now
+- It's a long way. -> bird-far
+
+== bird-far
+Woman with the Keys: Forty minutes on the train. I've looked it up.
+-> bird-now
+
+== bird-now
+Woman with the Keys: This is the short way up. Go through.
+Woman with the Keys: The birds have been waiting since the water left.
+[set bird_door]
+[end]
+
+== not-yet
+Rania: The bird first. The one from the lid.
+[end]

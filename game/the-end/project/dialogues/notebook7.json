@@ -1,0 +1,88 @@
+{
+  "id": "notebook7",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, the last pages."
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook7.5u54g",
+          "who": "notebook",
+          "text": "Fact. The three cups are worth nothing. Clay, tin, wood."
+        },
+        {
+          "type": "say",
+          "id": "notebook7.ozr8c",
+          "who": "notebook",
+          "text": "Fact. Alone none of them stays full."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "rim",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook7.gqzga",
+          "who": "notebook",
+          "text": "The line on the rim. I can read it now."
+        },
+        {
+          "type": "say",
+          "id": "notebook7.zeevu",
+          "who": "notebook",
+          "text": "It isn't a prayer and it isn't a warning. It's a question."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook7.vzl2z",
+          "who": "notebook",
+          "text": "Rogatus. Zohra. Slim. Mbarka. Felix."
+        },
+        {
+          "type": "say",
+          "id": "notebook7.5ktto",
+          "who": "notebook",
+          "text": "And one line that she filled in herself."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "january",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook7.8ulmz",
+          "who": "notebook",
+          "text": "To do. Pack. Call him when I land. Buy a new notebook."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

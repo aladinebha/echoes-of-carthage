@@ -1,0 +1,274 @@
+{
+ "pictures": {
+  "t-lime": "p-lime",
+  "t-rust": "p-rust",
+  "t-crag": "p-crag",
+  "t-rubble": "p-rubble",
+  "t-blue": "p-blue",
+  "t-brick": "p-brick"
+ },
+ "rooms": [
+  "watertemple",
+  "crag",
+  "gallery",
+  "chamber",
+  "engine",
+  "wheel",
+  "jug",
+  "can",
+  "claycup"
+ ],
+ "figures": [
+  [
+   "youssef5",
+   "youssef5",
+   1.78
+  ],
+  [
+   "older6",
+   "older",
+   1.78
+  ],
+  [
+   "nader",
+   "nader",
+   1.8
+  ],
+  [
+   "jugwoman",
+   "jugwoman",
+   1.62
+  ],
+  [
+   "farmer",
+   "farmer",
+   1.7
+  ],
+  [
+   "fisher",
+   "fisher",
+   1.7
+  ],
+  [
+   "keywoman",
+   "keywoman",
+   1.6
+  ],
+  [
+   "pilgrim",
+   "pilgrim",
+   1.62
+  ],
+  [
+   "rider",
+   "rider",
+   1.75
+  ]
+ ],
+ "sounds": [],
+ "files": {
+  "chug": {}
+ },
+ "variables": [
+  [
+   "heard_basin",
+   "bool",
+   false,
+   "She has answered at the basin"
+  ],
+  [
+   "met_woman",
+   "bool",
+   false,
+   "He has met the woman with the jugs"
+  ],
+  [
+   "met_nader",
+   "bool",
+   false,
+   "Nader has given him the lamp"
+  ],
+  [
+   "wheels_shut",
+   "number",
+   0,
+   "How many wheels are shut"
+  ],
+  [
+   "saw_gate",
+   "bool",
+   false,
+   "They have read the two names"
+  ],
+  [
+   "duel_over",
+   "bool",
+   false,
+   "The older one has heard her"
+  ],
+  [
+   "pumps_off",
+   "number",
+   0,
+   "How many pumps are off"
+  ],
+  [
+   "chapter_6",
+   "bool",
+   false,
+   "The chapter is over"
+  ],
+  [
+   "letters",
+   "number",
+   5,
+   "How many letters of her name are on his hand"
+  ],
+  [
+   "near_water",
+   "number",
+   0,
+   "For how many steps he is still near water"
+  ],
+  [
+   "pumps",
+   "number",
+   1,
+   "How fast the pumps run"
+  ],
+  [
+   "pump_1",
+   "bool",
+   false,
+   "Pump 1 is off"
+  ],
+  [
+   "pump_2",
+   "bool",
+   false,
+   "Pump 2 is off"
+  ],
+  [
+   "pump_3",
+   "bool",
+   false,
+   "Pump 3 is off"
+  ],
+  [
+   "pump_4",
+   "bool",
+   false,
+   "Pump 4 is off"
+  ],
+  [
+   "bout",
+   "number",
+   0,
+   "1 comes, 2 strikes, 3 calls from the water, 4 listens"
+  ],
+  [
+   "round",
+   "number",
+   0,
+   "How often she has answered"
+  ],
+  [
+   "flood",
+   "number",
+   0,
+   "How high the water has risen"
+  ],
+  [
+   "player",
+   "text",
+   "Youssef",
+   "Whom one plays"
+  ],
+  [
+   "holding",
+   "number",
+   0,
+   "In the hand"
+  ],
+  [
+   "alone",
+   "bool",
+   false,
+   "She stays where she is"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
+  ]
+ ],
+ "people": [
+  [
+   "woman-with-jugs",
+   "Woman with Jugs",
+   "#e8c0a0"
+  ],
+  [
+   "nader",
+   "Nader",
+   "#b8d0a0"
+  ],
+  [
+   "voices",
+   "Voices",
+   "#a8b8e0"
+  ],
+  [
+   "older-youssef",
+   "Older Youssef",
+   "#9fb8a8"
+  ],
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
+  ]
+ ],
+ "talks": [
+  "ch6-s1-temple",
+  "ch6-s2-gallery",
+  "ch6-s3-chamber",
+  "ch6-s4-flood",
+  "notebook6"
+ ]
+}

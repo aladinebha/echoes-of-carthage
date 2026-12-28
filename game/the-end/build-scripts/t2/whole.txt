@@ -1,0 +1,205 @@
+step 100
+shot t-first
+talk
+say heard_lid
+go 0 -5 z
+talk
+go -.4 -5.6 z
+say
+use
+step 60
+shot v-seller
+talk 1
+say met_seller
+go -1.4 -17 z
+say
+use
+step 30
+shot v-fish
+talk
+go 1.4 -26 z
+use
+talk
+go 0 -35 z
+go -1.5 -35 z
+say
+use
+step 40
+shot v-bird
+talk 0
+say bird_door
+step 40
+say
+go 0 -47 z
+step 60
+shot v-sea
+talk
+go 0 -35 z
+go -1.5 -35 z
+use
+wait scene grave
+say
+step 60
+go 0 -6.5 z
+talk
+step 40
+walk 5 0.2 z
+use
+walk 1.3 -4 x
+walk 1.3 -9.6 z
+say water
+use
+step 60
+walk 1.3 -4 z
+walk 5 0.2 z
+use
+walk 1.3 -4 x
+walk 1.3 -9.4 z
+use
+say water
+step 100
+shot g-birds
+talk
+step 20
+say
+use
+step 200
+shot g-lame
+step 120
+talk
+say grave_done
+step 30
+go 1.3 -13 z
+go 0 -16.4
+say
+use
+wait scene beach
+step 50
+shot b-start
+talk
+go 5 1 z
+talk
+go -0.8 -8 z
+step 60
+shot b-light
+talk 0
+go -.6 -8
+say may_dive
+shot b-dive
+use
+wait scene night
+step 40
+say
+step 60
+shot n-start
+go 3.6 -6.6
+step 20
+use
+step 60
+shot n-monica
+talk 1
+step 40
+use
+step 20
+shot n-flame
+walk 3.4 -11.6 
+walk 2.75 -11.8 x
+tide
+move -1 0 42
+move 0 1 146
+walk 3 -14.6 x
+say
+walk 3.4 -18.4
+say flame
+use
+step 60
+shot n-fire
+talk
+walk 3.4 -23.6 z
+walk 2.75 -23.8 x
+tide
+move -1 0 42
+move 0 1 146
+walk 3 -26.6 x
+say
+walk 2.8 -30
+say
+use
+step 30
+talk 0
+walk 3.4 -35.6 z
+walk 2.75 -35.8 x
+tide
+move -1 0 42
+move 0 1 146
+walk 3 -38.6 x
+say
+walk 2.95 -41.8 z
+say
+use
+step 60
+shot n-third
+talk
+say fire_1 fire_2 fire_3
+go 1.8 -40
+go 1.8 -9 z
+go 3.4 -6.4
+say
+use
+step 60
+shot n-away
+talk 0
+step 60
+say
+go 0 -6
+step 100
+shot n-mother
+talk
+step 60
+say
+go 3 -4
+go 3 4.4 z
+step 40
+shot n-hill
+say
+use
+wait scene temple
+say
+step 100
+shot t-start
+talk
+go 0 -2.4 z
+step 20
+shot t-meet
+talk
+step 60
+shot t-fight
+oracle
+wait scene lane
+say
+step 100
+step 60
+shot l-start
+go 0 -7 z
+talk
+go 0 -27.4 z
+step 10
+shot l-shoe
+talk
+step 60
+shot l-lace
+step 90
+step 80
+shot l-older
+step 90
+step 60
+shot l-close
+talk
+step 90
+step 90
+step 90
+shot l-end
+say chapter_2
+use
+step 60
+say met_seller

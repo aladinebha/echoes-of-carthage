@@ -1,0 +1,43 @@
+wait scene ladder
+step 90
+step 60
+#shot foot
+step 90
+talk
+say
+use
+step 60
+#shot tread
+step 60
+climb
+wait scene herald
+step 90
+go 2.5 -308.5 z
+talk
+boss Herald 6.2 -320
+say cup
+
+wait scene kitchen
+step 60
+step 100
+talk
+go -0.7 -1.35 z
+say
+use
+talk
+step 30
+#shot basil
+go -0.9 1.0 z
+go 0.5 1.1
+use
+step 60
+#shot film
+talk
+step 200
+#shot out
+step 160
+#shot street
+talk
+step 260
+#shot end
+say chapter_1

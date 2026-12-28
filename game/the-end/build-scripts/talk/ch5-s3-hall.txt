@@ -1,0 +1,85 @@
+# Chapter 5, scene 3: the hall of the names, below the lake. She is inside now, and nobody outside is awake.
+== down
+Rania: So this is what it's like. He never said that it's quiet.
+[end]
+
+== keeper
+[if keeper_opens] -> keeper-last
+[if sorted] -> keeper-room
+[if met_keeper] -> keeper-again
+Keeper: Name.
+Rania: Rania.
+Keeper: Who will call you?
+Rania: My brother.
+Keeper: Is he awake?
+[wait 1.5]
+-> keeper-2
+
+== keeper-2
+Rania: He will be.
+Keeper: They all say that. Here is the list.
+Rania: Masinissa. Hannibal. Genseric. Where are the others?
+Keeper: There was not enough room.
+[wait 1]
+Rania: You kept the kings.
+-> keeper-3
+
+== keeper-3
+Keeper: They came with stone and gold. The others came with this.
+Rania: A shoe. An earring. A needle for nets.
+Keeper: I couldn't throw them away. I didn't know where they belong.
+Rania: Give them to me. That's my job.
+[set met_keeper]
+[end]
+
+== keeper-again
+Keeper: Three things, three empty drawers. Read what stands on them.
+[end]
+
+== wrong
+Rania: No. That isn't where you were lost.
+[end]
+
+== shoe
+Rania: Two vaults, and one was only for children.
+Rania: "A child. Left shoe. Somebody tied it with a double knot."
+[end]
+
+== earring
+Rania: Not everybody who was sold there was sold in gold.
+Rania: "A woman. One earring. She kept the other one."
+[end]
+
+== needle
+Rania: "A man who mended nets. Left-handed, the wood is worn there."
+[end]
+
+== mask
+# A drawer that is already written on: Father of Saadia.
+Rania: Father of Saadia. That isn't his name.
+Keeper: Nobody asked for more.
+[wait 1.4]
+Rania: I bought jasmine next to him for ten years.
+[set saw_mask]
+[end]
+
+== keeper-room
+Keeper: That is not a name, what you write there.
+Rania: No. But it is somebody.
+Keeper: I had a name too. I took it out first, to make room.
+[wait 1.6]
+Rania: Then this line is yours. I'm leaving it free.
+-> keeper-room-2
+
+== keeper-room-2
+Keeper: They know their names themselves. All of them. You only have to ask.
+Rania: Where?
+Keeper: Behind the reeds. But he lets nobody through.
+Rania: Who?
+Keeper: The last one. He thinks everybody wants to take something from him.
+[set keeper_opens]
+[end]
+
+== keeper-last
+Keeper: Behind the reeds. And don't run.
+[end]

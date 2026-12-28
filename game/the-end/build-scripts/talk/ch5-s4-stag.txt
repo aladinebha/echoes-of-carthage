@@ -1,0 +1,44 @@
+# Chapter 5, scene 4: the Hollow Stag. He never speaks. He is not fought and not killed.
+== reeds
+Rania: Somebody has been standing here for a very long time.
+[end]
+
+== first
+Rania: Good. When he looks, I'm a reed.
+[end]
+
+== pushed
+Rania: All right. All right. I'm going back.
+[end]
+
+== nest
+Rania: There are nests in him. He isn't guarding himself.
+[end]
+
+== blades
+Rania: Two blades. Somebody wanted to fight here once.
+Rania: Not me.
+[end]
+
+== close
+# He stands before her. She must not move.
+Rania: I'm not taking anybody away from you.
+[wait 2]
+Rania: I'm only writing them down.
+[end]
+
+== count
+Rania: Barbary stag.
+[wait 1.2]
+Rania: One.
+[event counted]
+[end]
+
+== voices
+# Many voices. No name can be understood yet.
+Voices: We were here too.
+Rania: I know. I've brought paper.
+[wait 1.6]
+Rania: One after the other. What is your name?
+[event writes]
+[end]

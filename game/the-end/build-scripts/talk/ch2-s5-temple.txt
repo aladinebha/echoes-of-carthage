@@ -1,0 +1,59 @@
+# Chapter 2, scene 5: the burning temple on the hill, 146 before Christ. The children are not shown.
+== arrive
+Youssef: Are you there?
+Rania: On the hill. In front of the museum. It's quiet here.
+Youssef: Here it isn't.
+Rania: There's a tap. I'll open it. Look for a basin.
+[end]
+
+== meeting
+Ashen Oracle: Come nearer. It is warm here.
+Youssef: It's burning here.
+Ashen Oracle: My husband went out through the gate and knelt down.
+Ashen Oracle: I stayed. Somebody has to hold them.
+Youssef: Hold whom?
+Ashen Oracle: Can't you see how close they stand?
+-> meeting-2
+
+== meeting-2
+# Three small fires stand around her.
+Ashen Oracle: Nobody takes them out of my hands.
+[event begin]
+[end]
+
+== toy-1
+Youssef: It's a little horse. Of wood.
+Ashen Oracle: He takes it to bed with him.
+[end]
+
+== toy-2
+Youssef: A boat.
+Ashen Oracle: Give it back. He is looking for it!
+[end]
+
+== last
+# The third fire is out. She stands there and looks at her hands.
+[wait 1]
+Ashen Oracle: They were thirsty.
+[wait 0.8]
+Ashen Oracle: All the time they said it, and I said: hold on to me.
+[end]
+
+== cup
+Youssef: Here. Drink.
+[wait 1.4]
+Ashen Oracle: Is it for me?
+Youssef: Yes.
+[wait 1.6]
+Ashen Oracle: Then I need both hands.
+[event lets-go]
+[wait 2]
+[end]
+
+== edge
+Youssef: She's left something. It's sharp.
+Rania: What does it show? In the blade?
+Youssef: Me. And behind me somebody who isn't there.
+[wait 1.2]
+Rania: Youssef. Come home. Youssef!
+[end]

@@ -1,0 +1,24 @@
+step 80
+talk
+go 0.8 10 z
+use
+step 60
+rings
+step 60
+talk
+move 0 0 200
+press use
+step 160
+press use
+step 160
+press use
+step 160
+press use
+step 160
+press use
+step 160
+press use
+step 160
+say downs hurts
+wait stopped true 60
+say downs hurts

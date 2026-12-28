@@ -1,0 +1,21 @@
+go 4.7 -75.6 z
+step 60
+talk
+to 3.4 -77
+to 3.6 -78.3
+say
+shot place
+use
+step 60
+talk
+step 60
+shot stays
+step 300
+shot stays2
+talk
+step 420
+shot end
+say
+use
+step 100
+say

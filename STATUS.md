@@ -2,8 +2,8 @@
 
 28 December 2026.
 
-- **The story:** the director has said yes to the new story, and chapters 3 and 4 play in Utica and Bizerte again. It is version 3 in `team/1-story-and-rules.md`. Nobody but Claude has checked chapters 3 to 6 in this form yet.
-- **Chapters 1 to 6:** playable from start to end, with first words. **The end of the story** (three cups, three endings, the last scene on the avenue): in work. The director said to go on without waiting for the others.
+- **The story:** the director has said yes to the new story, and chapters 3 and 4 play in Utica and Bizerte again. It is version 3 in `team/1-story-and-rules.md`. Nobody but Claude has checked chapters 3 to 6 and the end in this form yet.
+- **The whole story** can be played from start to end, chapters 1 to 6 and the end with its three endings, with first words. Every chapter is a game of its own; they are not joined into one yet. The director said to go on without waiting for the others.
 
 | Who | Task | Where it will be | State |
 |---|---|---|---|
@@ -22,6 +22,7 @@
 | Claude | Chapter 4 as one game, all five scenes | `game/chapter-4/` | done, playable from the old harbour of Bizerte to the evening at the bridge. First words by Claude, they can be replaced one by one. Ibn Khaldun still needs a historian. The director has not judged it |
 | Claude | Chapter 5 as one game, all five scenes | `game/chapter-5/` | done, playable from Lake Ichkeul to the morning after. The player is Rania. First words by Claude, they can be replaced one by one. The director has not judged it |
 | Claude | Chapter 6 as one game, all four scenes | `game/chapter-6/` | done, playable from the temple by day to the flood in the evening. First words by Claude, they can be replaced one by one. The director has not judged it |
+| Claude | The end as one game: three cups, three endings, January | `game/the-end/` | done, playable from the spring to the title. First words by Claude, except the finished lines of the story. The director has not judged it |
 | Claude | The game on a website | branch `gh-pages` | done: the whole way, and each place alone |
 | Director | The speed test on both devices | | put off by the director for now |
 

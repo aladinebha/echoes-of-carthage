@@ -1,0 +1,124 @@
+step 60
+shot start
+step 70
+talk
+say
+go 1.6 -1.0
+use
+talk 0
+say met_fisher
+shot fisher
+ropes
+shot ropes
+say ropes_done
+go 0.4 -20 x
+go 0.4 -6 z
+go 1.4 -1.6
+use
+shot boots
+talk
+say has_note
+go 0.2 -8
+go 0.2 -31.8 z
+go -0.2 -32 z
+go -0.2 -32 z
+use
+shot nader
+talk
+say saw_boots
+go -0.6 -32
+go -0.6 -40 z
+go -0.6 -44.6 z
+say
+use
+wait scene keyhouse
+step 60
+step 60
+shot start
+go -2.6 2.6
+go -3.0 -4.6 z
+go -3 -6.2 z
+go -1.6 -6.4
+use
+step 60
+shot woman
+talk
+say met_key
+go 1.7 -6.0
+use
+step 40
+shot photo
+talk
+go 0 -5.9
+go 0 -3.2 z
+go 1.7 -2.7
+use
+talk
+step 420
+shot still
+go 2.3 -1.0 z
+go 2.3 1.6 z
+go 0 1.6
+say
+use
+talk
+wait scene quay
+step 60
+step 130
+shot start
+talk
+go 1.2 -1.0
+use
+step 60
+shot waiter
+talk
+say met_waiter
+go 0 -4.4 z
+step 10
+talk
+signs
+step 200
+shot way
+go 3.4 -16 z
+go 3.4 -23.8 z
+go 0 -24
+go 0 -41.6 z
+wait scene pier
+step 80
+shot start
+go 0 1.4 z
+step 20
+shot meet
+talk
+admiral
+say posts
+shot land
+step 500
+shot lamps
+go 3 3
+go 5.8 3.0
+say
+use
+step 20
+step 40
+shot pilgrim
+talk
+wait scene bridge
+step 90
+shot start
+go 0 -2.8 z
+step 30
+shot older
+talk
+step 200
+shot goes
+step 200
+talk
+shot after
+go 0 -14 z
+step 200
+shot end
+say chapter_4
+use
+step 60
+say

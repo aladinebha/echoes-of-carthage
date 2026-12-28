@@ -1,0 +1,54 @@
+step 120
+shot start
+talk
+say
+go 0.1 0.6 z
+use
+step 20
+shot saida
+talk
+say met_warden
+go 0 -8 z
+go 3.6 -8 x
+step 100
+shot come1
+step 440
+shot birds1
+talk 1
+say flamingos_done
+go 0 -8 x
+go 0 -18 z
+go -3.6 -18 x
+step 540
+shot birds2
+talk 1
+say buffalo_done
+go 0 -18 x
+go 0 -28 z
+go 3.6 -28 x
+step 540
+shot birds3
+talk 1
+say geese_done
+go 0 -28 x
+go 0 -33.5 z
+go 1.2 -34 x
+shot terrace
+use
+talk
+step 60
+shot photo
+step 260
+say took_photo
+go 0 -36 x
+go 0 -41.5 z
+step 20
+shot jetty
+talk
+say at_jetty
+go 0 -37.5 z
+go -1.0 -37.5 x
+say
+use
+step 200
+say

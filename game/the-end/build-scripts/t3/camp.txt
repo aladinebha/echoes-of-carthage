@@ -1,0 +1,39 @@
+step 60
+shot 4-start
+go 1.4 2.8 z
+use
+step 30
+shot 4-rider
+talk
+go 2.4 1 z
+use
+ride -14 -8
+shot 4-ride
+ride -10 -13
+ride 2 -23
+ride 12 -11
+ride 2 1
+say
+talk
+step 260
+shot 4-fire
+talk
+say night_ride
+to 2.4 0
+say
+use
+ride -14 -24
+use
+say
+shot 4-pen
+ride 3 -41.5
+use
+ride 14 -28
+use
+say
+ride 0 -58
+step 20
+shot 4-river
+talk 0
+wait scene hall
+say

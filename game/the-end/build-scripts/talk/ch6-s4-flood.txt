@@ -1,0 +1,64 @@
+# Chapter 6, scene 4: the temple in the evening. The pumps are switched off, and it is too late.
+== out
+Youssef: The pumps! Switch them off, all of them!
+Nader: The gauge says the hill is empty. That can't be.
+Nader: Four switches. I take the big one. Go!
+[end]
+
+== one
+Nader: Ten years ago your father stood there, where you're standing now.
+[end]
+
+== two
+Nader: He said: a quarter of an hour, Nader. Hold the lamp.
+[end]
+
+== three
+Nader: I held it for two days.
+[wait 1.6]
+Youssef: You knew. In the field. At the harbour.
+Nader: I knew your boots.
+[wait 1.4]
+Youssef: Why didn't you say anything?
+Nader: I was going to. Every time.
+[end]
+
+== off
+[event silence]
+[wait 2.4]
+Nader: It's off. All of it. It's off.
+[wait 2]
+Youssef: Then why is it still rising?
+[event rise]
+[end]
+
+== here
+Voices: We were here too.
+[wait 2]
+Woman with Jugs: Who are these people?
+Youssef: They're thirsty.
+[end]
+
+== touched
+Youssef: What was I... R. A. N. Rania. Rania!
+[end]
+
+== together
+Older Youssef: They never came out in my time.
+Youssef: What do we do?
+Older Youssef: I only know what doesn't work.
+Youssef: That's more than nothing.
+[wait 1.4]
+[event cup]
+Youssef: Here. Clay. It was a queen's.
+-> together-2
+
+== together-2
+Older Youssef: And yours?
+Youssef: Tin. It has a dent.
+Older Youssef: And the third one?
+Youssef: Rania has it.
+[wait 2]
+Older Youssef: Rania.
+[event over]
+[end]
