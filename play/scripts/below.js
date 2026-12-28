@@ -49,7 +49,7 @@ var Below = class extends Behavior {
   aimZ = 0;
   onStart() {
     saves.save();
-    audio.ambience("air", { volume: 0.12 });
+    audio.ambience("air-cave", { volume: 0.12 });
     audio.music(void 0, { fade: 5 });
     audio.echo(3.6, 0.5);
     vars.set("busy", 0);
@@ -119,7 +119,9 @@ var Below = class extends Behavior {
       [light.transform3D.x, light.transform3D.y, light.transform3D.z] = has ? [math.lerp(light.transform3D.x, x2, k2), math.lerp(light.transform3D.y, y, k2), math.lerp(light.transform3D.z, z2, k2)] : [x2, y, z2];
       light.light.intensity = 1.1 + 0.1 * math.sin(this.since * 9.1) + 0.07 * math.sin(this.since * 14.7);
     }
-    if (hero.z < -17 && !audio.playing("deep")) audio.music("deep", { fade: 6, volume: 0.4 });
+    const small = vars.get("met_boy") === true && vars.get("boy_done") !== true;
+    if (small && !audio.playing("boy")) audio.music("boy", { fade: 2, volume: 0.45 });
+    if (!small && hero.z < -17 && !audio.playing("deep")) audio.music("deep", { fade: 6, volume: 0.4 });
     let nearest = -1;
     for (const [i, x2] of GATES.entries()) if (far(x2, GATE) < 1.7 && (nearest < 0 || far(x2, GATE) < far(GATES[nearest] ?? 0, GATE))) nearest = i;
     if (nearest >= 0) {

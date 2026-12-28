@@ -34,7 +34,7 @@ var Climb = class extends Behavior {
     vars.set("busy", 1);
     vars.set("view", 0);
     saves.save();
-    audio.ambience("air", { volume: 0.2 });
+    audio.ambience("air-under", { volume: 0.2 });
     audio.music("deep", { fade: 4, volume: 0.35 });
     audio.echo(3.4, 0.5);
   }

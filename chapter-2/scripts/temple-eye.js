@@ -43,7 +43,7 @@ var TempleEye = class extends Behavior {
     vars.set("safe", false);
     vars.set("heard_edge", false);
     saves.save();
-    audio.ambience("air", { volume: 0.35 });
+    audio.ambience("air-fire", { volume: 0.35 });
     audio.music(void 0, { fade: 2 });
     audio.echo(1.6, 0.2);
   }
