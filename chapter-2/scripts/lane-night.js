@@ -70,12 +70,12 @@ var Lane = class extends Behavior {
       if (this.dark > 1.4) {
         [me.x, me.y, me.z] = [0, -300, 0];
         title.text = texts.get("chapter_over");
-        const say = texts.get("begin_again");
+        const say = texts.get("go_on");
         if (line.text !== say) line.text = say;
         vars.set("chapter_2", true);
         if (this.dark > 2.8 && input.pressed("use")) {
           saves.forget();
-          world.newGame();
+          world.nextGame();
         }
       }
     }

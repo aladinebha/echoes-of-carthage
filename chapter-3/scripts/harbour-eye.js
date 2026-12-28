@@ -184,12 +184,12 @@ var HarbourEye = class extends Behavior {
       if (over) {
         const title = world.find("Title")?.text2D;
         if (title) title.text = texts.get("chapter_over");
-        const say = texts.get("begin_again");
+        const say = texts.get("go_on");
         if (line.text !== say) line.text = say;
         if (vars.get("chapter_3") !== true) vars.set("chapter_3", true);
         else if (input.pressed("use")) {
           saves.forget();
-          world.newGame();
+          world.nextGame();
         }
       }
     }
