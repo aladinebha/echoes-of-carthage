@@ -1,0 +1,10 @@
+step 30
+talk
+say beat key
+go 0 352 z
+talk
+step 150
+shot dry
+step 200
+shot dry2
+say dry

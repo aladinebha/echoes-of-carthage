@@ -1,0 +1,21 @@
+# Scene 2, word for word from the story file.
+== puddle
+Youssef: When?
+Rania: January.
+Youssef: And I hear it from an envelope.
+Rania: I wanted to tell you at home.
+Youssef: You wanted to tell me at the airport.
+Rania: It's two years, Youssef. People come back.
+Youssef: Dad said he'd be home before I woke up.
+# She has no answer to that.
+[wait 1.4]
+Youssef: Then go.
+[wait 0.8]
+[event drum]
+[end]
+
+== drum
+Rania: Do you hear that? The drum.
+Youssef: He stands there. He isn't playing.
+Rania: It comes from the water.
+[end]

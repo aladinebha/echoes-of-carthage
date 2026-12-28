@@ -1,0 +1,11 @@
+step 30
+go 5 1 z
+talk
+go 0 -6 z
+talk 0
+go -.6 -8
+shot b-dive
+say may_dive
+use
+wait scene night
+say

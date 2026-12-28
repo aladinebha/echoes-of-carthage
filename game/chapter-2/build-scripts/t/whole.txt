@@ -1,0 +1,255 @@
+wait scene medina
+#shot start
+go 1.4 1.2
+say
+use
+talk 0
+#shot watch
+go 1.3 -3
+use
+talk 0
+go 0.3 -15
+talk
+#shot gold
+go 0 -36
+talk
+go 0 -36
+go 0 -43.4 z
+talk 0
+#shot jasmine
+say jasmine met_mahrez
+go 0 -58
+#shot gate
+go 0 -60 z
+step 60
+say
+
+go 0 -43.4 z
+talk
+go 0.3 -57 z
+go 0 -60 z
+wait scene avenue
+step 100
+say
+go -0.6 226.4 z
+step 60
+#shot dancer
+talk
+say met_dancer
+go 0 211 z
+talk
+go 0.6 201 z
+#shot ball
+step 60
+say
+use
+step 90
+talk
+say kicked
+go 0 188 z
+#shot cafe
+talk
+say
+step 60
+say
+
+wait scene evening
+step 60
+#shot start
+go 0 195.5 z
+step 60
+#shot quarrel
+talk
+go 0.4 180 z
+talk
+go 0.6 178.3 z
+step 40
+#shot breaks
+step 90
+#shot hand
+talk
+step 40
+#shot fall
+step 60
+#shot lean
+step 60
+say
+
+wait scene reflection
+step 60
+step 420
+say
+go 0 414 z
+talk
+go 0 404 z
+talk
+go 0 395 z
+talk
+go 0 386.5 z
+talk
+go 0 384.7 z
+say beat hands
+use
+step 200
+say beat
+step 120
+#shot rises
+say
+
+silt
+say beat key hurts
+step 280
+talk
+go 0 352 z
+talk
+step 320
+say dry
+go 0 322 z
+to -14 315
+say hurts
+to -23.7 306
+say hurts
+talk
+step 200
+say
+to -26.8 305.6
+step 30
+say
+use
+wait scene church
+step 40
+go 0.3 -4
+say
+use
+#shot basin
+talk
+step 200
+#shot pull
+step 240
+talk
+say bench
+go -7 -8
+go -7 -29 z
+go -7.2 -31.3 z
+use
+step 100
+go -7.3 -33.2 z
+talk
+go -7.3 -37 z
+wait scene below
+step 60
+talk
+say
+go 0 -11 z
+go 1 -7.6 z
+go 1 -7.6 z
+use
+say lamp
+go 0 -15 z
+talk
+go 0 -24.6 z
+talk
+go 0 -43 z
+go -1.6 -45.4
+use
+talk
+go -1.6 -46.4 z
+go -3.5 -47.7 x
+say
+use
+step 110
+go -3 -46.2 z
+go -3 -46.2 z
+go 3.4 -46.2 x
+go 3.5 -47.7 z
+use
+step 110
+say gate_1 gate_2 gate_3
+step 560
+talk
+say spring
+go 5.9 -47.2 z
+go 5.9 -53 z
+go 4.6 -53
+go 4.6 -58 z
+go 4.6 -63.6 z
+step 100
+#shot diary
+talk
+step 200
+#shot father
+talk
+step 420
+#shot writes
+talk 1
+say diary_done
+go 4.6 -71 z
+go 4.6 -76.4 z
+step 30
+#shot boy
+talk
+go 4.6 -76.8 z
+say
+use
+step 90
+talk 0
+use
+step 40
+talk 1
+use
+step 40
+talk 2
+say boy_done jasmine jasmine_left
+#shot after
+go 9.6 -76
+go 10 -87.6 z
+say
+use
+step 120
+say
+
+wait scene ladder
+say
+wait scene ladder
+step 90
+step 60
+#shot foot
+step 90
+talk
+say
+use
+step 60
+#shot tread
+step 60
+climb
+wait scene herald
+step 90
+go 2.5 -308.5 z
+talk
+boss Herald 6.2 -320
+say cup
+
+wait scene kitchen
+step 60
+step 100
+talk
+go -0.7 -1.35 z
+say
+use
+talk
+step 30
+#shot basil
+go -0.9 1.0 z
+go 0.5 1.1
+use
+step 60
+#shot film
+talk
+step 200
+#shot out
+step 160
+#shot street
+talk
+step 260
+#shot end
+say chapter_1

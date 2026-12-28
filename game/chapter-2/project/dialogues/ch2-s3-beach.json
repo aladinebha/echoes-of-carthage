@@ -1,0 +1,180 @@
+{
+  "id": "ch2-s3-beach",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 2, scene 3: the shore of Carthage in the evening."
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.gzz0k",
+          "who": "rania",
+          "text": "The sea is flat."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.sxzby",
+          "who": "youssef",
+          "text": "Isn't that good?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.tdvj5",
+          "who": "rania",
+          "text": "It's never flat."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.qo3gb",
+          "who": "youssef",
+          "text": "There's a lamp in it. Do you see one up here?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.mgadj",
+          "who": "rania",
+          "text": "No."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.znzk9",
+          "who": "rania",
+          "text": "Somebody is kneeling next to it."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.8k465",
+          "who": "youssef",
+          "text": "My turn, then."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.mfe8m",
+          "who": "rania",
+          "text": "It was your turn last time."
+        },
+        {
+          "type": "go",
+          "to": "light-2"
+        }
+      ]
+    },
+    {
+      "id": "light-2",
+      "steps": [
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s3-beach.uhqyx",
+              "text": "You know the way back. I don't.",
+              "go": "light-way"
+            },
+            {
+              "id": "ch2-s3-beach.7xysv",
+              "text": "You're the one who can call loudly.",
+              "go": "light-loud"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-way",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.574s3",
+          "who": "rania",
+          "text": "I don't know it either. I just say your name."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.9yyw0",
+          "who": "youssef",
+          "text": "That's what I mean."
+        },
+        {
+          "type": "go",
+          "to": "light-go"
+        }
+      ]
+    },
+    {
+      "id": "light-loud",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.o519c",
+          "who": "rania",
+          "text": "I'm the one who can call for a long time."
+        },
+        {
+          "type": "go",
+          "to": "light-go"
+        }
+      ]
+    },
+    {
+      "id": "light-go",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.pxd3y",
+          "who": "rania",
+          "text": "Give me your phone. And your shoes stay on, there's glass."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.y2s4t",
+          "who": "youssef",
+          "text": "Yes, Mum."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.181vg",
+          "who": "youssef",
+          "text": "Sorry."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s3-beach.x7jch",
+          "who": "rania",
+          "text": "Go."
+        },
+        {
+          "type": "set",
+          "var": "may_dive",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

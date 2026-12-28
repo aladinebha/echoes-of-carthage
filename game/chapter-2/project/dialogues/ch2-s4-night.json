@@ -1,0 +1,444 @@
+{
+  "id": "ch2-s4-night",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 2, scene 4: the night in which Monica prays on the shore. No word of a prayer is spoken."
+        }
+      ]
+    },
+    {
+      "id": "monica",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_monica",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "monica-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.olly5",
+          "who": "monica",
+          "text": "Is there wind?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.xunkm",
+          "who": "youssef",
+          "text": "A little. From the land."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.mytkw",
+          "who": "monica",
+          "text": "Then he won't sail tonight. He's only sitting with a friend."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.p9n30",
+          "who": "youssef",
+          "text": "Who?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.wrlo7",
+          "who": "monica",
+          "text": "My son. He promised it."
+        },
+        {
+          "type": "go",
+          "to": "monica-2"
+        }
+      ]
+    },
+    {
+      "id": "monica-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.wmifl",
+          "who": "monica",
+          "text": "The spray has put out the three fires."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.jrc7w",
+          "who": "monica",
+          "text": "If he looks back, he won't see where I am."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s4-night.o2cy3",
+              "text": "I'll light them.",
+              "go": "monica-yes"
+            },
+            {
+              "id": "ch2-s4-night.n0yrr",
+              "text": "Shouldn't you go home?",
+              "go": "monica-home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monica-home",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.ls0ly",
+          "who": "monica",
+          "text": "I am at home where I can see him."
+        },
+        {
+          "type": "go",
+          "to": "monica-yes"
+        }
+      ]
+    },
+    {
+      "id": "monica-yes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.bkaex",
+          "who": "monica",
+          "text": "Take a flame from my lamp. And don't run with it."
+        },
+        {
+          "type": "set",
+          "var": "met_monica",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "monica-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.lptn3",
+          "who": "monica",
+          "text": "Don't run with it. It's a flame, not a message."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fire-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.4m2st",
+          "who": "rania",
+          "text": "Youssef? There's a ship on your side. Its lamp is moving."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.vw9fl",
+          "who": "youssef",
+          "text": "Which way?"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.x70q0",
+          "who": "rania",
+          "text": "Away."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fire-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.qsxyb",
+          "who": "rania",
+          "text": "Are you going to tell her?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s4-night.sk0yd",
+              "text": "She has to know.",
+              "go": "fire-know"
+            },
+            {
+              "id": "ch2-s4-night.n3d97",
+              "text": "She knows it already.",
+              "go": "fire-knows"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire-know",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.ev9m6",
+          "who": "rania",
+          "text": "Then say it gently. You aren't good at gently."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fire-knows",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.x0qfc",
+          "who": "rania",
+          "text": "Yes. I think so too."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fire-3",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The sail stands far out now, small and lit from below."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.9sm3p",
+          "who": "youssef",
+          "text": "That's all three. He could see it from Rome."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.qkk2w",
+          "who": "monica",
+          "text": "You have seen it too."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.7hc59",
+          "who": "youssef",
+          "text": "The ship."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.0y161",
+          "who": "monica",
+          "text": "He told me a story about a friend. It was a bad story."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.pms8f",
+          "who": "monica",
+          "text": "And he's so good with words."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s4-night.aidxm",
+              "text": "Aren't you angry?",
+              "go": "away-angry"
+            },
+            {
+              "id": "ch2-s4-night.kew8c",
+              "text": "Would you have let him go?",
+              "go": "away-let"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "away-let",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.8rokn",
+          "who": "monica",
+          "text": "No. That's why he lied."
+        },
+        {
+          "type": "go",
+          "to": "away-angry"
+        }
+      ]
+    },
+    {
+      "id": "away-angry",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.ukzux",
+          "who": "monica",
+          "text": "I have been angry since the wind turned."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.mjala",
+          "who": "monica",
+          "text": "Tomorrow I'll be angry too. Then I'll want to know if he eats."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.t2thh",
+          "who": "youssef",
+          "text": "And tonight?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.1s6qp",
+          "who": "monica",
+          "text": "Tonight I call his name over the water. It has a long way."
+        },
+        {
+          "type": "set",
+          "var": "monica_done",
+          "value": true
+        },
+        {
+          "type": "event",
+          "name": "ship"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "mother",
+      "steps": [
+        {
+          "type": "note",
+          "text": "At the edge of the water. First it is only a rushing. Then it is a voice."
+        },
+        {
+          "type": "event",
+          "name": "voice"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.9xzz2",
+          "who": "voice-in-the-water",
+          "text": "...is it closed? Hatem. Is it closed?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.e23po",
+          "who": "voice-in-the-water",
+          "text": "If they ever ask, tell them that we chose."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.dsx46",
+          "who": "youssef",
+          "text": "Low. Like somebody on the stairs."
+        },
+        {
+          "type": "go",
+          "to": "mother-2"
+        }
+      ]
+    },
+    {
+      "id": "mother-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s4-night.fbmzf",
+          "who": "rania",
+          "text": "I heard it."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.tj7y6",
+          "who": "youssef",
+          "text": "What did they choose?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.w9fdh",
+          "who": "youssef",
+          "text": "Rania?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s4-night.u8i0i",
+          "who": "rania",
+          "text": "Something is burning. Behind you. On the hill."
+        },
+        {
+          "type": "set",
+          "var": "heard_mother",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

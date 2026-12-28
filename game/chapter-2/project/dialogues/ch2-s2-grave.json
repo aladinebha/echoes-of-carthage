@@ -1,0 +1,235 @@
+{
+  "id": "ch2-s2-grave",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 2, scene 2: the grave above the sea. Nobody fights here."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.k64rr",
+          "who": "rania",
+          "text": "Hello, Mum."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.l07ni",
+          "who": "youssef",
+          "text": "The basin's empty."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.dmem0",
+          "who": "rania",
+          "text": "It rained on Thursday. It doesn't stay any more."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.tagx3",
+          "who": "youssef",
+          "text": "What's it for? The other stones haven't got one."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.5k3cx",
+          "who": "rania",
+          "text": "In Mahdia they all do. So the birds can drink."
+        },
+        {
+          "type": "go",
+          "to": "arrive-2"
+        }
+      ]
+    },
+    {
+      "id": "arrive-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.am13z",
+          "who": "rania",
+          "text": "She asked for it once, over lunch. So I had it made."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.65rz6",
+          "who": "rania",
+          "text": "I brought the cup. The well is up there."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.7mz8l",
+          "who": "youssef",
+          "text": "That was half of it."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.jg7nr",
+          "who": "rania",
+          "text": "You ran."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.aox41",
+          "who": "youssef",
+          "text": "I walked with ambition."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The first birds come."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.91otx",
+          "who": "rania",
+          "text": "There they are."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.jjegj",
+          "who": "youssef",
+          "text": "That one stays down there. It doesn't fly."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.cyia6",
+          "who": "youssef",
+          "text": "There's a little left in the cup."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The bird on the ground drinks. For a while nobody says anything."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.hlztn",
+          "who": "youssef",
+          "text": "What did her voice sound like?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.z3k1v",
+          "who": "rania",
+          "text": "Don't you know any more?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.pyxo7",
+          "who": "youssef",
+          "text": "I know that she laughed. I don't know how."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.cwodt",
+          "who": "rania",
+          "text": "Low. Like somebody on the stairs."
+        },
+        {
+          "type": "go",
+          "to": "drinks-2"
+        }
+      ]
+    },
+    {
+      "id": "drinks-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.99841",
+          "who": "rania",
+          "text": "The second picture. A wave, and three small fires."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.r7wdr",
+          "who": "youssef",
+          "text": "That's the beach. Down there."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.k26gx",
+          "who": "rania",
+          "text": "Bring the cup."
+        },
+        {
+          "type": "set",
+          "var": "grave_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "not-yet",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s2-grave.94uf1",
+          "who": "rania",
+          "text": "The basin first."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

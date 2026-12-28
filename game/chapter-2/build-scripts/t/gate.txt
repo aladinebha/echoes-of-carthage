@@ -1,0 +1,12 @@
+go 4.6 -47 z
+go 4.6 -58 z
+say
+go 6 -47 z
+go 6 -58 z
+say
+go 7.4 -47 z
+go 7.4 -58 z
+say
+go 0 -47 z
+go 0 -58 z
+say

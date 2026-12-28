@@ -1,0 +1,414 @@
+{
+  "id": "ch2-s1-village",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 2, scene 1: the white village. First version by Claude, until one by somebody else comes."
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.4bzt0",
+          "who": "rania",
+          "text": "I got the lid open. There are scratches inside."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.nop67",
+          "who": "youssef",
+          "text": "Six little pictures. Was she bored?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.iukzk",
+          "who": "rania",
+          "text": "She repaired things for a living. She never scratched one."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.a7cvo",
+          "who": "youssef",
+          "text": "This one's a bird. With a line under it."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.m1upk",
+          "who": "rania",
+          "text": "The line is water. I think."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.5
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.94fxt",
+          "who": "rania",
+          "text": "And it's a door. Look at the dots. Those are nails."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "seller",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_seller",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "seller-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.ekft3",
+          "who": "doughnut-seller",
+          "text": "Bambalouni! Hot! Blow first, complain later."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.if8hw",
+          "who": "youssef",
+          "text": "That's what Mum always said."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.p2q8m",
+          "who": "doughnut-seller",
+          "text": "She had it from me. She paid for five."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.4usar",
+          "who": "youssef",
+          "text": "There were four of us."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.btqxe",
+          "who": "doughnut-seller",
+          "text": "The fifth was for whoever came by."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s1-village.x415b",
+              "text": "One for each of us, please.",
+              "go": "seller-two"
+            },
+            {
+              "id": "ch2-s1-village.8mjb7",
+              "text": "Three, please.",
+              "go": "seller-three"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seller-two",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.9u7kz",
+          "who": "doughnut-seller",
+          "text": "Two. And a napkin. You are your father's son."
+        },
+        {
+          "type": "go",
+          "to": "seller-name"
+        }
+      ]
+    },
+    {
+      "id": "seller-three",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.zb1cu",
+          "who": "doughnut-seller",
+          "text": "Three!"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.2xu1h",
+          "who": "doughnut-seller",
+          "text": "Somebody has taught you something."
+        },
+        {
+          "type": "go",
+          "to": "seller-name"
+        }
+      ]
+    },
+    {
+      "id": "seller-name",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.t73am",
+          "who": "rania",
+          "text": "What's your name, uncle?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.9g5kb",
+          "who": "doughnut-seller",
+          "text": "Salah. With an h at the end, to breathe out."
+        },
+        {
+          "type": "set",
+          "var": "met_seller",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "seller-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.1x3ua",
+          "who": "doughnut-seller",
+          "text": "Still hot. That goes for the next hour."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.0xjbq",
+          "who": "youssef",
+          "text": "You can see all the way to the other side."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.86uei",
+          "who": "rania",
+          "text": "That's a cloud."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.of9sc",
+          "who": "youssef",
+          "text": "It's a nice other side."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.itkf2",
+          "who": "youssef",
+          "text": "Nails. A fish."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.j5qvt",
+          "who": "rania",
+          "text": "No line under it. Not ours."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.5w4z8",
+          "who": "youssef",
+          "text": "A hand. Against the evil eye."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.vooyh",
+          "who": "rania",
+          "text": "Against the eye, yes. Not against thirst."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "bird",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.raak9",
+          "who": "youssef",
+          "text": "A bird. And a line under it."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.lvdb0",
+          "who": "rania",
+          "text": "Knock."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.u0adi",
+          "who": "youssef",
+          "text": "You knock. You're the polite one."
+        },
+        {
+          "type": "sound",
+          "sound": "knock"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.9
+        },
+        {
+          "type": "set",
+          "var": "knocked",
+          "value": true
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.20hiu",
+          "who": "woman-with-the-keys",
+          "text": "You're looking at my nails."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.dbbh3",
+          "who": "rania",
+          "text": "Who made the bird?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.gbzg2",
+          "who": "woman-with-the-keys",
+          "text": "My grandmother's carpenter. Nobody ever asks."
+        },
+        {
+          "type": "go",
+          "to": "bird-2"
+        }
+      ]
+    },
+    {
+      "id": "bird-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.mjwe7",
+          "who": "rania",
+          "text": "Our mother drew it. In a watch."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.hky6l",
+          "who": "woman-with-the-keys",
+          "text": "Leila. So you're the two who come too seldom."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s1-village.cpnsz",
+              "text": "We're here now.",
+              "go": "bird-now"
+            },
+            {
+              "id": "ch2-s1-village.t0jh8",
+              "text": "It's a long way.",
+              "go": "bird-far"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bird-far",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.mvp0o",
+          "who": "woman-with-the-keys",
+          "text": "Forty minutes on the train. I've looked it up."
+        },
+        {
+          "type": "go",
+          "to": "bird-now"
+        }
+      ]
+    },
+    {
+      "id": "bird-now",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.ka0ul",
+          "who": "woman-with-the-keys",
+          "text": "This is the short way up. Go through."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.bu4tz",
+          "who": "woman-with-the-keys",
+          "text": "The birds have been waiting since the water left."
+        },
+        {
+          "type": "set",
+          "var": "bird_door",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "not-yet",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.c5bik",
+          "who": "rania",
+          "text": "The bird first. The one from the lid."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+step 420
+say
+go 0 414 z
+talk
+go 0 404 z
+talk
+go 0 395 z
+talk
+go 0 386.5 z
+talk
+go 0 384.7 z
+say beat hands
+use
+step 200
+say beat
+step 120
+shot rises
+say

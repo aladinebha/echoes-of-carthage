@@ -1,0 +1,10 @@
+go 0.6 201 z
+step 200
+where Ball
+go 0.3 197.9 z
+step 10
+say
+use
+step 90
+talk
+say

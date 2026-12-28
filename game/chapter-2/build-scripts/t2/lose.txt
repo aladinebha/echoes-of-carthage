@@ -1,0 +1,14 @@
+step 100
+talk
+go 0 -2.4 z
+step 20
+talk
+go -3 -1
+use
+step 20
+go -2 -6
+talk
+step 900
+step 900
+step 900
+say hurts tries ash

@@ -1,0 +1,22 @@
+step 100
+talk
+go -0.7 -1.35 z
+say
+use
+talk
+step 30
+shot basil
+go -0.9 1.0 z
+go 0.5 1.1
+use
+step 60
+shot film
+talk
+step 200
+shot out
+step 160
+shot street
+talk
+step 260
+shot end
+say chapter_1

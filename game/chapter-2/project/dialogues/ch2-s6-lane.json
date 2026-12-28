@@ -1,0 +1,96 @@
+{
+  "id": "ch2-s6-lane",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 2, scene 6: the village at night, after the rain."
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.a7ski",
+          "who": "rania",
+          "text": "He kept the last ones warm for us. Eat."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.dv8q5",
+          "who": "youssef",
+          "text": "They chose something. And you know what."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.lprue",
+          "who": "rania",
+          "text": "Eat. It gets cold."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.1p3qt",
+          "who": "youssef",
+          "text": "That's not an answer."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.mgadj",
+          "who": "rania",
+          "text": "No."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "shoe",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.w6s3s",
+          "who": "rania",
+          "text": "Go on ahead. My lace."
+        },
+        {
+          "type": "event",
+          "name": "leans"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "alive",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 1.5
+        },
+        {
+          "type": "say",
+          "id": "ch2-s6-lane.h4ffa",
+          "who": "older-youssef",
+          "text": "You're alive."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

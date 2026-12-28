@@ -1,0 +1,269 @@
+{
+  "id": "ch2-s5-temple",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 2, scene 5: the burning temple on the hill, 146 before Christ. The children are not shown."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.49rfj",
+          "who": "youssef",
+          "text": "Are you there?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.9mbjc",
+          "who": "rania",
+          "text": "On the hill. In front of the museum. It's quiet here."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.sg9v9",
+          "who": "youssef",
+          "text": "Here it isn't."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.iqms3",
+          "who": "rania",
+          "text": "There's a tap. I'll open it. Look for a basin."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.pt01h",
+          "who": "ashen-oracle",
+          "text": "Come nearer. It is warm here."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.shn9b",
+          "who": "youssef",
+          "text": "It's burning here."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.ficsj",
+          "who": "ashen-oracle",
+          "text": "My husband went out through the gate and knelt down."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.fj3fd",
+          "who": "ashen-oracle",
+          "text": "I stayed. Somebody has to hold them."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.94myu",
+          "who": "youssef",
+          "text": "Hold whom?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.q46fa",
+          "who": "ashen-oracle",
+          "text": "Can't you see how close they stand?"
+        },
+        {
+          "type": "go",
+          "to": "meeting-2"
+        }
+      ]
+    },
+    {
+      "id": "meeting-2",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Three small fires stand around her."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.k6bda",
+          "who": "ashen-oracle",
+          "text": "Nobody takes them out of my hands."
+        },
+        {
+          "type": "event",
+          "name": "begin"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "toy-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.3wgly",
+          "who": "youssef",
+          "text": "It's a little horse. Of wood."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.w587d",
+          "who": "ashen-oracle",
+          "text": "He takes it to bed with him."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "toy-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.vv54j",
+          "who": "youssef",
+          "text": "A boat."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.sumbf",
+          "who": "ashen-oracle",
+          "text": "Give it back. He is looking for it!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The third fire is out. She stands there and looks at her hands."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.096pd",
+          "who": "ashen-oracle",
+          "text": "They were thirsty."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.7ydn5",
+          "who": "ashen-oracle",
+          "text": "All the time they said it, and I said: hold on to me."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.sngob",
+          "who": "youssef",
+          "text": "Here. Drink."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.bkmm8",
+          "who": "ashen-oracle",
+          "text": "Is it for me?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.fk103",
+          "who": "youssef",
+          "text": "Yes."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.zbztg",
+          "who": "ashen-oracle",
+          "text": "Then I need both hands."
+        },
+        {
+          "type": "event",
+          "name": "lets-go"
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.q7zi7",
+          "who": "youssef",
+          "text": "She's left something. It's sharp."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.qehet",
+          "who": "rania",
+          "text": "What does it show? In the blade?"
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.czpqb",
+          "who": "youssef",
+          "text": "Me. And behind me somebody who isn't there."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch2-s5-temple.jmu0a",
+          "who": "rania",
+          "text": "Youssef. Come home. Youssef!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

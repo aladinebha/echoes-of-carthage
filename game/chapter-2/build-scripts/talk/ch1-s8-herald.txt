@@ -1,0 +1,38 @@
+== meeting
+Youssef: Rania! Rania?
+[wait 0.8]
+Herald: Which name are you calling?
+Youssef: My sister's.
+Herald: Always the same one.
+[event begin]
+[end]
+
+== clock
+Herald: Every hour you come. Every hour.
+[end]
+
+== echoes
+Herald: I have struck this blow before. So have you.
+[end]
+
+== watch
+Rania: Youssef! The puddle by the tower! Come to the puddle!
+[end]
+
+== watch-in
+Rania: I put the watch in. Go! It stands still!
+[end]
+
+== last
+# The bar has broken.
+Herald: You came back too early.
+[wait 1.2]
+Youssef: That voice.
+[event gone]
+[end]
+
+== name
+Rania: Youssef!
+[wait 0.8]
+Rania: Youssef, here! Come to my voice!
+[end]

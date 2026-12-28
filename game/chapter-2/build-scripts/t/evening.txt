@@ -1,0 +1,19 @@
+shot start
+go 0 195.5 z
+step 60
+shot quarrel
+talk
+go 0.4 180 z
+talk
+go 0.6 178.3 z
+step 40
+shot breaks
+step 90
+shot hand
+talk
+step 40
+shot fall
+step 60
+shot lean
+step 60
+say
