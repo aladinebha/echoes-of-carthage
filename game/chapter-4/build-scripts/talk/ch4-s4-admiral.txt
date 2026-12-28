@@ -1,0 +1,80 @@
+# Chapter 4, scene 4: out on the lake, far from the mosque at the harbour.
+== meet
+Abyssal Admiral: They are not late. They are still on their way.
+Youssef: Since when?
+Abyssal Admiral: Nobody is lost as long as I have not landed.
+Youssef: And when do you land?
+Abyssal Admiral: When everybody is here.
+[event begin]
+[end]
+
+== chain-1
+Abyssal Admiral: There were blankets for everybody.
+[end]
+
+== chain-2
+Abyssal Admiral: I counted them. Every evening.
+[event under]
+[end]
+
+== breath
+# He has come up again. Nobody explains it.
+Youssef: That was you.
+Rania: What was me?
+Youssef: You called me. Down there.
+[wait 1.2]
+Rania: I was just going to.
+-> breath-2
+
+== breath-2
+Youssef: He won't let go.
+Rania: No. He has nobody he could tell that they're missing.
+Rania: Ask the man on the quay for the names.
+[event names]
+[end]
+
+== names
+# A ship's horn covers every name. No book that we know has written them down.
+Rania: Abd al-Rahman! What are they called?
+Man on the Quay: My wife is called
+[event horn]
+[wait 2.4]
+Rania: I couldn't hear it.
+Man on the Quay: And our eldest
+[event horn]
+[wait 2.4]
+-> names-2
+
+== names-2
+Rania: I'm leaving a line free. For each of them.
+Abyssal Admiral: Don't say it. Then they are gone.
+Youssef: They're not on their way any more.
+[event last]
+[end]
+
+== lands
+Youssef: You have arrived.
+[event lands]
+[wait 5]
+Abyssal Admiral: All of them?
+Youssef: All of them.
+[wait 1.6]
+[event sinks]
+[end]
+
+== pilgrim
+Pilgrim: They have put the lamps out. Is this land?
+Youssef: Yes.
+Pilgrim: I told the children about a cup. Lost in Mecca, found in Kairouan.
+Youssef: The same cup?
+Pilgrim: They asked that too. The same one. With a scratch.
+-> pilgrim-2
+
+== pilgrim-2
+Pilgrim: Take my bowl. On land I'll find another.
+[event bowl]
+[wait 1.4]
+Youssef: Wood.
+Rania: Youssef. It's getting dark up here. Come home.
+[event home]
+[end]

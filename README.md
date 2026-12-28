@@ -15,6 +15,7 @@ A story game that runs in a browser. A brother and a sister from Tunis: one is i
 | `game/chapter-1/` | Chapter 1, complete: nine scenes from the medina to the kitchen, with a first version of the words | Claude |
 | `game/chapter-2/` | Chapter 2, complete: six scenes from the white village to the puddle, with a first version of the words | Claude |
 | `game/chapter-3/` | Chapter 3, complete: seven scenes from the wheat field to the Iron Colossus, with a first version of the words | Claude |
+| `game/chapter-4/` | Chapter 4, complete: five scenes from the old harbour of Bizerte to the lifting bridge, with a first version of the words | Claude |
 | `game/avenue/` | The avenue in its best picture, as a tour of seven views. It cannot be played yet | Claude |
 | `game/avenue-by-day/` | The avenue on a Saturday afternoon, with people. It can be walked through as Youssef | Claude |
 | `game/reflection/` | The avenue under the water, with the real city overhead, up to the cathedral. It can be walked through | Claude |

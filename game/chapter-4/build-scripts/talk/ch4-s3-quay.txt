@@ -1,0 +1,67 @@
+# Chapter 4, scene 3: the harbour of the ships that never arrived. The dead of the sea are only seen standing and waiting. Nothing about how they died.
+== ships
+Youssef: Ships. More than I can count. All the lamps are on.
+Rania: From when?
+Youssef: From every time. They're full of people.
+Rania: Is somebody getting off?
+[wait 1]
+Youssef: They're holding their suitcases.
+[end]
+
+== waiter
+[if met_waiter] -> waiter-again
+Man on the Quay: A ship from Tunis. A woman, children, a box of books.
+Man on the Quay: Have you seen it?
+Youssef: How would I know it?
+Man on the Quay: I can tell you how kingdoms fall, and in how many years.
+Man on the Quay: I can't tell you why this ship isn't here.
+-> waiter-2
+
+== waiter-2
+Rania: Good evening. What is your name?
+Man on the Quay: Abd al-Rahman. Of the house of Khaldun.
+[wait 1]
+Youssef: Like the statue on the avenue?
+Rania: Be nice to him.
+-> waiter-3
+
+== waiter-3
+Youssef: Who keeps the ships out there?
+Man on the Quay: The Admiral. He gave his word to bring everybody home.
+Youssef: That sounds good.
+Man on the Quay: Yes. That is how it sounds.
+[set met_waiter]
+[end]
+
+== waiter-again
+Man on the Quay: The way to him lies under water. The lock has forgotten us.
+[end]
+
+== lock
+Youssef: Two basins. One goes up and down, the other stands still.
+Rania: That's Nader's lake, and our harbour.
+Rania: Dad's note. Lamp, bell, horn. In this order.
+[end]
+
+== lamp
+Youssef: Low, lamp.
+Rania: Something flashed. In the café, here, in a glass.
+[end]
+
+== bell
+Youssef: Level, bell.
+[wait 0.8]
+Youssef: Somebody on the ships took his hat off.
+[end]
+
+== horn
+Youssef: High, horn.
+[event way]
+[wait 1.6]
+Rania: The whole harbour turned round just now.
+Youssef: There's a pier coming up.
+[end]
+
+== wrong
+Rania: It started again from the beginning. What did the water do?
+[end]

@@ -1,0 +1,27 @@
+# Chapter 3, scene 3: Utica on the other side, with its bridges.
+== arrive
+Rania: Can you hear me? I'm at the pool.
+Youssef: There's a bridge here. Half of one.
+Rania: Put your hand into the water.
+[end]
+
+== remembers
+Rania: It's remembering.
+Youssef: I don't like it when you say things like that.
+Rania: Neither do I.
+[wait 0.6]
+Rania: Go. It won't last.
+[end]
+
+== second
+Youssef: It's whole as long as I touch it.
+Rania: And a few steps longer.
+Youssef: That isn't much.
+Rania: It's more than most things do.
+[end]
+
+== huts
+Youssef: Huts, made of reeds. Somebody is laughing.
+Rania: How many huts?
+Youssef: As many as there are lights.
+[end]

@@ -1,0 +1,3003 @@
+{
+ "schemaVersion": 2,
+ "engineVersion": "0.1.0",
+ "id": "echoes-of-carthage",
+ "name": "Echoes of Carthage, chapter 4",
+ "kind": "hybrid",
+ "settings": {
+  "simulation": {
+   "fixedStepHz": 60,
+   "seed": 1
+  },
+  "render2d": {
+   "virtualWidth": 960,
+   "virtualHeight": 540,
+   "displayAspect": "square",
+   "scaling": "fit"
+  },
+  "render3d": {
+   "preset": "clean-3d-retro",
+   "internalWidth": 1280,
+   "internalHeight": 720,
+   "fog": true
+  },
+  "look": {
+   "preset": "modern"
+  },
+  "input": {
+   "actions": {
+    "move": {
+     "keys": [
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+     ],
+     "axis": {
+      "left": [
+       "ArrowLeft",
+       "KeyA"
+      ],
+      "right": [
+       "ArrowRight",
+       "KeyD"
+      ],
+      "up": [
+       "ArrowUp",
+       "KeyW"
+      ],
+      "down": [
+       "ArrowDown",
+       "KeyS"
+      ]
+     },
+     "gamepad": [
+      "LeftStick",
+      "DPad"
+     ]
+    },
+    "pause": {
+     "keys": [
+      "Escape"
+     ],
+     "gamepad": [
+      "Start"
+     ]
+    },
+    "faster": {
+     "keys": [
+      "ShiftLeft",
+      "KeyK"
+     ],
+     "gamepad": [
+      "B"
+     ]
+    },
+    "use": {
+     "keys": [
+      "KeyE",
+      "Space",
+      "Enter"
+     ],
+     "gamepad": [
+      "A"
+     ]
+    },
+    "notebook": {
+     "keys": [
+      "KeyN"
+     ],
+     "gamepad": [
+      "Y"
+     ]
+    }
+   }
+  }
+ },
+ "variables": [
+  {
+   "id": "crowd",
+   "type": "number",
+   "start": 24
+  },
+  {
+   "id": "view",
+   "type": "number",
+   "start": 0
+  },
+  {
+   "id": "busy",
+   "type": "number",
+   "start": 0,
+   "label": "More than 0 while he stands still for something"
+  },
+  {
+   "id": "bench",
+   "type": "bool",
+   "start": false,
+   "label": "Rania has moved the bench"
+  },
+  {
+   "id": "down",
+   "type": "bool",
+   "start": false,
+   "label": "The low door is open"
+  },
+  {
+   "id": "lamp",
+   "type": "bool",
+   "start": false,
+   "label": "He carries the lamp"
+  },
+  {
+   "id": "spring",
+   "type": "bool",
+   "start": false,
+   "label": "The water has run, and the way on is open"
+  },
+  {
+   "id": "beat",
+   "type": "number",
+   "start": 0,
+   "label": "0 no bar, 1 bar, 2 it comes, 3 fight, 4 it is down, 5 key"
+  },
+  {
+   "id": "hands",
+   "type": "number",
+   "start": 0,
+   "label": "The button: 0 look up, 1 pull the bar, 2 strike, 3 other"
+  },
+  {
+   "id": "hurts",
+   "type": "number",
+   "start": 0,
+   "label": "How often he was hit"
+  },
+  {
+   "id": "blow",
+   "type": "number",
+   "start": 0,
+   "label": "1 when somebody has hit him"
+  },
+  {
+   "id": "struck",
+   "type": "number",
+   "start": 0,
+   "label": "The number of the creature that he has hit"
+  },
+  {
+   "id": "tries",
+   "type": "number",
+   "start": 0,
+   "label": "How often he began again"
+  },
+  {
+   "id": "safe",
+   "type": "bool",
+   "start": false,
+   "label": "Nobody can hit him now"
+  },
+  {
+   "id": "key",
+   "type": "bool",
+   "start": false,
+   "label": "He has the house key"
+  },
+  {
+   "id": "jasmine",
+   "type": "bool",
+   "start": false,
+   "label": "He wears jasmine behind his ear"
+  },
+  {
+   "id": "prompt",
+   "type": "text",
+   "start": "",
+   "label": "What a press does here"
+  },
+  {
+   "id": "prompted",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "caption",
+   "type": "text",
+   "start": "",
+   "label": "What somebody calls, while the game goes on"
+  },
+  {
+   "id": "captioned",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "heard_gold",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "cup",
+   "type": "bool",
+   "start": false,
+   "label": "He has the cup"
+  },
+  {
+   "id": "pages_read",
+   "type": "text",
+   "start": "",
+   "label": "Which pages of the notebook have been read"
+  },
+  {
+   "id": "met_dancer",
+   "type": "bool"
+  },
+  {
+   "id": "word_said",
+   "type": "bool"
+  },
+  {
+   "id": "aim",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_x",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_z",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "fire_1",
+   "type": "bool",
+   "start": false,
+   "label": "The first fire burns"
+  },
+  {
+   "id": "fire_2",
+   "type": "bool",
+   "start": false,
+   "label": "The second fire burns"
+  },
+  {
+   "id": "fire_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third fire burns"
+  },
+  {
+   "id": "toy_1",
+   "type": "bool",
+   "start": false,
+   "label": "The fire around the horse is out"
+  },
+  {
+   "id": "toy_2",
+   "type": "bool",
+   "start": false,
+   "label": "The fire around the boat is out"
+  },
+  {
+   "id": "toy_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third fire is out"
+  },
+  {
+   "id": "holding",
+   "type": "number",
+   "start": 0,
+   "label": "What is in his hand: 1 the cup, 2 a flame"
+  },
+  {
+   "id": "water",
+   "type": "number",
+   "start": 0,
+   "label": "How much water is in the cup, 0 to 1"
+  },
+  {
+   "id": "flame",
+   "type": "number",
+   "start": 0,
+   "label": "How much is left of the flame"
+  },
+  {
+   "id": "met_fisher",
+   "type": "bool",
+   "start": false,
+   "label": "He has met the fisherman"
+  },
+  {
+   "id": "ropes_done",
+   "type": "bool",
+   "start": false,
+   "label": "All three ropes are loose"
+  },
+  {
+   "id": "has_boots",
+   "type": "bool",
+   "start": false,
+   "label": "The boots may be fetched"
+  },
+  {
+   "id": "has_note",
+   "type": "bool",
+   "start": false,
+   "label": "He has read the note in the boot"
+  },
+  {
+   "id": "saw_boots",
+   "type": "bool",
+   "start": false,
+   "label": "Nader has seen the boots"
+  },
+  {
+   "id": "met_key",
+   "type": "bool",
+   "start": false,
+   "label": "He has heard about the key"
+  },
+  {
+   "id": "saw_photo",
+   "type": "bool",
+   "start": false,
+   "label": "He has seen the photograph of the clock"
+  },
+  {
+   "id": "met_waiter",
+   "type": "bool",
+   "start": false,
+   "label": "He has met the man on the quay"
+  },
+  {
+   "id": "way_up",
+   "type": "bool",
+   "start": false,
+   "label": "The way across the water has come up"
+  },
+  {
+   "id": "chapter_4",
+   "type": "bool",
+   "start": false,
+   "label": "The fourth chapter is done"
+  },
+  {
+   "id": "post_1",
+   "type": "bool",
+   "start": false,
+   "label": "The chain lies round the first post"
+  },
+  {
+   "id": "post_2",
+   "type": "bool",
+   "start": false,
+   "label": "The chain lies round the second post"
+  },
+  {
+   "id": "post_3",
+   "type": "bool",
+   "start": false,
+   "label": "The chain lies round the third post"
+  },
+  {
+   "id": "alone",
+   "type": "bool",
+   "start": false,
+   "label": "Rania stays where she is"
+  },
+  {
+   "id": "heard_port",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_ships",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_lock",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "lake",
+   "type": "number",
+   "start": 0,
+   "label": "The Admiral, step by step: 1 is the fight, 8 is gone"
+  },
+  {
+   "id": "caught",
+   "type": "number",
+   "start": 0,
+   "label": "On which post the chain has caught"
+  },
+  {
+   "id": "posts",
+   "type": "number",
+   "start": 0,
+   "label": "How many posts are taken"
+  },
+  {
+   "id": "held_chain",
+   "type": "number",
+   "start": 0,
+   "label": "He holds the chain"
+  },
+  {
+   "id": "talk_chain",
+   "type": "number",
+   "start": 0,
+   "label": "Which line the Admiral says next"
+  },
+  {
+   "id": "chain_x",
+   "type": "number",
+   "start": 0,
+   "label": "Where the end of the chain lies"
+  },
+  {
+   "id": "chain_z",
+   "type": "number",
+   "start": 0,
+   "label": "Where the end of the chain lies"
+  },
+  {
+   "id": "admiral_lands",
+   "type": "bool",
+   "start": false,
+   "label": "The Admiral has landed"
+  },
+  {
+   "id": "last_post",
+   "type": "number",
+   "start": 0,
+   "label": "On which post the last chain lies"
+  }
+ ],
+ "assets": [
+  {
+   "id": "box",
+   "kind": "mesh",
+   "source": "builtin:cube"
+  },
+  {
+   "id": "motes",
+   "kind": "atlas",
+   "source": "builtin:particles",
+   "grid": {
+    "cell": [
+     16,
+     16
+    ],
+    "columns": 8,
+    "frames": 8
+   }
+  },
+  {
+   "id": "letters",
+   "kind": "atlas",
+   "source": "builtin:letters",
+   "grid": {
+    "cell": [
+     7,
+     12
+    ],
+    "columns": 16,
+    "frames": 244
+   },
+   "font": {
+    "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡£©ª«°·º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĄąĆćČčĎďĐđĘęĚěĞğİıŁłŃńŇňŐőŒœŘřŚśŞşŠšŤťŮůŰűŹźŻżŽžȘșȚț–—‘’‚“”„•…€←↑→↓▲▶▼◀★♥♪✓",
+    "widths": [
+     3,
+     1,
+     3,
+     5,
+     5,
+     5,
+     5,
+     1,
+     2,
+     2,
+     5,
+     5,
+     2,
+     3,
+     1,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     2,
+     4,
+     2,
+     3,
+     4,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     1,
+     2,
+     4,
+     2,
+     5,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     5,
+     5,
+     5,
+     4,
+     4,
+     3,
+     1,
+     3,
+     5,
+     1,
+     5,
+     7,
+     3,
+     5,
+     3,
+     1,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     7,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     7,
+     4,
+     4,
+     4,
+     4,
+     4,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     6,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     3,
+     1,
+     5,
+     2,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     7,
+     7,
+     5,
+     3,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     3,
+     5,
+     7,
+     2,
+     2,
+     2,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     6,
+     5,
+     6,
+     5,
+     7,
+     4,
+     7,
+     4,
+     7,
+     7,
+     5,
+     6
+    ],
+    "spacing": 1,
+    "lineHeight": 12
+   }
+  },
+  {
+   "id": "p-houses",
+   "kind": "texture",
+   "source": "assets/p-houses.png"
+  },
+  {
+   "id": "p-sky-day",
+   "kind": "texture",
+   "source": "assets/p-sky-day.png"
+  },
+  {
+   "id": "house-a",
+   "kind": "mesh",
+   "source": "assets/house-a/mesh.glb",
+   "imported": {
+    "file": "house-a.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-b",
+   "kind": "mesh",
+   "source": "assets/house-b/mesh.glb",
+   "imported": {
+    "file": "house-b.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "basin",
+   "kind": "mesh",
+   "source": "assets/basin/mesh.glb",
+   "imported": {
+    "file": "basin.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bench",
+   "kind": "mesh",
+   "source": "assets/bench/mesh.glb",
+   "imported": {
+    "file": "bench.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "dome",
+   "kind": "mesh",
+   "source": "assets/dome/mesh.glb",
+   "imported": {
+    "file": "dome.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "air",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "ambience",
+   "volume": 0.55,
+   "tune": {
+    "tempo": 30,
+    "steps": 1,
+    "instruments": {
+     "low": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 9000,
+        "attack": 2.4,
+        "fall": 3.6,
+        "volume": 0.9,
+        "low": 260,
+        "lowTo": 520
+       }
+      ]
+     },
+     "gust": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 12000,
+        "attack": 1.8,
+        "fall": 3,
+        "volume": 0.5,
+        "low": 420,
+        "lowTo": 1100
+       }
+      ]
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "low",
+      "pan": -0.3,
+      "notes": [
+       "x x? x x? x x x? x"
+      ]
+     },
+     {
+      "instrument": "gust",
+      "pan": 0.4,
+      "notes": [
+       "x? . x . x! . . x?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youssef-image-0",
+   "kind": "texture",
+   "source": "assets/youssef/image-0.png",
+   "imported": {
+    "file": "youssef.glb",
+    "hash": "174dbef1"
+   }
+  },
+  {
+   "id": "youssef",
+   "kind": "mesh",
+   "source": "assets/youssef/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandPinky4",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandRing4",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHand_End",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandPinky4",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandRing4",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHand_End",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "youssef.glb",
+    "size": 1.1202980515642025,
+    "turn": true
+   }
+  },
+  {
+   "id": "rania-image-0",
+   "kind": "texture",
+   "source": "assets/rania/image-0.png",
+   "imported": {
+    "file": "rania.glb",
+    "hash": "5bfb4451"
+   }
+  },
+  {
+   "id": "rania",
+   "kind": "mesh",
+   "source": "assets/rania/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "rania.glb",
+    "size": 1.0025602449221462,
+    "turn": true
+   }
+  },
+  {
+   "id": "young-image-0",
+   "kind": "texture",
+   "source": "assets/young/image-0.png",
+   "imported": {
+    "file": "young.glb",
+    "hash": "eb3d0f55"
+   }
+  },
+  {
+   "id": "young",
+   "kind": "mesh",
+   "source": "assets/young/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "young.glb",
+    "size": 0.9931344987241908,
+    "turn": true
+   }
+  },
+  {
+   "id": "student-image-0",
+   "kind": "texture",
+   "source": "assets/student/image-0.png",
+   "imported": {
+    "file": "student.glb",
+    "hash": "8ff8fe43"
+   }
+  },
+  {
+   "id": "student",
+   "kind": "mesh",
+   "source": "assets/student/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "student.glb",
+    "size": 1.0039381941266892,
+    "turn": true
+   }
+  },
+  {
+   "id": "clerk-image-0",
+   "kind": "texture",
+   "source": "assets/clerk/image-0.png",
+   "imported": {
+    "file": "clerk.glb",
+    "hash": "0ca402e1"
+   }
+  },
+  {
+   "id": "clerk",
+   "kind": "mesh",
+   "source": "assets/clerk/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "clerk.glb",
+    "size": 1.0069140765031863,
+    "turn": true
+   }
+  },
+  {
+   "id": "friend-image-0",
+   "kind": "texture",
+   "source": "assets/friend/image-0.png",
+   "imported": {
+    "file": "friend.glb",
+    "hash": "06f359de"
+   }
+  },
+  {
+   "id": "friend",
+   "kind": "mesh",
+   "source": "assets/friend/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "friend.glb",
+    "size": 0.9961610927699117,
+    "turn": true
+   }
+  },
+  {
+   "id": "oldman-image-0",
+   "kind": "texture",
+   "source": "assets/oldman/image-0.png",
+   "imported": {
+    "file": "oldman.glb",
+    "hash": "8f51363d"
+   }
+  },
+  {
+   "id": "oldman",
+   "kind": "mesh",
+   "source": "assets/oldman/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "oldman.glb",
+    "size": 1.0009125714229916,
+    "turn": true
+   }
+  },
+  {
+   "id": "vendor-image-0",
+   "kind": "texture",
+   "source": "assets/vendor/image-0.png",
+   "imported": {
+    "file": "vendor.glb",
+    "hash": "39b25bc8"
+   }
+  },
+  {
+   "id": "vendor",
+   "kind": "mesh",
+   "source": "assets/vendor/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "vendor.glb",
+    "size": 0.998067931813767,
+    "turn": true
+   }
+  },
+  {
+   "id": "stay",
+   "kind": "script",
+   "source": "scripts/stay.ts"
+  },
+  {
+   "id": "sister",
+   "kind": "script",
+   "source": "scripts/sister.ts"
+  },
+  {
+   "id": "plane",
+   "kind": "mesh",
+   "source": "builtin:plane"
+  },
+  {
+   "id": "p-sky-evening",
+   "kind": "texture",
+   "source": "assets/p-sky-evening.png"
+  },
+  {
+   "id": "p-sky-deep",
+   "kind": "texture",
+   "source": "assets/p-sky-deep.png"
+  },
+  {
+   "id": "water",
+   "kind": "texture",
+   "source": "assets/water.png"
+  },
+  {
+   "id": "boat",
+   "kind": "mesh",
+   "source": "assets/boat/mesh.glb",
+   "imported": {
+    "file": "boat.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "round",
+   "kind": "mesh",
+   "source": "builtin:cylinder"
+  },
+  {
+   "id": "ref-walker",
+   "kind": "script",
+   "source": "scripts/ref-walker.ts"
+  },
+  {
+   "id": "ball",
+   "kind": "mesh",
+   "source": "builtin:sphere"
+  },
+  {
+   "id": "t-limestone",
+   "kind": "texture",
+   "source": "assets/t-limestone.png"
+  },
+  {
+   "id": "t-plaster",
+   "kind": "texture",
+   "source": "assets/t-plaster.png"
+  },
+  {
+   "id": "t-slabs",
+   "kind": "texture",
+   "source": "assets/t-slabs.png"
+  },
+  {
+   "id": "t-rock",
+   "kind": "texture",
+   "source": "assets/t-rock.png"
+  },
+  {
+   "id": "t-wood",
+   "kind": "texture",
+   "source": "assets/t-wood.png"
+  },
+  {
+   "id": "t-gold",
+   "kind": "texture",
+   "source": "assets/t-gold.png"
+  },
+  {
+   "id": "t-metal",
+   "kind": "texture",
+   "source": "assets/t-metal.png"
+  },
+  {
+   "id": "t-water",
+   "kind": "texture",
+   "source": "assets/t-water.png"
+  },
+  {
+   "id": "church-walker",
+   "kind": "script",
+   "source": "scripts/church-walker.ts"
+  },
+  {
+   "id": "bar",
+   "kind": "mesh",
+   "source": "assets/bar/image-0.glb",
+   "imported": {
+    "file": "bar.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bar-image-0",
+   "kind": "texture",
+   "source": "assets/bar/image-0.png",
+   "imported": {
+    "file": "bar.glb",
+    "hash": "eb27960f"
+   }
+  },
+  {
+   "id": "key",
+   "kind": "mesh",
+   "source": "assets/key.glb"
+  },
+  {
+   "id": "t-rust",
+   "kind": "texture",
+   "source": "assets/t-rust.png"
+  },
+  {
+   "id": "t-tile",
+   "kind": "texture",
+   "source": "assets/t-tile.png"
+  },
+  {
+   "id": "t-studs",
+   "kind": "texture",
+   "source": "assets/t-studs.png"
+  },
+  {
+   "id": "t-lime",
+   "kind": "texture",
+   "source": "assets/t-lime.png"
+  },
+  {
+   "id": "jasmine-plaster",
+   "kind": "mesh",
+   "source": "assets/jasmine-plaster/mesh.glb",
+   "imported": {
+    "file": "jasmine-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jasmine-wood",
+   "kind": "mesh",
+   "source": "assets/jasmine-wood/mesh.glb",
+   "imported": {
+    "file": "jasmine-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "dancer",
+   "kind": "mesh",
+   "source": "assets/dancer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "dancer.glb",
+    "size": 1.0361443366646228,
+    "turn": true
+   }
+  },
+  {
+   "id": "writer",
+   "kind": "mesh",
+   "source": "assets/writer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "writer.glb",
+    "size": 1.0044762502273659,
+    "turn": true
+   }
+  },
+  {
+   "id": "father",
+   "kind": "mesh",
+   "source": "assets/father/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "father.glb",
+    "size": 0.9988356016352294,
+    "turn": true
+   }
+  },
+  {
+   "id": "older-image-0",
+   "kind": "texture",
+   "source": "assets/older/image-0.png",
+   "imported": {
+    "file": "older.glb",
+    "hash": "148792cf"
+   }
+  },
+  {
+   "id": "older",
+   "kind": "mesh",
+   "source": "assets/older/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "older.glb",
+    "size": 1.0084422237489463,
+    "turn": true
+   }
+  },
+  {
+   "id": "dialogue-look",
+   "kind": "atlas",
+   "source": "assets/dialogue-look.png",
+   "rects": [
+    [
+     0,
+     0,
+     456,
+     62
+    ],
+    [
+     0,
+     63,
+     240,
+     18
+    ],
+    [
+     241,
+     63,
+     9,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "folk",
+   "kind": "script",
+   "source": "scripts/folk.ts"
+  },
+  {
+   "id": "way",
+   "kind": "script",
+   "source": "scripts/way.ts"
+  },
+  {
+   "id": "prompt",
+   "kind": "script",
+   "source": "scripts/prompt.ts"
+  },
+  {
+   "id": "follow",
+   "kind": "script",
+   "source": "scripts/follow.ts"
+  },
+  {
+   "id": "caption",
+   "kind": "script",
+   "source": "scripts/caption.ts"
+  },
+  {
+   "id": "t-lattice",
+   "kind": "texture",
+   "source": "assets/t-lattice.png"
+  },
+  {
+   "id": "t-setts",
+   "kind": "texture",
+   "source": "assets/t-setts.png"
+  },
+  {
+   "id": "ringfire-plaster",
+   "kind": "mesh",
+   "source": "assets/ringfire-plaster/mesh.glb",
+   "imported": {
+    "file": "ringfire-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "t-net",
+   "kind": "texture",
+   "source": "assets/t-net.png"
+  },
+  {
+   "id": "p-blueboat",
+   "kind": "texture",
+   "source": "assets/p-blueboat.png"
+  },
+  {
+   "id": "p-steamer",
+   "kind": "texture",
+   "source": "assets/p-steamer.png"
+  },
+  {
+   "id": "t-photo",
+   "kind": "texture",
+   "source": "assets/t-photo.png"
+  },
+  {
+   "id": "port-setts",
+   "kind": "mesh",
+   "source": "assets/port-setts/mesh.glb",
+   "imported": {
+    "file": "port-setts.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-limestone",
+   "kind": "mesh",
+   "source": "assets/port-limestone/mesh.glb",
+   "imported": {
+    "file": "port-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-lime",
+   "kind": "mesh",
+   "source": "assets/port-lime/mesh.glb",
+   "imported": {
+    "file": "port-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-studs",
+   "kind": "mesh",
+   "source": "assets/port-studs/mesh.glb",
+   "imported": {
+    "file": "port-studs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-metal",
+   "kind": "mesh",
+   "source": "assets/port-metal/mesh.glb",
+   "imported": {
+    "file": "port-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-lattice",
+   "kind": "mesh",
+   "source": "assets/port-lattice/mesh.glb",
+   "imported": {
+    "file": "port-lattice.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-plaster",
+   "kind": "mesh",
+   "source": "assets/port-plaster/mesh.glb",
+   "imported": {
+    "file": "port-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-wood",
+   "kind": "mesh",
+   "source": "assets/port-wood/mesh.glb",
+   "imported": {
+    "file": "port-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "port-net",
+   "kind": "mesh",
+   "source": "assets/port-net/mesh.glb",
+   "imported": {
+    "file": "port-net.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "across-limestone",
+   "kind": "mesh",
+   "source": "assets/across-limestone/mesh.glb",
+   "imported": {
+    "file": "across-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "across-setts",
+   "kind": "mesh",
+   "source": "assets/across-setts/mesh.glb",
+   "imported": {
+    "file": "across-setts.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "across-lime",
+   "kind": "mesh",
+   "source": "assets/across-lime/mesh.glb",
+   "imported": {
+    "file": "across-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "across-lattice",
+   "kind": "mesh",
+   "source": "assets/across-lattice/mesh.glb",
+   "imported": {
+    "file": "across-lattice.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "across-gold",
+   "kind": "mesh",
+   "source": "assets/across-gold/mesh.glb",
+   "imported": {
+    "file": "across-gold.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bridge-limestone",
+   "kind": "mesh",
+   "source": "assets/bridge-limestone/mesh.glb",
+   "imported": {
+    "file": "bridge-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bridge-lime",
+   "kind": "mesh",
+   "source": "assets/bridge-lime/mesh.glb",
+   "imported": {
+    "file": "bridge-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bridge-lattice",
+   "kind": "mesh",
+   "source": "assets/bridge-lattice/mesh.glb",
+   "imported": {
+    "file": "bridge-lattice.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bridge-rust",
+   "kind": "mesh",
+   "source": "assets/bridge-rust/mesh.glb",
+   "imported": {
+    "file": "bridge-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "leaf-rust",
+   "kind": "mesh",
+   "source": "assets/leaf-rust/mesh.glb",
+   "imported": {
+    "file": "leaf-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-slabs",
+   "kind": "mesh",
+   "source": "assets/patio-slabs/mesh.glb",
+   "imported": {
+    "file": "patio-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-tile",
+   "kind": "mesh",
+   "source": "assets/patio-tile/mesh.glb",
+   "imported": {
+    "file": "patio-tile.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-lime",
+   "kind": "mesh",
+   "source": "assets/patio-lime/mesh.glb",
+   "imported": {
+    "file": "patio-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-limestone",
+   "kind": "mesh",
+   "source": "assets/patio-limestone/mesh.glb",
+   "imported": {
+    "file": "patio-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-lattice",
+   "kind": "mesh",
+   "source": "assets/patio-lattice/mesh.glb",
+   "imported": {
+    "file": "patio-lattice.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-wood",
+   "kind": "mesh",
+   "source": "assets/patio-wood/mesh.glb",
+   "imported": {
+    "file": "patio-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-studs",
+   "kind": "mesh",
+   "source": "assets/patio-studs/mesh.glb",
+   "imported": {
+    "file": "patio-studs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-metal",
+   "kind": "mesh",
+   "source": "assets/patio-metal/mesh.glb",
+   "imported": {
+    "file": "patio-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-gold",
+   "kind": "mesh",
+   "source": "assets/patio-gold/mesh.glb",
+   "imported": {
+    "file": "patio-gold.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-rock",
+   "kind": "mesh",
+   "source": "assets/patio-rock/mesh.glb",
+   "imported": {
+    "file": "patio-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-plaster",
+   "kind": "mesh",
+   "source": "assets/patio-plaster/mesh.glb",
+   "imported": {
+    "file": "patio-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "patio-photo",
+   "kind": "mesh",
+   "source": "assets/patio-photo/mesh.glb",
+   "imported": {
+    "file": "patio-photo.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "lock-slabs",
+   "kind": "mesh",
+   "source": "assets/lock-slabs/mesh.glb",
+   "imported": {
+    "file": "lock-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "lock-limestone",
+   "kind": "mesh",
+   "source": "assets/lock-limestone/mesh.glb",
+   "imported": {
+    "file": "lock-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "lock-metal",
+   "kind": "mesh",
+   "source": "assets/lock-metal/mesh.glb",
+   "imported": {
+    "file": "lock-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "lock-wood",
+   "kind": "mesh",
+   "source": "assets/lock-wood/mesh.glb",
+   "imported": {
+    "file": "lock-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "lock-gold",
+   "kind": "mesh",
+   "source": "assets/lock-gold/mesh.glb",
+   "imported": {
+    "file": "lock-gold.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "lock-dark",
+   "kind": "mesh",
+   "source": "assets/lock-dark/mesh.glb",
+   "imported": {
+    "file": "lock-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bell-gold",
+   "kind": "mesh",
+   "source": "assets/bell-gold/mesh.glb",
+   "imported": {
+    "file": "bell-gold.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bell-metal",
+   "kind": "mesh",
+   "source": "assets/bell-metal/mesh.glb",
+   "imported": {
+    "file": "bell-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "planks-wood",
+   "kind": "mesh",
+   "source": "assets/planks-wood/mesh.glb",
+   "imported": {
+    "file": "planks-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "pier-slabs",
+   "kind": "mesh",
+   "source": "assets/pier-slabs/mesh.glb",
+   "imported": {
+    "file": "pier-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "pier-limestone",
+   "kind": "mesh",
+   "source": "assets/pier-limestone/mesh.glb",
+   "imported": {
+    "file": "pier-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bollard-metal",
+   "kind": "mesh",
+   "source": "assets/bollard-metal/mesh.glb",
+   "imported": {
+    "file": "bollard-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chain-rust",
+   "kind": "mesh",
+   "source": "assets/chain-rust/mesh.glb",
+   "imported": {
+    "file": "chain-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bowl-wood",
+   "kind": "mesh",
+   "source": "assets/bowl-wood/mesh.glb",
+   "imported": {
+    "file": "bowl-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "boots-dark",
+   "kind": "mesh",
+   "source": "assets/boots-dark/mesh.glb",
+   "imported": {
+    "file": "boots-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "case-wood",
+   "kind": "mesh",
+   "source": "assets/case-wood/mesh.glb",
+   "imported": {
+    "file": "case-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "case-dark",
+   "kind": "mesh",
+   "source": "assets/case-dark/mesh.glb",
+   "imported": {
+    "file": "case-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "blueboat-body",
+   "kind": "mesh",
+   "source": "assets/blueboat-body/mesh.glb",
+   "imported": {
+    "file": "blueboat-body.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "steamer-body",
+   "kind": "mesh",
+   "source": "assets/steamer-body/mesh.glb",
+   "imported": {
+    "file": "steamer-body.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "rope-rust",
+   "kind": "mesh",
+   "source": "assets/rope-rust/mesh.glb",
+   "imported": {
+    "file": "rope-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "pump-lime",
+   "kind": "mesh",
+   "source": "assets/pump-lime/mesh.glb",
+   "imported": {
+    "file": "pump-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "pump-metal",
+   "kind": "mesh",
+   "source": "assets/pump-metal/mesh.glb",
+   "imported": {
+    "file": "pump-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "pump-dark",
+   "kind": "mesh",
+   "source": "assets/pump-dark/mesh.glb",
+   "imported": {
+    "file": "pump-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "felucca-wood",
+   "kind": "mesh",
+   "source": "assets/felucca-wood/mesh.glb",
+   "imported": {
+    "file": "felucca-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "felucca-lime",
+   "kind": "mesh",
+   "source": "assets/felucca-lime/mesh.glb",
+   "imported": {
+    "file": "felucca-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "felucca-plaster",
+   "kind": "mesh",
+   "source": "assets/felucca-plaster/mesh.glb",
+   "imported": {
+    "file": "felucca-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "felucca-rust",
+   "kind": "mesh",
+   "source": "assets/felucca-rust/mesh.glb",
+   "imported": {
+    "file": "felucca-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "wave-water",
+   "kind": "mesh",
+   "source": "assets/wave-water/mesh.glb",
+   "imported": {
+    "file": "wave-water.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "wave-lime",
+   "kind": "mesh",
+   "source": "assets/wave-lime/mesh.glb",
+   "imported": {
+    "file": "wave-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "fisher-image-0",
+   "kind": "texture",
+   "source": "assets/fisher/image-0.png",
+   "imported": {
+    "file": "fisher.glb",
+    "hash": "8e59df57"
+   }
+  },
+  {
+   "id": "fisher",
+   "kind": "mesh",
+   "source": "assets/fisher/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "fisher.glb",
+    "size": 1.0057155633508814,
+    "turn": true
+   }
+  },
+  {
+   "id": "keywoman-image-0",
+   "kind": "texture",
+   "source": "assets/keywoman/image-0.png",
+   "imported": {
+    "file": "keywoman.glb",
+    "hash": "ecde8c21"
+   }
+  },
+  {
+   "id": "keywoman",
+   "kind": "mesh",
+   "source": "assets/keywoman/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "keywoman.glb",
+    "size": 1.0005903749580207,
+    "turn": true
+   }
+  },
+  {
+   "id": "waiter-image-0",
+   "kind": "texture",
+   "source": "assets/waiter/image-0.png",
+   "imported": {
+    "file": "waiter.glb",
+    "hash": "99285672"
+   }
+  },
+  {
+   "id": "waiter",
+   "kind": "mesh",
+   "source": "assets/waiter/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "waiter.glb",
+    "size": 1.0252193312424571,
+    "turn": true
+   }
+  },
+  {
+   "id": "pilgrim-image-0",
+   "kind": "texture",
+   "source": "assets/pilgrim/image-0.png",
+   "imported": {
+    "file": "pilgrim.glb",
+    "hash": "718037e9"
+   }
+  },
+  {
+   "id": "pilgrim",
+   "kind": "mesh",
+   "source": "assets/pilgrim/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "pilgrim.glb",
+    "size": 1.004553453992302,
+    "turn": true
+   }
+  },
+  {
+   "id": "nader-image-0",
+   "kind": "texture",
+   "source": "assets/nader/image-0.png",
+   "imported": {
+    "file": "nader.glb",
+    "hash": "1a06074d"
+   }
+  },
+  {
+   "id": "nader",
+   "kind": "mesh",
+   "source": "assets/nader/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "nader.glb",
+    "size": 1.0094791071803408,
+    "turn": true
+   }
+  },
+  {
+   "id": "admiral-image-0",
+   "kind": "texture",
+   "source": "assets/admiral/image-0.png",
+   "imported": {
+    "file": "admiral.glb",
+    "hash": "4a24ad98"
+   }
+  },
+  {
+   "id": "admiral",
+   "kind": "mesh",
+   "source": "assets/admiral/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "admiral.glb",
+    "size": 1.5968455340248515,
+    "turn": true
+   }
+  },
+  {
+   "id": "horn",
+   "kind": "sound",
+   "source": "assets/horn.mp3",
+   "seconds": 5.6
+  },
+  {
+   "id": "bell",
+   "kind": "sound",
+   "source": "assets/bell.mp3",
+   "seconds": 4.1
+  },
+  {
+   "id": "chain",
+   "kind": "sound",
+   "source": "assets/chain.wav",
+   "seconds": 3.1
+  },
+  {
+   "id": "held",
+   "kind": "script",
+   "source": "scripts/held.ts"
+  },
+  {
+   "id": "ropes",
+   "kind": "script",
+   "source": "scripts/ropes.ts"
+  },
+  {
+   "id": "fountain",
+   "kind": "script",
+   "source": "scripts/fountain.ts"
+  },
+  {
+   "id": "lock",
+   "kind": "script",
+   "source": "scripts/lock.ts"
+  },
+  {
+   "id": "admiral-fights",
+   "kind": "script",
+   "source": "scripts/admiral-fights.ts"
+  },
+  {
+   "id": "bridge-evening",
+   "kind": "script",
+   "source": "scripts/bridge-evening.ts"
+  },
+  {
+   "id": "pier-eye",
+   "kind": "script",
+   "source": "scripts/pier-eye.ts"
+  },
+  {
+   "id": "day",
+   "kind": "sound",
+   "source": "assets/day.mp3",
+   "seconds": 72,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "under",
+   "kind": "sound",
+   "source": "assets/under.mp3",
+   "seconds": 95.04,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "deep",
+   "kind": "sound",
+   "source": "assets/deep.mp3",
+   "seconds": 72,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "boy",
+   "kind": "sound",
+   "source": "assets/boy.mp3",
+   "seconds": 53.16,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "battle",
+   "kind": "sound",
+   "source": "assets/battle.mp3",
+   "seconds": 67.584,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "air-under",
+   "kind": "sound",
+   "source": "assets/air-under.mp3",
+   "seconds": 28,
+   "volume": 0.8,
+   "group": "ambience"
+  },
+  {
+   "id": "air-sea",
+   "kind": "sound",
+   "source": "assets/air-sea.mp3",
+   "seconds": 30,
+   "volume": 0.8,
+   "group": "ambience"
+  },
+  {
+   "id": "air-village",
+   "kind": "sound",
+   "source": "assets/air-village.mp3",
+   "seconds": 28,
+   "volume": 0.8,
+   "group": "ambience"
+  },
+  {
+   "id": "step",
+   "kind": "sound",
+   "source": "assets/step.wav",
+   "seconds": 0.66,
+   "vary": 0.18,
+   "volume": 0.6
+  },
+  {
+   "id": "spring",
+   "kind": "sound",
+   "source": "assets/spring.wav",
+   "seconds": 3,
+   "volume": 0.8
+  },
+  {
+   "id": "drop",
+   "kind": "sound",
+   "source": "assets/drop.wav",
+   "seconds": 2.6,
+   "volume": 0.8
+  },
+  {
+   "id": "scrape",
+   "kind": "sound",
+   "source": "assets/scrape.wav",
+   "seconds": 3.4,
+   "volume": 0.8
+  },
+  {
+   "id": "creak",
+   "kind": "sound",
+   "source": "assets/creak.mp3",
+   "seconds": 4.1,
+   "volume": 0.8
+  },
+  {
+   "id": "spark",
+   "kind": "sound",
+   "source": "assets/spark.wav",
+   "seconds": 2.4,
+   "volume": 0.8
+  },
+  {
+   "id": "slash",
+   "kind": "sound",
+   "source": "assets/slash.wav",
+   "seconds": 0.34,
+   "vary": 0.12,
+   "volume": 0.8
+  },
+  {
+   "id": "clang",
+   "kind": "sound",
+   "source": "assets/clang.wav",
+   "seconds": 2.3,
+   "vary": 0.08,
+   "volume": 0.8
+  },
+  {
+   "id": "take",
+   "kind": "sound",
+   "source": "assets/take.wav",
+   "seconds": 2.4,
+   "vary": 0.08,
+   "volume": 0.8
+  },
+  {
+   "id": "hurt",
+   "kind": "sound",
+   "source": "assets/hurt.wav",
+   "seconds": 0.5,
+   "volume": 0.8
+  },
+  {
+   "id": "rush",
+   "kind": "sound",
+   "source": "assets/rush.wav",
+   "seconds": 2.3,
+   "vary": 0.03,
+   "volume": 0.4
+  },
+  {
+   "id": "grunt",
+   "kind": "sound",
+   "source": "assets/grunt.wav",
+   "seconds": 1.65,
+   "vary": 0.09,
+   "volume": 0.5
+  },
+  {
+   "id": "wake",
+   "kind": "sound",
+   "source": "assets/wake.mp3",
+   "seconds": 4.6,
+   "volume": 0.8
+  },
+  {
+   "id": "slam",
+   "kind": "sound",
+   "source": "assets/slam.wav",
+   "seconds": 3.6,
+   "volume": 0.8
+  },
+  {
+   "id": "sink",
+   "kind": "sound",
+   "source": "assets/sink.wav",
+   "seconds": 3.8,
+   "volume": 0.8
+  },
+  {
+   "id": "breath",
+   "kind": "sound",
+   "source": "assets/breath.mp3",
+   "seconds": 4.3,
+   "volume": 0.5
+  },
+  {
+   "id": "crack",
+   "kind": "sound",
+   "source": "assets/crack.mp3",
+   "seconds": 4.4,
+   "volume": 0.8
+  },
+  {
+   "id": "notes",
+   "kind": "script",
+   "source": "scripts/notes.ts"
+  }
+ ],
+ "scenes": [
+  "port",
+  "keyhouse",
+  "quay",
+  "pier",
+  "bridge"
+ ],
+ "entryScene": "port",
+ "texts": {
+  "talk": "E: talk",
+  "help": "E: help him",
+  "chapter_over": "End of chapter 4",
+  "begin_again": "E: begin again",
+  "notes_new": "N: a new page in Rania's notebook",
+  "nothing": " ",
+  "note_first": "Not yet. The fisherman still has the boots.",
+  "go_in": "E: go in",
+  "rope_hangs": "E: loosen the rope",
+  "rope_tight": "The rope is tight. Wait for the high water.",
+  "rope_bites": "Fisherman: Fingers! Wait until it hangs!",
+  "ropes_2": "Fisherman: One! Now the next.",
+  "ropes_1": "Fisherman: Two! She can breathe again.",
+  "ropes_0": "Fisherman: All three. Come, I have something for you.",
+  "to_ropes": "Three blue boats, three ropes, along the quay.",
+  "to_fisher": "Back to the fisherman.",
+  "to_house_4": "Through the arch, into the old quarter.",
+  "look_photo": "E: look at the photograph",
+  "turn_tap": "E: turn off the tap",
+  "find_tap": "The water trembles. The tap is behind the lemon tree.",
+  "to_fountain": "Not a ring on the water now.",
+  "dive": "E: go in",
+  "sign_lamp": "E: light the lamp",
+  "sign_bell": "E: ring the bell",
+  "sign_horn": "E: blow the horn",
+  "signs_wrong": "The water sinks back. From the beginning: lamp, bell, horn.",
+  "next_lamp": "When the blue water is low: the lamp.",
+  "next_bell": "When both are level: the bell.",
+  "next_horn": "When the blue water is high: the horn.",
+  "to_admiral": "A pier has come up out of the water, behind the basins.",
+  "behind_post": "Let the chain catch on a bollard: stand behind it.",
+  "chain_caught": "The chain has caught! To the bollard!",
+  "lay_chain": "E: lay it round",
+  "ship_comes": "Rania: A ship! Out of the light!",
+  "no_step": "He throws it to you.",
+  "chain_lies": "The end of the chain lies before you.",
+  "take_chain": "E: pick it up",
+  "to_last_post": "To the bollard that is still free.",
+  "lay_last": "E: lay it over the bollard",
+  "to_pilgrim": "Somebody has come off a ship, on the right.",
+  "voice_calls": "A voice: Youssef.",
+  "walk_away": "Walk."
+ },
+ "publish": {
+  "key": "echoesofcarthage4",
+  "by": "returnzerohub",
+  "about": "A pair of boots that nobody fetched, a key without a door, ships whose lamps are still lit, and an evening at the bridge. Chapter 4."
+ },
+ "files": {
+  "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",
+  "assets/p-sky-day.png": "9df65cb3c5e998d5ceaed54775524890",
+  "assets/house-a/mesh.glb": "556e04f09f054ff1dceda1d9e2f00234",
+  "assets/house-b/mesh.glb": "db1e60f371ac7f351e9a0d915df3647c",
+  "assets/basin/mesh.glb": "93f8d2f3ef354e6f6d579adc6dfe4871",
+  "assets/bench/mesh.glb": "a98ccf4fa99076865b73090e9761f597",
+  "assets/dome/mesh.glb": "1c04bb3aac1f8d981b4b622d0281feb9",
+  "assets/youssef/image-0.png": "e51b4f46db1ae7ac7c372bc00f36da87",
+  "assets/youssef/body.glb": "7b9175a43be1697a78fa92c9a08695de",
+  "assets/rania/image-0.png": "cba3c43498795313257e065dffbff0f2",
+  "assets/rania/body.glb": "197c75333af4fd5bf9e2cc2cfe725da1",
+  "assets/young/image-0.png": "0b4c75eb5db708438f60686962807e4d",
+  "assets/young/body.glb": "4ebf2795906c349c8014616e36bc4a20",
+  "assets/student/image-0.png": "3816101a2f05997c1c97592d41a22d5c",
+  "assets/student/body.glb": "8ef6e362576361d8c3d870121d4b0035",
+  "assets/clerk/image-0.png": "e357e1252d224e58a7dbdca0f8b3d7f1",
+  "assets/clerk/body.glb": "2eead0f32d567b3a9aae766e9262d6df",
+  "assets/friend/image-0.png": "640400e3e9acee2ad50d7919a5ea9e2c",
+  "assets/friend/body.glb": "ae0ef318b9bed25150d3c358037c0fdf",
+  "assets/oldman/image-0.png": "45a03ce95f58743e5a50c63caa909248",
+  "assets/oldman/body.glb": "2c127cc68a03a16e6bc62a55203ee310",
+  "assets/vendor/image-0.png": "e04f5159a8223422cce8d56463132c12",
+  "assets/vendor/body.glb": "fb0d0a0a5dc8edbefdacbd0b454d84a1",
+  "assets/p-sky-evening.png": "ecf5d5dda1034165f2067df2dff90950",
+  "assets/p-sky-deep.png": "5a16dc9276eba73c475eaeec6ba265b3",
+  "assets/water.png": "0c112f938787f7571355d1c75fdcd56e",
+  "assets/boat/mesh.glb": "4072c20a34feea95a2d0d85df0e11c51",
+  "assets/t-limestone.png": "2cb6f79ec7cf00cf5a6510cf2f726b5d",
+  "assets/t-plaster.png": "eb3ad01f36b271a3b33d775250131e13",
+  "assets/t-slabs.png": "788792eec2861e2ab68602bfead84254",
+  "assets/t-rock.png": "48c1d6fbaced1734eef74055d0a742dc",
+  "assets/t-wood.png": "1029c121764a2ab43e745196224c0f9c",
+  "assets/t-gold.png": "d54f0dd018ad9ec6c7f60d4640e6e42a",
+  "assets/t-metal.png": "59fdbd221ed75c1c4c99deb6aebc07fd",
+  "assets/t-water.png": "b19d6b78c5f00cbf707f404ec3fc9166",
+  "assets/bar/image-0.glb": "bae7a81696536c2530a5857e8fa8e7a6",
+  "assets/bar/image-0.png": "3cf8e4fa348087d9d0d0de5063c9a361",
+  "assets/key.glb": "4e09f612f6d4357dc7bd65e511e594b0",
+  "assets/t-rust.png": "99d944909b9de642add0941d961e6560",
+  "assets/t-tile.png": "dcfb7ce861ee4e775c74d4c3b7521882",
+  "assets/t-studs.png": "67400aa7a621144486437da11545c19a",
+  "assets/t-lime.png": "d7c76daff3440deba0974431d2365c76",
+  "assets/jasmine-plaster/mesh.glb": "ab488c8763514d4eec0406a66808ade0",
+  "assets/jasmine-wood/mesh.glb": "3ae87e796074451b5d47003094e8914f",
+  "assets/dancer/body.glb": "6819fc5ea3ff49eeab1a1b79d1317d9d",
+  "assets/writer/body.glb": "4b15b74daa2275fdac5c84780b05e3e9",
+  "assets/father/body.glb": "87d2686bcc0ccf676785b895078036a1",
+  "assets/older/image-0.png": "ace8e539eadd2e157e535fa5cafe4426",
+  "assets/older/body.glb": "4c0effd3dec17437e0bd968618844640",
+  "assets/dialogue-look.png": "8b6993656184cdbf43baa0cb9b3a8c51",
+  "assets/day.mp3": "77f111001685a39827a22255e1e68ce4",
+  "assets/under.mp3": "868dcdb46ccf8faa04eb19e284eac5c8",
+  "assets/deep.mp3": "6756a31e1d9fa17ba6759207130e3d8a",
+  "assets/boy.mp3": "5cac6668552caa82c93a8a6e5b3eccc4",
+  "assets/battle.mp3": "43325d672f78f58e9d03c33e06dad16b",
+  "assets/air-under.mp3": "7c6dfbfe05b649c2351b4ce707f58f10",
+  "assets/air-sea.mp3": "3852ec48e1dc5062b9cd70fd13705bdf",
+  "assets/air-village.mp3": "45e99af4078d8f410697b89de73da0f7",
+  "assets/step.wav": "4ef3de243b02ac61b8d945d751c25737",
+  "assets/spring.wav": "5719bf7748a818daddf6762b2bc84436",
+  "assets/drop.wav": "c864f8aa94c54056edd760de3cb2de4c",
+  "assets/scrape.wav": "f77c44cac703d8294c2f33c0b6a4e2aa",
+  "assets/creak.mp3": "bd70267a57e5d82338af0c9c77ff3221",
+  "assets/spark.wav": "e112c23b46726baf769a3d3036f1f41d",
+  "assets/slash.wav": "b727ee332b8bc410b3d4137a3abd2fe1",
+  "assets/clang.wav": "a1bb4e154f492ca7e1ea98660ddf4e3c",
+  "assets/take.wav": "ecfcfd7f32c76aead7cd7b872eaf6abb",
+  "assets/hurt.wav": "1a4374b0752daed94bfd028733a51120",
+  "assets/rush.wav": "860833657bce0726f5f2847e01d8e940",
+  "assets/grunt.wav": "12463c4fc723f52036fe8a22ab95dcf4",
+  "assets/wake.mp3": "2833ef56b5618e534b927274d1341746",
+  "assets/slam.wav": "bcff04410a378e865eb9df5d7103fc18",
+  "assets/sink.wav": "271f61f73bafa3ee0746b8d35911983b",
+  "assets/breath.mp3": "f919ad37ac85ce40612d248b50b11abc",
+  "assets/crack.mp3": "e8c77a49a537b20e08da99fd0121a472",
+  "assets/t-lattice.png": "50346629f0570d049eb96e360df00854",
+  "assets/t-setts.png": "f4b2212fdedfa65d4b4df64425136606",
+  "assets/ringfire-plaster/mesh.glb": "61f0a803cee732bbd1d09a49564e876d",
+  "assets/t-net.png": "a91b437d1e97a3a86d359c4bff8483ca",
+  "assets/p-blueboat.png": "c1ece08598c30b4fde626badf13648a9",
+  "assets/p-steamer.png": "55007a8b69f5db5b96670cba746b81c6",
+  "assets/t-photo.png": "48632d0cabdabc4cca0d02deaa4ac177",
+  "assets/port-setts/mesh.glb": "434d8d6e216604c3a914bf40df986731",
+  "assets/port-limestone/mesh.glb": "112b6f40a2ebd0a44c75267eae0ed395",
+  "assets/port-lime/mesh.glb": "c47323598b09fc26353dae3a4f533476",
+  "assets/port-studs/mesh.glb": "73f4c3b4a6cf366a0f28bb772111bfd2",
+  "assets/port-metal/mesh.glb": "f49d5fd773c5cb99b5705fd03ca77c84",
+  "assets/port-lattice/mesh.glb": "290c01174db5f155418a3267bcfc2ef5",
+  "assets/port-plaster/mesh.glb": "5cd194a032b83310d7726382f6d3e0af",
+  "assets/port-wood/mesh.glb": "46a2e1b7e05d834dacb4e178d250cd31",
+  "assets/port-net/mesh.glb": "9f5370cebcb2c1e4cf9039c1cc57ff79",
+  "assets/across-limestone/mesh.glb": "a460c9723777d67e356f5301fb119c06",
+  "assets/across-setts/mesh.glb": "c9a538e0fa9e05c14e12e786992a9d10",
+  "assets/across-lime/mesh.glb": "c8a50c8381096361cbce34d7ec32d04b",
+  "assets/across-lattice/mesh.glb": "c592cbde91e5ca7295dd2e97bc1136c4",
+  "assets/across-gold/mesh.glb": "28ae58372a34c75aa709a01e2c94c127",
+  "assets/bridge-limestone/mesh.glb": "62dfe929a059538973b142e662614a2d",
+  "assets/bridge-lime/mesh.glb": "4b9eefc7a04b8aac14e561ef30306879",
+  "assets/bridge-lattice/mesh.glb": "61518c59f68e3eb036f1f4c4de91a1a3",
+  "assets/bridge-rust/mesh.glb": "a530dc43b1488652ad5b43dc4e640ac8",
+  "assets/leaf-rust/mesh.glb": "a63f82ab81b75e848e5fb2a832a0975d",
+  "assets/patio-slabs/mesh.glb": "844dd34368c4085976e8051c21bd0feb",
+  "assets/patio-tile/mesh.glb": "d44e53644464a7c1a9caeea3df5b6cb2",
+  "assets/patio-lime/mesh.glb": "d5d52af08976946ef57a4b6d71987e2a",
+  "assets/patio-limestone/mesh.glb": "36ffc271e316f6597c32ae1bb6a2242d",
+  "assets/patio-lattice/mesh.glb": "3afd929ccd9fcb5f65187ffaddb8f18e",
+  "assets/patio-wood/mesh.glb": "50473e472e383a99e86adc7e96783504",
+  "assets/patio-studs/mesh.glb": "bbc2cb7aa9fdbe1db2b8c93738bffa09",
+  "assets/patio-metal/mesh.glb": "51f05b1d293fc561e6f0e4c899ab78ed",
+  "assets/patio-gold/mesh.glb": "1502c886e462955347e50d87f3a39d86",
+  "assets/patio-rock/mesh.glb": "9a7f9e88823743ff620704daf1afc28e",
+  "assets/patio-plaster/mesh.glb": "c0db1f066d0c90f5bfd70dbfc14d858d",
+  "assets/patio-photo/mesh.glb": "6209c052dc277a06c8f6192c4ec36159",
+  "assets/lock-slabs/mesh.glb": "10452a8098419977fb677eb1a6110d07",
+  "assets/lock-limestone/mesh.glb": "a66670df2129679dcd7df2186456a7ef",
+  "assets/lock-metal/mesh.glb": "6964df8e5571627821b9edce706260d7",
+  "assets/lock-wood/mesh.glb": "f9ebf442f2d48b40a8c6fbfd69c54d4b",
+  "assets/lock-gold/mesh.glb": "53489e672280bd8ee0408734e9ee5f86",
+  "assets/lock-dark/mesh.glb": "f0e12dfc2403373a0585947801cdd4fd",
+  "assets/bell-gold/mesh.glb": "d02ff67c854c373f8acb050332b3cd2d",
+  "assets/bell-metal/mesh.glb": "72cb2e15b73331b70ef100505edb3669",
+  "assets/planks-wood/mesh.glb": "b4d10a603dd0a13fc0c2ee98d979202a",
+  "assets/pier-slabs/mesh.glb": "ee10854aa08c48ac26d488cf1133a25c",
+  "assets/pier-limestone/mesh.glb": "52b81a61fcb68f359e2c68762e950b0d",
+  "assets/bollard-metal/mesh.glb": "30ec17f9baccfd33fc2d8bfa5d021e9d",
+  "assets/chain-rust/mesh.glb": "b2069989589214e84fca88cfab8facb0",
+  "assets/bowl-wood/mesh.glb": "104238bdc67f3b0fef096bc922eba971",
+  "assets/boots-dark/mesh.glb": "171096ee9c0b33ef5da03aaea2e8ebe0",
+  "assets/case-wood/mesh.glb": "b78dc7af1605827030f50bfc50d50e8d",
+  "assets/case-dark/mesh.glb": "a8ddf8d5843e17bab583a95f3bb23b1e",
+  "assets/blueboat-body/mesh.glb": "8546d4c2c395b4974b1c3a76c79c8c02",
+  "assets/steamer-body/mesh.glb": "a69e720b63ab3304c1f4f56fdfdba99f",
+  "assets/rope-rust/mesh.glb": "7048c5587b1f40fc1e866eff6e18f9a9",
+  "assets/pump-lime/mesh.glb": "33efa4126622f8a6c878e54a579de3e6",
+  "assets/pump-metal/mesh.glb": "5c3709a531144af60a2b9ab120c863c2",
+  "assets/pump-dark/mesh.glb": "b58a78a5860e1fea63ee6d58f0050f67",
+  "assets/felucca-wood/mesh.glb": "dcb53e26a7fb4ad851a53b23b6573af7",
+  "assets/felucca-lime/mesh.glb": "fee797e14bcf6b72ae83ce4af0081d5a",
+  "assets/felucca-plaster/mesh.glb": "b5a0539fbff9837b5b40c79da1ee9c33",
+  "assets/felucca-rust/mesh.glb": "3187cf023e16797b1a6d9e77b6b95761",
+  "assets/wave-water/mesh.glb": "18abed2ea82ab3a5eb6252c5de2244e9",
+  "assets/wave-lime/mesh.glb": "af599e80fbc75461a723d71700de804c",
+  "assets/fisher/image-0.png": "6b52019b73ec9b99d1f356274e80d331",
+  "assets/fisher/body.glb": "df20606566e003a04e906c485cb731bc",
+  "assets/keywoman/image-0.png": "eeb7646402dbe6d35d97ce0d5fd47538",
+  "assets/keywoman/body.glb": "41f8d399c5886aeb340323e29343b914",
+  "assets/waiter/image-0.png": "67b4f443040797cac595f42d29a12e03",
+  "assets/waiter/body.glb": "dca853258d10962bd048bc3d1f6f83a9",
+  "assets/pilgrim/image-0.png": "0eeab3a07d81740d7485973215a83fa1",
+  "assets/pilgrim/body.glb": "97acab07c1b094ae449b0698cb1de8fd",
+  "assets/nader/image-0.png": "59019d1bfc739fa401d94eb3672acda5",
+  "assets/nader/body.glb": "7e3076fa51ec0e5951b39af233342e88",
+  "assets/admiral/image-0.png": "395e131e0d786b7ff2238d89c8de9d0b",
+  "assets/admiral/body.glb": "7fefd7469eca31e3f82651f3545a4891",
+  "assets/horn.mp3": "4747aaadd029ca1742e4d4c35216399a",
+  "assets/bell.mp3": "7be2d2c7cc76e546a155f6db9e77d5eb",
+  "assets/chain.wav": "c53bef448ba23af2b77b07c53b2df604"
+ },
+ "cinematics": [],
+ "story": {
+  "characters": [
+   {
+    "id": "youssef",
+    "name": "Youssef",
+    "color": "#9fd8a8"
+   },
+   {
+    "id": "rania",
+    "name": "Rania",
+    "color": "#ffc98a"
+   },
+   {
+    "id": "older-youssef",
+    "name": "Older Youssef",
+    "color": "#9fb8a8"
+   },
+   {
+    "id": "notebook",
+    "name": "Notebook",
+    "color": "#e8dcc0"
+   },
+   {
+    "id": "fisherman",
+    "name": "Fisherman",
+    "color": "#a8c8e8"
+   },
+   {
+    "id": "nader",
+    "name": "Nader",
+    "color": "#b8d0a0"
+   },
+   {
+    "id": "woman-of-the-house",
+    "name": "Woman of the House",
+    "color": "#e8b8a0"
+   },
+   {
+    "id": "man-on-the-quay",
+    "name": "Man on the Quay",
+    "color": "#e0d0a8"
+   },
+   {
+    "id": "abyssal-admiral",
+    "name": "Abyssal Admiral",
+    "color": "#f0c870"
+   },
+   {
+    "id": "pilgrim",
+    "name": "Pilgrim",
+    "color": "#e8e4d8"
+   }
+  ],
+  "dialogues": [
+   "ch4-s1-port",
+   "ch4-s2-key",
+   "ch4-s3-quay",
+   "ch4-s4-admiral",
+   "ch4-s5-bridge",
+   "notebook4"
+  ]
+ }
+}

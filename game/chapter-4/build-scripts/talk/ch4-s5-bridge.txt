@@ -1,0 +1,26 @@
+# Chapter 4, scene 5: the evening at the bridge. The lines after "Seventeen years" are finished in the story and stand word for word.
+== older
+Older Youssef: Seventeen years.
+Youssef: What?
+Older Youssef: That's how long I've been trying.
+Youssef: Trying to do what?
+Older Youssef: Bring you home.
+[event looks]
+[wait 2.6]
+[end]
+
+== after
+Youssef: He's wrong.
+Rania: Maybe.
+Youssef: We can still change it.
+Rania: Maybe we can.
+Youssef: Then why are you looking at me like that?
+Rania: Because I think he isn't lying.
+[wait 2]
+-> after-2
+
+== after-2
+Rania: The old man has fried fish for us.
+Youssef: I'm not hungry.
+[event walks]
+[end]

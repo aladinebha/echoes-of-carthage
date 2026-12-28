@@ -1,0 +1,37 @@
+# Chapter 2, scene 3: the shore of Carthage in the evening.
+== flat
+Rania: The sea is flat.
+Youssef: Isn't that good?
+Rania: It's never flat.
+[end]
+
+== light
+Youssef: There's a lamp in it. Do you see one up here?
+Rania: No.
+[wait 0.6]
+Rania: Somebody is kneeling next to it.
+Youssef: My turn, then.
+Rania: It was your turn last time.
+-> light-2
+
+== light-2
+- You know the way back. I don't. -> light-way
+- You're the one who can call loudly. -> light-loud
+
+== light-way
+Rania: I don't know it either. I just say your name.
+Youssef: That's what I mean.
+-> light-go
+
+== light-loud
+Rania: I'm the one who can call for a long time.
+-> light-go
+
+== light-go
+Rania: Give me your phone. And your shoes stay on, there's glass.
+Youssef: Yes, Mum.
+[wait 1.4]
+Youssef: Sorry.
+Rania: Go.
+[set may_dive]
+[end]

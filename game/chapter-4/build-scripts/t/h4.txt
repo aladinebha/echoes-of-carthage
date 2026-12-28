@@ -1,0 +1,72 @@
+wait scene below
+step 60
+say
+go 1 -7.6 z
+go 1 -7.6 z
+use
+say lamp
+go 0 -15 z
+talk
+go 0 -24.6 z
+talk
+go 0 -43 z
+go -1.6 -45.4
+use
+talk
+go -1.6 -46.4 z
+go -3.5 -47.7 x
+say
+use
+step 110
+go -3 -46.2 z
+go -3 -46.2 z
+go 3.4 -46.2 x
+go 3.5 -47.7 z
+use
+step 110
+say gate_1 gate_2 gate_3
+step 560
+talk
+say spring
+go 5.9 -47.2 z
+go 5.9 -53 z
+go 4.6 -53
+go 4.6 -58 z
+go 4.6 -63.6 z
+step 100
+#shot diary
+talk
+step 200
+#shot father
+talk
+step 420
+#shot writes
+talk 1
+say diary_done
+go 4.6 -71 z
+go 4.6 -76.4 z
+step 30
+#shot boy
+talk
+go 4.6 -76.8 z
+say
+use
+step 90
+talk 0
+use
+step 40
+talk 1
+use
+step 40
+talk 2
+say boy_done jasmine jasmine_left
+#shot after
+go 9.6 -76
+go 10 -87.6 z
+say
+use
+step 120
+say
+
+wait scene ladder
+say

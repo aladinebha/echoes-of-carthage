@@ -1,0 +1,14 @@
+go 0 322 z
+to -14 315
+say hurts
+to -23.7 306
+say hurts
+talk
+step 200
+say
+to -26.8 305.6
+step 30
+say
+use
+wait scene church
+say hurts tries

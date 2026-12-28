@@ -1,0 +1,50 @@
+step 60
+go 0 -6.5 z
+talk
+step 40
+walk 5 0.2 z
+use
+walk 1.3 -4 x
+walk 1.3 -9.6 z
+say water
+use
+step 60
+walk 1.3 -4 z
+walk 5 0.2 z
+use
+walk 1.3 -4 x
+walk 1.3 -9.4 z
+use
+say water
+step 100
+shot g-birds
+talk
+step 20
+say
+use
+step 200
+shot g-lame
+step 120
+talk
+say grave_done
+step 30
+go 1.3 -13 z
+go 0 -16.4
+say
+use
+wait scene beach
+step 50
+shot b-start
+talk
+go 5 1 z
+talk
+go -0.8 -8 z
+step 60
+shot b-light
+talk 0
+say may_dive
+shot b-dive
+use
+wait scene night
+step 40
+say

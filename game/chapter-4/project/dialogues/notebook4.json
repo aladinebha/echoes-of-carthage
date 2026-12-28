@@ -1,0 +1,140 @@
+{
+  "id": "notebook4",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, chapter 4."
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook4.g75gn",
+          "who": "notebook",
+          "text": "Fact. The bridge of Bizerte lifts for the ships. The whole town waits."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.q9tv6",
+          "who": "notebook",
+          "text": "On the back of his note: bread, milk, shoes. He meant to come back."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook4.dqesv",
+          "who": "notebook",
+          "text": "Fact. People driven out of Spain settled here in the 17th century."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.97i8p",
+          "who": "notebook",
+          "text": "Legend: that the families kept the keys. This family says it's a fact."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook4.zn94f",
+          "who": "notebook",
+          "text": "Fact. The clock of Testour runs backwards."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.mpwrq",
+          "who": "notebook",
+          "text": "Legend: why."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "waiter",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook4.mxxda",
+          "who": "notebook",
+          "text": "Fact. Ibn Khaldun, born in Tunis in 1332. Judge, and writer of history."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.ulq60",
+          "who": "notebook",
+          "text": "Fact. In 1384 his family died in a shipwreck off Alexandria."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.0arnx",
+          "who": "notebook",
+          "text": "Invention: that he is still waiting."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook4.tebwr",
+          "who": "notebook",
+          "text": "He wrote down the names of hundreds of kings."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.shloj",
+          "who": "notebook",
+          "text": "I looked for the name of his wife. I haven't found it yet."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "bowl",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook4.e4t62",
+          "who": "notebook",
+          "text": "Legend. A golden cup, lost in Mecca, came up out of the sand of Kairouan."
+        },
+        {
+          "type": "say",
+          "id": "notebook4.qwslj",
+          "who": "notebook",
+          "text": "What was lost can come back. But not as you left it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

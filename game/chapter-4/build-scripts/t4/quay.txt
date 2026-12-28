@@ -1,0 +1,20 @@
+step 130
+shot start
+talk
+go 1.2 -1.0
+use
+step 60
+shot waiter
+talk
+say met_waiter
+go 0 -4.4 z
+step 10
+talk
+signs
+step 200
+shot way
+go 3.4 -16 z
+go 3.4 -23.8 z
+go 0 -24
+go 0 -41.6 z
+wait scene pier

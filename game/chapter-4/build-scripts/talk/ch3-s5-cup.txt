@@ -1,0 +1,88 @@
+# Chapter 3, scene 5: Cirta, a few weeks later. Her death is not shown and not praised. A person who knows about it should read this scene.
+== arrive
+Rania: Her king has lost. The one who won has married her.
+Youssef: The same week?
+Rania: The same day. He promised that Rome won't get her.
+[end]
+
+== king
+[if has_cup] -> king-again
+Masinissa: You came out of the fire. Then you can carry this.
+Youssef: What's in it?
+Masinissa: My word.
+[wait 1]
+Masinissa: She'll never have to walk behind a Roman cart.
+Youssef: Then bring it to her yourself.
+-> king-2
+
+== king-2
+[wait 1.4]
+Masinissa: I can't.
+[set has_cup]
+[event cup]
+[end]
+
+== king-again
+Masinissa: Behind the curtain. Go.
+[end]
+
+== poured
+Youssef: There. Now it's empty.
+Rania: Look again.
+[end]
+
+== poured-2
+Youssef: It's full.
+Rania: It has already happened.
+[wait 0.8]
+Youssef: Then why am I the one carrying it?
+[end]
+
+== queen
+Sophonisba: Is that his present?
+Youssef: You don't have to take it.
+Sophonisba: My father gave me to one king. The other one took me.
+Sophonisba: Both wanted to protect me.
+-> queen-2
+
+== queen-2
+Youssef: And what do you want?
+[wait 1.8]
+Sophonisba: That's a new one.
+Sophonisba: Tell me about the sea. Can you see it, where you live?
+- From the train, every day. -> queen-train
+- It has gone away from Utica. -> queen-gone
+
+== queen-train
+Sophonisba: Every day. And do you look?
+[wait 0.8]
+Youssef: From now on.
+-> queen-3
+
+== queen-gone
+Sophonisba: Good. Somebody got away.
+-> queen-3
+
+== queen-3
+Sophonisba: Now the cup.
+Youssef: No.
+Sophonisba: You're holding on to it. Like all of them.
+[event takes]
+[wait 1.6]
+Sophonisba: Tell him he could have asked.
+[event curtain]
+[end]
+
+== empty
+Youssef: I carried it.
+Rania: He gave it to you so that he wouldn't have to.
+[end]
+
+== king-last
+Masinissa: Did she say anything?
+Youssef: That you could have asked.
+[event kneels]
+[wait 2.4]
+Rania: Youssef. There's water on your floor.
+[set cup_done]
+[end]

@@ -1,0 +1,314 @@
+{
+  "id": "ch4-s3-quay",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 4, scene 3: the harbour of the ships that never arrived. The dead of the sea are only seen standing and waiting. Nothing about how they died."
+        }
+      ]
+    },
+    {
+      "id": "ships",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.lyb8o",
+          "who": "youssef",
+          "text": "Ships. More than I can count. All the lamps are on."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.qtf5p",
+          "who": "rania",
+          "text": "From when?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.d20ai",
+          "who": "youssef",
+          "text": "From every time. They're full of people."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.ltew4",
+          "who": "rania",
+          "text": "Is somebody getting off?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.vhw33",
+          "who": "youssef",
+          "text": "They're holding their suitcases."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "waiter",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_waiter",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "waiter-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.ikh23",
+          "who": "man-on-the-quay",
+          "text": "A ship from Tunis. A woman, children, a box of books."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.noc5e",
+          "who": "man-on-the-quay",
+          "text": "Have you seen it?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.5qag9",
+          "who": "youssef",
+          "text": "How would I know it?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.ahk87",
+          "who": "man-on-the-quay",
+          "text": "I can tell you how kingdoms fall, and in how many years."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.0bpk0",
+          "who": "man-on-the-quay",
+          "text": "I can't tell you why this ship isn't here."
+        },
+        {
+          "type": "go",
+          "to": "waiter-2"
+        }
+      ]
+    },
+    {
+      "id": "waiter-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.5w2vo",
+          "who": "rania",
+          "text": "Good evening. What is your name?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.bm72c",
+          "who": "man-on-the-quay",
+          "text": "Abd al-Rahman. Of the house of Khaldun."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.d81jf",
+          "who": "youssef",
+          "text": "Like the statue on the avenue?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.47ge3",
+          "who": "rania",
+          "text": "Be nice to him."
+        },
+        {
+          "type": "go",
+          "to": "waiter-3"
+        }
+      ]
+    },
+    {
+      "id": "waiter-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.lvtu1",
+          "who": "youssef",
+          "text": "Who keeps the ships out there?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.7vqog",
+          "who": "man-on-the-quay",
+          "text": "The Admiral. He gave his word to bring everybody home."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.6niv3",
+          "who": "youssef",
+          "text": "That sounds good."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.cnwmz",
+          "who": "man-on-the-quay",
+          "text": "Yes. That is how it sounds."
+        },
+        {
+          "type": "set",
+          "var": "met_waiter",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "waiter-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.udkls",
+          "who": "man-on-the-quay",
+          "text": "The way to him lies under water. The lock has forgotten us."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.62a8l",
+          "who": "youssef",
+          "text": "Two basins. One goes up and down, the other stands still."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.re3ns",
+          "who": "rania",
+          "text": "That's Nader's lake, and our harbour."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.1vprn",
+          "who": "rania",
+          "text": "Dad's note. Lamp, bell, horn. In this order."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.at18m",
+          "who": "youssef",
+          "text": "Low, lamp."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.z233o",
+          "who": "rania",
+          "text": "Something flashed. In the café, here, in a glass."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.vole3",
+          "who": "youssef",
+          "text": "Level, bell."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.q3dgg",
+          "who": "youssef",
+          "text": "Somebody on the ships took his hat off."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "horn",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.x4817",
+          "who": "youssef",
+          "text": "High, horn."
+        },
+        {
+          "type": "event",
+          "name": "way"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.8x2vl",
+          "who": "rania",
+          "text": "The whole harbour turned round just now."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.9uv51",
+          "who": "youssef",
+          "text": "There's a pier coming up."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s3-quay.i454w",
+          "who": "rania",
+          "text": "It started again from the beginning. What did the water do?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

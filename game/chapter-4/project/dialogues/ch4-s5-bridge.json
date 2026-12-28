@@ -1,0 +1,133 @@
+{
+  "id": "ch4-s5-bridge",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 4, scene 5: the evening at the bridge. The lines after \"Seventeen years\" are finished in the story and stand word for word."
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.y7uel",
+          "who": "older-youssef",
+          "text": "Seventeen years."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.vvd7r",
+          "who": "youssef",
+          "text": "What?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.0czj5",
+          "who": "older-youssef",
+          "text": "That's how long I've been trying."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.iq34t",
+          "who": "youssef",
+          "text": "Trying to do what?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.zbrs5",
+          "who": "older-youssef",
+          "text": "Bring you home."
+        },
+        {
+          "type": "event",
+          "name": "looks"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.6
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.a6e4s",
+          "who": "youssef",
+          "text": "He's wrong."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.phvwj",
+          "who": "rania",
+          "text": "Maybe."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.9s35c",
+          "who": "youssef",
+          "text": "We can still change it."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.5san9",
+          "who": "rania",
+          "text": "Maybe we can."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.11jy6",
+          "who": "youssef",
+          "text": "Then why are you looking at me like that?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.9h024",
+          "who": "rania",
+          "text": "Because I think he isn't lying."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "go",
+          "to": "after-2"
+        }
+      ]
+    },
+    {
+      "id": "after-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.o04ix",
+          "who": "rania",
+          "text": "The old man has fried fish for us."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s5-bridge.fnujw",
+          "who": "youssef",
+          "text": "I'm not hungry."
+        },
+        {
+          "type": "event",
+          "name": "walks"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

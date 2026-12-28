@@ -1,0 +1,35 @@
+go 4.6 -63.6 z
+step 100
+shot diary
+talk
+step 200
+shot father
+talk
+step 420
+shot writes
+talk 1
+say diary_done
+go 4.6 -71 z
+go 4.6 -76.4 z
+step 30
+shot boy
+talk
+go 4.6 -76.8 z
+say
+use
+step 90
+talk 0
+use
+step 40
+talk 1
+use
+step 40
+talk 2
+say boy_done jasmine jasmine_left
+shot after
+go 9.6 -76
+go 10 -87.6 z
+say
+use
+step 120
+say

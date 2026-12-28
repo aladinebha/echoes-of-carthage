@@ -1,0 +1,35 @@
+step 60
+shot start
+step 70
+talk
+say
+go 1.6 -1.0
+use
+talk 0
+say met_fisher
+shot fisher
+ropes
+shot ropes
+say ropes_done
+go 0.4 -20 x
+go 0.4 -6 z
+go 1.4 -1.6
+use
+shot boots
+talk
+say has_note
+go 0.2 -8
+go 0.2 -31.8 z
+go -0.2 -32 z
+go -0.2 -32 z
+use
+shot nader
+talk
+say saw_boots
+go -0.6 -32
+go -0.6 -40 z
+go -0.6 -44.6 z
+say
+use
+wait scene keyhouse
+step 60

@@ -1,0 +1,174 @@
+== wall
+Youssef: Names. A whole wall. This was a cemetery.
+[wait 0.5]
+Youssef: And the other wall is empty.
+[end]
+
+== empty
+Youssef: Nobody forgot to write here. Somebody decided not to.
+# The quiet of the church ends here.
+[wait 0.8]
+Youssef: Rania? ...No water. Right.
+[end]
+
+== word
+[if word_done] -> word-after
+Writer: One. No. Three. No! Not three like three goats.
+Writer: You there. Is there a word for three that are one?
+Youssef: A tripod?
+Writer: A tripod! He says a tripod. Write that down. No, don't.
+Rania: Youssef, who is that? He speaks like my Latin teacher.
+Writer: Take the water. The spring, the river, the stream.
+Writer: Cut one off, and tell me which of them still runs.
+Youssef: That's not our faith, Rania.
+Rania: You can listen to a neighbour without moving into his house.
+[set met_writer]
+[end]
+
+== word-again
+[if word_done] -> word-after
+[if word_help_2] -> word-help-3
+[if word_help_1] -> word-help-2
+Writer: You close one, so the others get more. Clever. And?
+Youssef: And all three are dry.
+Writer: Then you have learned something. I have to walk now.
+[set word_help_1]
+[end]
+
+== word-help-2
+Writer: Is the stream the enemy of the river?
+Youssef: No?
+Writer: Then why do you treat them so?
+[set word_help_2]
+[end]
+
+== word-help-3
+Writer: Open. All. Three. I say it slowly, for the goats.
+[end]
+
+== word-after
+Writer: Trinitas! It hisses a little. Never mind. It will be used.
+Youssef: He's happy.
+Rania: He has just made a word. Let him.
+[set word_said]
+[end]
+
+== diary-1
+# She writes. The light of his lamp lies on the page.
+Perpetua: Hold it a little lower. Thank you.
+Perpetua: They let me have my son today. He drank, and he slept.
+Perpetua: And so the prison was a palace. I'll write that.
+[end]
+
+== father
+Father: Look at me. I am grey. I carried you on this arm.
+Father: Say one sentence. One. Then you go home.
+Perpetua: Father. Do you see this pitcher?
+Father: Don't.
+Perpetua: Can I call it anything but what it is?
+Father: I can. For you I would call it a horse.
+[wait 0.9]
+Perpetua: I know you would.
+[event father-goes]
+[end]
+
+== diary-2
+- Your father is right. -> diary-right
+- Your father is afraid. -> diary-afraid
+
+== diary-right
+Perpetua: Yes. That is why it hurts.
+-> diary-name
+
+== diary-afraid
+Perpetua: So am I. One can be afraid and still write.
+-> diary-name
+
+== diary-name
+Perpetua: There. That is the day.
+[wait 1]
+Perpetua: Dinocrates.
+Youssef: Sorry?
+Perpetua: My brother. He was seven. I haven't said it in years.
+Perpetua: Why did I say it now?
+[set diary_done]
+[end]
+
+== lamp-shakes
+Perpetua: The light shakes. I'll wait.
+[end]
+
+== pool
+Youssef: Hey. Hey, little man. Are you lost?
+Boy: It's too high.
+Youssef: Wait. I'll help you.
+[set met_boy]
+[end]
+
+== try
+[if boy_done] -> look-back
+- Lift him up -> lift
+- Carry water in your hands -> hands
+- Break a stone out of the rim -> stone
+
+== lift
+# The rim rises with him.
+[event lift]
+[wait 1.6]
+Youssef: It went up. The wall went up with you.
+Boy: It always does.
+[set tried_lift]
+-> tried
+
+== hands
+[event hands]
+[wait 1.6]
+# They are empty when he gets there.
+Youssef: I had it. I had it right here.
+Boy: Your sleeves are wet. That's nice.
+[set tried_hands]
+-> tried
+
+== stone
+[event stone]
+[wait 1.6]
+# The water sinks by the same measure.
+Youssef: Now it's lower. And so is the water.
+Boy: You broke it very politely.
+[set tried_stone]
+-> tried
+
+== tried
+[if not tried_lift] -> not-yet
+[if not tried_hands] -> not-yet
+[if not tried_stone] -> not-yet
+-> how-long
+
+== not-yet
+[end]
+
+== how-long
+Youssef: How long have you been standing here?
+Boy: What day is it?
+Youssef: Saturday.
+Boy: Then not long.
+[event her-face]
+[wait 1]
+Rania: Who are you talking to?
+Youssef: To him.
+Rania: Youssef. There is nobody there.
+Boy: It's all right. The others couldn't see me either.
+[event breath]
+[wait 1.8]
+Boy: You should go now. When they wake up, I'm not so small.
+# Youssef takes the jasmine from behind his ear and lays it on the rim.
+[event jasmine]
+[wait 1.2]
+Boy: Is that for me?
+[set boy_done]
+[end]
+
+== look-back
+[wait 0.6]
+Youssef: ...
+[end]

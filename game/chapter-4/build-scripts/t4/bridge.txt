@@ -1,0 +1,18 @@
+step 90
+shot start
+go 0 -2.8 z
+step 30
+shot older
+talk
+step 200
+shot goes
+step 200
+talk
+shot after
+go 0 -14 z
+step 200
+shot end
+say chapter_4
+use
+step 60
+say

@@ -1,0 +1,361 @@
+{
+  "id": "ch4-s4-admiral",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 4, scene 4: out on the lake, far from the mosque at the harbour."
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.j7htb",
+          "who": "abyssal-admiral",
+          "text": "They are not late. They are still on their way."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.bjn6j",
+          "who": "youssef",
+          "text": "Since when?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.roqnd",
+          "who": "abyssal-admiral",
+          "text": "Nobody is lost as long as I have not landed."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.93hj0",
+          "who": "youssef",
+          "text": "And when do you land?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.dbegk",
+          "who": "abyssal-admiral",
+          "text": "When everybody is here."
+        },
+        {
+          "type": "event",
+          "name": "begin"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "chain-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.xq3fq",
+          "who": "abyssal-admiral",
+          "text": "There were blankets for everybody."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "chain-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.kkk7x",
+          "who": "abyssal-admiral",
+          "text": "I counted them. Every evening."
+        },
+        {
+          "type": "event",
+          "name": "under"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "breath",
+      "steps": [
+        {
+          "type": "note",
+          "text": "He has come up again. Nobody explains it."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.r1450",
+          "who": "youssef",
+          "text": "That was you."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.ryuni",
+          "who": "rania",
+          "text": "What was me?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.guz4k",
+          "who": "youssef",
+          "text": "You called me. Down there."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.0s6a8",
+          "who": "rania",
+          "text": "I was just going to."
+        },
+        {
+          "type": "go",
+          "to": "breath-2"
+        }
+      ]
+    },
+    {
+      "id": "breath-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.p9jn5",
+          "who": "youssef",
+          "text": "He won't let go."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.qf7gj",
+          "who": "rania",
+          "text": "No. He has nobody he could tell that they're missing."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.1s3h0",
+          "who": "rania",
+          "text": "Ask the man on the quay for the names."
+        },
+        {
+          "type": "event",
+          "name": "names"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "steps": [
+        {
+          "type": "note",
+          "text": "A ship's horn covers every name. No book that we know has written them down."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.ksve9",
+          "who": "rania",
+          "text": "Abd al-Rahman! What are they called?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.j2tuw",
+          "who": "man-on-the-quay",
+          "text": "My wife is called"
+        },
+        {
+          "type": "event",
+          "name": "horn"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.4
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.5992g",
+          "who": "rania",
+          "text": "I couldn't hear it."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.39w6y",
+          "who": "man-on-the-quay",
+          "text": "And our eldest"
+        },
+        {
+          "type": "event",
+          "name": "horn"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.4
+        },
+        {
+          "type": "go",
+          "to": "names-2"
+        }
+      ]
+    },
+    {
+      "id": "names-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.8lcrc",
+          "who": "rania",
+          "text": "I'm leaving a line free. For each of them."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.qfyxs",
+          "who": "abyssal-admiral",
+          "text": "Don't say it. Then they are gone."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.g2hjr",
+          "who": "youssef",
+          "text": "They're not on their way any more."
+        },
+        {
+          "type": "event",
+          "name": "last"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "lands",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.o0tkb",
+          "who": "youssef",
+          "text": "You have arrived."
+        },
+        {
+          "type": "event",
+          "name": "lands"
+        },
+        {
+          "type": "wait",
+          "seconds": 5
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.zyxqz",
+          "who": "abyssal-admiral",
+          "text": "All of them?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.kfscn",
+          "who": "youssef",
+          "text": "All of them."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "event",
+          "name": "sinks"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "pilgrim",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.jkqxu",
+          "who": "pilgrim",
+          "text": "They have put the lamps out. Is this land?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.fk103",
+          "who": "youssef",
+          "text": "Yes."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.xsekq",
+          "who": "pilgrim",
+          "text": "I told the children about a cup. Lost in Mecca, found in Kairouan."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.ku47z",
+          "who": "youssef",
+          "text": "The same cup?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.nlc8e",
+          "who": "pilgrim",
+          "text": "They asked that too. The same one. With a scratch."
+        },
+        {
+          "type": "go",
+          "to": "pilgrim-2"
+        }
+      ]
+    },
+    {
+      "id": "pilgrim-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.b1j8t",
+          "who": "pilgrim",
+          "text": "Take my bowl. On land I'll find another."
+        },
+        {
+          "type": "event",
+          "name": "bowl"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.pi5r6",
+          "who": "youssef",
+          "text": "Wood."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s4-admiral.avu2w",
+          "who": "rania",
+          "text": "Youssef. It's getting dark up here. Come home."
+        },
+        {
+          "type": "event",
+          "name": "home"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

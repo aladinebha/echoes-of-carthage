@@ -1,0 +1,383 @@
+{
+  "id": "ch4-s1-port",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 4, scene 1: the old harbour of Bizerte, in the afternoon."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.kchvq",
+          "who": "rania",
+          "text": "I was thirteen. They told me somebody had to close it."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.yo8is",
+          "who": "rania",
+          "text": "And that it takes two."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.emex1",
+          "who": "youssef",
+          "text": "You've known for ten years."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.u9cyj",
+          "who": "rania",
+          "text": "I've had dinner with you for ten years. It never fitted in."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.4ev27",
+          "who": "youssef",
+          "text": "The next picture is a bridge."
+        },
+        {
+          "type": "go",
+          "to": "arrive-2"
+        }
+      ]
+    },
+    {
+      "id": "arrive-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.sulkz",
+          "who": "rania",
+          "text": "That one. Dad worked here in his last week."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.cyz9l",
+          "who": "youssef",
+          "text": "Then somebody saw him last."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fisher",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_fisher",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "fisher-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.eisrc",
+          "who": "fisherman",
+          "text": "You stand like Hatem. As if the quay might leave."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.hh8gv",
+          "who": "youssef",
+          "text": "You knew our father?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.e2nui",
+          "who": "fisherman",
+          "text": "He measured my harbour for a week. His boots are still here."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.k0y1a",
+          "who": "fisherman",
+          "text": "He said he'd fetch them tomorrow."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.2b61f",
+          "who": "rania",
+          "text": "That's ten years ago."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.36if6",
+          "who": "fisherman",
+          "text": "I've got room."
+        },
+        {
+          "type": "go",
+          "to": "fisher-2"
+        }
+      ]
+    },
+    {
+      "id": "fisher-2",
+      "steps": [
+        {
+          "type": "event",
+          "name": "swell"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.0ky0n",
+          "who": "fisherman",
+          "text": "There. Since that pump on the lake. It tears at my three."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch4-s1-port.kmwjs",
+              "text": "We'll loosen their ropes.",
+              "go": "fisher-yes"
+            },
+            {
+              "id": "ch4-s1-port.zyvrp",
+              "text": "Is that bad?",
+              "go": "fisher-bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisher-bad",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.u5de0",
+          "who": "fisherman",
+          "text": "For a rope? Ask it when the water is low."
+        },
+        {
+          "type": "go",
+          "to": "fisher-yes"
+        }
+      ]
+    },
+    {
+      "id": "fisher-yes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.ejx3d",
+          "who": "fisherman",
+          "text": "Only when the rope hangs. A tight one takes fingers."
+        },
+        {
+          "type": "set",
+          "var": "met_fisher",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fisher-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.wm9ug",
+          "who": "fisherman",
+          "text": "When the water is high, the rope hangs. Then."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "boots",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.czg9s",
+          "who": "fisherman",
+          "text": "Take them. They never fitted me."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.bum7z",
+          "who": "youssef",
+          "text": "There's paper in the left one."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.5amwa",
+          "who": "rania",
+          "text": "That's his writing. \"Two waters, one lock.\""
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.fd852",
+          "who": "rania",
+          "text": "\"Low: lamp. Level: bell. High: horn.\""
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.dnwnd",
+          "who": "youssef",
+          "text": "And on the back?"
+        },
+        {
+          "type": "go",
+          "to": "boots-2"
+        }
+      ]
+    },
+    {
+      "id": "boots-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.936oo",
+          "who": "rania",
+          "text": "\"Bread. Milk. Shoes for Youssef, 31.\""
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.4dg30",
+          "who": "youssef",
+          "text": "I did need shoes."
+        },
+        {
+          "type": "set",
+          "var": "has_note",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nader",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.1qqye",
+          "who": "nader",
+          "text": "You're far from home."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.upjjs",
+          "who": "youssef",
+          "text": "Your pump is tearing the boats off."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.ewtfg",
+          "who": "nader",
+          "text": "Forty villages drink since Sunday. How many boats?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.i8480",
+          "who": "youssef",
+          "text": "Three."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.uaofj",
+          "who": "nader",
+          "text": "Those boots. Where did you get them?"
+        },
+        {
+          "type": "go",
+          "to": "nader-2"
+        }
+      ]
+    },
+    {
+      "id": "nader-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.yh8lq",
+          "who": "youssef",
+          "text": "They're my father's."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch4-s1-port.wvb4h",
+          "who": "nader",
+          "text": "Good boots."
+        },
+        {
+          "type": "set",
+          "var": "saw_boots",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nader-early",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s1-port.3rnz4",
+          "who": "nader",
+          "text": "Careful with the ropes. The lake gives and takes a metre."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "ch4-s2-key",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 4, scene 2: a house in the quarter that people from Andalusia built."
+        }
+      ]
+    },
+    {
+      "id": "woman",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_key",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "woman-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.8sybs",
+          "who": "woman-of-the-house",
+          "text": "Come in, the cool is getting out."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.ranqk",
+          "who": "woman-of-the-house",
+          "text": "Hatem had his coffee here. There, under the key."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.x95tc",
+          "who": "youssef",
+          "text": "What does it open?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.fhjzf",
+          "who": "woman-of-the-house",
+          "text": "Our house in Spain."
+        },
+        {
+          "type": "go",
+          "to": "woman-2"
+        }
+      ]
+    },
+    {
+      "id": "woman-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s2-key.s2zjg",
+          "who": "youssef",
+          "text": "And where is the door?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.7nb1q",
+          "who": "woman-of-the-house",
+          "text": "There is no door any more."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.vb1q3",
+          "who": "youssef",
+          "text": "Then what is the key for?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.u65e9",
+          "who": "woman-of-the-house",
+          "text": "So that the children know there was one."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "go",
+          "to": "woman-3"
+        }
+      ]
+    },
+    {
+      "id": "woman-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s2-key.r2p9m",
+          "who": "youssef",
+          "text": "I've got one too. I found it in the mud."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.8lzt1",
+          "who": "woman-of-the-house",
+          "text": "Then somebody is standing in front of a door."
+        },
+        {
+          "type": "set",
+          "var": "met_key",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "woman-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s2-key.piqqf",
+          "who": "woman-of-the-house",
+          "text": "The fountain? The tap is behind the lemon tree. It sticks."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s2-key.ije4l",
+          "who": "rania",
+          "text": "The clock of Testour. It runs backwards."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.zjdk0",
+          "who": "youssef",
+          "text": "Like Mum's watch."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.4a1tc",
+          "who": "woman-of-the-house",
+          "text": "Its builder came from Andalusia too. They say he was homesick."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.2eoxb",
+          "who": "youssef",
+          "text": "Did it help?"
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.emhuu",
+          "who": "woman-of-the-house",
+          "text": "It's still going."
+        },
+        {
+          "type": "set",
+          "var": "saw_photo",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "tap",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s2-key.fyujt",
+          "who": "rania",
+          "text": "Now it's getting still. Wait for the last ring."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "goes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch4-s2-key.30vil",
+          "who": "rania",
+          "text": "Say it back to me."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.sicxg",
+          "who": "youssef",
+          "text": "Low, lamp. Level, bell. High, horn."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.v9ivk",
+          "who": "rania",
+          "text": "And then you come back."
+        },
+        {
+          "type": "say",
+          "id": "ch4-s2-key.dt5ur",
+          "who": "youssef",
+          "text": "And then you call me."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}
