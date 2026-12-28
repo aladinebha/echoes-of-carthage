@@ -1,0 +1,41 @@
+"""python3 build.py <new folder> <lab> <scene …>: the new chapter 1, put together out of the old one's places, the figures with their new movements, what texs.py, site.py and the others have made, and the
+scripts in game/. The first scene is the one in which it begins."""
+import sys,importlib
+sys.path.insert(0,'/root/r32scripts/night')
+from base import *
+OUT,LAB=sys.argv[1:3]; WANT=sys.argv[3:] or ['avenue','beneath','chamber','surface']; TEST='gym' in WANT or 'poses' in WANT
+_j=json.load(open(LAB+'/project.json'))
+if 'story' not in _j or 'variables' not in _j: _j.setdefault('variables',[]); _j.setdefault('story',{'characters':[],'dialogues':[]}); json.dump(_j,open(LAB+'/project.json','w')); os.makedirs(LAB+'/dialogues',exist_ok=True)
+hj=json.load(open(G8+'/hud.json')); HUD=hj['names']
+g=Game(OUT,BASE,[LAB]); lab=Scene.read(LAB+'/scenes/main.json'); old=Scene.read(BASE+'/scenes/herald.json')
+for d in('scenes','scripts','dialogues','cinematics'):
+    for f in glob.glob(f'{OUT}/{d}/*'): os.remove(f)
+g.j['assets']=[a for a in g.j['assets'] if a['kind']!='script']; g.j['cinematics']=[]; g.j['story']={'characters':[c for c in g.j['story']['characters'] if c['id'] in('youssef','rania','herald','older-youssef')],'dialogues':[]}; g.j['texts']={}; g.j['variables']=[]
+for id in('ring','star','soft','wave','beam','arc','rim-hero','rim-pale','rim-red','rim-echo','rim-silt','rim-herald','white'): g.picture(id,f'{G8}/{id}.png')
+for f in sorted(glob.glob(G8+'/n-*.png')): g.picture(os.path.basename(f)[:-4],f)
+g.picture('hud',G8+'/hud.png','atlas',rects=hj['rects'],frameData=[{'frame':i,'pivot':p} for i,p in enumerate(hj['pivots'])]); g.picture('bits',G8+'/bits.png','atlas',grid={'cell':[128,128],'columns':8,'frames':8},pivot=[64,64]); g.picture('pain',G8+'/pain.png','atlas',grid={'cell':[320,180],'columns':1,'frames':1},pivot=[160,90])
+g.j['assets'].append({'id':'gem','kind':'mesh','source':'builtin:gem'})
+S=g.j['settings']; S['render3d'].update(internalWidth=1280,internalHeight=720); S['look']={'preset':'modern','output':'window'}
+A=lambda keys,pad=None,mouse=None: {'keys':keys,**({'gamepad':pad} if pad else {}),**({'mouse':mouse} if mouse else {})}
+S['input']={'actions':{
+ 'move':{'axis':{'left':['ArrowLeft','KeyA'],'right':['ArrowRight','KeyD'],'up':['ArrowUp','KeyW'],'down':['ArrowDown','KeyS']},'gamepad':['LeftStick','DPad']},
+ 'look':{'mouse':True,'gamepad':['RightStick']},
+ 'light':A(['KeyJ'],['X'],['Left']),'heavy':A(['KeyK'],['Y'],['Right']),'jump':A(['Space'],['A']),'dodge':A(['ShiftLeft','KeyL'],['B']),
+ 'echo':A(['KeyR','KeyO'],['RT']),'guard':A(['KeyF','KeyI'],['LB']),'lock':A(['KeyQ','KeyU'],['RB'],['Middle']),'use':A(['KeyE','Enter'],['LT']),
+ 'next':A(['Tab'],['RightStick'],['WheelUp','WheelDown']),'pause':A(['Escape'],['Start'])}}
+V=g.variable
+V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('tries','number',0,'How often he has died here')
+for n in WANT: importlib.import_module(n).make(g,lab,OUT)
+g.j['scenes']=WANT; g.j['entryScene']=WANT[0]
+for f in sorted(glob.glob(HERE+'/game/*.ts')):
+    n=os.path.basename(f)[:-3]
+    if n in('gym','poses') and n not in WANT: continue
+    shutil.copy(f,f'{OUT}/scripts/{n}.ts')
+    if 'export default class' in open(f).read() and n in WANT: g.j['assets'].append({'id':n,'kind':'script','source':f'scripts/{n}.ts'})
+own={os.path.basename(f)[:-3] for f in glob.glob(HERE+'/game/*.ts') if 'export default class' in open(f).read()}
+for n in own-set(WANT):
+    if os.path.exists(f'{OUT}/scripts/{n}.ts'): os.remove(f'{OUT}/scripts/{n}.ts')
+g.prune()
+for f in glob.glob(HERE+'/game/*.ts'):
+    if os.path.basename(f)[:-3] not in own-set(WANT): shutil.copy(f,f'{OUT}/scripts/') # the shared ones are no assets, and the clean-up takes them for leftovers
+json.dump(g.j,open(OUT+'/project.json','w'),ensure_ascii=False,indent=1)

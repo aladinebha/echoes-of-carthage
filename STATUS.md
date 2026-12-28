@@ -2,7 +2,7 @@
 
 28 December 2026.
 
-- **The overhaul:** on 28 December the director rated the game 3 out of 10 and gave two new briefs: a real action game, and chapter 1 made completely new. What was weak, with measurements, is in `notes/audit-2026-12-28.md`. The new chapter 1 is being built; until it is there, what is described below is the first version.
+- **The overhaul:** on 28 December the director rated the game 3 out of 10 and gave two new briefs: a real action game, and chapter 1 made completely new. What was weak, with measurements, is in `notes/audit-2026-12-28.md`. The new chapter 1 is being built in `game/chapter-1-night/`: the avenue (opening scene, fight, way down) and the road beneath (tunnel, pumps, valves, first echo) can be played from beginning to end by a test program; the chamber, the Herald and the ending are not there yet. Until it is finished, what is described below is the first version.
 - **The story:** version 4 in `team/1-story-and-rules.md`, written by Claude after the director's request for a big rework. The director has not judged it yet. Version 3, on which the first version of the game is built, is in `notes/story-version-3.md`.
 - **The whole story** can be played as one game, chapters 1 to 6 and the end with its three endings, with first words. When a chapter ends, the next one begins by itself on the same page. Every chapter is still a project of its own and has a link of its own. The director said to go on without waiting for the others.
 
