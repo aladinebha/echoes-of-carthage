@@ -1,0 +1,7 @@
+step 80
+shot start
+go 0 1.4 z
+step 20
+shot meet
+talk
+admiral

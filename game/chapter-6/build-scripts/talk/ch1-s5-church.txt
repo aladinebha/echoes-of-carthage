@@ -1,0 +1,47 @@
+== door
+Youssef: They stop at the steps. All three.
+Youssef: Fine. I'm not proud.
+[end]
+
+== basin
+[if at_basin] -> basin-again
+Youssef: Rania?
+Rania: Here. I'm here. I ran all the way.
+Youssef: You're in the church.
+Rania: The lady was locking up. She looked at my shoes.
+Rania: Then she brought me a chair.
+[wait 0.4]
+Youssef: Mum's watch. Look at it.
+Rania: It runs forward.
+Youssef: Only in the water.
+-> makloub
+
+== makloub
+Youssef: El Makloub.
+Rania: That's a sandwich.
+Youssef: It's upside down and I'm hungry.
+# She has to laugh, although she does not want to.
+[wait 0.6]
+Youssef: There's a door on my left. A bench stands in front of it.
+Rania: Here too.
+Youssef: I can't move it. Not from this side.
+Rania: Then I will.
+[set at_basin]
+[event pull]
+[end]
+
+== basin-again
+Youssef: Still there?
+Rania: Still there. The lady has made tea.
+[end]
+
+== church-woman
+Rania: She asked nothing. She said, sit, my knees are old too.
+[end]
+
+== down
+Youssef: It goes down. A long way.
+Rania: Is there water?
+Youssef: I can hear some.
+Rania: Then go where you hear it.
+[end]

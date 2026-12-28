@@ -1,0 +1,35 @@
+step 100
+shot start
+talk
+say heard_basin
+go 0 9.4 z
+say
+shot rim
+use
+talk
+shot after
+go 4.0 11 x
+go 4.0 10.2 z
+say
+use
+talk
+shot nader
+step 200
+go -3 10.4 z
+go -3.2 9 z
+say
+use
+talk
+go 5.6 9 x
+go 5.6 3 z
+shot stairs
+go 5.6 0 z
+say letters
+go 1.3 -21 z
+go 1.2 -23.4 z
+say
+shot door
+use
+talk
+wait scene gallery
+say

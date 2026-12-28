@@ -1,0 +1,357 @@
+{
+  "id": "ch6-s3-chamber",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 6, scene 3: the chamber of the spring. The older Youssef. The lines after the fight are finished in the story and stand word for word."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.voq4a",
+          "who": "rania",
+          "text": "Youssef. There's a gate here."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.5d133",
+          "who": "youssef",
+          "text": "Here too. Iron. No handle."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.v1ezt",
+          "who": "rania",
+          "text": "On my side there's a bolt."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.nfdao",
+          "who": "rania",
+          "text": "Two people shut it. It's heavy."
+        },
+        {
+          "type": "note",
+          "text": "Neither of them says what both of them know."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.4c0f8",
+          "who": "youssef",
+          "text": "So it was closed from inside."
+        },
+        {
+          "type": "go",
+          "to": "gate-2"
+        }
+      ]
+    },
+    {
+      "id": "gate-2",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 2.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.jrx5z",
+          "who": "rania",
+          "text": "There are two names here. Scratched, very small, like on the lid."
+        },
+        {
+          "type": "wait",
+          "seconds": 2.2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.7sedw",
+          "who": "rania",
+          "text": "I've written them down."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.p20ja",
+          "who": "youssef",
+          "text": "Good."
+        },
+        {
+          "type": "go",
+          "to": "gate-3"
+        }
+      ]
+    },
+    {
+      "id": "gate-3",
+      "steps": [
+        {
+          "type": "event",
+          "name": "steps"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.ubkdg",
+          "who": "older-youssef",
+          "text": "Move away from the gate."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "meets",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.49dop",
+          "who": "older-youssef",
+          "text": "When it's empty, nothing can hide her any more."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.i5jjg",
+          "who": "youssef",
+          "text": "You turned the pumps up."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.o7qbd",
+          "who": "older-youssef",
+          "text": "I break the gate, I go in, I carry her out."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.pszzv",
+          "who": "youssef",
+          "text": "And if she isn't ready?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.tm1jy",
+          "who": "older-youssef",
+          "text": "Out of my way."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.fx8b6",
+          "who": "youssef",
+          "text": "No."
+        },
+        {
+          "type": "event",
+          "name": "duel"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "in-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.fv3hp",
+          "who": "older-youssef",
+          "text": "She's down here. Come."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "in-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.tmsjd",
+          "who": "older-youssef",
+          "text": "You're standing there and shouting. That's all you do?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "in-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.95zcy",
+          "who": "older-youssef",
+          "text": "Come in, coward! She's your sister!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.rx3wy",
+          "who": "rania",
+          "text": "Here. Three hundred and ninety."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "answer-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.ve3ia",
+          "who": "rania",
+          "text": "Here. I'm fine. Stay where you are."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "answer-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.xsus5",
+          "who": "rania",
+          "text": "Here, Youssef."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.xhd25",
+          "who": "older-youssef",
+          "text": "She answers you."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "followed",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.1ie65",
+          "who": "older-youssef",
+          "text": "That's how it begins."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "seventeen",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.wpsra",
+          "who": "older-youssef",
+          "text": "I called her for seventeen years."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.e4bau",
+          "who": "youssef",
+          "text": "From inside."
+        },
+        {
+          "type": "event",
+          "name": "quiet"
+        },
+        {
+          "type": "wait",
+          "seconds": 3.4
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.nifrw",
+          "who": "youssef",
+          "text": "You went in after her. Nobody was left outside."
+        },
+        {
+          "type": "wait",
+          "seconds": 3
+        },
+        {
+          "type": "event",
+          "name": "sits"
+        },
+        {
+          "type": "go",
+          "to": "seventeen-2"
+        }
+      ]
+    },
+    {
+      "id": "seventeen-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.0j8s8",
+          "who": "older-youssef",
+          "text": "I thought I had to be faster."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.5zbm3",
+          "who": "youssef",
+          "text": "Can you still walk?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.n6nx2",
+          "who": "older-youssef",
+          "text": "Walk, yes."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s3-chamber.mjksv",
+          "who": "youssef",
+          "text": "Then help me with the pumps."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

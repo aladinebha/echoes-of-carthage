@@ -1,0 +1,2302 @@
+{
+ "schemaVersion": 2,
+ "engineVersion": "0.1.0",
+ "id": "echoes-of-carthage",
+ "name": "Echoes of Carthage, chapter 6",
+ "kind": "hybrid",
+ "settings": {
+  "simulation": {
+   "fixedStepHz": 60,
+   "seed": 1
+  },
+  "render2d": {
+   "virtualWidth": 960,
+   "virtualHeight": 540,
+   "displayAspect": "square",
+   "scaling": "fit"
+  },
+  "render3d": {
+   "preset": "clean-3d-retro",
+   "internalWidth": 1280,
+   "internalHeight": 720,
+   "fog": true
+  },
+  "look": {
+   "preset": "modern"
+  },
+  "input": {
+   "actions": {
+    "move": {
+     "keys": [
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+     ],
+     "axis": {
+      "left": [
+       "ArrowLeft",
+       "KeyA"
+      ],
+      "right": [
+       "ArrowRight",
+       "KeyD"
+      ],
+      "up": [
+       "ArrowUp",
+       "KeyW"
+      ],
+      "down": [
+       "ArrowDown",
+       "KeyS"
+      ]
+     },
+     "gamepad": [
+      "LeftStick",
+      "DPad"
+     ]
+    },
+    "pause": {
+     "keys": [
+      "Escape"
+     ],
+     "gamepad": [
+      "Start"
+     ]
+    },
+    "faster": {
+     "keys": [
+      "ShiftLeft",
+      "KeyK"
+     ],
+     "gamepad": [
+      "B"
+     ]
+    },
+    "use": {
+     "keys": [
+      "KeyE",
+      "Space",
+      "Enter"
+     ],
+     "gamepad": [
+      "A"
+     ]
+    },
+    "notebook": {
+     "keys": [
+      "KeyN"
+     ],
+     "gamepad": [
+      "Y"
+     ]
+    }
+   }
+  }
+ },
+ "variables": [
+  {
+   "id": "view",
+   "type": "number",
+   "start": 0
+  },
+  {
+   "id": "busy",
+   "type": "number",
+   "start": 0,
+   "label": "More than 0 while he stands still for something"
+  },
+  {
+   "id": "down",
+   "type": "bool",
+   "start": false,
+   "label": "The low door is open"
+  },
+  {
+   "id": "lamp",
+   "type": "bool",
+   "start": false,
+   "label": "He carries the lamp"
+  },
+  {
+   "id": "spring",
+   "type": "bool",
+   "start": false,
+   "label": "The water has run, and the way on is open"
+  },
+  {
+   "id": "beat",
+   "type": "number",
+   "start": 0,
+   "label": "0 no bar, 1 bar, 2 it comes, 3 fight, 4 it is down, 5 key"
+  },
+  {
+   "id": "hands",
+   "type": "number",
+   "start": 0,
+   "label": "The button: 0 look up, 1 pull the bar, 2 strike, 3 other"
+  },
+  {
+   "id": "hurts",
+   "type": "number",
+   "start": 0,
+   "label": "How often he was hit"
+  },
+  {
+   "id": "blow",
+   "type": "number",
+   "start": 0,
+   "label": "1 when somebody has hit him"
+  },
+  {
+   "id": "struck",
+   "type": "number",
+   "start": 0,
+   "label": "The number of the creature that he has hit"
+  },
+  {
+   "id": "tries",
+   "type": "number",
+   "start": 0,
+   "label": "How often he began again"
+  },
+  {
+   "id": "safe",
+   "type": "bool",
+   "start": false,
+   "label": "Nobody can hit him now"
+  },
+  {
+   "id": "key",
+   "type": "bool",
+   "start": false,
+   "label": "He has the house key"
+  },
+  {
+   "id": "jasmine",
+   "type": "bool",
+   "start": false,
+   "label": "He wears jasmine behind his ear"
+  },
+  {
+   "id": "prompt",
+   "type": "text",
+   "start": "",
+   "label": "What a press does here"
+  },
+  {
+   "id": "prompted",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "caption",
+   "type": "text",
+   "start": "",
+   "label": "What somebody calls, while the game goes on"
+  },
+  {
+   "id": "captioned",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "heard_gold",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "dry",
+   "type": "bool",
+   "start": false,
+   "label": "The puddles have dried up after the fight"
+  },
+  {
+   "id": "cup",
+   "type": "bool",
+   "start": false,
+   "label": "He has the cup"
+  },
+  {
+   "id": "pages_read",
+   "type": "text",
+   "start": "",
+   "label": "Which pages of the notebook have been read"
+  },
+  {
+   "id": "met_dancer",
+   "type": "bool"
+  },
+  {
+   "id": "word_said",
+   "type": "bool"
+  },
+  {
+   "id": "aim",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_x",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_z",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "fire_1",
+   "type": "bool",
+   "start": false,
+   "label": "The first fire burns"
+  },
+  {
+   "id": "fire_2",
+   "type": "bool",
+   "start": false,
+   "label": "The second fire burns"
+  },
+  {
+   "id": "fire_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third fire burns"
+  },
+  {
+   "id": "toy_1",
+   "type": "bool",
+   "start": false,
+   "label": "The fire around the horse is out"
+  },
+  {
+   "id": "toy_2",
+   "type": "bool",
+   "start": false,
+   "label": "The fire around the boat is out"
+  },
+  {
+   "id": "toy_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third fire is out"
+  },
+  {
+   "id": "edge",
+   "type": "bool",
+   "start": false,
+   "label": "He has the Witness Edge"
+  },
+  {
+   "id": "holding",
+   "type": "number",
+   "start": 0,
+   "label": "What is in his hand: 1 the cup, 2 a flame"
+  },
+  {
+   "id": "water",
+   "type": "number",
+   "start": 0,
+   "label": "How much water is in the cup, 0 to 1"
+  },
+  {
+   "id": "flame",
+   "type": "number",
+   "start": 0,
+   "label": "How much is left of the flame"
+  },
+  {
+   "id": "heard_basin",
+   "type": "bool",
+   "start": false,
+   "label": "She has answered at the basin"
+  },
+  {
+   "id": "met_woman",
+   "type": "bool",
+   "start": false,
+   "label": "He has met the woman with the jugs"
+  },
+  {
+   "id": "met_nader",
+   "type": "bool",
+   "start": false,
+   "label": "Nader has given him the lamp"
+  },
+  {
+   "id": "wheels_shut",
+   "type": "number",
+   "start": 0,
+   "label": "How many wheels are shut"
+  },
+  {
+   "id": "saw_gate",
+   "type": "bool",
+   "start": false,
+   "label": "They have read the two names"
+  },
+  {
+   "id": "duel_over",
+   "type": "bool",
+   "start": false,
+   "label": "The older one has heard her"
+  },
+  {
+   "id": "pumps_off",
+   "type": "number",
+   "start": 0,
+   "label": "How many pumps are off"
+  },
+  {
+   "id": "chapter_6",
+   "type": "bool",
+   "start": false,
+   "label": "The chapter is over"
+  },
+  {
+   "id": "letters",
+   "type": "number",
+   "start": 5,
+   "label": "How many letters of her name are on his hand"
+  },
+  {
+   "id": "near_water",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps he is still near water"
+  },
+  {
+   "id": "pumps",
+   "type": "number",
+   "start": 1,
+   "label": "How fast the pumps run"
+  },
+  {
+   "id": "pump_1",
+   "type": "bool",
+   "start": false,
+   "label": "Pump 1 is off"
+  },
+  {
+   "id": "pump_2",
+   "type": "bool",
+   "start": false,
+   "label": "Pump 2 is off"
+  },
+  {
+   "id": "pump_3",
+   "type": "bool",
+   "start": false,
+   "label": "Pump 3 is off"
+  },
+  {
+   "id": "pump_4",
+   "type": "bool",
+   "start": false,
+   "label": "Pump 4 is off"
+  },
+  {
+   "id": "bout",
+   "type": "number",
+   "start": 0,
+   "label": "1 comes, 2 strikes, 3 calls from the water, 4 listens"
+  },
+  {
+   "id": "round",
+   "type": "number",
+   "start": 0,
+   "label": "How often she has answered"
+  },
+  {
+   "id": "flood",
+   "type": "number",
+   "start": 0,
+   "label": "How high the water has risen"
+  },
+  {
+   "id": "player",
+   "type": "text",
+   "start": "Youssef",
+   "label": "Whom one plays"
+  },
+  {
+   "id": "alone",
+   "type": "bool",
+   "start": false,
+   "label": "She stays where she is"
+  }
+ ],
+ "assets": [
+  {
+   "id": "box",
+   "kind": "mesh",
+   "source": "builtin:cube"
+  },
+  {
+   "id": "motes",
+   "kind": "atlas",
+   "source": "builtin:particles",
+   "grid": {
+    "cell": [
+     16,
+     16
+    ],
+    "columns": 8,
+    "frames": 8
+   }
+  },
+  {
+   "id": "letters",
+   "kind": "atlas",
+   "source": "builtin:letters",
+   "grid": {
+    "cell": [
+     7,
+     12
+    ],
+    "columns": 16,
+    "frames": 244
+   },
+   "font": {
+    "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡£©ª«°·º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĄąĆćČčĎďĐđĘęĚěĞğİıŁłŃńŇňŐőŒœŘřŚśŞşŠšŤťŮůŰűŹźŻżŽžȘșȚț–—‘’‚“”„•…€←↑→↓▲▶▼◀★♥♪✓",
+    "widths": [
+     3,
+     1,
+     3,
+     5,
+     5,
+     5,
+     5,
+     1,
+     2,
+     2,
+     5,
+     5,
+     2,
+     3,
+     1,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     2,
+     4,
+     2,
+     3,
+     4,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     1,
+     2,
+     4,
+     2,
+     5,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     5,
+     5,
+     5,
+     4,
+     4,
+     3,
+     1,
+     3,
+     5,
+     1,
+     5,
+     7,
+     3,
+     5,
+     3,
+     1,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     7,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     7,
+     4,
+     4,
+     4,
+     4,
+     4,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     6,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     3,
+     1,
+     5,
+     2,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     7,
+     7,
+     5,
+     3,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     3,
+     5,
+     7,
+     2,
+     2,
+     2,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     6,
+     5,
+     6,
+     5,
+     7,
+     4,
+     7,
+     4,
+     7,
+     7,
+     5,
+     6
+    ],
+    "spacing": 1,
+    "lineHeight": 12
+   }
+  },
+  {
+   "id": "p-sky-day",
+   "kind": "texture",
+   "source": "assets/p-sky-day.png"
+  },
+  {
+   "id": "basin",
+   "kind": "mesh",
+   "source": "assets/basin/mesh.glb",
+   "imported": {
+    "file": "basin.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "dome",
+   "kind": "mesh",
+   "source": "assets/dome/mesh.glb",
+   "imported": {
+    "file": "dome.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "terrace",
+   "kind": "mesh",
+   "source": "assets/terrace/mesh.glb",
+   "imported": {
+    "file": "terrace.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "signs",
+   "kind": "mesh",
+   "source": "assets/signs/mesh.glb",
+   "imported": {
+    "file": "signs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "air",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "ambience",
+   "volume": 0.55,
+   "tune": {
+    "tempo": 30,
+    "steps": 1,
+    "instruments": {
+     "low": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 9000,
+        "attack": 2.4,
+        "fall": 3.6,
+        "volume": 0.9,
+        "low": 260,
+        "lowTo": 520
+       }
+      ]
+     },
+     "gust": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 12000,
+        "attack": 1.8,
+        "fall": 3,
+        "volume": 0.5,
+        "low": 420,
+        "lowTo": 1100
+       }
+      ]
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "low",
+      "pan": -0.3,
+      "notes": [
+       "x x? x x? x x x? x"
+      ]
+     },
+     {
+      "instrument": "gust",
+      "pan": 0.4,
+      "notes": [
+       "x? . x . x! . . x?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youssef-image-0",
+   "kind": "texture",
+   "source": "assets/youssef/image-0.png",
+   "imported": {
+    "file": "youssef.glb",
+    "hash": "174dbef1"
+   }
+  },
+  {
+   "id": "youssef",
+   "kind": "mesh",
+   "source": "assets/youssef/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandPinky4",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandRing4",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHand_End",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandPinky4",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandRing4",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHand_End",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "youssef.glb",
+    "size": 1.1202980515642025,
+    "turn": true
+   }
+  },
+  {
+   "id": "rania",
+   "kind": "mesh",
+   "source": "assets/rania/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "rania.glb",
+    "size": 1.0025602449221462,
+    "turn": true
+   }
+  },
+  {
+   "id": "plane",
+   "kind": "mesh",
+   "source": "builtin:plane"
+  },
+  {
+   "id": "p-sky-evening",
+   "kind": "texture",
+   "source": "assets/p-sky-evening.png"
+  },
+  {
+   "id": "water",
+   "kind": "texture",
+   "source": "assets/water.png"
+  },
+  {
+   "id": "salt",
+   "kind": "mesh",
+   "source": "assets/salt/mesh.glb",
+   "imported": {
+    "file": "salt.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "round",
+   "kind": "mesh",
+   "source": "builtin:cylinder"
+  },
+  {
+   "id": "ref-walker",
+   "kind": "script",
+   "source": "scripts/ref-walker.ts"
+  },
+  {
+   "id": "ball",
+   "kind": "mesh",
+   "source": "builtin:sphere"
+  },
+  {
+   "id": "t-limestone",
+   "kind": "texture",
+   "source": "assets/t-limestone.png"
+  },
+  {
+   "id": "t-slabs",
+   "kind": "texture",
+   "source": "assets/t-slabs.png"
+  },
+  {
+   "id": "t-rock",
+   "kind": "texture",
+   "source": "assets/t-rock.png"
+  },
+  {
+   "id": "t-metal",
+   "kind": "texture",
+   "source": "assets/t-metal.png"
+  },
+  {
+   "id": "t-water",
+   "kind": "texture",
+   "source": "assets/t-water.png"
+  },
+  {
+   "id": "pool",
+   "kind": "texture",
+   "source": "assets/pool.png"
+  },
+  {
+   "id": "church-walker",
+   "kind": "script",
+   "source": "scripts/church-walker.ts"
+  },
+  {
+   "id": "bar",
+   "kind": "mesh",
+   "source": "assets/bar/image-0.glb",
+   "imported": {
+    "file": "bar.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bar-image-0",
+   "kind": "texture",
+   "source": "assets/bar/image-0.png",
+   "imported": {
+    "file": "bar.glb",
+    "hash": "eb27960f"
+   }
+  },
+  {
+   "id": "key",
+   "kind": "mesh",
+   "source": "assets/key.glb"
+  },
+  {
+   "id": "t-rust",
+   "kind": "texture",
+   "source": "assets/t-rust.png"
+  },
+  {
+   "id": "t-brick",
+   "kind": "texture",
+   "source": "assets/t-brick.png"
+  },
+  {
+   "id": "t-lime",
+   "kind": "texture",
+   "source": "assets/t-lime.png"
+  },
+  {
+   "id": "cup-metal",
+   "kind": "mesh",
+   "source": "assets/cup-metal/mesh.glb",
+   "imported": {
+    "file": "cup-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jasmine-plaster",
+   "kind": "mesh",
+   "source": "assets/jasmine-plaster/mesh.glb",
+   "imported": {
+    "file": "jasmine-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jasmine-wood",
+   "kind": "mesh",
+   "source": "assets/jasmine-wood/mesh.glb",
+   "imported": {
+    "file": "jasmine-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "dancer",
+   "kind": "mesh",
+   "source": "assets/dancer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "dancer.glb",
+    "size": 1.0361443366646228,
+    "turn": true
+   }
+  },
+  {
+   "id": "father",
+   "kind": "mesh",
+   "source": "assets/father/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "father.glb",
+    "size": 0.9988356016352294,
+    "turn": true
+   }
+  },
+  {
+   "id": "older",
+   "kind": "mesh",
+   "source": "assets/older/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "older.glb",
+    "size": 1.0084422237489463,
+    "turn": true
+   }
+  },
+  {
+   "id": "dialogue-look",
+   "kind": "atlas",
+   "source": "assets/dialogue-look.png",
+   "rects": [
+    [
+     0,
+     0,
+     456,
+     62
+    ],
+    [
+     0,
+     63,
+     240,
+     18
+    ],
+    [
+     241,
+     63,
+     9,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "folk",
+   "kind": "script",
+   "source": "scripts/folk.ts"
+  },
+  {
+   "id": "prompt",
+   "kind": "script",
+   "source": "scripts/prompt.ts"
+  },
+  {
+   "id": "follow",
+   "kind": "script",
+   "source": "scripts/follow.ts"
+  },
+  {
+   "id": "worn",
+   "kind": "script",
+   "source": "scripts/worn.ts"
+  },
+  {
+   "id": "caption",
+   "kind": "script",
+   "source": "scripts/caption.ts"
+  },
+  {
+   "id": "oillamp-limestone",
+   "kind": "mesh",
+   "source": "assets/oillamp-limestone/mesh.glb",
+   "imported": {
+    "file": "oillamp-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "t-crag",
+   "kind": "texture",
+   "source": "assets/t-crag.png"
+  },
+  {
+   "id": "t-rubble",
+   "kind": "texture",
+   "source": "assets/t-rubble.png"
+  },
+  {
+   "id": "t-blue",
+   "kind": "texture",
+   "source": "assets/t-blue.png"
+  },
+  {
+   "id": "watertemple-slabs",
+   "kind": "mesh",
+   "source": "assets/watertemple-slabs/mesh.glb",
+   "imported": {
+    "file": "watertemple-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "watertemple-limestone",
+   "kind": "mesh",
+   "source": "assets/watertemple-limestone/mesh.glb",
+   "imported": {
+    "file": "watertemple-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "watertemple-rock",
+   "kind": "mesh",
+   "source": "assets/watertemple-rock/mesh.glb",
+   "imported": {
+    "file": "watertemple-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "watertemple-rubble",
+   "kind": "mesh",
+   "source": "assets/watertemple-rubble/mesh.glb",
+   "imported": {
+    "file": "watertemple-rubble.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "watertemple-lime",
+   "kind": "mesh",
+   "source": "assets/watertemple-lime/mesh.glb",
+   "imported": {
+    "file": "watertemple-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "watertemple-dark",
+   "kind": "mesh",
+   "source": "assets/watertemple-dark/mesh.glb",
+   "imported": {
+    "file": "watertemple-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "watertemple-blue",
+   "kind": "mesh",
+   "source": "assets/watertemple-blue/mesh.glb",
+   "imported": {
+    "file": "watertemple-blue.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "crag-crag",
+   "kind": "mesh",
+   "source": "assets/crag-crag/mesh.glb",
+   "imported": {
+    "file": "crag-crag.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-brick",
+   "kind": "mesh",
+   "source": "assets/gallery-brick/mesh.glb",
+   "imported": {
+    "file": "gallery-brick.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-slabs",
+   "kind": "mesh",
+   "source": "assets/gallery-slabs/mesh.glb",
+   "imported": {
+    "file": "gallery-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-lime",
+   "kind": "mesh",
+   "source": "assets/gallery-lime/mesh.glb",
+   "imported": {
+    "file": "gallery-lime.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-rock",
+   "kind": "mesh",
+   "source": "assets/gallery-rock/mesh.glb",
+   "imported": {
+    "file": "gallery-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-limestone",
+   "kind": "mesh",
+   "source": "assets/gallery-limestone/mesh.glb",
+   "imported": {
+    "file": "gallery-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-blue",
+   "kind": "mesh",
+   "source": "assets/gallery-blue/mesh.glb",
+   "imported": {
+    "file": "gallery-blue.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-rust",
+   "kind": "mesh",
+   "source": "assets/gallery-rust/mesh.glb",
+   "imported": {
+    "file": "gallery-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "gallery-dark",
+   "kind": "mesh",
+   "source": "assets/gallery-dark/mesh.glb",
+   "imported": {
+    "file": "gallery-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chamber-brick",
+   "kind": "mesh",
+   "source": "assets/chamber-brick/mesh.glb",
+   "imported": {
+    "file": "chamber-brick.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chamber-limestone",
+   "kind": "mesh",
+   "source": "assets/chamber-limestone/mesh.glb",
+   "imported": {
+    "file": "chamber-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chamber-slabs",
+   "kind": "mesh",
+   "source": "assets/chamber-slabs/mesh.glb",
+   "imported": {
+    "file": "chamber-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chamber-dark",
+   "kind": "mesh",
+   "source": "assets/chamber-dark/mesh.glb",
+   "imported": {
+    "file": "chamber-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chamber-rust",
+   "kind": "mesh",
+   "source": "assets/chamber-rust/mesh.glb",
+   "imported": {
+    "file": "chamber-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chamber-blue",
+   "kind": "mesh",
+   "source": "assets/chamber-blue/mesh.glb",
+   "imported": {
+    "file": "chamber-blue.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "engine-rust",
+   "kind": "mesh",
+   "source": "assets/engine-rust/mesh.glb",
+   "imported": {
+    "file": "engine-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "engine-blue",
+   "kind": "mesh",
+   "source": "assets/engine-blue/mesh.glb",
+   "imported": {
+    "file": "engine-blue.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "engine-dark",
+   "kind": "mesh",
+   "source": "assets/engine-dark/mesh.glb",
+   "imported": {
+    "file": "engine-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "engine-metal",
+   "kind": "mesh",
+   "source": "assets/engine-metal/mesh.glb",
+   "imported": {
+    "file": "engine-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "wheel-rust",
+   "kind": "mesh",
+   "source": "assets/wheel-rust/mesh.glb",
+   "imported": {
+    "file": "wheel-rust.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jug-limestone",
+   "kind": "mesh",
+   "source": "assets/jug-limestone/mesh.glb",
+   "imported": {
+    "file": "jug-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "can-blue",
+   "kind": "mesh",
+   "source": "assets/can-blue/mesh.glb",
+   "imported": {
+    "file": "can-blue.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "claycup-limestone",
+   "kind": "mesh",
+   "source": "assets/claycup-limestone/mesh.glb",
+   "imported": {
+    "file": "claycup-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "older6-image-0",
+   "kind": "texture",
+   "source": "assets/older6/image-0.png",
+   "imported": {
+    "file": "older6.glb",
+    "hash": "148792cf"
+   }
+  },
+  {
+   "id": "older6",
+   "kind": "mesh",
+   "source": "assets/older6/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "older6.glb",
+    "size": 1.0084422237489463,
+    "turn": true
+   }
+  },
+  {
+   "id": "nader-image-0",
+   "kind": "texture",
+   "source": "assets/nader/image-0.png",
+   "imported": {
+    "file": "nader.glb",
+    "hash": "1a06074d"
+   }
+  },
+  {
+   "id": "nader",
+   "kind": "mesh",
+   "source": "assets/nader/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "nader.glb",
+    "size": 1.0094791071803408,
+    "turn": true
+   }
+  },
+  {
+   "id": "jugwoman-image-0",
+   "kind": "texture",
+   "source": "assets/jugwoman/image-0.png",
+   "imported": {
+    "file": "jugwoman.glb",
+    "hash": "36a4187e"
+   }
+  },
+  {
+   "id": "jugwoman",
+   "kind": "mesh",
+   "source": "assets/jugwoman/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "jugwoman.glb",
+    "size": 1.0376620107129069,
+    "turn": true
+   }
+  },
+  {
+   "id": "farmer-image-0",
+   "kind": "texture",
+   "source": "assets/farmer/image-0.png",
+   "imported": {
+    "file": "farmer.glb",
+    "hash": "1a8edb56"
+   }
+  },
+  {
+   "id": "farmer",
+   "kind": "mesh",
+   "source": "assets/farmer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "farmer.glb",
+    "size": 1.0370653499444042,
+    "turn": true
+   }
+  },
+  {
+   "id": "fisher-image-0",
+   "kind": "texture",
+   "source": "assets/fisher/image-0.png",
+   "imported": {
+    "file": "fisher.glb",
+    "hash": "8e59df57"
+   }
+  },
+  {
+   "id": "fisher",
+   "kind": "mesh",
+   "source": "assets/fisher/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "fisher.glb",
+    "size": 1.0057155633508814,
+    "turn": true
+   }
+  },
+  {
+   "id": "keywoman-image-0",
+   "kind": "texture",
+   "source": "assets/keywoman/image-0.png",
+   "imported": {
+    "file": "keywoman.glb",
+    "hash": "ecde8c21"
+   }
+  },
+  {
+   "id": "keywoman",
+   "kind": "mesh",
+   "source": "assets/keywoman/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "keywoman.glb",
+    "size": 1.0005903749580207,
+    "turn": true
+   }
+  },
+  {
+   "id": "pilgrim-image-0",
+   "kind": "texture",
+   "source": "assets/pilgrim/image-0.png",
+   "imported": {
+    "file": "pilgrim.glb",
+    "hash": "718037e9"
+   }
+  },
+  {
+   "id": "pilgrim",
+   "kind": "mesh",
+   "source": "assets/pilgrim/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "pilgrim.glb",
+    "size": 1.004553453992302,
+    "turn": true
+   }
+  },
+  {
+   "id": "rider-image-0",
+   "kind": "texture",
+   "source": "assets/rider/image-0.png",
+   "imported": {
+    "file": "rider.glb",
+    "hash": "d1d7cfee"
+   }
+  },
+  {
+   "id": "rider",
+   "kind": "mesh",
+   "source": "assets/rider/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "rider.glb",
+    "size": 1.0386955963863131,
+    "turn": true
+   }
+  },
+  {
+   "id": "chug",
+   "kind": "sound",
+   "source": "assets/chug.wav",
+   "seconds": 1.02
+  },
+  {
+   "id": "held",
+   "kind": "script",
+   "source": "scripts/held.ts"
+  },
+  {
+   "id": "name-on-hand",
+   "kind": "script",
+   "source": "scripts/name-on-hand.ts"
+  },
+  {
+   "id": "pump",
+   "kind": "script",
+   "source": "scripts/pump.ts"
+  },
+  {
+   "id": "temple-day",
+   "kind": "script",
+   "source": "scripts/temple-day.ts"
+  },
+  {
+   "id": "gallery-wheels",
+   "kind": "script",
+   "source": "scripts/gallery-wheels.ts"
+  },
+  {
+   "id": "chamber-eye",
+   "kind": "script",
+   "source": "scripts/chamber-eye.ts"
+  },
+  {
+   "id": "older-calls",
+   "kind": "script",
+   "source": "scripts/older-calls.ts"
+  },
+  {
+   "id": "water-figure",
+   "kind": "script",
+   "source": "scripts/water-figure.ts"
+  },
+  {
+   "id": "temple-flood",
+   "kind": "script",
+   "source": "scripts/temple-flood.ts"
+  },
+  {
+   "id": "day",
+   "kind": "sound",
+   "source": "assets/day.mp3",
+   "seconds": 72,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "deep",
+   "kind": "sound",
+   "source": "assets/deep.mp3",
+   "seconds": 72,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "boy",
+   "kind": "sound",
+   "source": "assets/boy.mp3",
+   "seconds": 53.16,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "battle",
+   "kind": "sound",
+   "source": "assets/battle.mp3",
+   "seconds": 67.584,
+   "volume": 0.62,
+   "group": "music"
+  },
+  {
+   "id": "air-field",
+   "kind": "sound",
+   "source": "assets/air-field.mp3",
+   "seconds": 28,
+   "volume": 0.8,
+   "group": "ambience"
+  },
+  {
+   "id": "air-cave",
+   "kind": "sound",
+   "source": "assets/air-cave.mp3",
+   "seconds": 26,
+   "volume": 0.8,
+   "group": "ambience"
+  },
+  {
+   "id": "step",
+   "kind": "sound",
+   "source": "assets/step.wav",
+   "seconds": 0.66,
+   "vary": 0.18,
+   "volume": 0.6
+  },
+  {
+   "id": "spring",
+   "kind": "sound",
+   "source": "assets/spring.wav",
+   "seconds": 3,
+   "volume": 0.8
+  },
+  {
+   "id": "drop",
+   "kind": "sound",
+   "source": "assets/drop.wav",
+   "seconds": 2.6,
+   "volume": 0.8
+  },
+  {
+   "id": "creak",
+   "kind": "sound",
+   "source": "assets/creak.mp3",
+   "seconds": 4.1,
+   "volume": 0.8
+  },
+  {
+   "id": "knock",
+   "kind": "sound",
+   "source": "assets/knock.wav",
+   "seconds": 2.6,
+   "vary": 0.1,
+   "volume": 0.8
+  },
+  {
+   "id": "slash",
+   "kind": "sound",
+   "source": "assets/slash.wav",
+   "seconds": 0.34,
+   "vary": 0.12,
+   "volume": 0.8
+  },
+  {
+   "id": "clang",
+   "kind": "sound",
+   "source": "assets/clang.wav",
+   "seconds": 2.3,
+   "vary": 0.08,
+   "volume": 0.8
+  },
+  {
+   "id": "take",
+   "kind": "sound",
+   "source": "assets/take.wav",
+   "seconds": 2.4,
+   "vary": 0.08,
+   "volume": 0.8
+  },
+  {
+   "id": "hurt",
+   "kind": "sound",
+   "source": "assets/hurt.wav",
+   "seconds": 0.5,
+   "volume": 0.8
+  },
+  {
+   "id": "rush",
+   "kind": "sound",
+   "source": "assets/rush.wav",
+   "seconds": 2.3,
+   "vary": 0.03,
+   "volume": 0.4
+  },
+  {
+   "id": "grunt",
+   "kind": "sound",
+   "source": "assets/grunt.wav",
+   "seconds": 1.65,
+   "vary": 0.09,
+   "volume": 0.5
+  },
+  {
+   "id": "growl",
+   "kind": "sound",
+   "source": "assets/growl.wav",
+   "seconds": 3.7,
+   "volume": 0.8
+  },
+  {
+   "id": "sink",
+   "kind": "sound",
+   "source": "assets/sink.wav",
+   "seconds": 3.8,
+   "volume": 0.8
+  },
+  {
+   "id": "breath",
+   "kind": "sound",
+   "source": "assets/breath.mp3",
+   "seconds": 4.3,
+   "volume": 0.5
+  },
+  {
+   "id": "hiss",
+   "kind": "sound",
+   "source": "assets/hiss.wav",
+   "seconds": 2.7,
+   "volume": 0.8
+  },
+  {
+   "id": "notes",
+   "kind": "script",
+   "source": "scripts/notes.ts"
+  }
+ ],
+ "scenes": [
+  "temple",
+  "gallery",
+  "chamber",
+  "flood"
+ ],
+ "entryScene": "temple",
+ "texts": {
+  "talk": "E: talk",
+  "shakes": "Perpetua: The light shakes. I'll wait.",
+  "help": "E: help him",
+  "chapter_over": "End of chapter 6",
+  "begin_again": "E: begin again",
+  "notes_new": "N: a new page in Rania's notebook",
+  "nothing": " ",
+  "say_her_name": "E: say her name",
+  "she_answers": "Youssef: Rania.     Rania: Here.",
+  "on_your_hand": "On your hand:",
+  "to_basin": "To the basin. She hears him where there is water.",
+  "call_her": "E: call her",
+  "to_nader": "The man with the pumps is on the right.",
+  "to_altar": "Up the steps. The door is behind the altar.",
+  "go_down": "E: go down",
+  "to_wheel": "Along the hoses, to the next wheel.",
+  "shut_wheel": "E: shut the wheel",
+  "wheel_open": "It is dry here. A wheel is still open.",
+  "to_light": "Towards the light.",
+  "to_gate": "Round the water, to the gate.",
+  "look_gate": "E: look at the gate",
+  "step_aside": "Don't strike back.  Shift: step aside",
+  "stay_out": "Stay out of the water.",
+  "to_the_rim": "To the edge of the water. Not in.",
+  "say_at_rim": "E: say her name",
+  "again_1": "Older Youssef: Come in. She is down here.",
+  "again_2": "Older Youssef: Shouting. That is all you do?",
+  "again_3": "Older Youssef: Come in!",
+  "what_was_her_name": "What was her name? R. A.",
+  "three_switches": "Three switches: one in the court, two on the terrace.",
+  "switch_off": "E: switch it off",
+  "to_older": "To the older one, at the basin. Touch nobody.",
+  "give_clay": "E: give him the cup of clay"
+ },
+ "publish": {
+  "key": "echoesofcarthage6",
+  "by": "returnzerohub",
+  "about": "A temple above a spring, a name that washes off a hand, two brothers who are the same one, and water that goes on rising. Chapter 6."
+ },
+ "files": {
+  "assets/p-sky-day.png": "9df65cb3c5e998d5ceaed54775524890",
+  "assets/basin/mesh.glb": "93f8d2f3ef354e6f6d579adc6dfe4871",
+  "assets/dome/mesh.glb": "1c04bb3aac1f8d981b4b622d0281feb9",
+  "assets/terrace/mesh.glb": "57c4d71c6db5652d2f934bbb8d0e228d",
+  "assets/signs/mesh.glb": "5cc6bdfb9d3cdec6d02a8a242cd1d320",
+  "assets/youssef/image-0.png": "e51b4f46db1ae7ac7c372bc00f36da87",
+  "assets/youssef/body.glb": "7b9175a43be1697a78fa92c9a08695de",
+  "assets/rania/body.glb": "197c75333af4fd5bf9e2cc2cfe725da1",
+  "assets/p-sky-evening.png": "ecf5d5dda1034165f2067df2dff90950",
+  "assets/water.png": "0c112f938787f7571355d1c75fdcd56e",
+  "assets/salt/mesh.glb": "1f01fbcf98048c39c2796a21d8f2c9ef",
+  "assets/t-limestone.png": "2cb6f79ec7cf00cf5a6510cf2f726b5d",
+  "assets/t-slabs.png": "788792eec2861e2ab68602bfead84254",
+  "assets/t-rock.png": "48c1d6fbaced1734eef74055d0a742dc",
+  "assets/t-metal.png": "59fdbd221ed75c1c4c99deb6aebc07fd",
+  "assets/t-water.png": "b19d6b78c5f00cbf707f404ec3fc9166",
+  "assets/pool.png": "eff284354b746a5a0b8bc8f25f49ccf6",
+  "assets/bar/image-0.glb": "bae7a81696536c2530a5857e8fa8e7a6",
+  "assets/bar/image-0.png": "3cf8e4fa348087d9d0d0de5063c9a361",
+  "assets/key.glb": "4e09f612f6d4357dc7bd65e511e594b0",
+  "assets/t-rust.png": "99d944909b9de642add0941d961e6560",
+  "assets/t-brick.png": "40eca1ae22d7185bb0072c6b3e4fcadc",
+  "assets/t-lime.png": "d7c76daff3440deba0974431d2365c76",
+  "assets/cup-metal/mesh.glb": "89cf030cb2dfac5945ce0712639c94b9",
+  "assets/jasmine-plaster/mesh.glb": "ab488c8763514d4eec0406a66808ade0",
+  "assets/jasmine-wood/mesh.glb": "3ae87e796074451b5d47003094e8914f",
+  "assets/dancer/body.glb": "6819fc5ea3ff49eeab1a1b79d1317d9d",
+  "assets/father/body.glb": "87d2686bcc0ccf676785b895078036a1",
+  "assets/older/body.glb": "4c0effd3dec17437e0bd968618844640",
+  "assets/dialogue-look.png": "8b6993656184cdbf43baa0cb9b3a8c51",
+  "assets/day.mp3": "77f111001685a39827a22255e1e68ce4",
+  "assets/deep.mp3": "6756a31e1d9fa17ba6759207130e3d8a",
+  "assets/boy.mp3": "5cac6668552caa82c93a8a6e5b3eccc4",
+  "assets/battle.mp3": "43325d672f78f58e9d03c33e06dad16b",
+  "assets/air-field.mp3": "1bb4fdff1878ad335474fdf845354d3d",
+  "assets/air-cave.mp3": "4dda581716a7189a58840f65184d2f94",
+  "assets/step.wav": "4ef3de243b02ac61b8d945d751c25737",
+  "assets/spring.wav": "5719bf7748a818daddf6762b2bc84436",
+  "assets/drop.wav": "c864f8aa94c54056edd760de3cb2de4c",
+  "assets/creak.mp3": "bd70267a57e5d82338af0c9c77ff3221",
+  "assets/knock.wav": "b8e280840f2511286836e1140e4191b2",
+  "assets/slash.wav": "b727ee332b8bc410b3d4137a3abd2fe1",
+  "assets/clang.wav": "a1bb4e154f492ca7e1ea98660ddf4e3c",
+  "assets/take.wav": "ecfcfd7f32c76aead7cd7b872eaf6abb",
+  "assets/hurt.wav": "1a4374b0752daed94bfd028733a51120",
+  "assets/rush.wav": "860833657bce0726f5f2847e01d8e940",
+  "assets/grunt.wav": "12463c4fc723f52036fe8a22ab95dcf4",
+  "assets/growl.wav": "d5999a1ca19f3b8c94901f4ed9ad5609",
+  "assets/sink.wav": "271f61f73bafa3ee0746b8d35911983b",
+  "assets/breath.mp3": "f919ad37ac85ce40612d248b50b11abc",
+  "assets/hiss.wav": "615be0a7c28b9abdbc865010f18abe5e",
+  "assets/oillamp-limestone/mesh.glb": "cf4dc8472ed5226e9e28c7d503c75ce8",
+  "assets/t-crag.png": "511a78ed69d0ddfff189aa56b64e5c07",
+  "assets/t-rubble.png": "98dc638241a6f3644d51993e40946e57",
+  "assets/t-blue.png": "d365f80d25349a13de55a929e995c59c",
+  "assets/watertemple-slabs/mesh.glb": "699321a0e48382056c713d2bc00376bb",
+  "assets/watertemple-limestone/mesh.glb": "6dd9b9e68eb7149f4cf923e6f17f8c3e",
+  "assets/watertemple-rock/mesh.glb": "8c25e7d66f3bebfe9df7fa5741b6fb93",
+  "assets/watertemple-rubble/mesh.glb": "d222b3c83a82928e3c94094123fa8421",
+  "assets/watertemple-lime/mesh.glb": "52842f35a86c978609ffc39aa40388ea",
+  "assets/watertemple-dark/mesh.glb": "8b97d688a86f7c9570378810249073d1",
+  "assets/watertemple-blue/mesh.glb": "6e9560b41017638ff05d527b4cfd09d3",
+  "assets/crag-crag/mesh.glb": "85d8575e3f6761a4c4373e9179028f63",
+  "assets/gallery-brick/mesh.glb": "665fb106cf15138dfd90833bb501dca2",
+  "assets/gallery-slabs/mesh.glb": "5d7f404092d843f063ee296dc4150529",
+  "assets/gallery-lime/mesh.glb": "7b3150303bbb3e7487d9382885ff1784",
+  "assets/gallery-rock/mesh.glb": "e627f1505cf66ad75071b700bb3a0a72",
+  "assets/gallery-limestone/mesh.glb": "04b178b62377f09e43d40da891cdb1b3",
+  "assets/gallery-blue/mesh.glb": "432b52db0a997664f30cdfad12d3c2b5",
+  "assets/gallery-rust/mesh.glb": "955cd77e72b28fb58317c1ba8a449f4f",
+  "assets/gallery-dark/mesh.glb": "7364cf6a8793c464e82d0c6b0e7c1572",
+  "assets/chamber-brick/mesh.glb": "859671c55b1b5246373ecfe6a99799d7",
+  "assets/chamber-limestone/mesh.glb": "1e11c717e4957d42de64565a8edce4d5",
+  "assets/chamber-slabs/mesh.glb": "28426bf2ea00d6574c41e29ec36a391b",
+  "assets/chamber-dark/mesh.glb": "919c70e7959bbf384f56eb0364ec9d6d",
+  "assets/chamber-rust/mesh.glb": "9181882086aa770bfc530dc023748aaf",
+  "assets/chamber-blue/mesh.glb": "86874241cb15019f92631c65f14be406",
+  "assets/engine-rust/mesh.glb": "18c07d210f813e6f5cc70e9cef7ecb52",
+  "assets/engine-blue/mesh.glb": "12009bd3be85cf2d0ef27f12b6383746",
+  "assets/engine-dark/mesh.glb": "a5931f9e5ab8575d252434c9d08fcea9",
+  "assets/engine-metal/mesh.glb": "259d52bc2a88be8bd2b853b5b07efe9e",
+  "assets/wheel-rust/mesh.glb": "ea3370c9af37003cba1094940961c6bd",
+  "assets/jug-limestone/mesh.glb": "e37268d755e92f9472dfe1b991d83aa1",
+  "assets/can-blue/mesh.glb": "e34aceffe65a1614237ff24b92bf434c",
+  "assets/claycup-limestone/mesh.glb": "2cd919fb609c7c7a59527dbab8ff78aa",
+  "assets/older6/image-0.png": "ace8e539eadd2e157e535fa5cafe4426",
+  "assets/older6/body.glb": "9ace30cad7a08b015493dd3d46e9c7d9",
+  "assets/nader/image-0.png": "59019d1bfc739fa401d94eb3672acda5",
+  "assets/nader/body.glb": "7e3076fa51ec0e5951b39af233342e88",
+  "assets/jugwoman/image-0.png": "2b1e46ffedd78d7d7c2b8423392a5b0e",
+  "assets/jugwoman/body.glb": "1a1b353fa33b76fc8796cef2c4ec7469",
+  "assets/farmer/image-0.png": "777f720cc1672e76f4227f0654975f01",
+  "assets/farmer/body.glb": "0a2a6dc7dce66d8ea6a7902622be1713",
+  "assets/fisher/image-0.png": "6b52019b73ec9b99d1f356274e80d331",
+  "assets/fisher/body.glb": "df20606566e003a04e906c485cb731bc",
+  "assets/keywoman/image-0.png": "eeb7646402dbe6d35d97ce0d5fd47538",
+  "assets/keywoman/body.glb": "41f8d399c5886aeb340323e29343b914",
+  "assets/pilgrim/image-0.png": "0eeab3a07d81740d7485973215a83fa1",
+  "assets/pilgrim/body.glb": "97acab07c1b094ae449b0698cb1de8fd",
+  "assets/rider/image-0.png": "60103edfe6397661464c877f80cc4ff6",
+  "assets/rider/body.glb": "de0e018e1abdeb8556bb751aa485e537",
+  "assets/chug.wav": "8fa81ad6af4a365d47b3831ab56b4029"
+ },
+ "cinematics": [],
+ "story": {
+  "characters": [
+   {
+    "id": "youssef",
+    "name": "Youssef",
+    "color": "#9fd8a8"
+   },
+   {
+    "id": "rania",
+    "name": "Rania",
+    "color": "#ffc98a"
+   },
+   {
+    "id": "older-youssef",
+    "name": "Older Youssef",
+    "color": "#9fb8a8"
+   },
+   {
+    "id": "notebook",
+    "name": "Notebook",
+    "color": "#e8dcc0"
+   },
+   {
+    "id": "woman-with-jugs",
+    "name": "Woman with Jugs",
+    "color": "#e8c0a0"
+   },
+   {
+    "id": "nader",
+    "name": "Nader",
+    "color": "#b8d0a0"
+   },
+   {
+    "id": "voices",
+    "name": "Voices",
+    "color": "#a8b8e0"
+   }
+  ],
+  "dialogues": [
+   "ch6-s1-temple",
+   "ch6-s2-gallery",
+   "ch6-s3-chamber",
+   "ch6-s4-flood",
+   "notebook6"
+  ]
+ }
+}

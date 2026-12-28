@@ -1,0 +1,13 @@
+step 150
+talk
+go 0.55 -0.55 z
+go -0.6 1.55 x
+go 0.55 -0.55 x
+say
+step 30
+shot stirs
+move 0 -1 40
+step 60
+shot dark
+step 200
+say

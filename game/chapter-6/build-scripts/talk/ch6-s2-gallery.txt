@@ -1,0 +1,38 @@
+# Chapter 6, scene 2: the gallery behind the temple, where the old water runs to Carthage. Three wheels, and where the water comes back her voice comes back.
+== dark
+Youssef: Rania?
+[wait 1.8]
+Youssef: It's dry here. She can't hear me.
+[end]
+
+== wheel-1
+[event water-1]
+[wait 1.6]
+Rania: ...ssef? You were gone.
+Youssef: Somebody is pumping you away. I'm shutting it.
+Rania: How many wheels?
+Youssef: Three, I think. Keep writing.
+[end]
+
+== wheel-2
+[event water-2]
+[wait 1.6]
+Rania: One of them sold salt. One was a midwife.
+Rania: She delivered half a street.
+Youssef: You like them.
+Rania: They're good company. They just want to be written down properly.
+Rania: Say it again. It gets dark here when you stop.
+[end]
+
+== wheel-3
+[event water-3]
+[wait 1.6]
+Rania: Better. I'm at three hundred and sixty.
+Youssef: It goes on here. There's a light.
+[wait 1.2]
+Rania: Here too.
+[end]
+
+== thin
+Youssef: Rania. Rania. I'm here.
+[end]

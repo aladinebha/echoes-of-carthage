@@ -1,0 +1,287 @@
+{
+  "id": "ch6-s4-flood",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 6, scene 4: the temple in the evening. The pumps are switched off, and it is too late."
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.5bqig",
+          "who": "youssef",
+          "text": "The pumps! Switch them off, all of them!"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.i58ry",
+          "who": "nader",
+          "text": "The gauge says the hill is empty. That can't be."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.ajr3v",
+          "who": "nader",
+          "text": "Four switches. I take the big one. Go!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.a3bqe",
+          "who": "nader",
+          "text": "Ten years ago your father stood there, where you're standing now."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.tp5bp",
+          "who": "nader",
+          "text": "He said: a quarter of an hour, Nader. Hold the lamp."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.3ms8y",
+          "who": "nader",
+          "text": "I held it for two days."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.910n6",
+          "who": "youssef",
+          "text": "You knew. In the field. At the harbour."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.i37kz",
+          "who": "nader",
+          "text": "I knew your boots."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.npexh",
+          "who": "youssef",
+          "text": "Why didn't you say anything?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.19blp",
+          "who": "nader",
+          "text": "I was going to. Every time."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "off",
+      "steps": [
+        {
+          "type": "event",
+          "name": "silence"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.4
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.fyh7j",
+          "who": "nader",
+          "text": "It's off. All of it. It's off."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.p8xcj",
+          "who": "youssef",
+          "text": "Then why is it still rising?"
+        },
+        {
+          "type": "event",
+          "name": "rise"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "here",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.urlmv",
+          "who": "voices",
+          "text": "We were here too."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.g5g1l",
+          "who": "woman-with-jugs",
+          "text": "Who are these people?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.p8mcx",
+          "who": "youssef",
+          "text": "They're thirsty."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "touched",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.o7m2r",
+          "who": "youssef",
+          "text": "What was I... R. A. N. Rania. Rania!"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "together",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.ngu8w",
+          "who": "older-youssef",
+          "text": "They never came out in my time."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.roiwd",
+          "who": "youssef",
+          "text": "What do we do?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.qb1af",
+          "who": "older-youssef",
+          "text": "I only know what doesn't work."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.sc68z",
+          "who": "youssef",
+          "text": "That's more than nothing."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "event",
+          "name": "cup"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.ivl9q",
+          "who": "youssef",
+          "text": "Here. Clay. It was a queen's."
+        },
+        {
+          "type": "go",
+          "to": "together-2"
+        }
+      ]
+    },
+    {
+      "id": "together-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.rtr8o",
+          "who": "older-youssef",
+          "text": "And yours?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.mmmeu",
+          "who": "youssef",
+          "text": "Tin. It has a dent."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.pojf3",
+          "who": "older-youssef",
+          "text": "And the third one?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.q7sqz",
+          "who": "youssef",
+          "text": "Rania has it."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s4-flood.y3b8t",
+          "who": "older-youssef",
+          "text": "Rania."
+        },
+        {
+          "type": "event",
+          "name": "over"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

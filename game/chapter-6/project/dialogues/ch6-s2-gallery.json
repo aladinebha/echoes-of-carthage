@@ -1,0 +1,176 @@
+{
+  "id": "ch6-s2-gallery",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 6, scene 2: the gallery behind the temple, where the old water runs to Carthage. Three wheels, and where the water comes back her voice comes back."
+        }
+      ]
+    },
+    {
+      "id": "dark",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.w9fdh",
+          "who": "youssef",
+          "text": "Rania?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.vw23a",
+          "who": "youssef",
+          "text": "It's dry here. She can't hear me."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "wheel-1",
+      "steps": [
+        {
+          "type": "event",
+          "name": "water-1"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.29261",
+          "who": "rania",
+          "text": "...ssef? You were gone."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.l7nb0",
+          "who": "youssef",
+          "text": "Somebody is pumping you away. I'm shutting it."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.baadz",
+          "who": "rania",
+          "text": "How many wheels?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.21vu5",
+          "who": "youssef",
+          "text": "Three, I think. Keep writing."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "wheel-2",
+      "steps": [
+        {
+          "type": "event",
+          "name": "water-2"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.pxwdp",
+          "who": "rania",
+          "text": "One of them sold salt. One was a midwife."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.4q7y9",
+          "who": "rania",
+          "text": "She delivered half a street."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.6cm8i",
+          "who": "youssef",
+          "text": "You like them."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.bfwf3",
+          "who": "rania",
+          "text": "They're good company. They just want to be written down properly."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.w1otu",
+          "who": "rania",
+          "text": "Say it again. It gets dark here when you stop."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "wheel-3",
+      "steps": [
+        {
+          "type": "event",
+          "name": "water-3"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.9xyfd",
+          "who": "rania",
+          "text": "Better. I'm at three hundred and sixty."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.t1ui0",
+          "who": "youssef",
+          "text": "It goes on here. There's a light."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.n14du",
+          "who": "rania",
+          "text": "Here too."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "thin",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s2-gallery.9yjcx",
+          "who": "youssef",
+          "text": "Rania. Rania. I'm here."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

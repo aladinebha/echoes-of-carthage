@@ -1,0 +1,31 @@
+step 60
+shot start
+go -2.6 2.6
+go -3.0 -4.6 z
+go -3 -6.2 z
+go -1.6 -6.4
+use
+step 60
+shot woman
+talk
+say met_key
+go 1.7 -6.0
+use
+step 40
+shot photo
+talk
+go 0 -5.9
+go 0 -3.2 z
+go 1.7 -2.7
+use
+talk
+step 420
+shot still
+go 2.3 -1.0 z
+go 2.3 1.6 z
+go 0 1.6
+say
+use
+talk
+wait scene quay
+step 60

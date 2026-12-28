@@ -1,0 +1,5 @@
+shot start
+step 700
+go 0 -9 z
+step 60
+shot lane

@@ -1,0 +1,68 @@
+step 150
+talk
+shot start
+go 0 -7 z
+use
+step 40
+shot keeper
+talk
+say met_keeper
+go -1.1 -7.2 z
+say
+use
+step 20
+shot shoe
+go 0 -6.2 z
+go 3.6 -6 x
+go 3.6 -8.7 z
+say
+use
+step 10
+talk
+go 0 -6 z
+go -3.6 -2.4 z
+say
+use
+step 20
+shot indrawer
+talk
+go -0.35 -6.8 z
+go -0.35 -7.3 z
+use
+go 3.6 -6 x
+go 3.6 -8.7 z
+say
+use
+talk
+go 0.95 -7.3 z
+say
+use
+go -3.0 -6 x
+go -3.6 -17 z
+say
+use
+talk
+shot needle
+say sorted
+go 3.6 -16 x
+go 3.6 -22 z
+say
+use
+step 30
+shot mask
+talk
+go 1.5 -15 z
+go 1 -12 z
+go 0.3 -11.8 x
+say
+use
+talk
+say keeper_opens
+step 100
+go 0 -14 z
+go 0 -31 z
+shot door
+step 60
+go 0 -33.4 z
+step 150
+say

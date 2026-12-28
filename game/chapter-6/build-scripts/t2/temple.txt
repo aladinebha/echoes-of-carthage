@@ -1,0 +1,14 @@
+step 100
+shot t-start
+talk
+go 0 -2.4 z
+step 20
+shot t-meet
+talk
+step 60
+shot t-fight
+oracle
+wait scene lane
+say
+step 100
+talk

@@ -1,0 +1,40 @@
+step 100
+shot v-start
+talk
+say heard_lid
+go 0 -7 z
+go -.2 -8.3
+say
+use
+step 60
+shot v-seller
+talk 1
+say met_seller
+go -1.4 -17 z
+say
+use
+step 30
+shot v-fish
+talk
+go 1.4 -26 z
+use
+talk
+go 0 -35 z
+go -1.5 -35 z
+say
+use
+step 40
+shot v-bird
+talk 0
+say bird_door
+step 40
+say
+go 0 -47 z
+step 60
+shot v-sea
+talk
+go 0 -35 z
+go -1.5 -35 z
+use
+wait scene grave
+say

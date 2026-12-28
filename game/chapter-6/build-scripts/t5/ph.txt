@@ -1,0 +1,6 @@
+step 150
+talk
+go 0 -33.5 z
+go 1.2 -34 x
+use
+talk

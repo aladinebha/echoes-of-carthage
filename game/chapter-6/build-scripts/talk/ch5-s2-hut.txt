@@ -1,0 +1,42 @@
+# Chapter 5, scene 2: the hut at the lake, night. He sleeps. Every line of hers is whispered.
+== wakes
+Rania: He's asleep with his shoes on. Like when he was eight.
+[end]
+
+== letter
+# These words are finished in the story.
+Rania: Stay by the water. Say my name.
+[wait 1.6]
+Rania: No. I'm not writing when I'll be back.
+[set wrote_letter]
+[end]
+
+== bowl
+Rania: The tin cup stays with him. Full, so that he can hear me.
+Rania: The wooden one comes with me.
+[set set_cup]
+[end]
+
+== jacket
+Rania: He'll be cold.
+[set gave_jacket]
+[end]
+
+== stirs
+Youssef: Rania?
+[end]
+
+== stirs-2
+Youssef: Is it Saturday?
+[end]
+
+== stirs-3
+Youssef: The ball. Give him the ball.
+[end]
+
+== door
+Rania: A man once left his mother like this. At night, by ship.
+Rania: He told her he was only seeing off a friend.
+[wait 1.2]
+Rania: At least I'm leaving a letter.
+[end]

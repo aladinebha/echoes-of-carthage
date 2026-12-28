@@ -1,0 +1,48 @@
+step 150
+talk
+shot start
+say
+go -1.2 -34.9 z
+go -4.0 -34.5 x
+say
+use
+step 20
+shot letter
+talk
+say read_letter
+go 1.2 -34.6 x
+use
+step 30
+talk
+step 60
+shot empty
+step 260
+say saw_empty
+go -0.2 -37.5 x
+step 60
+use
+step 20
+talk
+say wrote_hand
+go 0 -38.5 x
+go 0 -46 z
+step 80
+shot jetty
+use
+talk
+step 80
+use
+talk
+step 80
+use
+talk
+step 200
+shot rings
+step 200
+talk
+step 300
+shot over
+say chapter_5
+use
+step 100
+say

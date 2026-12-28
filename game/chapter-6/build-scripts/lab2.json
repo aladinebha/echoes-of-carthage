@@ -1,0 +1,388 @@
+{
+ "pictures": {
+  "envelope": "envelope",
+  "t-studs": "p-studs",
+  "t-lime": "p-lime",
+  "t-lattice": "p-lattice",
+  "t-setts": "p-setts",
+  "t-twig": "p-twig",
+  "t-straw": "p-straw"
+ },
+ "rooms": [
+  "village",
+  "grave",
+  "shore",
+  "temple",
+  "cup",
+  "jasmine",
+  "brazier",
+  "oillamp",
+  "horse",
+  "ship",
+  "top",
+  "edge",
+  "bird",
+  "sail",
+  "ringfire",
+  "spot",
+  "cypress",
+  "tuft"
+ ],
+ "figures": [
+  [
+   "youssef10",
+   "youssef10",
+   1.76
+  ],
+  [
+   "monica",
+   "monica",
+   1.62
+  ],
+  [
+   "oracle",
+   "oracle",
+   1.95
+  ],
+  [
+   "keeperwoman",
+   "keeperwoman",
+   1.6
+  ],
+  [
+   "older",
+   "older",
+   1.78
+  ]
+ ],
+ "sounds": [
+  [
+   "step",
+   "step",
+   {}
+  ],
+  [
+   "birds",
+   "coin",
+   {
+    "pitch": 2.2,
+    "volume": 0.35
+   }
+  ],
+  [
+   "burn",
+   "explosion",
+   {
+    "pitch": 1.5,
+    "volume": 0.5
+   }
+  ],
+  [
+   "hiss",
+   "splash",
+   {
+    "pitch": 1.7
+   }
+  ],
+  [
+   "breath",
+   "splash",
+   {
+    "pitch": 0.25,
+    "volume": 0.5
+   }
+  ],
+  [
+   "take",
+   "clash",
+   {}
+  ],
+  [
+   "knock",
+   "hit",
+   {
+    "pitch": 0.8
+   }
+  ]
+ ],
+ "people": [
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "doughnut-seller",
+   "Doughnut Seller",
+   "#f0c080"
+  ],
+  [
+   "woman-with-the-keys",
+   "Woman with the Keys",
+   "#a8c8f0"
+  ],
+  [
+   "monica",
+   "Monica",
+   "#f4e2d0"
+  ],
+  [
+   "voice-in-the-water",
+   "Voice in the Water",
+   "#a8e4e8"
+  ],
+  [
+   "ashen-oracle",
+   "Ashen Oracle",
+   "#ff9a70"
+  ],
+  [
+   "older-youssef",
+   "Older Youssef",
+   "#9fb8a8"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
+  ]
+ ],
+ "talks": [
+  "ch2-s1-village",
+  "ch2-s2-grave",
+  "ch2-s3-beach",
+  "ch2-s4-night",
+  "ch2-s5-temple",
+  "ch2-s6-lane",
+  "notebook2"
+ ],
+ "variables": [
+  [
+   "jasmine",
+   "bool",
+   false,
+   "He wears jasmine behind his ear"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "heard_lid",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_sea",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_grave",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_ran",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_flat",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_light",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_temple",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_edge",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_walk",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_shoe",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "met_seller",
+   "bool",
+   false,
+   "He has bought doughnuts"
+  ],
+  [
+   "bird_door",
+   "bool",
+   false,
+   "The door with the bird is open"
+  ],
+  [
+   "grave_done",
+   "bool",
+   false,
+   "The basin is full and the cup stood on the ground"
+  ],
+  [
+   "may_dive",
+   "bool",
+   false,
+   "He may go into the water"
+  ],
+  [
+   "met_monica",
+   "bool",
+   false,
+   "He has met Monica"
+  ],
+  [
+   "monica_done",
+   "bool",
+   false,
+   "Monica has said what she had to say"
+  ],
+  [
+   "heard_mother",
+   "bool",
+   false,
+   "They have heard their mother"
+  ],
+  [
+   "fire_1",
+   "bool",
+   false,
+   "The first fire burns"
+  ],
+  [
+   "fire_2",
+   "bool",
+   false,
+   "The second fire burns"
+  ],
+  [
+   "fire_3",
+   "bool",
+   false,
+   "The third fire burns"
+  ],
+  [
+   "toy_1",
+   "bool",
+   false,
+   "The fire around the horse is out"
+  ],
+  [
+   "toy_2",
+   "bool",
+   false,
+   "The fire around the boat is out"
+  ],
+  [
+   "toy_3",
+   "bool",
+   false,
+   "The third fire is out"
+  ],
+  [
+   "edge",
+   "bool",
+   false,
+   "He has the Witness Edge"
+  ],
+  [
+   "chapter_2",
+   "bool",
+   false,
+   "The second chapter is done"
+  ],
+  [
+   "holding",
+   "number",
+   0,
+   "What is in his hand: 1 the cup, 2 a flame"
+  ],
+  [
+   "water",
+   "number",
+   0,
+   "How much water is in the cup, 0 to 1"
+  ],
+  [
+   "flame",
+   "number",
+   0,
+   "How much is left of the flame"
+  ],
+  [
+   "ash",
+   "number",
+   0,
+   "The Oracle: 1 fight, 2 all out, 3 has the cup, 4 gone"
+  ],
+  [
+   "quenched",
+   "number",
+   0,
+   "How many of the three fires are out"
+  ],
+  [
+   "knocked",
+   "bool",
+   false,
+   "She has opened the door"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
+  ]
+ ]
+}

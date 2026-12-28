@@ -1,0 +1,39 @@
+# Rania's notebook, chapter 1. Every page: fact, legend or invention. The sources stand in from-claude/ch1-3-notebook_v1.md.
+== heard_gold
+Notebook: Fact. Souk El Berka was built in 1612, to sell people.
+Notebook: From West and Central Africa. It was forbidden in 1846.
+Notebook: Today they sell earrings there. I bought one pair and never wore them.
+[end]
+== met_mahrez
+Notebook: Fact. Jasmine is sold in the street, in small bunches.
+Notebook: Men wear it behind the ear. Dad did, on Saturdays.
+[end]
+== met_dancer
+Notebook: Legend. Bou Saadia looks for his daughter, who was sold.
+Notebook: In no version does he find her.
+Notebook: Nobody wrote down his own name either. I should have asked first.
+[end]
+== at_basin
+Notebook: Fact. The cathedral opened in 1897, on an old cemetery.
+Notebook: After 1775 enslaved people lay there in two vaults.
+Notebook: Grown-ups in one, children in the other.
+[end]
+== heard_down
+Notebook: Fact. Makloub means "turned over". It is a sandwich.
+Notebook: He was under the ground and thought of lunch. So he is alive.
+[end]
+== word_said
+Notebook: Fact. Tertullian of Carthage is the first we know to write "trinitas".
+Notebook: His picture for it: a spring, a river, a stream.
+Notebook: Invention: the room with the three channels, and the goats.
+[end]
+== diary_done
+Notebook: Fact. Perpetua kept a diary in prison. She died in 203.
+Notebook: She wrote that one day a name came over her lips. Her brother's.
+Notebook: He was seven, and thirsty, and the rim was too high.
+[end]
+== at_ladder
+Notebook: Fact. The Numidian script writes hardly any vowels.
+Notebook: We can read it because one stone said everything twice.
+Notebook: The letters on the rim: I have them. The words: not yet.
+[end]

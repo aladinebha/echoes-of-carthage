@@ -1,0 +1,424 @@
+{
+  "id": "ch6-s1-temple",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 6, scene 1: the temple above the spring, by day. Youssef is alone. He talks to Rania through the basin."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.cpr66",
+          "who": "youssef",
+          "text": "Six signs on the lid. This is the last one."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.x2fig",
+          "who": "youssef",
+          "text": "Rania. I'm still saying it. Do you hear?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "basin",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "heard_basin",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "basin-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.um7bz",
+          "who": "youssef",
+          "text": "Rania!"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.vewvj",
+          "who": "rania",
+          "text": "Louder. They're all talking at once here."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.6wyff",
+          "who": "youssef",
+          "text": "RANIA!"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.1da8l",
+          "who": "rania",
+          "text": "Better. Three hundred and twelve names. They queue. Nobody pushes."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.etgsw",
+          "who": "youssef",
+          "text": "Are you eating?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.h2i5b",
+          "who": "rania",
+          "text": "Paper. No. I'm fine."
+        },
+        {
+          "type": "go",
+          "to": "basin-2"
+        }
+      ]
+    },
+    {
+      "id": "basin-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.rfwnw",
+          "who": "rania",
+          "text": "Your voice is getting thinner. Where are you standing?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.t41ja",
+          "who": "youssef",
+          "text": "At a basin shaped like an eight. There are hoses in it."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.yyub9",
+          "who": "rania",
+          "text": "Then somebody is drinking the line we talk on."
+        },
+        {
+          "type": "set",
+          "var": "heard_basin",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "basin-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.7fshd",
+          "who": "youssef",
+          "text": "Rania."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.la5og",
+          "who": "rania",
+          "text": "Here."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "woman",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_woman",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "woman-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.dx7g9",
+          "who": "woman-with-jugs",
+          "text": "Four hours we've been standing here with our jugs."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.uko3l",
+          "who": "youssef",
+          "text": "For the spring?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.6ak6h",
+          "who": "woman-with-jugs",
+          "text": "For the man with the pump. He says today it comes."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.xbvxw",
+          "who": "woman-with-jugs",
+          "text": "Drink, my boy. You've been shouting."
+        },
+        {
+          "type": "event",
+          "name": "drinks"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.b38tn",
+          "who": "youssef",
+          "text": "Thank you."
+        },
+        {
+          "type": "go",
+          "to": "woman-2"
+        }
+      ]
+    },
+    {
+      "id": "woman-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.zaiw0",
+          "who": "woman-with-jugs",
+          "text": "Most people ask whose jug it is."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.qtgux",
+          "who": "youssef",
+          "text": "Oh. Yes."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.65yow",
+          "who": "woman-with-jugs",
+          "text": "What is that on your hand?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.0tupw",
+          "who": "youssef",
+          "text": "My sister."
+        },
+        {
+          "type": "set",
+          "var": "met_woman",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "woman-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.64et2",
+          "who": "woman-with-jugs",
+          "text": "Go on. Shout. It doesn't bother us."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nader",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_nader",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "nader-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.wfvu0",
+          "who": "nader",
+          "text": "The boy with the good boots."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.89rep",
+          "who": "youssef",
+          "text": "Switch the pumps off. Please. My sister is in there."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.m7rve",
+          "who": "nader",
+          "text": "In there is a pipe and a pressure gauge."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.7tqf5",
+          "who": "youssef",
+          "text": "And my sister."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.j5dts",
+          "who": "nader",
+          "text": "One day. Give me this one day. Look at them."
+        },
+        {
+          "type": "go",
+          "to": "nader-2"
+        }
+      ]
+    },
+    {
+      "id": "nader-2",
+      "steps": [
+        {
+          "type": "note",
+          "text": "From the hill comes the noise of the pumps, louder than before."
+        },
+        {
+          "type": "event",
+          "name": "louder"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.zs068",
+          "who": "nader",
+          "text": "That wasn't me."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.oh60q",
+          "who": "youssef",
+          "text": "Who can turn them up from below?"
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.cly0o",
+          "who": "nader",
+          "text": "Nobody. The gallery has been locked for ten years."
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.9c1wl",
+          "who": "nader",
+          "text": "Here. Take the lamp. Your father always took..."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.cxzd5",
+          "who": "youssef",
+          "text": "My father took what?"
+        },
+        {
+          "type": "go",
+          "to": "nader-3"
+        }
+      ]
+    },
+    {
+      "id": "nader-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.nzlot",
+          "who": "nader",
+          "text": "The lamp. He'd have taken the lamp."
+        },
+        {
+          "type": "set",
+          "var": "met_nader",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nader-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.g99me",
+          "who": "nader",
+          "text": "The door is behind the altar. Mind the third step."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch6-s1-temple.rsmmw",
+          "who": "youssef",
+          "text": "The lock is wet. And open."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "notebook6",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, chapter 6. She writes on the inside now."
+        }
+      ]
+    },
+    {
+      "id": "temple",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook6.fadq9",
+          "who": "notebook",
+          "text": "Fact. From this spring water ran to Carthage, 132 kilometres."
+        },
+        {
+          "type": "say",
+          "id": "notebook6.xlj49",
+          "who": "notebook",
+          "text": "Fact. The basin has steps, so that people could fill their jugs."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook6.tm71o",
+          "who": "notebook",
+          "text": "Fact. It was destroyed three times, and three times repaired."
+        },
+        {
+          "type": "say",
+          "id": "notebook6.n1cm0",
+          "who": "notebook",
+          "text": "I haven't found the name of anybody who carried the stones."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook6.5bwj4",
+          "who": "notebook",
+          "text": "Fact. Omek Tannou: children carry a doll from door to door."
+        },
+        {
+          "type": "say",
+          "id": "notebook6.nqhqf",
+          "who": "notebook",
+          "text": "Women pour water over it, so that rain comes."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook6.q62vg",
+          "who": "notebook",
+          "text": "Fact. A man was forgiven, because he gave a thirsty dog water."
+        },
+        {
+          "type": "say",
+          "id": "notebook6.ov70e",
+          "who": "notebook",
+          "text": "A hadith. Bukhari, 2363."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook6.o910r",
+          "who": "notebook",
+          "text": "Fact. \"A cup of cold water\", for one of the little ones."
+        },
+        {
+          "type": "say",
+          "id": "notebook6.g144k",
+          "who": "notebook",
+          "text": "The Gospel of Matthew, 10:42."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook6.tw2qk",
+          "who": "notebook",
+          "text": "Two names. I know the handwriting."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

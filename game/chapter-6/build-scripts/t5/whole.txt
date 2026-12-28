@@ -1,0 +1,213 @@
+step 120
+shot start
+talk
+say
+go 0.1 0.6 z
+use
+step 20
+shot saida
+talk
+say met_warden
+go 0 -8 z
+go 3.6 -8 x
+step 100
+shot come1
+step 440
+shot birds1
+talk 1
+say flamingos_done
+go 0 -8 x
+go 0 -18 z
+go -3.6 -18 x
+step 540
+shot birds2
+talk 1
+say buffalo_done
+go 0 -18 x
+go 0 -28 z
+go 3.6 -28 x
+step 540
+shot birds3
+talk 1
+say geese_done
+go 0 -28 x
+go 0 -33.5 z
+go 1.2 -34 x
+shot terrace
+use
+talk
+step 60
+shot photo
+step 260
+say took_photo
+go 0 -36 x
+go 0 -41.5 z
+step 20
+shot jetty
+talk
+say at_jetty
+go 0 -37.5 z
+go -1.0 -37.5 x
+say
+use
+step 200
+say
+wait scene hut
+step 150
+talk
+shot start
+walk 1.75 -1.7 z
+say
+use
+step 20
+shot letter
+talk
+say wrote_letter
+walk 0.6 0.5 x
+walk -1.2 0.8 x
+say
+use
+talk
+walk -1.3 -0.5 z
+say
+use
+step 20
+talk
+shot laid
+say set_cup gave_jacket
+walk 0 -1.2 x
+walk 0 -2.9 z
+say
+use
+talk
+step 80
+shot door
+step 200
+say
+wait scene hall 60
+step 150
+talk
+shot start
+go 0 -7 z
+use
+step 40
+shot keeper
+talk
+say met_keeper
+go -1.1 -7.2 z
+say
+use
+step 20
+shot shoe
+go 0 -6.2 z
+go 3.6 -6 x
+go 3.6 -8.7 z
+say
+use
+step 10
+talk
+go 0 -6 z
+go -3.6 -2.4 z
+say
+use
+step 20
+shot indrawer
+talk
+go -0.35 -6.8 z
+go -0.35 -7.3 z
+use
+go 3.6 -6 x
+go 3.6 -8.7 z
+say
+use
+talk
+go 0.95 -7.3 z
+say
+use
+go -3.0 -6 x
+go -3.6 -17 z
+say
+use
+talk
+shot needle
+say sorted
+go 3.6 -16 x
+go 3.6 -22 z
+say
+use
+step 30
+shot mask
+talk
+go 1.5 -15 z
+go 1 -12 z
+go 0.3 -11.8 x
+say
+use
+talk
+say keeper_opens
+step 100
+go 0 -14 z
+go 0 -31 z
+shot door
+step 60
+go 0 -33.4 z
+step 150
+say
+wait scene reeds 60
+step 100
+shot start
+stag
+step 60
+shot voices
+talk
+step 420
+say
+wait scene morning 60
+step 150
+talk
+shot start
+say
+go -1.2 -34.9 z
+go -4.0 -34.5 x
+say
+use
+step 20
+shot letter
+talk
+say read_letter
+go 1.2 -34.6 x
+use
+step 30
+talk
+step 60
+shot empty
+step 260
+say saw_empty
+go -0.2 -37.5 x
+step 60
+use
+step 20
+talk
+say wrote_hand
+go 0 -38.5 x
+go 0 -46 z
+step 80
+shot jetty
+use
+talk
+step 80
+use
+talk
+step 80
+use
+talk
+step 200
+shot rings
+step 200
+talk
+step 300
+shot over
+say chapter_5
+use
+step 100
+say

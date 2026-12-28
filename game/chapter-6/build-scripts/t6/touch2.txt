@@ -1,0 +1,41 @@
+step 60
+talk
+go -7.2 11 x
+use
+talk
+go -5.6 9 x
+go -5.6 0 z
+go -7.4 -1.4 z
+use
+talk
+go 7.4 -4.4 x
+use
+talk
+step 200
+step 550
+step 60
+talk
+step 60
+go 5.6 1 x
+go 5.6 7 z
+go 4.2 7 x
+say letters
+go 1.0 7.9 z
+say letters
+talk
+say letters
+go 2.0 9.9 z
+say letters
+use
+step 90
+use
+step 90
+use
+step 90
+use
+step 90
+use
+step 90
+use
+step 60
+shot cup

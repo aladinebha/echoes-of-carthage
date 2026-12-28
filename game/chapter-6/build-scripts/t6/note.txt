@@ -1,0 +1,11 @@
+step 100
+talk
+go 0 9.4 z
+use
+talk
+press notebook
+step 40
+shot n1
+press notebook
+step 40
+shot n2

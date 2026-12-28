@@ -1,0 +1,320 @@
+{
+ "pictures": {
+  "t-lime": "p-lime",
+  "t-rust": "p-rust",
+  "t-reed": "p-reed",
+  "t-mud": "p-mud",
+  "t-hill": "p-hill",
+  "t-plank": "p-plank",
+  "t-sheet": "p-sheet",
+  "t-net": "p-net",
+  "p-blueboat": "p-blueboat",
+  "t-two": "p-two",
+  "t-one": "p-one"
+ },
+ "rooms": [
+  "lakeshore",
+  "jebel",
+  "hut",
+  "door",
+  "hall",
+  "drawer",
+  "marsh",
+  "spyglass",
+  "chair5",
+  "twoblades",
+  "shoe",
+  "earring",
+  "needle",
+  "mask",
+  "book",
+  "letter",
+  "reeds",
+  "reedwall",
+  "rushes",
+  "blueboat"
+ ],
+ "figures": [
+  [
+   "warden",
+   "warden",
+   1.64
+  ],
+  [
+   "keeper",
+   "keeper",
+   1.82
+  ],
+  [
+   "stag",
+   "stag",
+   3.1
+  ],
+  [
+   "flamingo",
+   "flamingo",
+   1.45
+  ],
+  [
+   "buffalo",
+   "buffalo",
+   1.6
+  ],
+  [
+   "rania5",
+   "rania5",
+   1.66
+  ],
+  [
+   "youssef5",
+   "youssef5",
+   1.78
+  ],
+  [
+   "goose",
+   "goose",
+   0.85
+  ]
+ ],
+ "sounds": [],
+ "variables": [
+  [
+   "met_warden",
+   "bool",
+   false,
+   "She has met the warden"
+  ],
+  [
+   "flamingos_done",
+   "bool",
+   false,
+   "Flamingos counted"
+  ],
+  [
+   "buffalo_done",
+   "bool",
+   false,
+   "Buffaloes counted"
+  ],
+  [
+   "geese_done",
+   "bool",
+   false,
+   "Geese counted"
+  ],
+  [
+   "birds_done",
+   "bool",
+   false,
+   "All three places are counted"
+  ],
+  [
+   "took_photo",
+   "bool",
+   false,
+   "The photograph is taken"
+  ],
+  [
+   "at_jetty",
+   "bool",
+   false,
+   "They have talked at the jetty"
+  ],
+  [
+   "wrote_letter",
+   "bool",
+   false,
+   "The letter is written"
+  ],
+  [
+   "set_cup",
+   "bool",
+   false,
+   "The cup stands beside him"
+  ],
+  [
+   "gave_jacket",
+   "bool",
+   false,
+   "He has the jacket"
+  ],
+  ["keeper_waits","bool",false,"The Keeper waits for the three things"],
+  [
+   "met_keeper",
+   "bool",
+   false,
+   "She has met the Keeper"
+  ],
+  [
+   "sorted",
+   "bool",
+   false,
+   "The three things have a drawer"
+  ],
+  [
+   "saw_mask",
+   "bool",
+   false,
+   "She has read Father of Saadia"
+  ],
+  [
+   "keeper_opens",
+   "bool",
+   false,
+   "The way to the reeds is open"
+  ],
+  [
+   "stag_counted",
+   "bool",
+   false,
+   "The stag has a line"
+  ],
+  [
+   "read_letter",
+   "bool",
+   false,
+   "He has read the letter"
+  ],
+  [
+   "saw_empty",
+   "bool",
+   false,
+   "He has seen the empty chair"
+  ],
+  [
+   "wrote_hand",
+   "bool",
+   false,
+   "Her name is on his hand"
+  ],
+  [
+   "chapter_5",
+   "bool",
+   false,
+   "The chapter is over"
+  ],
+  [
+   "flock_1",
+   "number",
+   0,
+   "1 the group comes, -1 it flees"
+  ],
+  [
+   "flock_2",
+   "number",
+   0,
+   "1 the group comes, -1 it flees"
+  ],
+  [
+   "flock_3",
+   "number",
+   0,
+   "1 the group comes, -1 it flees"
+  ],
+  [
+   "stag_dry",
+   "number",
+   -1,
+   "The last dry place"
+  ],
+  [
+   "stag_drives",
+   "number",
+   0,
+   "How often he has driven her back"
+  ],
+  [
+   "player",
+   "text",
+   "Rania",
+   "Whom one plays"
+  ],
+  [
+   "holding",
+   "number",
+   0,
+   "In the hand"
+  ],
+  [
+   "alone",
+   "bool",
+   false,
+   "She stays where she is"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
+  ]
+ ],
+ "people": [
+  [
+   "warden",
+   "Warden",
+   "#c8d890"
+  ],
+  [
+   "keeper",
+   "Keeper",
+   "#b8c8d0"
+  ],
+  [
+   "voices",
+   "Voices",
+   "#a8b8e0"
+  ],
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
+  ]
+ ],
+ "talks": [
+  "ch5-s1-lake",
+  "ch5-s2-hut",
+  "ch5-s3-hall",
+  "ch5-s4-stag",
+  "ch5-s5-morning",
+  "notebook5"
+ ],
+ "files": {
+  "pencil": {},
+  "snort": {},
+  "hoofs": {}
+ }
+}

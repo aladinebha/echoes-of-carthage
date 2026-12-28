@@ -1,0 +1,88 @@
+# Chapter 6, scene 1: the temple above the spring, by day. Youssef is alone. He talks to Rania through the basin.
+== arrive
+Youssef: Six signs on the lid. This is the last one.
+Youssef: Rania. I'm still saying it. Do you hear?
+[end]
+
+== basin
+[if heard_basin] -> basin-again
+Youssef: Rania!
+[wait 1.4]
+Rania: Louder. They're all talking at once here.
+Youssef: RANIA!
+Rania: Better. Three hundred and twelve names. They queue. Nobody pushes.
+Youssef: Are you eating?
+Rania: Paper. No. I'm fine.
+-> basin-2
+
+== basin-2
+Rania: Your voice is getting thinner. Where are you standing?
+Youssef: At a basin shaped like an eight. There are hoses in it.
+Rania: Then somebody is drinking the line we talk on.
+[set heard_basin]
+[end]
+
+== basin-again
+Youssef: Rania.
+[wait 1]
+Rania: Here.
+[end]
+
+== woman
+[if met_woman] -> woman-again
+Woman with Jugs: Four hours we've been standing here with our jugs.
+Youssef: For the spring?
+Woman with Jugs: For the man with the pump. He says today it comes.
+Woman with Jugs: Drink, my boy. You've been shouting.
+[event drinks]
+[wait 1.6]
+Youssef: Thank you.
+-> woman-2
+
+== woman-2
+Woman with Jugs: Most people ask whose jug it is.
+Youssef: Oh. Yes.
+[wait 1.2]
+Woman with Jugs: What is that on your hand?
+Youssef: My sister.
+[set met_woman]
+[end]
+
+== woman-again
+Woman with Jugs: Go on. Shout. It doesn't bother us.
+[end]
+
+== nader
+[if met_nader] -> nader-again
+Nader: The boy with the good boots.
+Youssef: Switch the pumps off. Please. My sister is in there.
+Nader: In there is a pipe and a pressure gauge.
+Youssef: And my sister.
+[wait 1.6]
+Nader: One day. Give me this one day. Look at them.
+-> nader-2
+
+== nader-2
+# From the hill comes the noise of the pumps, louder than before.
+[event louder]
+[wait 1.8]
+Nader: That wasn't me.
+Youssef: Who can turn them up from below?
+Nader: Nobody. The gallery has been locked for ten years.
+Nader: Here. Take the lamp. Your father always took...
+[wait 1.2]
+Youssef: My father took what?
+-> nader-3
+
+== nader-3
+Nader: The lamp. He'd have taken the lamp.
+[set met_nader]
+[end]
+
+== nader-again
+Nader: The door is behind the altar. Mind the third step.
+[end]
+
+== door
+Youssef: The lock is wet. And open.
+[end]

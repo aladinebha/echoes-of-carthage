@@ -1,0 +1,96 @@
+# Chapter 2, scene 4: the night in which Monica prays on the shore. No word of a prayer is spoken.
+== monica
+[if met_monica] -> monica-again
+Monica: Is there wind?
+Youssef: A little. From the land.
+Monica: Then he won't sail tonight. He's only sitting with a friend.
+Youssef: Who?
+Monica: My son. He promised it.
+-> monica-2
+
+== monica-2
+Monica: The spray has put out the three fires.
+Monica: If he looks back, he won't see where I am.
+- I'll light them. -> monica-yes
+- Shouldn't you go home? -> monica-home
+
+== monica-home
+Monica: I am at home where I can see him.
+-> monica-yes
+
+== monica-yes
+Monica: Take a flame from my lamp. And don't run with it.
+[set met_monica]
+[end]
+
+== monica-again
+Monica: Don't run with it. It's a flame, not a message.
+[end]
+
+== fire-1
+Rania: Youssef? There's a ship on your side. Its lamp is moving.
+Youssef: Which way?
+[wait 0.8]
+Rania: Away.
+[end]
+
+== fire-2
+Rania: Are you going to tell her?
+- She has to know. -> fire-know
+- She knows it already. -> fire-knows
+
+== fire-know
+Rania: Then say it gently. You aren't good at gently.
+[end]
+
+== fire-knows
+Rania: Yes. I think so too.
+[end]
+
+== fire-3
+# The sail stands far out now, small and lit from below.
+Youssef: That's all three. He could see it from Rome.
+[end]
+
+== away
+Monica: You have seen it too.
+Youssef: The ship.
+Monica: He told me a story about a friend. It was a bad story.
+[wait 0.8]
+Monica: And he's so good with words.
+- Aren't you angry? -> away-angry
+- Would you have let him go? -> away-let
+
+== away-let
+Monica: No. That's why he lied.
+-> away-angry
+
+== away-angry
+Monica: I have been angry since the wind turned.
+Monica: Tomorrow I'll be angry too. Then I'll want to know if he eats.
+[wait 1]
+Youssef: And tonight?
+Monica: Tonight I call his name over the water. It has a long way.
+[set monica_done]
+[event ship]
+[end]
+
+== mother
+# At the edge of the water. First it is only a rushing. Then it is a voice.
+[event voice]
+[wait 1.4]
+Voice in the Water: ...is it closed? Hatem. Is it closed?
+[wait 1.6]
+Voice in the Water: If they ever ask, tell them that we chose.
+[wait 1.8]
+Youssef: Low. Like somebody on the stairs.
+-> mother-2
+
+== mother-2
+Rania: I heard it.
+Youssef: What did they choose?
+[wait 1.8]
+Youssef: Rania?
+Rania: Something is burning. Behind you. On the hill.
+[set heard_mother]
+[end]

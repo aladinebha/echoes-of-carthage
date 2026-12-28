@@ -1,0 +1,77 @@
+# Chapter 3, scene 7: the Iron Colossus, the older Youssef, and what the water of the Measure shows.
+== stands
+Iron Colossus: Behind me you are safe.
+Youssef: It's hollow. There's a chair in there.
+Rania: Is somebody sitting on it?
+Youssef: No.
+[event begin]
+[end]
+
+== opens-1
+Iron Colossus: Are you still there? Let me see you.
+[end]
+
+== opens-2
+Iron Colossus: She was cold. So I closed the window.
+[end]
+
+== opens-3
+Iron Colossus: She wanted to go out. So I closed the door.
+[end]
+
+== older
+# He stands between them, with his back to the Colossus.
+Older Youssef: Don't touch it.
+Youssef: You. From the puddle.
+Older Youssef: You'll take the cup, and then you'll go on.
+Youssef: That's the idea.
+Older Youssef: Go home. Take her with you.
+[event duel]
+[end]
+
+== better
+Older Youssef: Better.
+Youssef: What is wrong with you?
+[wait 1.2]
+Older Youssef: Everything.
+[event goes]
+[end]
+
+== hand
+Iron Colossus: It's cold out there.
+Youssef: Yes.
+[wait 1.4]
+Iron Colossus: And if she doesn't come back?
+Youssef: Then the door is open.
+[event hand]
+[wait 2.5]
+[end]
+
+== clay
+Youssef: A cup. Of clay. It's empty.
+Rania: Good.
+Youssef: And a stick with notches.
+Rania: A measure. So that nobody gets too little.
+Rania: Now come home. Youssef!
+Youssef: Wait. There's somebody in the water.
+[end]
+
+== parents
+# In the water of the Measure: Zaghouan, ten years ago.
+Hatem: There is no other way.
+Leila: Then we do it together.
+[wait 2]
+[event dark]
+[wait 1.5]
+Youssef: They didn't abandon us.
+Rania: I know.
+-> parents-2
+
+== parents-2
+Youssef: Then why does it feel like they did?
+[wait 2.5]
+Rania: Youssef.
+[wait 0.9]
+Rania: Come home. I'll tell you all of it.
+[wait 1.5]
+[end]
