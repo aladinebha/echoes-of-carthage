@@ -1,0 +1,8 @@
+go 0 -57 z
+go 0 -60 z
+wait scene avenue
+say
+step 10
+say
+step 60
+say

@@ -1,0 +1,25 @@
+go 0 -44.8 z
+go -1.6 -44.6
+step 30
+say
+shot writer
+use
+step 60
+shot word
+talk
+use
+talk
+go -3.5 -47.6 x
+step 5
+say gate_1
+use
+step 20
+go 3.5 -46.3 x
+go 3.5 -47.8
+use
+say gate_1 gate_2 gate_3
+step 600
+say spring word_done
+talk
+go 4.6 -57 x
+say

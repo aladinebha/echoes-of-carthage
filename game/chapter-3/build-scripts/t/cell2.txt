@@ -1,0 +1,6 @@
+go 4.6 -63.6 z
+step 170
+shot diary
+talk
+step 300
+shot father

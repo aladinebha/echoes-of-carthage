@@ -1,0 +1,46 @@
+# Chapter 3, scene 6: the harbour on the other side, and the table on which everything was measured.
+== arrive
+Rania: That's the Measure. No sack left the harbour without it.
+Youssef: There's something carved here. Pictures.
+Rania: I've got letters. The same line, written twice.
+Youssef: Then read me yours.
+[set at_table]
+[end]
+
+== mine
+Youssef: A jar. A wave. An ear of wheat.
+Rania: Oil, water, grain. And nothing about how much?
+Youssef: No.
+[end]
+
+== hers
+Rania: Three. One. Two.
+Youssef: In that order?
+Rania: That's how I read it. Punic starts on the right.
+[end]
+
+== wrong
+Rania: It didn't move. Did you start on the right?
+[end]
+
+== london
+Youssef: How can you read that at all?
+Rania: There was a stone with both kinds of writing on it. In Dougga.
+Youssef: Was.
+Rania: It's in London. In a store room, where nobody sees it.
+[wait 1]
+Rania: I could work on it. For two years.
+-> london-2
+
+== london-2
+[wait 1.4]
+Youssef: You never told me why.
+Rania: You never asked.
+[end]
+
+== solved
+Rania: That was it. Something moved, on my side too.
+Youssef: The heap of iron at the end of the quay.
+Rania: What about it?
+Youssef: It's getting up.
+[end]

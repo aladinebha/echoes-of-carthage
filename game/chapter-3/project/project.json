@@ -1,0 +1,3342 @@
+{
+ "schemaVersion": 2,
+ "engineVersion": "0.1.0",
+ "id": "echoes-of-carthage",
+ "name": "Echoes of Carthage, chapter 3",
+ "kind": "hybrid",
+ "settings": {
+  "simulation": {
+   "fixedStepHz": 60,
+   "seed": 1
+  },
+  "render2d": {
+   "virtualWidth": 960,
+   "virtualHeight": 540,
+   "displayAspect": "square",
+   "scaling": "fit"
+  },
+  "render3d": {
+   "preset": "clean-3d-retro",
+   "internalWidth": 1280,
+   "internalHeight": 720,
+   "fog": true
+  },
+  "look": {
+   "preset": "modern"
+  },
+  "input": {
+   "actions": {
+    "move": {
+     "keys": [
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+     ],
+     "axis": {
+      "left": [
+       "ArrowLeft",
+       "KeyA"
+      ],
+      "right": [
+       "ArrowRight",
+       "KeyD"
+      ],
+      "up": [
+       "ArrowUp",
+       "KeyW"
+      ],
+      "down": [
+       "ArrowDown",
+       "KeyS"
+      ]
+     },
+     "gamepad": [
+      "LeftStick",
+      "DPad"
+     ]
+    },
+    "pause": {
+     "keys": [
+      "Escape"
+     ],
+     "gamepad": [
+      "Start"
+     ]
+    },
+    "faster": {
+     "keys": [
+      "ShiftLeft",
+      "KeyK"
+     ],
+     "gamepad": [
+      "B"
+     ]
+    },
+    "use": {
+     "keys": [
+      "KeyE",
+      "Space",
+      "Enter"
+     ],
+     "gamepad": [
+      "A"
+     ]
+    }
+   }
+  }
+ },
+ "variables": [
+  {
+   "id": "view",
+   "type": "number",
+   "start": 0
+  },
+  {
+   "id": "busy",
+   "type": "number",
+   "start": 0,
+   "label": "More than 0 while he stands still for something"
+  },
+  {
+   "id": "down",
+   "type": "bool",
+   "start": false,
+   "label": "The low door is open"
+  },
+  {
+   "id": "lamp",
+   "type": "bool",
+   "start": false,
+   "label": "He carries the lamp"
+  },
+  {
+   "id": "spring",
+   "type": "bool",
+   "start": false,
+   "label": "The water has run, and the way on is open"
+  },
+  {
+   "id": "beat",
+   "type": "number",
+   "start": 0,
+   "label": "0 no bar, 1 bar, 2 it comes, 3 fight, 4 it is down, 5 key"
+  },
+  {
+   "id": "hands",
+   "type": "number",
+   "start": 0,
+   "label": "The button: 0 look up, 1 pull the bar, 2 strike, 3 other"
+  },
+  {
+   "id": "hurts",
+   "type": "number",
+   "start": 0,
+   "label": "How often he was hit"
+  },
+  {
+   "id": "blow",
+   "type": "number",
+   "start": 0,
+   "label": "1 when somebody has hit him"
+  },
+  {
+   "id": "struck",
+   "type": "number",
+   "start": 0,
+   "label": "The number of the creature that he has hit"
+  },
+  {
+   "id": "chase",
+   "type": "number",
+   "start": 0,
+   "label": "1 when the three come after him on the square"
+  },
+  {
+   "id": "tries",
+   "type": "number",
+   "start": 0,
+   "label": "How often he began again"
+  },
+  {
+   "id": "safe",
+   "type": "bool",
+   "start": false,
+   "label": "Nobody can hit him now"
+  },
+  {
+   "id": "key",
+   "type": "bool",
+   "start": false,
+   "label": "He has the house key"
+  },
+  {
+   "id": "jasmine",
+   "type": "bool",
+   "start": false,
+   "label": "He wears jasmine behind his ear"
+  },
+  {
+   "id": "prompt",
+   "type": "text",
+   "start": "",
+   "label": "What a press does here"
+  },
+  {
+   "id": "prompted",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "caption",
+   "type": "text",
+   "start": "",
+   "label": "What somebody calls, while the game goes on"
+  },
+  {
+   "id": "captioned",
+   "type": "number",
+   "start": 0,
+   "label": "For how many steps it is still shown"
+  },
+  {
+   "id": "dry",
+   "type": "bool",
+   "start": false,
+   "label": "The puddles have dried up after the fight"
+  },
+  {
+   "id": "cup",
+   "type": "bool",
+   "start": false,
+   "label": "He has the cup"
+  },
+  {
+   "id": "aim",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_x",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "aim_z",
+   "type": "number",
+   "start": 0,
+   "label": "Where the camera looks while somebody speaks"
+  },
+  {
+   "id": "fire_1",
+   "type": "bool",
+   "start": false,
+   "label": "The first fire burns"
+  },
+  {
+   "id": "fire_2",
+   "type": "bool",
+   "start": false,
+   "label": "The second fire burns"
+  },
+  {
+   "id": "fire_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third fire burns"
+  },
+  {
+   "id": "toy_1",
+   "type": "bool",
+   "start": false,
+   "label": "The fire around the horse is out"
+  },
+  {
+   "id": "toy_2",
+   "type": "bool",
+   "start": false,
+   "label": "The fire around the boat is out"
+  },
+  {
+   "id": "toy_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third fire is out"
+  },
+  {
+   "id": "edge",
+   "type": "bool",
+   "start": false,
+   "label": "He has the Witness Edge"
+  },
+  {
+   "id": "holding",
+   "type": "number",
+   "start": 0,
+   "label": "What is in his hand: 1 the cup, 2 a flame"
+  },
+  {
+   "id": "water",
+   "type": "number",
+   "start": 0,
+   "label": "How much water is in the cup, 0 to 1"
+  },
+  {
+   "id": "flame",
+   "type": "number",
+   "start": 0,
+   "label": "How much is left of the flame"
+  },
+  {
+   "id": "met_farmer",
+   "type": "bool",
+   "start": false,
+   "label": "He has met the farmer"
+  },
+  {
+   "id": "has_water",
+   "type": "bool",
+   "start": false,
+   "label": "The bucket is full"
+  },
+  {
+   "id": "may_ride",
+   "type": "bool",
+   "start": false,
+   "label": "He may mount the mare"
+  },
+  {
+   "id": "can_ride",
+   "type": "bool",
+   "start": false,
+   "label": "He has learned to ride"
+  },
+  {
+   "id": "pulled_much",
+   "type": "bool",
+   "start": false,
+   "label": "He pulled at the rope often"
+  },
+  {
+   "id": "night_ride",
+   "type": "bool",
+   "start": false,
+   "label": "The camp burns, and the pens are shut"
+  },
+  {
+   "id": "has_cup",
+   "type": "bool",
+   "start": false,
+   "label": "He carries the cup of the king"
+  },
+  {
+   "id": "cup_done",
+   "type": "bool",
+   "start": false,
+   "label": "The cup came back empty"
+  },
+  {
+   "id": "at_table",
+   "type": "bool",
+   "start": false,
+   "label": "He stands at the Measure"
+  },
+  {
+   "id": "chapter_3",
+   "type": "bool",
+   "start": false,
+   "label": "The third chapter is done"
+  },
+  {
+   "id": "iron",
+   "type": "number",
+   "start": 0,
+   "label": "The Colossus: 1 fight, 2 open, 3 duel, 4 he is gone, 5 hand"
+  },
+  {
+   "id": "whole",
+   "type": "number",
+   "start": 0,
+   "label": "For how long the Colossus is still whole"
+  },
+  {
+   "id": "opens",
+   "type": "number",
+   "start": 0,
+   "label": "How often it has opened its chest"
+  },
+  {
+   "id": "heard_field",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_house",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_ways",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_ways2",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_remembers",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_huts",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_fire",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_hall",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  },
+  {
+   "id": "heard_london",
+   "type": "bool",
+   "start": false,
+   "label": "This talk has been"
+  }
+ ],
+ "assets": [
+  {
+   "id": "box",
+   "kind": "mesh",
+   "source": "builtin:cube"
+  },
+  {
+   "id": "motes",
+   "kind": "atlas",
+   "source": "builtin:particles",
+   "grid": {
+    "cell": [
+     16,
+     16
+    ],
+    "columns": 8,
+    "frames": 8
+   }
+  },
+  {
+   "id": "letters",
+   "kind": "atlas",
+   "source": "builtin:letters",
+   "grid": {
+    "cell": [
+     7,
+     12
+    ],
+    "columns": 16,
+    "frames": 244
+   },
+   "font": {
+    "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡£©ª«°·º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĄąĆćČčĎďĐđĘęĚěĞğİıŁłŃńŇňŐőŒœŘřŚśŞşŠšŤťŮůŰűŹźŻżŽžȘșȚț–—‘’‚“”„•…€←↑→↓▲▶▼◀★♥♪✓",
+    "widths": [
+     3,
+     1,
+     3,
+     5,
+     5,
+     5,
+     5,
+     1,
+     2,
+     2,
+     5,
+     5,
+     2,
+     3,
+     1,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     2,
+     4,
+     2,
+     3,
+     4,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     1,
+     2,
+     4,
+     2,
+     5,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     5,
+     5,
+     5,
+     4,
+     4,
+     3,
+     1,
+     3,
+     5,
+     1,
+     5,
+     7,
+     3,
+     5,
+     3,
+     1,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     7,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     7,
+     4,
+     4,
+     4,
+     4,
+     4,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     6,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     3,
+     1,
+     5,
+     2,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     7,
+     7,
+     5,
+     3,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     3,
+     5,
+     7,
+     2,
+     2,
+     2,
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     6,
+     5,
+     6,
+     5,
+     7,
+     4,
+     7,
+     4,
+     7,
+     7,
+     5,
+     6
+    ],
+    "spacing": 1,
+    "lineHeight": 12
+   }
+  },
+  {
+   "id": "p-houses",
+   "kind": "texture",
+   "source": "assets/p-houses.png"
+  },
+  {
+   "id": "p-green",
+   "kind": "texture",
+   "source": "assets/p-green.png"
+  },
+  {
+   "id": "p-sky-day",
+   "kind": "texture",
+   "source": "assets/p-sky-day.png"
+  },
+  {
+   "id": "house-a",
+   "kind": "mesh",
+   "source": "assets/house-a/mesh.glb",
+   "imported": {
+    "file": "house-a.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-b",
+   "kind": "mesh",
+   "source": "assets/house-b/mesh.glb",
+   "imported": {
+    "file": "house-b.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "hall",
+   "kind": "mesh",
+   "source": "assets/hall/mesh.glb",
+   "imported": {
+    "file": "hall.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "tree-far",
+   "kind": "mesh",
+   "source": "assets/tree-far/mesh.glb",
+   "imported": {
+    "file": "tree-far.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "basin",
+   "kind": "mesh",
+   "source": "assets/basin/mesh.glb",
+   "imported": {
+    "file": "basin.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "dome",
+   "kind": "mesh",
+   "source": "assets/dome/mesh.glb",
+   "imported": {
+    "file": "dome.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "step",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "volume": 0.6,
+   "vary": 0.18,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 7200,
+      "attack": 0.004,
+      "fall": 0.075,
+      "volume": 0.5,
+      "low": 1520,
+      "lowTo": 560
+     },
+     {
+      "wave": "sine",
+      "from": 76,
+      "to": 48,
+      "attack": 0.002,
+      "fall": 0.05,
+      "volume": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "air",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "ambience",
+   "volume": 0.55,
+   "tune": {
+    "tempo": 30,
+    "steps": 1,
+    "instruments": {
+     "low": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 9000,
+        "attack": 2.4,
+        "fall": 3.6,
+        "volume": 0.9,
+        "low": 260,
+        "lowTo": 520
+       }
+      ]
+     },
+     "gust": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 12000,
+        "attack": 1.8,
+        "fall": 3,
+        "volume": 0.5,
+        "low": 420,
+        "lowTo": 1100
+       }
+      ]
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "low",
+      "pan": -0.3,
+      "notes": [
+       "x x? x x? x x x? x"
+      ]
+     },
+     {
+      "instrument": "gust",
+      "pan": 0.4,
+      "notes": [
+       "x? . x . x! . . x?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "day",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "music",
+   "volume": 0.7,
+   "tune": {
+    "tempo": 78,
+    "steps": 2,
+    "instruments": {
+     "pluck": {
+      "layers": [
+       {
+        "wave": "string",
+        "from": 261.63,
+        "fall": 1.6,
+        "volume": 0.62
+       }
+      ]
+     },
+     "flute": {
+      "layers": [
+       {
+        "wave": "triangle",
+        "from": 261.63,
+        "attack": 0.06,
+        "fall": 0.16,
+        "volume": 0.3,
+        "vibrato": [
+         5,
+         0.16
+        ]
+       },
+       {
+        "wave": "noise",
+        "from": 9000,
+        "attack": 0.03,
+        "fall": 0.08,
+        "volume": 0.025,
+        "low": 6000,
+        "high": 2500
+       }
+      ],
+      "sustain": true
+     },
+     "pad": {
+      "layers": [
+       {
+        "wave": "triangle",
+        "from": 261.63,
+        "attack": 0.5,
+        "fall": 0.9,
+        "volume": 0.17
+       },
+       {
+        "wave": "saw",
+        "from": 262.67652,
+        "attack": 0.7,
+        "fall": 0.8,
+        "volume": 0.09,
+        "low": 700
+       }
+      ],
+      "sustain": true
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "pluck",
+      "volume": 0.8,
+      "pan": -0.2,
+      "notes": [
+       "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F4 A4 F4 D4 A3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3",
+       "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3 | C3 G3 C4 F4 G4 E4 C4 G3"
+      ]
+     },
+     {
+      "instrument": "flute",
+      "pan": 0.2,
+      "notes": [
+       "A5 - - - G5 - F5 - | G5 - - - E5 - C5 - | F5 - - - E5 - D5 - | D5 - - - . . F5 G5",
+       "A5 - - - C6 - A5 - | G5 - - - - - E5 - | F5 - - D5 F5 - G5 - | G5 - - - - - . ."
+      ]
+     },
+     {
+      "instrument": "pad",
+      "notes": [
+       "F3,A3,C4 - - - - - - - | E3,G3,C4 - - - - - - - | D3,F3,A3 - - - - - - - | D3,F3,Bb3 - - - - - - -"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youssef-image-0",
+   "kind": "texture",
+   "source": "assets/youssef/image-0.png",
+   "imported": {
+    "file": "youssef.glb",
+    "hash": "174dbef1"
+   }
+  },
+  {
+   "id": "youssef",
+   "kind": "mesh",
+   "source": "assets/youssef/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandPinky4",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandRing4",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHand_End",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandPinky4",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandRing4",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHand_End",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "youssef.glb",
+    "size": 1.1202980515642025,
+    "turn": true
+   }
+  },
+  {
+   "id": "rania-image-0",
+   "kind": "texture",
+   "source": "assets/rania/image-0.png",
+   "imported": {
+    "file": "rania.glb",
+    "hash": "5bfb4451"
+   }
+  },
+  {
+   "id": "rania",
+   "kind": "mesh",
+   "source": "assets/rania/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "rania.glb",
+    "size": 1.0025602449221462,
+    "turn": true
+   }
+  },
+  {
+   "id": "sister",
+   "kind": "script",
+   "source": "scripts/sister.ts"
+  },
+  {
+   "id": "plane",
+   "kind": "mesh",
+   "source": "builtin:plane"
+  },
+  {
+   "id": "p-sky-evening",
+   "kind": "texture",
+   "source": "assets/p-sky-evening.png"
+  },
+  {
+   "id": "p-sky-deep",
+   "kind": "texture",
+   "source": "assets/p-sky-deep.png"
+  },
+  {
+   "id": "water",
+   "kind": "texture",
+   "source": "assets/water.png"
+  },
+  {
+   "id": "column",
+   "kind": "mesh",
+   "source": "assets/column/mesh.glb",
+   "imported": {
+    "file": "column.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "p-column",
+   "kind": "texture",
+   "source": "assets/p-column.png"
+  },
+  {
+   "id": "boat",
+   "kind": "mesh",
+   "source": "assets/boat/mesh.glb",
+   "imported": {
+    "file": "boat.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "round",
+   "kind": "mesh",
+   "source": "builtin:cylinder"
+  },
+  {
+   "id": "ref-walker",
+   "kind": "script",
+   "source": "scripts/ref-walker.ts"
+  },
+  {
+   "id": "under",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "music",
+   "volume": 0.7,
+   "tune": {
+    "tempo": 78,
+    "steps": 2,
+    "instruments": {
+     "pluck": {
+      "layers": [
+       {
+        "wave": "string",
+        "from": 261.63,
+        "fall": 1.6,
+        "volume": 0.62
+       }
+      ]
+     },
+     "flute": {
+      "layers": [
+       {
+        "wave": "triangle",
+        "from": 261.63,
+        "attack": 0.06,
+        "fall": 0.16,
+        "volume": 0.3,
+        "vibrato": [
+         5,
+         0.16
+        ]
+       },
+       {
+        "wave": "noise",
+        "from": 9000,
+        "attack": 0.03,
+        "fall": 0.08,
+        "volume": 0.025,
+        "low": 6000,
+        "high": 2500
+       }
+      ],
+      "sustain": true
+     },
+     "pad": {
+      "layers": [
+       {
+        "wave": "triangle",
+        "from": 261.63,
+        "attack": 0.5,
+        "fall": 0.9,
+        "volume": 0.17
+       },
+       {
+        "wave": "saw",
+        "from": 262.67652,
+        "attack": 0.7,
+        "fall": 0.8,
+        "volume": 0.09,
+        "low": 700
+       }
+      ],
+      "sustain": true
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "pluck",
+      "volume": 0.8,
+      "pan": -0.2,
+      "notes": [
+       "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F4 A4 F4 D4 A3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3",
+       "F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 | Bb2 F3 Bb3 D4 F4 D4 Bb3 F3 | C3 G3 C4 F4 G4 E4 C4 G3"
+      ]
+     },
+     {
+      "instrument": "flute",
+      "pan": 0.2,
+      "notes": [
+       "A5 - - - G5 - F5 - | G5 - - - E5 - C5 - | F5 - - - E5 - D5 - | D5 - - - . . F5 G5",
+       "A5 - - - C6 - A5 - | G5 - - - - - E5 - | F5 - - D5 F5 - G5 - | G5 - - - - - . ."
+      ]
+     },
+     {
+      "instrument": "pad",
+      "notes": [
+       "F3,A3,C4 - - - - - - - | E3,G3,C4 - - - - - - - | D3,F3,A3 - - - - - - - | D3,F3,Bb3 - - - - - - -"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ball",
+   "kind": "mesh",
+   "source": "builtin:sphere"
+  },
+  {
+   "id": "t-limestone",
+   "kind": "texture",
+   "source": "assets/t-limestone.png"
+  },
+  {
+   "id": "t-plaster",
+   "kind": "texture",
+   "source": "assets/t-plaster.png"
+  },
+  {
+   "id": "t-slabs",
+   "kind": "texture",
+   "source": "assets/t-slabs.png"
+  },
+  {
+   "id": "t-rock",
+   "kind": "texture",
+   "source": "assets/t-rock.png"
+  },
+  {
+   "id": "t-wood",
+   "kind": "texture",
+   "source": "assets/t-wood.png"
+  },
+  {
+   "id": "t-metal",
+   "kind": "texture",
+   "source": "assets/t-metal.png"
+  },
+  {
+   "id": "t-water",
+   "kind": "texture",
+   "source": "assets/t-water.png"
+  },
+  {
+   "id": "pool",
+   "kind": "texture",
+   "source": "assets/pool.png"
+  },
+  {
+   "id": "creak",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 540,
+      "attack": 0.08,
+      "hold": 0.45,
+      "fall": 0.25,
+      "volume": 0.9,
+      "low": 420
+     },
+     {
+      "wave": "saw",
+      "from": 34.8,
+      "to": 42.6,
+      "attack": 0.05,
+      "hold": 0.4,
+      "fall": 0.2,
+      "volume": 0.4,
+      "vibrato": [
+       13,
+       1.2
+      ],
+      "low": 252
+     },
+     {
+      "wave": "sine",
+      "from": 63,
+      "to": 25.2,
+      "at": 0.68,
+      "attack": 0.002,
+      "fall": 0.22,
+      "volume": 0.9
+     },
+     {
+      "wave": "noise",
+      "from": 3600,
+      "at": 0.68,
+      "attack": 0.002,
+      "fall": 0.1,
+      "volume": 0.4,
+      "low": 660
+     }
+    ]
+   }
+  },
+  {
+   "id": "drop",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 15600,
+      "attack": 0.006,
+      "fall": 0.4,
+      "volume": 0.7,
+      "low": 7150,
+      "lowTo": 910
+     },
+     {
+      "wave": "sine",
+      "from": 546,
+      "to": 1235,
+      "at": 0.07,
+      "attack": 0.004,
+      "fall": 0.07,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 676,
+      "to": 1560,
+      "at": 0.17,
+      "attack": 0.004,
+      "fall": 0.06,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "spark",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "group": "interface",
+   "tone": {
+    "layers": [
+     {
+      "wave": "square",
+      "from": 1100,
+      "attack": 0.001,
+      "fall": 0.03,
+      "volume": 0.25,
+      "duty": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "spring",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 7200,
+      "attack": 0.006,
+      "fall": 0.4,
+      "volume": 0.7,
+      "low": 3300,
+      "lowTo": 420
+     },
+     {
+      "wave": "sine",
+      "from": 252,
+      "to": 570,
+      "at": 0.07,
+      "attack": 0.004,
+      "fall": 0.07,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 312,
+      "to": 720,
+      "at": 0.17,
+      "attack": 0.004,
+      "fall": 0.06,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "deep",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "music",
+   "volume": 0.5,
+   "tune": {
+    "tempo": 66,
+    "steps": 2,
+    "instruments": {
+     "bells": {
+      "layers": [
+       {
+        "wave": "sine",
+        "from": 261.63,
+        "attack": 0.003,
+        "fall": 1.8,
+        "volume": 0.32
+       },
+       {
+        "wave": "sine",
+        "from": 1046.52,
+        "attack": 0.002,
+        "fall": 0.5,
+        "volume": 0.09
+       }
+      ]
+     },
+     "pad": {
+      "layers": [
+       {
+        "wave": "triangle",
+        "from": 261.63,
+        "attack": 0.5,
+        "fall": 0.9,
+        "volume": 0.17
+       },
+       {
+        "wave": "saw",
+        "from": 262.67652,
+        "attack": 0.7,
+        "fall": 0.8,
+        "volume": 0.09,
+        "low": 700
+       }
+      ],
+      "sustain": true
+     },
+     "bass": {
+      "layers": [
+       {
+        "wave": "triangle",
+        "from": 261.63,
+        "attack": 0.004,
+        "fall": 0.06,
+        "volume": 0.5
+       },
+       {
+        "wave": "square",
+        "from": 261.63,
+        "attack": 0.004,
+        "fall": 0.05,
+        "volume": 0.14,
+        "low": 700
+       }
+      ],
+      "sustain": true
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "bells",
+      "pan": 0.25,
+      "notes": [
+       ". . A5 . F5 . . E5 | D5 . . . . A4 . . | . . Bb4 . D5 . G5 . | F5 . . E5 . . C#5 .",
+       ". . A5 . F5 . . G5 | A5 . . . . D5 . . | . . D5 . Bb4 . G4 . | A4 . . . . . . ."
+      ]
+     },
+     {
+      "instrument": "pad",
+      "notes": [
+       "D3,A3,F4 - - - - - - - | D3,Bb3,F4 - - - - - - - | D3,Bb3,G4 - - - - - - - | C#3,A3,E4 - - - - - - -"
+      ]
+     },
+     {
+      "instrument": "bass",
+      "volume": 0.55,
+      "notes": [
+       "D2 - - - - - . . | Bb2 - - - - - . . | G2 - - - - - . . | A2 - - - - - . ."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "church-walker",
+   "kind": "script",
+   "source": "scripts/church-walker.ts"
+  },
+  {
+   "id": "bar",
+   "kind": "mesh",
+   "source": "assets/bar/image-0.glb",
+   "imported": {
+    "file": "bar.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bar-image-0",
+   "kind": "texture",
+   "source": "assets/bar/image-0.png",
+   "imported": {
+    "file": "bar.glb",
+    "hash": "eb27960f"
+   }
+  },
+  {
+   "id": "slash",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.12,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9600,
+      "attack": 0.0585,
+      "fall": 0.195,
+      "volume": 0.8,
+      "low": 1080,
+      "lowTo": 5400,
+      "high": 540
+     },
+     {
+      "wave": "noise",
+      "from": 4200,
+      "attack": 0.039,
+      "fall": 0.13,
+      "volume": 0.35,
+      "low": 840,
+      "high": 180
+     }
+    ]
+   }
+  },
+  {
+   "id": "thud",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.1,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9800,
+      "attack": 0.0015,
+      "fall": 0.165,
+      "volume": 0.75,
+      "low": 4550,
+      "lowTo": 350
+     },
+     {
+      "wave": "triangle",
+      "from": 147,
+      "to": 36.4,
+      "attack": 0.0015,
+      "hold": 0.015,
+      "fall": 0.255,
+      "volume": 0.9
+     },
+     {
+      "wave": "square",
+      "from": 66.5,
+      "to": 28,
+      "attack": 0.0015,
+      "fall": 0.09,
+      "volume": 0.35,
+      "low": 630
+     }
+    ]
+   }
+  },
+  {
+   "id": "clang",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.08,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 12800,
+      "attack": 0.001,
+      "fall": 0.03,
+      "volume": 0.6,
+      "high": 2000
+     },
+     {
+      "wave": "sine",
+      "from": 1496,
+      "attack": 0.001,
+      "fall": 0.55,
+      "volume": 0.26
+     },
+     {
+      "wave": "sine",
+      "from": 2170.4,
+      "attack": 0.001,
+      "fall": 0.42,
+      "volume": 0.24
+     },
+     {
+      "wave": "sine",
+      "from": 3157.6,
+      "attack": 0.001,
+      "fall": 0.3,
+      "volume": 0.2
+     },
+     {
+      "wave": "sine",
+      "from": 4188.8,
+      "attack": 0.001,
+      "fall": 0.2,
+      "volume": 0.15
+     },
+     {
+      "wave": "square",
+      "from": 512,
+      "to": 472,
+      "attack": 0.001,
+      "fall": 0.05,
+      "volume": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "take",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "vary": 0.08,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 16000,
+      "attack": 0.001,
+      "fall": 0.03,
+      "volume": 0.6,
+      "high": 2750
+     },
+     {
+      "wave": "sine",
+      "from": 2057,
+      "attack": 0.001,
+      "fall": 0.55,
+      "volume": 0.26
+     },
+     {
+      "wave": "sine",
+      "from": 2984.3,
+      "attack": 0.001,
+      "fall": 0.42,
+      "volume": 0.24
+     },
+     {
+      "wave": "sine",
+      "from": 4341.7,
+      "attack": 0.001,
+      "fall": 0.3,
+      "volume": 0.2
+     },
+     {
+      "wave": "sine",
+      "from": 5759.6,
+      "attack": 0.001,
+      "fall": 0.2,
+      "volume": 0.15
+     },
+     {
+      "wave": "square",
+      "from": 704,
+      "to": 649,
+      "attack": 0.001,
+      "fall": 0.05,
+      "volume": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "hurt",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "saw",
+      "from": 266,
+      "to": 91,
+      "attack": 0.002,
+      "hold": 0.03,
+      "fall": 0.2,
+      "volume": 0.45,
+      "low": 1820
+     },
+     {
+      "wave": "noise",
+      "from": 4200,
+      "attack": 0.001,
+      "fall": 0.08,
+      "volume": 0.35,
+      "low": 1750
+     }
+    ]
+   }
+  },
+  {
+   "id": "rush",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "volume": 0.4,
+   "vary": 0.03,
+   "tone": {
+    "layers": [
+     {
+      "wave": "square",
+      "from": 84,
+      "to": 224,
+      "attack": 0.005,
+      "hold": 0.04,
+      "fall": 0.14,
+      "volume": 0.32,
+      "duty": 0.25,
+      "low": 2000
+     }
+    ]
+   }
+  },
+  {
+   "id": "grunt",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "group": "voice",
+   "volume": 0.5,
+   "vary": 0.09,
+   "tone": {
+    "layers": [
+     {
+      "wave": "square",
+      "from": 185,
+      "attack": 0.003,
+      "hold": 0.02,
+      "fall": 0.045,
+      "volume": 0.4,
+      "low": 1500
+     }
+    ]
+   }
+  },
+  {
+   "id": "slam",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 9600,
+      "attack": 0.0012,
+      "hold": 0.048,
+      "fall": 0.66,
+      "volume": 1,
+      "low": 4000,
+      "lowTo": 72
+     },
+     {
+      "wave": "sine",
+      "from": 88,
+      "to": 22.4,
+      "attack": 0.0012,
+      "hold": 0.03,
+      "fall": 0.42,
+      "volume": 0.9
+     },
+     {
+      "wave": "noise",
+      "from": 1200,
+      "attack": 0.006,
+      "hold": 0.06,
+      "fall": 0.3,
+      "volume": 0.5,
+      "low": 320
+     }
+    ]
+   }
+  },
+  {
+   "id": "growl",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 630,
+      "attack": 0.064,
+      "hold": 0.36,
+      "fall": 0.2,
+      "volume": 0.9,
+      "low": 490
+     },
+     {
+      "wave": "saw",
+      "from": 40.6,
+      "to": 49.7,
+      "attack": 0.04,
+      "hold": 0.32,
+      "fall": 0.16,
+      "volume": 0.4,
+      "vibrato": [
+       13,
+       1.2
+      ],
+      "low": 294
+     },
+     {
+      "wave": "sine",
+      "from": 73.5,
+      "to": 29.4,
+      "at": 0.544,
+      "attack": 0.0016,
+      "fall": 0.176,
+      "volume": 0.9
+     },
+     {
+      "wave": "noise",
+      "from": 4200,
+      "at": 0.544,
+      "attack": 0.0016,
+      "fall": 0.08,
+      "volume": 0.4,
+      "low": 770
+     }
+    ]
+   }
+  },
+  {
+   "id": "sink",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 4800,
+      "attack": 0.018,
+      "fall": 1.2,
+      "volume": 0.7,
+      "low": 2200,
+      "lowTo": 280
+     },
+     {
+      "wave": "sine",
+      "from": 168,
+      "to": 380,
+      "at": 0.21,
+      "attack": 0.012,
+      "fall": 0.21,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 208,
+      "to": 480,
+      "at": 0.51,
+      "attack": 0.012,
+      "fall": 0.18,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "battle",
+   "kind": "sound",
+   "source": "builtin:tune",
+   "group": "music",
+   "volume": 0.7,
+   "tune": {
+    "tempo": 158,
+    "steps": 2,
+    "instruments": {
+     "brass": {
+      "layers": [
+       {
+        "wave": "saw",
+        "from": 261.63,
+        "attack": 0.02,
+        "fall": 0.1,
+        "volume": 0.24,
+        "vibrato": [
+         5,
+         0.1
+        ],
+        "low": 3200
+       },
+       {
+        "wave": "square",
+        "from": 261.63,
+        "attack": 0.02,
+        "fall": 0.1,
+        "volume": 0.12,
+        "low": 1800
+       }
+      ],
+      "sustain": true
+     },
+     "growl": {
+      "layers": [
+       {
+        "wave": "saw",
+        "from": 261.63,
+        "attack": 0.003,
+        "fall": 0.05,
+        "volume": 0.42,
+        "low": 1100
+       }
+      ],
+      "sustain": true
+     },
+     "soft": {
+      "layers": [
+       {
+        "wave": "square",
+        "from": 261.63,
+        "attack": 0.004,
+        "fall": 0.06,
+        "volume": 0.22,
+        "duty": 0.5,
+        "low": 1400
+       }
+      ],
+      "sustain": true
+     },
+     "kick": {
+      "layers": [
+       {
+        "wave": "sine",
+        "from": 150,
+        "to": 44,
+        "attack": 0.001,
+        "fall": 0.2,
+        "volume": 0.72
+       },
+       {
+        "wave": "noise",
+        "from": 8000,
+        "attack": 0.001,
+        "fall": 0.015,
+        "volume": 0.25,
+        "low": 3000
+       }
+      ]
+     },
+     "snare": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 15000,
+        "attack": 0.001,
+        "fall": 0.15,
+        "volume": 0.42,
+        "low": 8000,
+        "high": 1100
+       },
+       {
+        "wave": "triangle",
+        "from": 210,
+        "to": 150,
+        "attack": 0.001,
+        "fall": 0.08,
+        "volume": 0.38
+       }
+      ]
+     },
+     "hat": {
+      "layers": [
+       {
+        "wave": "noise",
+        "from": 16000,
+        "attack": 0.001,
+        "fall": 0.04,
+        "volume": 0.24,
+        "high": 6500
+       }
+      ]
+     }
+    },
+    "tracks": [
+     {
+      "instrument": "brass",
+      "notes": [
+       "E5 - - F#5 G5 - F#5 E5 | B4 - - - E5 - D5 - | C5 - - D5 E5 - G5 - | F#5 - - - D5 - A4 -",
+       "G5 - - A5 B5 - A5 G5 | D5 - G5 - B5 - - - | C6 - B5 A5 G5 - E5 - | F#5 - D#5 - B4 - D#5 F#5"
+      ]
+     },
+     {
+      "instrument": "growl",
+      "notes": [
+       "E2 E2 E3 E2 G2 E2 D3 E2 | E2 E2 E3 E2 G2 E2 B2 D3 | C2 C2 C3 C2 E2 C2 G2 C2 | D2 D2 D3 D2 F#2 D2 A2 D2",
+       "E2 E2 E3 E2 G2 E2 D3 E2 | G2 G2 G3 G2 B2 G2 D3 G2 | C2 C2 C3 C2 E2 C2 G2 C2 | B2 B2 B3 B2 D#3 B2 F#3 B2"
+      ]
+     },
+     {
+      "instrument": "soft",
+      "volume": 0.7,
+      "pan": 0.4,
+      "notes": [
+       "E4 B4 G4 B4 E4 B4 G4 B4 | E4 B4 G4 B4 E4 B4 G4 B4 | E4 C5 G4 C5 E4 C5 G4 C5 | F#4 D5 A4 D5 F#4 D5 A4 D5",
+       "E4 B4 G4 B4 E4 B4 G4 B4 | D4 B4 G4 B4 D4 B4 G4 B4 | E4 C5 G4 C5 E4 C5 G4 C5 | D#4 B4 F#4 B4 D#4 B4 F#4 B4"
+      ]
+     },
+     {
+      "instrument": "kick",
+      "notes": [
+       "x . x . x . x . | x . x . x . x x"
+      ]
+     },
+     {
+      "instrument": "snare",
+      "notes": [
+       ". . x . . . x . | . . x . . . x x?"
+      ]
+     },
+     {
+      "instrument": "hat",
+      "pan": -0.3,
+      "notes": [
+       "x? x x? x x? x x? x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "key",
+   "kind": "mesh",
+   "source": "assets/key.glb"
+  },
+  {
+   "id": "jasmine-plaster",
+   "kind": "mesh",
+   "source": "assets/jasmine-plaster/mesh.glb",
+   "imported": {
+    "file": "jasmine-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "jasmine-wood",
+   "kind": "mesh",
+   "source": "assets/jasmine-wood/mesh.glb",
+   "imported": {
+    "file": "jasmine-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "father",
+   "kind": "mesh",
+   "source": "assets/father/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "father.glb",
+    "size": 0.9988356016352294,
+    "turn": true
+   }
+  },
+  {
+   "id": "older-image-0",
+   "kind": "texture",
+   "source": "assets/older/image-0.png",
+   "imported": {
+    "file": "older.glb",
+    "hash": "148792cf"
+   }
+  },
+  {
+   "id": "older",
+   "kind": "mesh",
+   "source": "assets/older/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "older.glb",
+    "size": 1.0084422237489463,
+    "turn": true
+   }
+  },
+  {
+   "id": "breath",
+   "kind": "sound",
+   "source": "builtin:tone",
+   "volume": 0.5,
+   "tone": {
+    "layers": [
+     {
+      "wave": "noise",
+      "from": 3000,
+      "attack": 0.006,
+      "fall": 0.4,
+      "volume": 0.7,
+      "low": 1375,
+      "lowTo": 175
+     },
+     {
+      "wave": "sine",
+      "from": 105,
+      "to": 237.5,
+      "at": 0.07,
+      "attack": 0.004,
+      "fall": 0.07,
+      "volume": 0.3
+     },
+     {
+      "wave": "sine",
+      "from": 130,
+      "to": 300,
+      "at": 0.17,
+      "attack": 0.004,
+      "fall": 0.06,
+      "volume": 0.22
+     }
+    ]
+   }
+  },
+  {
+   "id": "dialogue-look",
+   "kind": "atlas",
+   "source": "assets/dialogue-look.png",
+   "rects": [
+    [
+     0,
+     0,
+     456,
+     62
+    ],
+    [
+     0,
+     63,
+     240,
+     18
+    ],
+    [
+     241,
+     63,
+     9,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "folk",
+   "kind": "script",
+   "source": "scripts/folk.ts"
+  },
+  {
+   "id": "cue",
+   "kind": "script",
+   "source": "scripts/cue.ts"
+  },
+  {
+   "id": "way",
+   "kind": "script",
+   "source": "scripts/way.ts"
+  },
+  {
+   "id": "prompt",
+   "kind": "script",
+   "source": "scripts/prompt.ts"
+  },
+  {
+   "id": "follow",
+   "kind": "script",
+   "source": "scripts/follow.ts"
+  },
+  {
+   "id": "caption",
+   "kind": "script",
+   "source": "scripts/caption.ts"
+  },
+  {
+   "id": "brazier-metal",
+   "kind": "mesh",
+   "source": "assets/brazier-metal/mesh.glb",
+   "imported": {
+    "file": "brazier-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "brazier-wood",
+   "kind": "mesh",
+   "source": "assets/brazier-wood/mesh.glb",
+   "imported": {
+    "file": "brazier-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "sail-plaster",
+   "kind": "mesh",
+   "source": "assets/sail-plaster/mesh.glb",
+   "imported": {
+    "file": "sail-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "sail-wood",
+   "kind": "mesh",
+   "source": "assets/sail-wood/mesh.glb",
+   "imported": {
+    "file": "sail-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "p-drill",
+   "kind": "texture",
+   "source": "assets/p-drill.png"
+  },
+  {
+   "id": "p-reedhut",
+   "kind": "texture",
+   "source": "assets/p-reedhut.png"
+  },
+  {
+   "id": "p-mosaic",
+   "kind": "texture",
+   "source": "assets/p-mosaic.png"
+  },
+  {
+   "id": "field-rock",
+   "kind": "mesh",
+   "source": "assets/field-rock/mesh.glb",
+   "imported": {
+    "file": "field-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "field-wood",
+   "kind": "mesh",
+   "source": "assets/field-wood/mesh.glb",
+   "imported": {
+    "file": "field-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "field-limestone",
+   "kind": "mesh",
+   "source": "assets/field-limestone/mesh.glb",
+   "imported": {
+    "file": "field-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "field-plaster",
+   "kind": "mesh",
+   "source": "assets/field-plaster/mesh.glb",
+   "imported": {
+    "file": "field-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "wheat-plaster",
+   "kind": "mesh",
+   "source": "assets/wheat-plaster/mesh.glb",
+   "imported": {
+    "file": "wheat-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "anchor-metal",
+   "kind": "mesh",
+   "source": "assets/anchor-metal/mesh.glb",
+   "imported": {
+    "file": "anchor-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "anchor-wood",
+   "kind": "mesh",
+   "source": "assets/anchor-wood/mesh.glb",
+   "imported": {
+    "file": "anchor-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-slabs",
+   "kind": "mesh",
+   "source": "assets/house-slabs/mesh.glb",
+   "imported": {
+    "file": "house-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-limestone",
+   "kind": "mesh",
+   "source": "assets/house-limestone/mesh.glb",
+   "imported": {
+    "file": "house-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-plaster",
+   "kind": "mesh",
+   "source": "assets/house-plaster/mesh.glb",
+   "imported": {
+    "file": "house-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-dark",
+   "kind": "mesh",
+   "source": "assets/house-dark/mesh.glb",
+   "imported": {
+    "file": "house-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "house-rock",
+   "kind": "mesh",
+   "source": "assets/house-rock/mesh.glb",
+   "imported": {
+    "file": "house-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "fish-plaster",
+   "kind": "mesh",
+   "source": "assets/fish-plaster/mesh.glb",
+   "imported": {
+    "file": "fish-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "fish-dark",
+   "kind": "mesh",
+   "source": "assets/fish-dark/mesh.glb",
+   "imported": {
+    "file": "fish-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "ways-slabs",
+   "kind": "mesh",
+   "source": "assets/ways-slabs/mesh.glb",
+   "imported": {
+    "file": "ways-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "ways-limestone",
+   "kind": "mesh",
+   "source": "assets/ways-limestone/mesh.glb",
+   "imported": {
+    "file": "ways-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "span-slabs",
+   "kind": "mesh",
+   "source": "assets/span-slabs/mesh.glb",
+   "imported": {
+    "file": "span-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "span-limestone",
+   "kind": "mesh",
+   "source": "assets/span-limestone/mesh.glb",
+   "imported": {
+    "file": "span-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "camp-rock",
+   "kind": "mesh",
+   "source": "assets/camp-rock/mesh.glb",
+   "imported": {
+    "file": "camp-rock.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "camp-wood",
+   "kind": "mesh",
+   "source": "assets/camp-wood/mesh.glb",
+   "imported": {
+    "file": "camp-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "hall-slabs",
+   "kind": "mesh",
+   "source": "assets/hall-slabs/mesh.glb",
+   "imported": {
+    "file": "hall-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "hall-plaster",
+   "kind": "mesh",
+   "source": "assets/hall-plaster/mesh.glb",
+   "imported": {
+    "file": "hall-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "hall-limestone",
+   "kind": "mesh",
+   "source": "assets/hall-limestone/mesh.glb",
+   "imported": {
+    "file": "hall-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "hall-wood",
+   "kind": "mesh",
+   "source": "assets/hall-wood/mesh.glb",
+   "imported": {
+    "file": "hall-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "curtain-plaster",
+   "kind": "mesh",
+   "source": "assets/curtain-plaster/mesh.glb",
+   "imported": {
+    "file": "curtain-plaster.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "harbour-slabs",
+   "kind": "mesh",
+   "source": "assets/harbour-slabs/mesh.glb",
+   "imported": {
+    "file": "harbour-slabs.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "harbour-limestone",
+   "kind": "mesh",
+   "source": "assets/harbour-limestone/mesh.glb",
+   "imported": {
+    "file": "harbour-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "harbour-dark",
+   "kind": "mesh",
+   "source": "assets/harbour-dark/mesh.glb",
+   "imported": {
+    "file": "harbour-dark.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "tongue-limestone",
+   "kind": "mesh",
+   "source": "assets/tongue-limestone/mesh.glb",
+   "imported": {
+    "file": "tongue-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "tongue-metal",
+   "kind": "mesh",
+   "source": "assets/tongue-metal/mesh.glb",
+   "imported": {
+    "file": "tongue-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "claycup-limestone",
+   "kind": "mesh",
+   "source": "assets/claycup-limestone/mesh.glb",
+   "imported": {
+    "file": "claycup-limestone.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "chair-wood",
+   "kind": "mesh",
+   "source": "assets/chair-wood/mesh.glb",
+   "imported": {
+    "file": "chair-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "staff-wood",
+   "kind": "mesh",
+   "source": "assets/staff-wood/mesh.glb",
+   "imported": {
+    "file": "staff-wood.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "staff-metal",
+   "kind": "mesh",
+   "source": "assets/staff-metal/mesh.glb",
+   "imported": {
+    "file": "staff-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "bucket-metal",
+   "kind": "mesh",
+   "source": "assets/bucket-metal/mesh.glb",
+   "imported": {
+    "file": "bucket-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "drill-body",
+   "kind": "mesh",
+   "source": "assets/drill-body/mesh.glb",
+   "imported": {
+    "file": "drill-body.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "reedhut-body",
+   "kind": "mesh",
+   "source": "assets/reedhut-body/mesh.glb",
+   "imported": {
+    "file": "reedhut-body.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "pan-metal",
+   "kind": "mesh",
+   "source": "assets/pan-metal/mesh.glb",
+   "imported": {
+    "file": "pan-metal.glb",
+    "size": 1
+   }
+  },
+  {
+   "id": "farmer-image-0",
+   "kind": "texture",
+   "source": "assets/farmer/image-0.png",
+   "imported": {
+    "file": "farmer.glb",
+    "hash": "1a8edb56"
+   }
+  },
+  {
+   "id": "farmer",
+   "kind": "mesh",
+   "source": "assets/farmer/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "farmer.glb",
+    "size": 1.0370653499444042,
+    "turn": true
+   }
+  },
+  {
+   "id": "nader-image-0",
+   "kind": "texture",
+   "source": "assets/nader/image-0.png",
+   "imported": {
+    "file": "nader.glb",
+    "hash": "1a06074d"
+   }
+  },
+  {
+   "id": "nader",
+   "kind": "mesh",
+   "source": "assets/nader/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "nader.glb",
+    "size": 1.0094791071803408,
+    "turn": true
+   }
+  },
+  {
+   "id": "rider-image-0",
+   "kind": "texture",
+   "source": "assets/rider/image-0.png",
+   "imported": {
+    "file": "rider.glb",
+    "hash": "d1d7cfee"
+   }
+  },
+  {
+   "id": "rider",
+   "kind": "mesh",
+   "source": "assets/rider/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "rider.glb",
+    "size": 1.0386955963863131,
+    "turn": true
+   }
+  },
+  {
+   "id": "king-image-0",
+   "kind": "texture",
+   "source": "assets/king/image-0.png",
+   "imported": {
+    "file": "king.glb",
+    "hash": "2c78eee6"
+   }
+  },
+  {
+   "id": "king",
+   "kind": "mesh",
+   "source": "assets/king/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "king.glb",
+    "size": 1.0262181030275948,
+    "turn": true
+   }
+  },
+  {
+   "id": "queen-image-0",
+   "kind": "texture",
+   "source": "assets/queen/image-0.png",
+   "imported": {
+    "file": "queen.glb",
+    "hash": "8521a45e"
+   }
+  },
+  {
+   "id": "queen",
+   "kind": "mesh",
+   "source": "assets/queen/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "queen.glb",
+    "size": 1.0335903571655594,
+    "turn": true
+   }
+  },
+  {
+   "id": "leila-image-0",
+   "kind": "texture",
+   "source": "assets/leila/image-0.png",
+   "imported": {
+    "file": "leila.glb",
+    "hash": "c5d264cd"
+   }
+  },
+  {
+   "id": "leila",
+   "kind": "mesh",
+   "source": "assets/leila/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "leila.glb",
+    "size": 1.0262288213696353,
+    "turn": true
+   }
+  },
+  {
+   "id": "hatem-image-0",
+   "kind": "texture",
+   "source": "assets/hatem/image-0.png",
+   "imported": {
+    "file": "hatem.glb",
+    "hash": "5b41a823"
+   }
+  },
+  {
+   "id": "hatem",
+   "kind": "mesh",
+   "source": "assets/hatem/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "hatem.glb",
+    "size": 1.036120977858038,
+    "turn": true
+   }
+  },
+  {
+   "id": "colossus-image-0",
+   "kind": "texture",
+   "source": "assets/colossus/image-0.png",
+   "imported": {
+    "file": "colossus.glb",
+    "hash": "b9bf7c93"
+   }
+  },
+  {
+   "id": "colossus",
+   "kind": "mesh",
+   "source": "assets/colossus/body.glb",
+   "joints": [
+    "Hips",
+    "Spine02",
+    "Spine01",
+    "Spine",
+    "neck",
+    "Head",
+    "head_end",
+    "headfront",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "imported": {
+    "file": "colossus.glb",
+    "size": 1.9272511894810134,
+    "turn": true
+   }
+  },
+  {
+   "id": "steed-picture",
+   "kind": "texture",
+   "source": "assets/steed/picture.png",
+   "imported": {
+    "file": "steed.glb",
+    "hash": "8b2ff583"
+   }
+  },
+  {
+   "id": "steed",
+   "kind": "mesh",
+   "source": "assets/steed/body.glb",
+   "joints": [
+    "Trunk",
+    "Neck",
+    "Head",
+    "Tail",
+    "Tail2",
+    "LF upper",
+    "LF lower",
+    "LF foot",
+    "RF upper",
+    "RF lower",
+    "RF foot",
+    "LB upper",
+    "LB lower",
+    "LB foot",
+    "RB upper",
+    "RB lower",
+    "RB foot"
+   ],
+   "imported": {
+    "file": "steed.glb",
+    "size": 1.321426522240388,
+    "turn": true
+   }
+  },
+  {
+   "id": "held",
+   "kind": "script",
+   "source": "scripts/held.ts"
+  },
+  {
+   "id": "field-work",
+   "kind": "script",
+   "source": "scripts/field-work.ts"
+  },
+  {
+   "id": "house-pour",
+   "kind": "script",
+   "source": "scripts/house-pour.ts"
+  },
+  {
+   "id": "bridges",
+   "kind": "script",
+   "source": "scripts/bridges.ts"
+  },
+  {
+   "id": "ride",
+   "kind": "script",
+   "source": "scripts/ride.ts"
+  },
+  {
+   "id": "hall-cup",
+   "kind": "script",
+   "source": "scripts/hall-cup.ts"
+  },
+  {
+   "id": "measure-table",
+   "kind": "script",
+   "source": "scripts/measure-table.ts"
+  },
+  {
+   "id": "colossus-fights",
+   "kind": "script",
+   "source": "scripts/colossus-fights.ts"
+  },
+  {
+   "id": "older-fights",
+   "kind": "script",
+   "source": "scripts/older-fights.ts"
+  },
+  {
+   "id": "harbour-eye",
+   "kind": "script",
+   "source": "scripts/harbour-eye.ts"
+  }
+ ],
+ "scenes": [
+  "field",
+  "house",
+  "ways",
+  "camp",
+  "hall",
+  "measure",
+  "colossus"
+ ],
+ "entryScene": "field",
+ "texts": {
+  "talk": "E: talk",
+  "twice": "Every blow comes twice now.",
+  "chapter_over": "End of chapter 3",
+  "begin_again": "E: begin again",
+  "gate_shut": "The gate is held by an anchor. Ask the farmer.",
+  "to_drill": "Water. From the man with the drill, on the right.",
+  "to_house": "The house with the fish is behind the olive trees.",
+  "water_first": "The bucket is empty. The fish would notice.",
+  "go_in": "E: go in",
+  "pour_dust": "E: pour water on the dust",
+  "find_dust": "Pour it where the dust lies thick.",
+  "dive": "E: go in",
+  "pool_front": "The water is open. Go in at the front of the pool.",
+  "touch_water": "E: put your hand into the water",
+  "forgot": "It has forgotten. Touch the water, then run.",
+  "to_fires": "E: go to the fires",
+  "mount": "E: get on the mare",
+  "to_mare": "The mare is waiting.",
+  "knees": "She runs by herself.  Left, right: lean     Back: pull, and she stops",
+  "round_fires": "Round the three fires",
+  "ride_back": "Back to the rider",
+  "rider_pull": "Rider: You're holding on to her! She thinks you're afraid!",
+  "fires_2": "Two more fires.",
+  "fires_1": "One more fire.",
+  "fires_0": "That was all three. Back to the rider.",
+  "open_pen": "E: let them out",
+  "to_pens": "Three pens. The horses are tied up in there.",
+  "to_river": "To the river",
+  "free_1": "Rider: They're running! Leave the gate, go on!",
+  "free_2": "Youssef: They don't look back.",
+  "free_3": "Rider: That's all of them! Out, to the river!",
+  "pour_out": "E: pour it out",
+  "call_her": "E: go to the curtain",
+  "cup_or_basin": "To the curtain at the end of the hall. Or to the basin.",
+  "to_curtain": "The curtain, at the end of the hall.",
+  "to_king": "He is still standing there.",
+  "more_oil": "The jar     E: one measure of oil",
+  "more_water": "The wave     E: one measure of water",
+  "more_grain": "The ear of wheat     E: one measure of grain",
+  "weigh": "E: let the scales decide",
+  "ask_again": "E: ask her to read it again",
+  "at_measure": "Three hollows. The scales are on the right, her voice on the left.",
+  "iron_sings": "Iron. The bar only sings.",
+  "to_harbour_water": "Water. In one of the three basins.",
+  "now_chest": "It kneels. The chest!",
+  "duel_hint": "He knows every blow. Wait until he has struck.",
+  "to_colossus": "The Colossus has not moved. Go to it.",
+  "what_lies": "The hand is open.",
+  "take_clay": "E: take the cup",
+  "to_measure": "The water of the Measure is moving.",
+  "look_water": "E: look into the water"
+ },
+ "publish": {
+  "key": "echoesofcarthage3",
+  "by": "returnzerohub",
+  "about": "A harbour that has become a field, bridges that the water remembers, a horse without reins and an armour with nobody inside. Chapter 3."
+ },
+ "files": {
+  "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",
+  "assets/p-green.png": "c013934ddc2aefa84cf0d69081d4ca39",
+  "assets/p-sky-day.png": "9df65cb3c5e998d5ceaed54775524890",
+  "assets/house-a/mesh.glb": "556e04f09f054ff1dceda1d9e2f00234",
+  "assets/house-b/mesh.glb": "db1e60f371ac7f351e9a0d915df3647c",
+  "assets/hall/mesh.glb": "6b0cb3e2e09f314e92fa72e90ba8c94d",
+  "assets/tree-far/mesh.glb": "a0391864e2c8d9c88458bce67b91d6fc",
+  "assets/basin/mesh.glb": "93f8d2f3ef354e6f6d579adc6dfe4871",
+  "assets/dome/mesh.glb": "1c04bb3aac1f8d981b4b622d0281feb9",
+  "assets/youssef/image-0.png": "e51b4f46db1ae7ac7c372bc00f36da87",
+  "assets/youssef/body.glb": "7b9175a43be1697a78fa92c9a08695de",
+  "assets/rania/image-0.png": "cba3c43498795313257e065dffbff0f2",
+  "assets/rania/body.glb": "197c75333af4fd5bf9e2cc2cfe725da1",
+  "assets/p-sky-evening.png": "ecf5d5dda1034165f2067df2dff90950",
+  "assets/p-sky-deep.png": "5a16dc9276eba73c475eaeec6ba265b3",
+  "assets/water.png": "0c112f938787f7571355d1c75fdcd56e",
+  "assets/column/mesh.glb": "76a097c5a9a49a078483569aa99992a6",
+  "assets/p-column.png": "ebda32389bea15866c60b7dbe074ab04",
+  "assets/boat/mesh.glb": "4072c20a34feea95a2d0d85df0e11c51",
+  "assets/t-limestone.png": "2cb6f79ec7cf00cf5a6510cf2f726b5d",
+  "assets/t-plaster.png": "eb3ad01f36b271a3b33d775250131e13",
+  "assets/t-slabs.png": "788792eec2861e2ab68602bfead84254",
+  "assets/t-rock.png": "48c1d6fbaced1734eef74055d0a742dc",
+  "assets/t-wood.png": "1029c121764a2ab43e745196224c0f9c",
+  "assets/t-metal.png": "59fdbd221ed75c1c4c99deb6aebc07fd",
+  "assets/t-water.png": "b19d6b78c5f00cbf707f404ec3fc9166",
+  "assets/pool.png": "eff284354b746a5a0b8bc8f25f49ccf6",
+  "assets/bar/image-0.glb": "bae7a81696536c2530a5857e8fa8e7a6",
+  "assets/bar/image-0.png": "3cf8e4fa348087d9d0d0de5063c9a361",
+  "assets/key.glb": "4e09f612f6d4357dc7bd65e511e594b0",
+  "assets/jasmine-plaster/mesh.glb": "ab488c8763514d4eec0406a66808ade0",
+  "assets/jasmine-wood/mesh.glb": "3ae87e796074451b5d47003094e8914f",
+  "assets/father/body.glb": "87d2686bcc0ccf676785b895078036a1",
+  "assets/older/image-0.png": "ace8e539eadd2e157e535fa5cafe4426",
+  "assets/older/body.glb": "4c0effd3dec17437e0bd968618844640",
+  "assets/dialogue-look.png": "8b6993656184cdbf43baa0cb9b3a8c51",
+  "assets/brazier-metal/mesh.glb": "f365ef721b9e827670edd231eaef9982",
+  "assets/brazier-wood/mesh.glb": "3ceaf0bad491423d8133e8ceac108763",
+  "assets/sail-plaster/mesh.glb": "651a7625293ed64c58ba898616696de5",
+  "assets/sail-wood/mesh.glb": "3ba53ae0bc391634683929d13ae7e839",
+  "assets/p-drill.png": "d3ab5fa9bf3df5e9d3e16bb980037700",
+  "assets/p-reedhut.png": "a7ac1bd1b65d7b3a4bc0a095c510fed9",
+  "assets/p-mosaic.png": "9beebe0136f853b8ebf9fed8acfda5af",
+  "assets/field-rock/mesh.glb": "f1020663e6c46e98fefa0677b2a8f655",
+  "assets/field-wood/mesh.glb": "abb5bca33c967fd563f955fcd7cfe720",
+  "assets/field-limestone/mesh.glb": "2ceb9a40ab2ef36df1520eb5592293b2",
+  "assets/field-plaster/mesh.glb": "9c3d95ce388db0e1b84a899c2c0dcf30",
+  "assets/wheat-plaster/mesh.glb": "e6cc89d3eda819a186b53ead75ee67e2",
+  "assets/anchor-metal/mesh.glb": "85cfecdd0411d6ae0b9c7fb8dae891ef",
+  "assets/anchor-wood/mesh.glb": "adb8d033e3247a0674614c44624e16b5",
+  "assets/house-slabs/mesh.glb": "b14e34584296cf68458d78fd05db2f69",
+  "assets/house-limestone/mesh.glb": "e4ee5714eb6eea9e55710ad8bae56367",
+  "assets/house-plaster/mesh.glb": "5c19619a38df3d0814f97ebbd8119c0c",
+  "assets/house-dark/mesh.glb": "22d7bd535f537e57f28ded05516ea177",
+  "assets/house-rock/mesh.glb": "797c8aa25ca5737e50639332dad98e34",
+  "assets/fish-plaster/mesh.glb": "04183063cd8ec82e12b2df3a4d9ae25d",
+  "assets/fish-dark/mesh.glb": "5af40411a4d6d16c21baf20e723ba9ab",
+  "assets/ways-slabs/mesh.glb": "54e7ce4979b9ce9de6f5d41ed5159759",
+  "assets/ways-limestone/mesh.glb": "8bdcce51932b8e27bfe6a67fe3457d54",
+  "assets/span-slabs/mesh.glb": "b5d59795354115d406f5e6141ea45f86",
+  "assets/span-limestone/mesh.glb": "764cacd829ba0433ec8ebe6036a77c07",
+  "assets/camp-rock/mesh.glb": "1c4e68b49871b72e3bfe2f26ef9b8799",
+  "assets/camp-wood/mesh.glb": "10d2919cb038f24726c11ec510589caf",
+  "assets/hall-slabs/mesh.glb": "deb7bc700454512f8e3f7aa929ee5319",
+  "assets/hall-plaster/mesh.glb": "42ce3d9a259d25cfde0cc70933b425f9",
+  "assets/hall-limestone/mesh.glb": "abf9967e4df12bd438614e474c1069c4",
+  "assets/hall-wood/mesh.glb": "c9c212a0058aad159d913e8100e6ffca",
+  "assets/curtain-plaster/mesh.glb": "e9b568c9df1878bc49a71048d3f14fab",
+  "assets/harbour-slabs/mesh.glb": "c931b5d9a887c5ac7461f56aefe0f30a",
+  "assets/harbour-limestone/mesh.glb": "9e07b7a68b4368ac0bfda16f4bc31d2d",
+  "assets/harbour-dark/mesh.glb": "1f1f71511448ae00923d14e3be79deca",
+  "assets/tongue-limestone/mesh.glb": "8d92aa05ba0ed109a174538da890e682",
+  "assets/tongue-metal/mesh.glb": "a5323bece0705ac0fc75bf27b4d8cd40",
+  "assets/claycup-limestone/mesh.glb": "2cd919fb609c7c7a59527dbab8ff78aa",
+  "assets/chair-wood/mesh.glb": "8ab66514aeed06495d8908a3da8100bb",
+  "assets/staff-wood/mesh.glb": "8bcb6f6e2052ec6c7e5365a77f1ad7b2",
+  "assets/staff-metal/mesh.glb": "895bcd894ec98d6ee2e0c4cd88a20768",
+  "assets/bucket-metal/mesh.glb": "a70eba4957529b6b2798cfa8fc60d4a7",
+  "assets/drill-body/mesh.glb": "4ed53082ca4f87b3472d4508e92dae2f",
+  "assets/reedhut-body/mesh.glb": "1c585f089afacae428f212f8cae7441b",
+  "assets/pan-metal/mesh.glb": "1426fe3a65ee65d1c023e589a247f4b0",
+  "assets/farmer/image-0.png": "777f720cc1672e76f4227f0654975f01",
+  "assets/farmer/body.glb": "0a2a6dc7dce66d8ea6a7902622be1713",
+  "assets/nader/image-0.png": "59019d1bfc739fa401d94eb3672acda5",
+  "assets/nader/body.glb": "7e3076fa51ec0e5951b39af233342e88",
+  "assets/rider/image-0.png": "60103edfe6397661464c877f80cc4ff6",
+  "assets/rider/body.glb": "de0e018e1abdeb8556bb751aa485e537",
+  "assets/king/image-0.png": "df068074fec80dd7b57f0d6c04411bf2",
+  "assets/king/body.glb": "2c79aa61f908fee90ae2e82fb923ecc9",
+  "assets/queen/image-0.png": "0610ed098ec14bb34b0de90aac53e304",
+  "assets/queen/body.glb": "ac28fad60eff4c901f0f40a4cca2c857",
+  "assets/leila/image-0.png": "e020de3c74315be4418fa6f40f9dcfd2",
+  "assets/leila/body.glb": "d3e0561cc95767b65bfcb582c4f03074",
+  "assets/hatem/image-0.png": "266a5fcb3ae1f1de2cbc2f0253a49661",
+  "assets/hatem/body.glb": "3d6d3200a6dc137042f5af0afdbd2b1e",
+  "assets/colossus/image-0.png": "ea08c3316af012cd03c9e3fd086eab00",
+  "assets/colossus/body.glb": "29c614621549ab48b615403edc895014",
+  "assets/steed/picture.png": "4efe2921903c2e5a9e65cd0ea9883cfd",
+  "assets/steed/body.glb": "6048fd51b57260cfba150e85ebc6d8a7"
+ },
+ "cinematics": [],
+ "story": {
+  "characters": [
+   {
+    "id": "youssef",
+    "name": "Youssef",
+    "color": "#9fd8a8"
+   },
+   {
+    "id": "rania",
+    "name": "Rania",
+    "color": "#ffc98a"
+   },
+   {
+    "id": "older-youssef",
+    "name": "Older Youssef",
+    "color": "#9fb8a8"
+   },
+   {
+    "id": "farmer",
+    "name": "Farmer",
+    "color": "#e8cf90"
+   },
+   {
+    "id": "nader",
+    "name": "Nader",
+    "color": "#b8d0a0"
+   },
+   {
+    "id": "rider",
+    "name": "Rider",
+    "color": "#f0b080"
+   },
+   {
+    "id": "masinissa",
+    "name": "Masinissa",
+    "color": "#e09088"
+   },
+   {
+    "id": "sophonisba",
+    "name": "Sophonisba",
+    "color": "#ffc070"
+   },
+   {
+    "id": "iron-colossus",
+    "name": "Iron Colossus",
+    "color": "#9fb0c8"
+   },
+   {
+    "id": "hatem",
+    "name": "Hatem",
+    "color": "#a8c8b0"
+   },
+   {
+    "id": "leila",
+    "name": "Leila",
+    "color": "#ffd8b0"
+   }
+  ],
+  "dialogues": [
+   "ch3-s1-field",
+   "ch3-s2-house",
+   "ch3-s3-bridge",
+   "ch3-s4-camp",
+   "ch3-s5-cup",
+   "ch3-s6-measure",
+   "ch3-s7-colossus"
+  ]
+ }
+}

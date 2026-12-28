@@ -1,0 +1,330 @@
+{
+  "id": "ch3-s4-camp",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 4: the camp of the Numidian riders before Utica, 203 before Christ."
+        }
+      ]
+    },
+    {
+      "id": "rider",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "can_ride",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "rider-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.f3nji",
+          "who": "rider",
+          "text": "You came on foot. Are you ill?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.etf6r",
+          "who": "youssef",
+          "text": "Where's the saddle?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.hbgfr",
+          "who": "rider",
+          "text": "Who would she carry it for?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.6hi96",
+          "who": "youssef",
+          "text": "And the reins?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.8dn5v",
+          "who": "rider",
+          "text": "She isn't a door."
+        },
+        {
+          "type": "go",
+          "to": "rider-2"
+        }
+      ]
+    },
+    {
+      "id": "rider-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.9rcj5",
+          "who": "rider",
+          "text": "Pull at her, and she stops. Let go, and she runs."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.1wwoq",
+          "who": "rider",
+          "text": "Round the three fires, and back to me."
+        },
+        {
+          "type": "set",
+          "var": "may_ride",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "rider-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.z18rn",
+          "who": "rider",
+          "text": "Get some sleep. Tomorrow there's peace, they say."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "pulled_much",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "back-much"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.5kox0",
+          "who": "rider",
+          "text": "You didn't pull once. Who taught you that?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.jq1gx",
+          "who": "youssef",
+          "text": "Nobody. I was too scared to move."
+        },
+        {
+          "type": "go",
+          "to": "back-2"
+        }
+      ]
+    },
+    {
+      "id": "back-much",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.bompy",
+          "who": "rider",
+          "text": "She stood a lot. But she still likes you."
+        },
+        {
+          "type": "go",
+          "to": "back-2"
+        }
+      ]
+    },
+    {
+      "id": "back-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.jm1v6",
+          "who": "rider",
+          "text": "Tomorrow there's peace. The kings have talked all winter."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.5ubs8",
+          "who": "youssef",
+          "text": "Rania. What year is this?"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.9
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.4hjpo",
+          "who": "rania",
+          "text": "203. Youssef, get to the edge of the camp."
+        },
+        {
+          "type": "set",
+          "var": "can_ride",
+          "value": true
+        },
+        {
+          "type": "event",
+          "name": "fire"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.mj2yp",
+          "who": "rider",
+          "text": "Somebody has dropped a lamp! Water! Bring water!"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.yvb44",
+          "who": "rania",
+          "text": "Nobody has dropped anything."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.w63mr",
+          "who": "youssef",
+          "text": "Do I tell him?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.r4rbo",
+          "who": "rania",
+          "text": "The horses are tied up. Tell him that."
+        },
+        {
+          "type": "set",
+          "var": "night_ride",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Behind them the camp burns down."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.txt8q",
+          "who": "rider",
+          "text": "We lay down in peace."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.tx95l",
+          "who": "rider",
+          "text": "Did you see who dropped the lamp?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch3-s4-camp.ehtgn",
+              "text": "It wasn't a lamp.",
+              "go": "river-told"
+            },
+            {
+              "id": "ch3-s4-camp.vuucb",
+              "text": "No.",
+              "go": "river-no"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "river-told",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.ycb5h",
+          "who": "rider",
+          "text": "Then don't say it aloud. Not tonight."
+        },
+        {
+          "type": "go",
+          "to": "river-2"
+        }
+      ]
+    },
+    {
+      "id": "river-no",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.p6ngx",
+          "who": "rider",
+          "text": "No. Nobody ever does."
+        },
+        {
+          "type": "go",
+          "to": "river-2"
+        }
+      ]
+    },
+    {
+      "id": "river-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.qk9x5",
+          "who": "rider",
+          "text": "The king's wife is in the city. She'll ask who came out."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.cucnw",
+          "who": "youssef",
+          "text": "What's she called?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s4-camp.yvsax",
+          "who": "rider",
+          "text": "Sophonisba."
+        },
+        {
+          "type": "event",
+          "name": "leaves"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

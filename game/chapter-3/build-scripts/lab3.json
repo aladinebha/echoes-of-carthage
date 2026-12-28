@@ -1,0 +1,371 @@
+{
+ "pictures": {
+  "p-drill": "p-drill",
+  "p-reedhut": "p-reedhut",
+  "p-mosaic": "p-mosaic"
+ },
+ "rooms": [
+  "field",
+  "wheat",
+  "anchor",
+  "house",
+  "fish",
+  "ways",
+  "span",
+  "camp",
+  "hall",
+  "curtain",
+  "harbour",
+  "tongue",
+  "claycup",
+  "chair",
+  "staff",
+  "bucket",
+  "drill",
+  "reedhut",
+  "pan"
+ ],
+ "figures": [
+  [
+   "farmer",
+   "farmer",
+   1.7
+  ],
+  [
+   "nader",
+   "nader",
+   1.8
+  ],
+  [
+   "rider",
+   "rider",
+   1.75
+  ],
+  [
+   "king",
+   "king",
+   1.82
+  ],
+  [
+   "queen",
+   "queen",
+   1.68
+  ],
+  [
+   "leila",
+   "leila",
+   1.68
+  ],
+  [
+   "hatem",
+   "hatem",
+   1.84
+  ],
+  [
+   "colossus",
+   "colossus",
+   5.2
+  ],
+  [
+   "steed",
+   "steed",
+   1.95
+  ],
+  [
+   "older",
+   "older",
+   1.78
+  ]
+ ],
+ "sounds": [
+  [
+   "step",
+   "step",
+   {}
+  ],
+  [
+   "birds",
+   "coin",
+   {
+    "pitch": 2.2,
+    "volume": 0.35
+   }
+  ],
+  [
+   "burn",
+   "explosion",
+   {
+    "pitch": 1.5,
+    "volume": 0.5
+   }
+  ],
+  [
+   "hiss",
+   "splash",
+   {
+    "pitch": 1.7
+   }
+  ],
+  [
+   "breath",
+   "splash",
+   {
+    "pitch": 0.25,
+    "volume": 0.5
+   }
+  ],
+  [
+   "take",
+   "clash",
+   {}
+  ],
+  [
+   "knock",
+   "hit",
+   {
+    "pitch": 0.8
+   }
+  ],
+  [
+   "spring",
+   "splash",
+   {}
+  ]
+ ],
+ "people": [
+  [
+   "farmer",
+   "Farmer",
+   "#e8cf90"
+  ],
+  [
+   "nader",
+   "Nader",
+   "#b8d0a0"
+  ],
+  [
+   "rider",
+   "Rider",
+   "#f0b080"
+  ],
+  [
+   "masinissa",
+   "Masinissa",
+   "#e09088"
+  ],
+  [
+   "sophonisba",
+   "Sophonisba",
+   "#ffc070"
+  ],
+  [
+   "iron-colossus",
+   "Iron Colossus",
+   "#9fb0c8"
+  ],
+  [
+   "hatem",
+   "Hatem",
+   "#a8c8b0"
+  ],
+  [
+   "leila",
+   "Leila",
+   "#ffd8b0"
+  ],
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "older-youssef",
+   "Older Youssef",
+   "#9fb8a8"
+  ]
+ ],
+ "talks": [
+  "ch3-s1-field",
+  "ch3-s2-house",
+  "ch3-s3-bridge",
+  "ch3-s4-camp",
+  "ch3-s5-cup",
+  "ch3-s6-measure",
+  "ch3-s7-colossus"
+ ],
+ "variables": [
+  [
+   "met_farmer",
+   "bool",
+   false,
+   "He has met the farmer"
+  ],
+  [
+   "has_water",
+   "bool",
+   false,
+   "The bucket is full"
+  ],
+  [
+   "may_ride",
+   "bool",
+   false,
+   "He may mount the mare"
+  ],
+  [
+   "can_ride",
+   "bool",
+   false,
+   "He has learned to ride"
+  ],
+  [
+   "pulled_much",
+   "bool",
+   false,
+   "He pulled at the rope often"
+  ],
+  [
+   "night_ride",
+   "bool",
+   false,
+   "The camp burns, and the pens are shut"
+  ],
+  [
+   "has_cup",
+   "bool",
+   false,
+   "He carries the cup of the king"
+  ],
+  [
+   "cup_done",
+   "bool",
+   false,
+   "The cup came back empty"
+  ],
+  [
+   "at_table",
+   "bool",
+   false,
+   "He stands at the Measure"
+  ],
+  [
+   "chapter_3",
+   "bool",
+   false,
+   "The third chapter is done"
+  ],
+  [
+   "iron",
+   "number",
+   0,
+   "The Colossus: 1 fight, 2 open, 3 duel, 4 he is gone, 5 hand"
+  ],
+  [
+   "whole",
+   "number",
+   0,
+   "For how long the Colossus is still whole"
+  ],
+  [
+   "opens",
+   "number",
+   0,
+   "How often it has opened its chest"
+  ],
+  [
+   "holding",
+   "number",
+   0,
+   "In his hand: 1 a cup, 4 the bucket, 5 the cup of clay"
+  ],
+  [
+   "heard_field",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_house",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_ways",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_ways2",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_remembers",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_huts",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_fire",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_hall",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_london",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "jasmine",
+   "bool",
+   false,
+   "He wears jasmine behind his ear"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ]
+ ]
+}

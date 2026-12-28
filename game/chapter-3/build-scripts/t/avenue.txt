@@ -1,0 +1,21 @@
+go -0.6 226.4 z
+step 60
+shot dancer
+talk
+say met_dancer
+go 0 211 z
+talk
+go 0.6 201 z
+shot ball
+step 60
+say
+use
+step 90
+talk
+say kicked
+go 0 188 z
+shot cafe
+talk
+say
+step 60
+say

@@ -1,0 +1,30 @@
+# Chapter 3, complete
+
+Seven scenes as one game (`project/`, opens in the engine): `field`, `house`, `ways`, `camp`, `hall`, `measure`, `colossus`.
+
+1. **Field.** A harbour that lies in a wheat field. An anchor holds the gate, and Nader gives a bucket of water.
+2. **House with the fish.** Water poured on the dust shows the mosaic, and the mosaic becomes the sea.
+3. **Broken roads.** What water remembers is whole for a few seconds: touch, then run.
+4. **Camp of the riders.** Riding without reins. Then the camp burns, and the horses have to be let out.
+5. **Hall in Cirta.** King Masinissa, a cup, and Sophonisba behind the curtain.
+6. **The Measure.** Three hollows. He sees what belongs in them, she can read how much.
+7. **Iron Colossus.** It is made whole with water so that it kneels, and it is opened three times. Then the older Youssef stands in the way.
+
+The game is saved at the start of every place. A fight that is lost begins again there.
+
+## The words
+
+Every line in `build-scripts/talk/ch3-*.txt` is a **first version by Claude**, except the parts that were finished in the story, which stand word for word. To replace a talk, change its text file and build again; the names in square brackets and the headings have to stay.
+
+Still to be read by people who know:
+
+- the scene with Sophonisba. Her death is not shown and not praised, but somebody who knows about writing on suicide should read it before it counts as finished;
+- the camp, the riders and the king (an Amazigh reader). No Numidian letters were invented; the place for them is empty.
+
+## How it was tested
+
+A program played it on the engine without a screen, in two runs that overlap: from the field to the Measure, and from the Measure to the last picture and the new beginning. It also lost the fight with the Colossus on purpose. In a real browser (Chrome, drawing without a graphics card) only the beginning was tried with real keys. Not tested: Safari, Firefox, a phone, touch, and how fast it runs.
+
+## How it is built
+
+`build-scripts/make3.sh` puts it together from chapter 1's project, the figures of chapter 2 and a folder with the new ones (`lab.ts`, `lab3.json`). `rooms4.py` and `props3.py` make the places and things, `horse3.py` the skeleton and the moves of the horse, `aim.py` the seat of the rider, `build3.py` the scenes, `game3/` holds the scripts, `t3/` the steps of the program that played it. The paths are those of the computer it was built on.

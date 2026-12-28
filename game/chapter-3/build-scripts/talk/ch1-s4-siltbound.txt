@@ -1,0 +1,30 @@
+== before
+Rania: There's a fence. Can you get round it?
+Youssef: It's a fence. It's very good at its job.
+[end]
+
+== rises
+Youssef: Rania? The mud is standing up.
+Rania: What do you mean, standing up?
+[end]
+
+== fight-1
+Rania: Behind you!
+[end]
+
+== key
+Youssef: It fell apart. There was a key in it.
+Rania: What kind of key?
+Youssef: A house key. An old one. Somebody's door.
+[wait 0.5]
+Rania: Leave it there.
+Youssef: No.
+[end]
+
+== voice-breaks
+Rania: Youssef, the puddles up here are dry...
+Youssef: Say that again?
+Rania: ...find water that doesn't...
+[wait 0.6]
+Youssef: That doesn't what?
+[end]

@@ -1,0 +1,354 @@
+{
+  "id": "ch3-s1-field",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 1: the field where the harbour was. First version by Claude, until one by somebody else comes."
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.ek946",
+          "who": "youssef",
+          "text": "The second picture is a boat."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.p1vfi",
+          "who": "rania",
+          "text": "With a line under it. The old harbour of Utica."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.ymp9b",
+          "who": "youssef",
+          "text": "That's wheat."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.dzig1",
+          "who": "rania",
+          "text": "Then we ask."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "farmer",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "met_farmer",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "farmer-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.ihcts",
+          "who": "youssef",
+          "text": "Where is the harbour?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.4m5vt",
+          "who": "farmer",
+          "text": "You're standing in it."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.hij4l",
+          "who": "farmer",
+          "text": "The river brought earth. Every winter a hand's breadth."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.tcvth",
+          "who": "rania",
+          "text": "And the sea?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.mtbcm",
+          "who": "farmer",
+          "text": "Went off. Ten kilometres, that way."
+        },
+        {
+          "type": "go",
+          "to": "farmer-name"
+        }
+      ]
+    },
+    {
+      "id": "farmer-name",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.t73am",
+          "who": "rania",
+          "text": "What's your name, uncle?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.ot2bh",
+          "who": "farmer",
+          "text": "Moncef. My father ploughed up an anchor here."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch3-s1-field.velnu",
+              "text": "What did he do with it?",
+              "go": "farmer-anchor"
+            },
+            {
+              "id": "ch3-s1-field.m017q",
+              "text": "We're looking for old water.",
+              "go": "farmer-water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farmer-anchor",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.i7p2f",
+          "who": "farmer",
+          "text": "What do you do with an anchor? It holds the gate."
+        },
+        {
+          "type": "go",
+          "to": "farmer-water"
+        }
+      ]
+    },
+    {
+      "id": "farmer-water",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.270k6",
+          "who": "farmer",
+          "text": "The house with the fish is behind the olive trees."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.njmbq",
+          "who": "farmer",
+          "text": "Take a bucket. The fish are thirsty."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.aj90w",
+          "who": "youssef",
+          "text": "And the water?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.kcytr",
+          "who": "farmer",
+          "text": "On Tuesdays, from the pipe. Today from him, with the drill."
+        },
+        {
+          "type": "set",
+          "var": "met_farmer",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "farmer-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.nrk8q",
+          "who": "farmer",
+          "text": "Full to the brim. They notice if you save."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nader",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "has_water",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "nader-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.edf2z",
+          "who": "nader",
+          "text": "Mind the hose, please."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.2dolh",
+          "who": "youssef",
+          "text": "What are you looking for?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.56o3b",
+          "who": "nader",
+          "text": "What everybody looks for. A hundred and twenty metres down."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.t1uas",
+          "who": "rania",
+          "text": "Under a dead harbour."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.rq96t",
+          "who": "nader",
+          "text": "In my village the water comes on Tuesdays."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch3-s1-field.k3hqq",
+              "text": "And on Wednesdays?",
+              "go": "nader-wednesday"
+            },
+            {
+              "id": "ch3-s1-field.4jjw2",
+              "text": "This water isn't yours.",
+              "go": "nader-yours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nader-wednesday",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.zmufx",
+          "who": "nader",
+          "text": "On Wednesdays we visit the neighbours. With a jug."
+        },
+        {
+          "type": "go",
+          "to": "nader-looks"
+        }
+      ]
+    },
+    {
+      "id": "nader-yours",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.g9vqp",
+          "who": "nader",
+          "text": "No. It's theirs. I only bring it up."
+        },
+        {
+          "type": "go",
+          "to": "nader-looks"
+        }
+      ]
+    },
+    {
+      "id": "nader-looks",
+      "steps": [
+        {
+          "type": "note",
+          "text": "He looks at Youssef a little too long."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.9
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.rinia",
+          "who": "nader",
+          "text": "You remind me of somebody."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.hie3r",
+          "who": "youssef",
+          "text": "Of whom?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.0g33e",
+          "who": "nader",
+          "text": "Never mind. Hold your bucket here."
+        },
+        {
+          "type": "sound",
+          "sound": "spring"
+        },
+        {
+          "type": "set",
+          "var": "has_water",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nader-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s1-field.21pk7",
+          "who": "nader",
+          "text": "Take more, if you need it. That's what it's for."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "ch3-s3-bridge",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 3: Utica on the other side, with its bridges."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.6sbf2",
+          "who": "rania",
+          "text": "Can you hear me? I'm at the pool."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.ckvk4",
+          "who": "youssef",
+          "text": "There's a bridge here. Half of one."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.o6eyc",
+          "who": "rania",
+          "text": "Put your hand into the water."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "remembers",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.dr9kj",
+          "who": "rania",
+          "text": "It's remembering."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.6i241",
+          "who": "youssef",
+          "text": "I don't like it when you say things like that."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.6d154",
+          "who": "rania",
+          "text": "Neither do I."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.fly63",
+          "who": "rania",
+          "text": "Go. It won't last."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.fo90j",
+          "who": "youssef",
+          "text": "It's whole as long as I touch it."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.j9ui6",
+          "who": "rania",
+          "text": "And a few steps longer."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.1qiqa",
+          "who": "youssef",
+          "text": "That isn't much."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.xhw38",
+          "who": "rania",
+          "text": "It's more than most things do."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "huts",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.mtb0q",
+          "who": "youssef",
+          "text": "Huts, made of reeds. Somebody is laughing."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.hghb8",
+          "who": "rania",
+          "text": "How many huts?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s3-bridge.wfmbr",
+          "who": "youssef",
+          "text": "As many as there are lights."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

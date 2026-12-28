@@ -1,0 +1,315 @@
+{
+  "id": "ch3-s7-colossus",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 7: the Iron Colossus, the older Youssef, and what the water of the Measure shows."
+        }
+      ]
+    },
+    {
+      "id": "stands",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.wqq3t",
+          "who": "iron-colossus",
+          "text": "Behind me you are safe."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.bzerk",
+          "who": "youssef",
+          "text": "It's hollow. There's a chair in there."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.ousmr",
+          "who": "rania",
+          "text": "Is somebody sitting on it?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.fx8b6",
+          "who": "youssef",
+          "text": "No."
+        },
+        {
+          "type": "event",
+          "name": "begin"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "opens-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.1n4xf",
+          "who": "iron-colossus",
+          "text": "Are you still there? Let me see you."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "opens-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.zuikd",
+          "who": "iron-colossus",
+          "text": "She was cold. So I closed the window."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "opens-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.eozqu",
+          "who": "iron-colossus",
+          "text": "She wanted to go out. So I closed the door."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "steps": [
+        {
+          "type": "note",
+          "text": "He stands between them, with his back to the Colossus."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.7toar",
+          "who": "older-youssef",
+          "text": "Don't touch it."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.o9kql",
+          "who": "youssef",
+          "text": "You. From the puddle."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.0q468",
+          "who": "older-youssef",
+          "text": "You'll take the cup, and then you'll go on."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.3m390",
+          "who": "youssef",
+          "text": "That's the idea."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.n2ipv",
+          "who": "older-youssef",
+          "text": "Go home. Take her with you."
+        },
+        {
+          "type": "event",
+          "name": "duel"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "better",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.rlx1f",
+          "who": "older-youssef",
+          "text": "Better."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.fkj9u",
+          "who": "youssef",
+          "text": "What is wrong with you?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.6669k",
+          "who": "older-youssef",
+          "text": "Everything."
+        },
+        {
+          "type": "event",
+          "name": "goes"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.r1q3e",
+          "who": "iron-colossus",
+          "text": "It's cold out there."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.fk103",
+          "who": "youssef",
+          "text": "Yes."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.eimt4",
+          "who": "iron-colossus",
+          "text": "And if she doesn't come back?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.yhj37",
+          "who": "youssef",
+          "text": "Then the door is open."
+        },
+        {
+          "type": "event",
+          "name": "hand"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.5
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "clay",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.d4p1u",
+          "who": "youssef",
+          "text": "A cup. Of clay. It's empty."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.g2ar2",
+          "who": "rania",
+          "text": "Good."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.edoip",
+          "who": "youssef",
+          "text": "And a stick with notches."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.jnign",
+          "who": "rania",
+          "text": "A measure. So that nobody gets too little."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "parents",
+      "steps": [
+        {
+          "type": "note",
+          "text": "In the water of the Measure: Zaghouan, ten years ago."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.p54ff",
+          "who": "hatem",
+          "text": "There is no other way."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.gzqfw",
+          "who": "leila",
+          "text": "Then we do it together."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "event",
+          "name": "dark"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.5
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.74oho",
+          "who": "youssef",
+          "text": "They didn't abandon us."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.9sxhz",
+          "who": "rania",
+          "text": "I know."
+        },
+        {
+          "type": "go",
+          "to": "parents-2"
+        }
+      ]
+    },
+    {
+      "id": "parents-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.03si4",
+          "who": "youssef",
+          "text": "Then why does it feel like they did?"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.5
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

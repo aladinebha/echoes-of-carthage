@@ -1,0 +1,4 @@
+go 2.5 -308.5 z
+talk
+boss Herald 6.2 -320
+say cup

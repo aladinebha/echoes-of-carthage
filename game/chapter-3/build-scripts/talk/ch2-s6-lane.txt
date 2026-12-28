@@ -1,0 +1,20 @@
+# Chapter 2, scene 6: the village at night, after the rain.
+== walk
+Rania: He kept the last ones warm for us. Eat.
+Youssef: They chose something. And you know what.
+[wait 1.2]
+Rania: Eat. It gets cold.
+Youssef: That's not an answer.
+Rania: No.
+[end]
+
+== shoe
+Rania: Go on ahead. My lace.
+[event leans]
+[end]
+
+== alive
+[wait 1.5]
+Older Youssef: You're alive.
+[wait 1.2]
+[end]

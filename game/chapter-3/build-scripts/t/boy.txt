@@ -1,0 +1,12 @@
+step 20
+use
+step 60
+shot choose
+use
+step 90
+shot lift
+talk 1
+shot rim
+use
+step 60
+talk 0

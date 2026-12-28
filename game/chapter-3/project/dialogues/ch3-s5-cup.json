@@ -1,0 +1,405 @@
+{
+  "id": "ch3-s5-cup",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 5: Cirta, a few weeks later. Her death is not shown and not praised. A person who knows about it should read this scene."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.xxphy",
+          "who": "rania",
+          "text": "Her king has lost. The one who won has married her."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.ukl64",
+          "who": "youssef",
+          "text": "The same week?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.mxmzp",
+          "who": "rania",
+          "text": "The same day. He promised that Rome won't get her."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "king",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "has_cup",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "king-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.6ej2h",
+          "who": "masinissa",
+          "text": "You came out of the fire. Then you can carry this."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.56p0h",
+          "who": "youssef",
+          "text": "What's in it?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.6849m",
+          "who": "masinissa",
+          "text": "My word."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.9k2m0",
+          "who": "masinissa",
+          "text": "She'll never have to walk behind a Roman cart."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.nb9lc",
+          "who": "youssef",
+          "text": "Then bring it to her yourself."
+        },
+        {
+          "type": "go",
+          "to": "king-2"
+        }
+      ]
+    },
+    {
+      "id": "king-2",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.yzsjr",
+          "who": "masinissa",
+          "text": "I can't."
+        },
+        {
+          "type": "set",
+          "var": "has_cup",
+          "value": true
+        },
+        {
+          "type": "event",
+          "name": "cup"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "king-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.vl1rx",
+          "who": "masinissa",
+          "text": "Behind the curtain. Go."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "poured",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.g0nw1",
+          "who": "youssef",
+          "text": "There. Now it's empty."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.qdakt",
+          "who": "rania",
+          "text": "Look again."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "poured-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.60upx",
+          "who": "youssef",
+          "text": "It's full."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.3vd3r",
+          "who": "rania",
+          "text": "It has already happened."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.8mqho",
+          "who": "youssef",
+          "text": "Then why am I the one carrying it?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "queen",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.j1uqz",
+          "who": "sophonisba",
+          "text": "Is that his present?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.41fwt",
+          "who": "youssef",
+          "text": "You don't have to take it."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.fokz7",
+          "who": "sophonisba",
+          "text": "My father gave me to one king. The other one took me."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.4w9pa",
+          "who": "sophonisba",
+          "text": "Both wanted to protect me."
+        },
+        {
+          "type": "go",
+          "to": "queen-2"
+        }
+      ]
+    },
+    {
+      "id": "queen-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.u5k1y",
+          "who": "youssef",
+          "text": "And what do you want?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.0cfsi",
+          "who": "sophonisba",
+          "text": "That's a new one."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.qzzzd",
+          "who": "sophonisba",
+          "text": "Tell me about the sea. Can you see it, where you live?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch3-s5-cup.8rpzu",
+              "text": "From the train, every day.",
+              "go": "queen-train"
+            },
+            {
+              "id": "ch3-s5-cup.syliq",
+              "text": "It has gone away from Utica.",
+              "go": "queen-gone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "queen-train",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.uzlbg",
+          "who": "sophonisba",
+          "text": "Every day. And do you look?"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.9d77n",
+          "who": "youssef",
+          "text": "From now on."
+        },
+        {
+          "type": "go",
+          "to": "queen-3"
+        }
+      ]
+    },
+    {
+      "id": "queen-gone",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.l5lgw",
+          "who": "sophonisba",
+          "text": "Good. Somebody got away."
+        },
+        {
+          "type": "go",
+          "to": "queen-3"
+        }
+      ]
+    },
+    {
+      "id": "queen-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.buf9k",
+          "who": "sophonisba",
+          "text": "Now the cup."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.fx8b6",
+          "who": "youssef",
+          "text": "No."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.sxqzi",
+          "who": "sophonisba",
+          "text": "You're holding on to it. Like all of them."
+        },
+        {
+          "type": "event",
+          "name": "takes"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.xbv4z",
+          "who": "sophonisba",
+          "text": "Tell him he could have asked."
+        },
+        {
+          "type": "event",
+          "name": "curtain"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.s2b8u",
+          "who": "youssef",
+          "text": "I carried it."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.j4z03",
+          "who": "rania",
+          "text": "He gave it to you so that he wouldn't have to."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "king-last",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.l6297",
+          "who": "masinissa",
+          "text": "Did she say anything?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.n6s1p",
+          "who": "youssef",
+          "text": "That you could have asked."
+        },
+        {
+          "type": "event",
+          "name": "kneels"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.4
+        },
+        {
+          "type": "say",
+          "id": "ch3-s5-cup.wqgc3",
+          "who": "rania",
+          "text": "Youssef. There's water on your floor."
+        },
+        {
+          "type": "set",
+          "var": "cup_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "ch3-s6-measure",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 6: the harbour on the other side, and the table on which everything was measured."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.k58yh",
+          "who": "rania",
+          "text": "That's the Measure. No sack left the harbour without it."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.utu5r",
+          "who": "youssef",
+          "text": "There's something carved here. Pictures."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.l5xlb",
+          "who": "rania",
+          "text": "I've got letters. The same line, written twice."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.lk7ou",
+          "who": "youssef",
+          "text": "Then read me yours."
+        },
+        {
+          "type": "set",
+          "var": "at_table",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "mine",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.xo9aj",
+          "who": "youssef",
+          "text": "A jar. A wave. An ear of wheat."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.ydoep",
+          "who": "rania",
+          "text": "Oil, water, grain. And nothing about how much?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.fx8b6",
+          "who": "youssef",
+          "text": "No."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "hers",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.rgrdl",
+          "who": "rania",
+          "text": "Three. One. Two."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.xydve",
+          "who": "youssef",
+          "text": "In that order?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.cnrzk",
+          "who": "rania",
+          "text": "That's how I read it. Punic starts on the right."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.20lml",
+          "who": "rania",
+          "text": "It didn't move. Did you start on the right?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.1abze",
+          "who": "youssef",
+          "text": "How can you read that at all?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.jer89",
+          "who": "rania",
+          "text": "There was a stone with both kinds of writing on it. In Dougga."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.hkbj3",
+          "who": "youssef",
+          "text": "Was."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.apg07",
+          "who": "rania",
+          "text": "It's in London. In a store room, where nobody sees it."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.7kugk",
+          "who": "rania",
+          "text": "I could work on it. For two years."
+        },
+        {
+          "type": "go",
+          "to": "london-2"
+        }
+      ]
+    },
+    {
+      "id": "london-2",
+      "steps": [
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.8ua5u",
+          "who": "youssef",
+          "text": "You never told me why."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.iyxan",
+          "who": "rania",
+          "text": "You never asked."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "solved",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.nuazu",
+          "who": "rania",
+          "text": "That was it. Something moved, on my side too."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.72r47",
+          "who": "youssef",
+          "text": "The heap of iron at the end of the quay."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.2qgj3",
+          "who": "rania",
+          "text": "What about it?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s6-measure.u9q66",
+          "who": "youssef",
+          "text": "It's getting up."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

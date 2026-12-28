@@ -1,0 +1,162 @@
+{
+  "id": "ch3-s2-house",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 3, scene 2: the House of the Cascade."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s2-house.9gq1i",
+          "who": "rania",
+          "text": "The water came down those steps. Every day, for the guests."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.dxipv",
+          "who": "youssef",
+          "text": "And the fish?"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.kg6d6",
+          "who": "rania",
+          "text": "Under the dust. Pour slowly."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s2-house.h4zd4",
+          "who": "rania",
+          "text": "A bream. Look, they gave him an eyebrow."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.u0srp",
+          "who": "youssef",
+          "text": "He blinked."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.argne",
+          "who": "rania",
+          "text": "Stone doesn't blink."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.h4f95",
+          "who": "rania",
+          "text": "Pour again."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s2-house.mpgek",
+          "who": "youssef",
+          "text": "He's gone. He was right there."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.cjq32",
+          "who": "rania",
+          "text": "He's over there now."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s2-house.v9wmi",
+          "who": "rania",
+          "text": "I can smell the sea."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.agamn",
+          "who": "youssef",
+          "text": "Ten kilometres, the man said."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.u82oh",
+          "who": "rania",
+          "text": "It isn't coming from there."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.xcqg3",
+          "who": "rania",
+          "text": "There's a quay down there. With ropes on it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "goes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch3-s2-house.sr6it",
+          "who": "youssef",
+          "text": "I'll be right back."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.z40j3",
+          "who": "rania",
+          "text": "Say something else."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "say",
+          "id": "ch3-s2-house.7v2sc",
+          "who": "youssef",
+          "text": "Don't let anybody take the bucket."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

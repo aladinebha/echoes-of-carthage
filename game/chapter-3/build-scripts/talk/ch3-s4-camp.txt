@@ -1,0 +1,69 @@
+# Chapter 3, scene 4: the camp of the Numidian riders before Utica, 203 before Christ.
+== rider
+[if can_ride] -> rider-again
+Rider: You came on foot. Are you ill?
+Youssef: Where's the saddle?
+Rider: Who would she carry it for?
+Youssef: And the reins?
+Rider: She isn't a door.
+-> rider-2
+
+== rider-2
+Rider: Pull at her, and she stops. Let go, and she runs.
+Rider: Round the three fires, and back to me.
+[set may_ride]
+[end]
+
+== rider-again
+Rider: Get some sleep. Tomorrow there's peace, they say.
+[end]
+
+== back
+[if pulled_much] -> back-much
+Rider: You didn't pull once. Who taught you that?
+Youssef: Nobody. I was too scared to move.
+-> back-2
+
+== back-much
+Rider: She stood a lot. But she still likes you.
+-> back-2
+
+== back-2
+Rider: Tomorrow there's peace. The kings have talked all winter.
+Youssef: Rania. What year is this?
+[wait 0.9]
+Rania: 203. Youssef, get to the edge of the camp.
+[set can_ride]
+[event fire]
+[end]
+
+== fire
+Rider: Somebody has dropped a lamp! Water! Bring water!
+Rania: Nobody has dropped anything.
+Youssef: Do I tell him?
+Rania: The horses are tied up. Tell him that.
+[set night_ride]
+[end]
+
+== river
+# Behind them the camp burns down.
+Rider: We lay down in peace.
+[wait 1.2]
+Rider: Did you see who dropped the lamp?
+- It wasn't a lamp. -> river-told
+- No. -> river-no
+
+== river-told
+Rider: Then don't say it aloud. Not tonight.
+-> river-2
+
+== river-no
+Rider: No. Nobody ever does.
+-> river-2
+
+== river-2
+Rider: The king's wife is in the city. She'll ask who came out.
+Youssef: What's she called?
+Rider: Sophonisba.
+[event leaves]
+[end]

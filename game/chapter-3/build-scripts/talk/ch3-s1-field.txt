@@ -1,0 +1,72 @@
+# Chapter 3, scene 1: the field where the harbour was. First version by Claude, until one by somebody else comes.
+== lid
+Youssef: The second picture is a boat.
+Rania: With a line under it. The old harbour of Utica.
+[wait 0.6]
+Youssef: That's wheat.
+Rania: Then we ask.
+[end]
+
+== farmer
+[if met_farmer] -> farmer-again
+Youssef: Where is the harbour?
+Farmer: You're standing in it.
+[wait 0.8]
+Farmer: The river brought earth. Every winter a hand's breadth.
+Rania: And the sea?
+Farmer: Went off. Ten kilometres, that way.
+-> farmer-name
+
+== farmer-name
+Rania: What's your name, uncle?
+Farmer: Moncef. My father ploughed up an anchor here.
+- What did he do with it? -> farmer-anchor
+- We're looking for old water. -> farmer-water
+
+== farmer-anchor
+Farmer: What do you do with an anchor? It holds the gate.
+-> farmer-water
+
+== farmer-water
+Farmer: The house with the fish is behind the olive trees.
+Farmer: Take a bucket. The fish are thirsty.
+Youssef: And the water?
+Farmer: On Tuesdays, from the pipe. Today from him, with the drill.
+[set met_farmer]
+[end]
+
+== farmer-again
+Farmer: Full to the brim. They notice if you save.
+[end]
+
+== nader
+[if has_water] -> nader-again
+Nader: Mind the hose, please.
+Youssef: What are you looking for?
+Nader: What everybody looks for. A hundred and twenty metres down.
+Rania: Under a dead harbour.
+Nader: In my village the water comes on Tuesdays.
+- And on Wednesdays? -> nader-wednesday
+- This water isn't yours. -> nader-yours
+
+== nader-wednesday
+Nader: On Wednesdays we visit the neighbours. With a jug.
+-> nader-looks
+
+== nader-yours
+Nader: No. It's theirs. I only bring it up.
+-> nader-looks
+
+== nader-looks
+# He looks at Youssef a little too long.
+[wait 0.9]
+Nader: You remind me of somebody.
+Youssef: Of whom?
+Nader: Never mind. Hold your bucket here.
+[sound spring]
+[set has_water]
+[end]
+
+== nader-again
+Nader: Take more, if you need it. That's what it's for.
+[end]
