@@ -45,6 +45,22 @@
         },
         {
           "type": "say",
+          "id": "ch1-s9-morning.pmlz2",
+          "who": "youssef",
+          "text": "There's salt on my shoes."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.lw2wc",
+          "who": "rania",
+          "text": "It's red. Leave them outside."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.6
+        },
+        {
+          "type": "say",
           "id": "ch1-s9-morning.fyh1b",
           "who": "youssef",
           "text": "That cup. Down there it was gold."
@@ -170,6 +186,12 @@
           "id": "ch1-s9-morning.2dwfs",
           "who": "rania",
           "text": "He was in the middle. I filmed his feet."
+        },
+        {
+          "type": "say",
+          "id": "ch1-s9-morning.m271m",
+          "who": "rania",
+          "text": "Zohra has seen him dance for thirty years. I'll ask her."
         },
         {
           "type": "set",

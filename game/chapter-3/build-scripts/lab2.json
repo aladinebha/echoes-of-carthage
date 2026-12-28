@@ -1,6 +1,12 @@
 {
  "pictures": {
-  "envelope": "envelope"
+  "envelope": "envelope",
+  "t-studs": "p-studs",
+  "t-lime": "p-lime",
+  "t-lattice": "p-lattice",
+  "t-setts": "p-setts",
+  "t-twig": "p-twig",
+  "t-straw": "p-straw"
  },
  "rooms": [
   "village",
@@ -18,7 +24,9 @@
   "bird",
   "sail",
   "ringfire",
-  "spot"
+  "spot",
+  "cypress",
+  "tuft"
  ],
  "figures": [
   [
@@ -137,6 +145,11 @@
    "older-youssef",
    "Older Youssef",
    "#9fb8a8"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
   ]
  ],
  "talks": [
@@ -145,7 +158,8 @@
   "ch2-s3-beach",
   "ch2-s4-night",
   "ch2-s5-temple",
-  "ch2-s6-lane"
+  "ch2-s6-lane",
+  "notebook2"
  ],
  "variables": [
   [
@@ -363,6 +377,12 @@
    "bool",
    false,
    "She has opened the door"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
   ]
  ]
 }

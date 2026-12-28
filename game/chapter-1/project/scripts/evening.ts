@@ -21,7 +21,7 @@ export default class Evening extends Behavior {
     vars.set('crowd', 24);
     vars.set('traffic', 4);
     saves.save();
-    audio.ambience('air', { volume: 0.35 });
+    audio.ambience('air-street', { volume: 0.35 });
     audio.music(undefined, { fade: 3 });
     audio.echo(0.9, 0.1);
   }

@@ -15,7 +15,7 @@ export default class Kitchen extends Behavior {
     vars.set('view', 0);
     vars.set('beat', 0);
     saves.save();
-    audio.ambience('air', { volume: 0.12 });
+    audio.ambience('air-village', { volume: 0.12 });
     audio.music('day', { fade: 4, volume: 0.18 });
     audio.echo(0.3, 0.04);
   }

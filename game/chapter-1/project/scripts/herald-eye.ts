@@ -22,7 +22,7 @@ export default class HeraldEye extends Behavior {
     vars.set('safe', false);
     vars.set('cup', false);
     saves.save();
-    audio.ambience('air', { volume: 0.3 });
+    audio.ambience('air-under', { volume: 0.3 });
     audio.music(undefined, { fade: 2 });
     audio.echo(2.8, 0.34);
   }

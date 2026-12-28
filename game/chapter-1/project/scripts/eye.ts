@@ -11,7 +11,7 @@ export default class Eye extends Behavior {
     vars.set('busy', 0);
     vars.set('view', 0);
     saves.save();
-    audio.ambience('air', { volume: 0.3 });
+    audio.ambience('air-street', { volume: 0.3 });
     audio.music('day', { fade: 3, volume: 0.35 });
     audio.echo(0.7, 0.06);
   }

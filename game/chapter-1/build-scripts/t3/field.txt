@@ -1,0 +1,28 @@
+step 60
+shot 1-start
+step 90
+talk
+go -.2 -6 z
+go -1.6 -6
+use
+step 40
+shot 1-farmer
+talk 0
+say met_farmer
+step 100
+go 0 -10 z
+shot 1-gate
+go 0 -14.4 z
+go 5.4 -14.4
+use
+step 40
+shot 1-nader
+talk 1
+say has_water
+go 0 -14.4
+go 0 -30 z
+shot 1-trees
+go 0 -37.7 z
+use
+wait scene house
+say

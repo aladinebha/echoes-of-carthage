@@ -1,12 +1,27 @@
 # Chapter 2, scene 1: the white village. First version by Claude, until one by somebody else comes.
 == lid
-Rania: I got the lid open. There are scratches inside.
+Rania: I asked eleven people on the avenue. Nobody remembers him.
+Youssef: He danced there every Saturday.
+Rania: Where he stood there's red salt now.
+- Then we go down and fetch him. -> lid-down
+- Why do we still know him? -> lid-why
+
+== lid-why
+Rania: We looked into that water. The others didn't.
+-> lid-down
+
+== lid-down
+Rania: And then? I call you by your name, and you come.
+Rania: What do I call him?
+[wait 0.8]
+-> lid-signs
+
+== lid-signs
+Rania: But I got the lid of Mum's watch open. Look.
 Youssef: Six little pictures. Was she bored?
 Rania: She repaired things for a living. She never scratched one.
 Youssef: This one's a bird. With a line under it.
-Rania: The line is water. I think.
-[wait 0.5]
-Rania: And it's a door. Look at the dots. Those are nails.
+Rania: The line is water. And it's a door. Those dots are nails.
 [end]
 
 == seller

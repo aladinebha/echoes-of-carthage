@@ -29,7 +29,7 @@ export default class HarbourEye extends Behavior {
     vars.set('beat', 6);
     vars.set('safe', false);
     saves.save();
-    audio.ambience('air', { volume: 0.35 });
+    audio.ambience('air-sea', { volume: 0.35 });
     audio.music('deep', { fade: 2, volume: 0.35 });
     audio.echo(2, 0.22);
   }

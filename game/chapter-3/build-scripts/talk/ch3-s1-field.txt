@@ -1,6 +1,8 @@
 # Chapter 3, scene 1: the field where the harbour was. First version by Claude, until one by somebody else comes.
 == lid
-Youssef: The second picture is a boat.
+Youssef: You still haven't told me what they chose.
+Rania: The next picture is a boat.
+Youssef: Rania.
 Rania: With a line under it. The old harbour of Utica.
 [wait 0.6]
 Youssef: That's wheat.

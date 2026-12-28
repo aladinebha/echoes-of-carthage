@@ -2,7 +2,11 @@
  "pictures": {
   "p-drill": "p-drill",
   "p-reedhut": "p-reedhut",
-  "p-mosaic": "p-mosaic"
+  "p-mosaic": "p-mosaic",
+  "t-twig": "p-twig",
+  "t-straw": "p-straw",
+  "t-ear": "p-ear",
+  "t-setts": "p-setts"
  },
  "rooms": [
   "field",
@@ -23,7 +27,10 @@
   "bucket",
   "drill",
   "reedhut",
-  "pan"
+  "pan",
+  "olive",
+  "olive2",
+  "tuft"
  ],
  "figures": [
   [
@@ -187,6 +194,11 @@
    "older-youssef",
    "Older Youssef",
    "#9fb8a8"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
   ]
  ],
  "talks": [
@@ -196,7 +208,8 @@
   "ch3-s4-camp",
   "ch3-s5-cup",
   "ch3-s6-measure",
-  "ch3-s7-colossus"
+  "ch3-s7-colossus",
+  "notebook3"
  ],
  "variables": [
   [
@@ -366,6 +379,12 @@
    "number",
    0,
    "For how many steps it is still shown"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
   ]
  ]
 }

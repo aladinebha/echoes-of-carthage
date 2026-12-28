@@ -1,0 +1,36 @@
+step 60
+shot 5-start
+step 90
+talk
+go 0 -2.6 z
+use
+step 40
+shot 5-king
+talk
+say has_cup
+go 1 -6.5 z
+go 2.3 -6.6
+use
+talk
+step 60
+use
+talk
+go 0 -14.6
+say
+use
+step 50
+shot 5-queen
+talk
+step 300
+shot 5-quiet
+step 200
+talk
+go 0 -4.6 z
+shot 5-cup
+say
+use
+talk
+step 80
+shot 5-flood
+wait scene measure
+say

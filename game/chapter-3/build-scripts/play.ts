@@ -15,7 +15,7 @@ let t0 = Date.now();
 try {
   await call('project.open', {}); await call('runtime.run'); void scene; await step(40);
   for (const l of readFileSync(file, 'utf8').split('\n')) { const [c, ...a] = l.trim().split(/\s+/); if (!c || c.startsWith('#')) continue;
-    if (c === 'walk') await go(+a[0]!, +a[1]!, a[2], []); else if (c === 'go') await go(+a[0]!, +a[1]!, a[2]); else if (c === 'use') for (let i = 0; i < +(a[0] ?? 1); i++) { await step(3, { buttons: ['use'] }); await step(6); } else if (c === 'step') await step(+a[0]!); else if (c === 'talk') await talk(a.map(Number)); else if (c === 'shot') await shot(a[0]!);
+    if (c === 'press') { await step(3, { buttons: a }); await step(8); } if (c === 'walk') await go(+a[0]!, +a[1]!, a[2], []); else if (c === 'go') await go(+a[0]!, +a[1]!, a[2]); else if (c === 'use') for (let i = 0; i < +(a[0] ?? 1); i++) { await step(3, { buttons: ['use'] }); await step(6); } else if (c === 'step') await step(+a[0]!); else if (c === 'talk') await talk(a.map(Number)); else if (c === 'shot') await shot(a[0]!);
     else if (c === 'move') await step(+a[2]!, { move: [+a[0]! * 127, +a[1]! * 127], buttons: a.slice(3) }); else if (c === 'wait') { for (let i = 0; i < +(a[2] ?? 40); i++) { const v = await state(); if (String(a[0] === 'scene' ? v.scene : v.vars[a[0]!]) === a[1]) break; await step(20); } }
     else if (c === 'where') console.log(a[0], JSON.stringify((await state(a.join(' '))).at));
     if (c === 'to') for (let i = 0; i < 70; i++) { const h = (await state()).at, dx = +a[0]! - h[0]!, dz = +a[1]! - h[2]!, l = Math.hypot(dx, dz); if (l < 0.4) break; await step(Math.max(3, Math.min(20, Math.round(l * 12))), { move: [Math.round(dx / l * 127), Math.round(-dz / l * 127)], buttons: ['faster'] }); }

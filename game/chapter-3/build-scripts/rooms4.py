@@ -33,12 +33,6 @@ if want('field'):
     for x,h in((-2.4,2.9),(2.4,1.7),(-6,1.2),(6.5,2.4)): column(r,x,-39.2,h,.32)
     for x in(-26,26): r.wall(x-.5,x+.5,0,3,-45,12)
     r.write()
-if want('wheat'):
-    r=Room('wheat')
-    for i in range(300):
-        x,z=rnd.uniform(-1.3,1.3),rnd.uniform(-1.3,1.3);h=rnd.uniform(.62,.86);a=rnd.uniform(0,pi);c,s=np.cos(a),np.sin(a);l=rnd.uniform(-.07,.07);t=rnd.uniform(.8,1.1);w=.005;e=.011
-        r.quad('plaster',(x-w*c,0,z-w*s),(x+w*c,0,z+w*s),(x+l+w*c,h,z+w*s),(x+l-w*c,h,z-w*s),to=(x,.4,z+9),fine=9,tint=(.86*t,.66*t,.28*t));r.quad('plaster',(x+l-e*c,h-.02,z-e*s),(x+l+e*c,h-.02,z+e*s),(x+l*1.5+e*c*.3,h+.15,z+e*s*.3),(x+l*1.5-e*c*.3,h+.15,z-e*s*.3),to=(x,.4,z+9),fine=9,tint=(1.0*t,.76*t,.32*t))
-    r.write()
 if want('anchor'):
     r=Room('anchor');r.box('metal',-.05,.05,.1,1.5,-.05,.05,fine=.5,tint=(.75,.42,.28));r.box('wood',-.5,.5,1.3,1.42,-.06,.06,fine=.5,tint=(.6,.5,.42))
     for sd in(-1,1): r.surf('metal',lambda u,v,sd=sd:[sd*(.62*np.sin(u*1.35)),.08+.55*(1-np.cos(u*1.35)),(-.06+.12*v)*(1-.4*u)],10,1,to=(0,2,0),tint=(.75,.42,.28));r.surf('metal',lambda u,v,sd=sd:[sd*(.62*np.sin(u*1.35)),.0+.55*(1-np.cos(u*1.35)),(-.06+.12*v)*(1-.4*u)],10,1,to=(0,-3,0),tint=(.6,.34,.24))

@@ -5,6 +5,9 @@ Youssef: You know how much.
 Rania: I know how much you had when you were twelve.
 # The envelope lies between them. Both look past it.
 [wait 0.8]
+Youssef: There's salt on my shoes.
+Rania: It's red. Leave them outside.
+[wait 0.6]
 Youssef: That cup. Down there it was gold.
 Rania: It's tin. It has a dent.
 Rania: You kept it. The jasmine.
@@ -34,6 +37,7 @@ Rania: Yes.
 Youssef: For whom?
 [wait 1.4]
 Rania: He was in the middle. I filmed his feet.
+Rania: Zohra has seen him dance for thirty years. I'll ask her.
 [set saw_film]
 -> neighbour
 

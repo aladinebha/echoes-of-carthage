@@ -27,3 +27,11 @@ A program played every part on the engine without a screen, and from the watchma
 `build-scripts/make1.sh` makes the project out of the older joined game and a folder with the new figures, rooms, pictures, sounds and talks (`lab.ts`, `lab1.json`). `scene.py` and `build1.py` put the scenes together, `game/` holds the scripts. The paths in them are those of the computer it was built on. It needs an engine from 27 December 2026 or later.
 
 The small boy is made from Youssef's own figure, smaller and with a larger head: the service that makes the figures refuses pictures of children.
+
+## Improved on 28 December 2026
+
+- The market lane, the clock tower and the inside of the cathedral were rebuilt after photographs that the director took or chose.
+- Music and sounds are our own, computed by `build-scripts/sounds.py`: one tune in several versions, a background for every kind of place, and the single sounds. Nobody has listened to them critically yet.
+- N opens Rania's notebook. The pages stand in `from-claude/ch1-3-notebook_v1.md`.
+- What was repaired in the story, and what is still open, stands in `from-claude/ch1-3-critic_v1.md`.
+- After this a program played the chapter again, in overlapping parts. In a real Chrome only the beginning was tried.

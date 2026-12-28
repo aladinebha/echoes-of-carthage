@@ -1,368 +1,390 @@
 {
-"pictures": {
-"noria": "noria",
-"envelope": "envelope",
-"t-herald-glow": "herald-glow"
-},
-"rooms": [
-"medina",
-"kitchen",
-"shaft",
-"blades",
-"serpent",
-"cup",
-"basil",
-"rim",
-"jasmine"
-],
-"figures": [
-[
-"youssef10",
-"youssef10",
-1.76
-],
-[
-"dancer",
-"dancer",
-1.76
-],
-[
-"writer",
-"writer",
-1.74
-],
-[
-"perpetua",
-"perpetua",
-1.62
-],
-[
-"father",
-"father",
-1.72
-],
-[
-"herald",
-"herald",
-2.7
-],
-[
-"older",
-"older",
-1.78
-]
-],
-"sounds": [
-[
-"take",
-"clash",
-{}
-],
-[
-"step",
-"step",
-{}
-],
-[
-"drum",
-"hit",
-{
-"pitch": 0.32
-}
-],
-[
-"breath",
-"splash",
-{
-"pitch": 0.25,
-"volume": 0.5
-}
-],
-[
-"crack",
-"explosion",
-{
-"pitch": 0.8
-}
-],
-[
-"ticks",
-"click",
-{
-"pitch": 0.7
-}
-]
-],
-"people": [
-[
-"youssef",
-"Youssef",
-"#9fd8a8"
-],
-[
-"rania",
-"Rania",
-"#ffc98a"
-],
-[
-"watchmaker",
-"Watchmaker",
-"#d8cfae"
-],
-[
-"perfume-seller",
-"Perfume Seller",
-"#f0b0c8"
-],
-[
-"mahrez",
-"Mahrez",
-"#fff3b0"
-],
-[
-"dancer",
-"Dancer",
-"#ff9a70"
-],
-[
-"writer",
-"Writer",
-"#e8d2a0"
-],
-[
-"perpetua",
-"Perpetua",
-"#f4e2d0"
-],
-[
-"father",
-"Father",
-"#c8c0b8"
-],
-[
-"boy",
-"Boy",
-"#a8e4e8"
-],
-[
-"herald",
-"Herald",
-"#ff5a5a"
-],
-[
-"neighbour",
-"Neighbour",
-"#d0c8f0"
-],
-[
-"older-youssef",
-"Older Youssef",
-"#9fb8a8"
-]
-],
-"talks": [
-"ch1-s1-saturday",
-"ch1-s2-puddle",
-"ch1-s3-fall",
-"ch1-s4-siltbound",
-"ch1-s5-church",
-"ch1-s6-below",
-"ch1-s7-ladder",
-"ch1-s8-herald",
-"ch1-s9-morning"
-],
-"variables": [
-[
-"word_done",
-"bool",
-false,
-"The spring has run in all three channels"
-],
-[
-"jasmine",
-"bool",
-false,
-"He wears jasmine behind his ear"
-],
-[
-"jasmine_left",
-"bool",
-false,
-"The jasmine lies on the rim of the pool"
-],
-[
-"prompt",
-"text",
-"",
-"What a press does here"
-],
-[
-"prompted",
-"number",
-0,
-"For how many steps it is still shown"
-],
-[
-"caption",
-"text",
-"",
-"What somebody calls, while the game goes on"
-],
-[
-"captioned",
-"number",
-0,
-"For how many steps it is still shown"
-],
-[
-"heard_jasmine",
-"bool",
-false,
-"He has called them"
-],
-[
-"heard_dancer",
-"bool",
-false,
-"He has called them"
-],
-[
-"heard_pump",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_gold",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_cafe",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_puddle",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_drum",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_above",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_run_1",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_run_2",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_before",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_dry",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_door",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_lady",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_down",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_wall",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_empty",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_pool",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_foot",
-"bool",
-false,
-"This talk has been"
-],
-[
-"heard_coffee",
-"bool",
-false,
-"This talk has been"
-],
-[
-"dry",
-"bool",
-false,
-"The puddles have dried up after the fight"
-],
-[
-"trod",
-"bool",
-false,
-"He has stepped on the head of the serpent"
-],
-[
-"dread",
-"number",
-0,
-"The Herald: 1 clock, 2 echoes, 3 watch, 4 stands still, 5 gone"
-],
-[
-"cup",
-"bool",
-false,
-"He has the cup"
-],
-[
-"chapter_1",
-"bool",
-false,
-"The first chapter is done"
-]
-]
+ "pictures": {
+  "noria": "noria",
+  "envelope": "envelope",
+  "t-herald-glow": "herald-glow",
+  "t-fresco": "p-fresco",
+  "t-rust": "p-rust",
+  "t-face": "p-clockface",
+  "t-brick": "p-brick",
+  "t-cobble": "p-cobble",
+  "t-tile": "p-tile",
+  "t-studs": "p-studs",
+  "t-lime": "p-lime"
+ },
+ "rooms": [
+  "kitchen",
+  "shaft",
+  "blades",
+  "serpent",
+  "cup",
+  "basil",
+  "rim",
+  "jasmine",
+  "nave",
+  "clock",
+  "souk"
+ ],
+ "figures": [
+  [
+   "youssef10",
+   "youssef10",
+   1.76
+  ],
+  [
+   "dancer",
+   "dancer",
+   1.76
+  ],
+  [
+   "writer",
+   "writer",
+   1.74
+  ],
+  [
+   "perpetua",
+   "perpetua",
+   1.62
+  ],
+  [
+   "father",
+   "father",
+   1.72
+  ],
+  [
+   "herald",
+   "herald",
+   2.7
+  ],
+  [
+   "older",
+   "older",
+   1.78
+  ]
+ ],
+ "sounds": [
+  [
+   "take",
+   "clash",
+   {}
+  ],
+  [
+   "step",
+   "step",
+   {}
+  ],
+  [
+   "drum",
+   "hit",
+   {
+    "pitch": 0.32
+   }
+  ],
+  [
+   "breath",
+   "splash",
+   {
+    "pitch": 0.25,
+    "volume": 0.5
+   }
+  ],
+  [
+   "crack",
+   "explosion",
+   {
+    "pitch": 0.8
+   }
+  ],
+  [
+   "ticks",
+   "click",
+   {
+    "pitch": 0.7
+   }
+  ]
+ ],
+ "people": [
+  [
+   "youssef",
+   "Youssef",
+   "#9fd8a8"
+  ],
+  [
+   "rania",
+   "Rania",
+   "#ffc98a"
+  ],
+  [
+   "watchmaker",
+   "Watchmaker",
+   "#d8cfae"
+  ],
+  [
+   "perfume-seller",
+   "Perfume Seller",
+   "#f0b0c8"
+  ],
+  [
+   "mahrez",
+   "Mahrez",
+   "#fff3b0"
+  ],
+  [
+   "dancer",
+   "Dancer",
+   "#ff9a70"
+  ],
+  [
+   "writer",
+   "Writer",
+   "#e8d2a0"
+  ],
+  [
+   "perpetua",
+   "Perpetua",
+   "#f4e2d0"
+  ],
+  [
+   "father",
+   "Father",
+   "#c8c0b8"
+  ],
+  [
+   "boy",
+   "Boy",
+   "#a8e4e8"
+  ],
+  [
+   "herald",
+   "Herald",
+   "#ff5a5a"
+  ],
+  [
+   "neighbour",
+   "Neighbour",
+   "#d0c8f0"
+  ],
+  [
+   "older-youssef",
+   "Older Youssef",
+   "#9fb8a8"
+  ],
+  [
+   "notebook",
+   "Notebook",
+   "#e8dcc0"
+  ]
+ ],
+ "talks": [
+  "ch1-s1-saturday",
+  "ch1-s2-puddle",
+  "ch1-s3-fall",
+  "ch1-s4-siltbound",
+  "ch1-s5-church",
+  "ch1-s6-below",
+  "ch1-s7-ladder",
+  "ch1-s8-herald",
+  "ch1-s9-morning",
+  "notebook1"
+ ],
+ "variables": [
+  [
+   "word_done",
+   "bool",
+   false,
+   "The spring has run in all three channels"
+  ],
+  [
+   "jasmine",
+   "bool",
+   false,
+   "He wears jasmine behind his ear"
+  ],
+  [
+   "jasmine_left",
+   "bool",
+   false,
+   "The jasmine lies on the rim of the pool"
+  ],
+  [
+   "prompt",
+   "text",
+   "",
+   "What a press does here"
+  ],
+  [
+   "prompted",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "caption",
+   "text",
+   "",
+   "What somebody calls, while the game goes on"
+  ],
+  [
+   "captioned",
+   "number",
+   0,
+   "For how many steps it is still shown"
+  ],
+  [
+   "heard_jasmine",
+   "bool",
+   false,
+   "He has called them"
+  ],
+  [
+   "heard_dancer",
+   "bool",
+   false,
+   "He has called them"
+  ],
+  [
+   "heard_pump",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_gold",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_cafe",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_puddle",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_drum",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_above",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_run_1",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_run_2",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_before",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_dry",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_door",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_lady",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_down",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_wall",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_empty",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_pool",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_foot",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "heard_coffee",
+   "bool",
+   false,
+   "This talk has been"
+  ],
+  [
+   "dry",
+   "bool",
+   false,
+   "The puddles have dried up after the fight"
+  ],
+  [
+   "trod",
+   "bool",
+   false,
+   "He has stepped on the head of the serpent"
+  ],
+  [
+   "dread",
+   "number",
+   0,
+   "The Herald: 1 clock, 2 echoes, 3 watch, 4 stands still, 5 gone"
+  ],
+  [
+   "cup",
+   "bool",
+   false,
+   "He has the cup"
+  ],
+  [
+   "chapter_1",
+   "bool",
+   false,
+   "The first chapter is done"
+  ],
+  [
+   "pages_read",
+   "text",
+   "",
+   "Which pages of the notebook have been read"
+  ]
+ ]
 }

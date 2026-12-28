@@ -6,7 +6,7 @@ out,base,lab=sys.argv[1:4];pi=math.pi;G=Game(out,base,[lab]);H='/root/r32scripts
 G7='/home/user/meshy-work/g7/';P=json.load(open(G7+'places.json'));Y2,EX,QZ,RIM,LX,LZ,P1=(P[k] for k in('Y2','EX','QZ','RIM','LX','LZ','P1'))
 for f in('folk','cue','way','prompt','follow','ball','tells','worn','caption','evening','dry','cell','pool','herald','herald-eye','climb','kitchen'): G.script({'ball':'ball-rolls','pool':'pool-boy','herald':'herald-fights'}.get(f,f),H+f+'.ts')
 clips=L.find('youssef10')['components']['AnimationPlayer']['clips']
-SKIN={'limestone':{'relief':.7,'gloss':.3},'plaster':{'relief':.25,'gloss':.15},'floor':{'relief':.15,'gloss':.8},'slabs':{'relief':.8,'gloss':.4},'rock':{'relief':.6,'gloss':.4},'wood':{'relief':.5,'gloss':.45},'gold':{'relief':.5,'gloss':.8,'metal':.8},'metal':{'relief':.3,'gloss':.7,'metal':.8}}
+SKIN={'limestone':{'relief':.7,'gloss':.3},'plaster':{'relief':.25,'gloss':.15},'floor':{'relief':.15,'gloss':.8},'slabs':{'relief':.8,'gloss':.4},'rock':{'relief':.6,'gloss':.4},'wood':{'relief':.5,'gloss':.45},'gold':{'relief':.5,'gloss':.8,'metal':.8},'metal':{'relief':.3,'gloss':.7,'metal':.8},'brick':{'relief':.9,'gloss':.2},'cobble':{'relief':1,'gloss':.65},'tile':{'relief':.15,'gloss':.75},'studs':{'relief':.5,'gloss':.35},'lime':{'relief':.35,'gloss':.12},'fresco':{'relief':.1,'gloss':.15},'glass':{'glow':'t-glass','glowStrength':1.1}}
 def room(s,name,solid=True,p=(0,0,0),turn=0,called=None,parent=None,scale=None,**m):
     r=json.load(open(G7+name+'.json'));ids=[s.mesh(f'{called or name.capitalize()} {k}',p,f'{name}-{k}','t-'+k,turn,scale,parent,**{**SKIN[k],**m}) for k in r['made']]
     if solid:
@@ -30,12 +30,13 @@ G.variable('kicked','bool',False,'He has kicked the ball back')
 
 # -- 1. the medina, and the avenue by day
 m=Scene('medina','The medina',{'clearColor':'#a8c4dc','fogColor':'#c8c4b4','fogNear':18,'fogFar':420,'haze':.5},MODERN(glow=.6,glowThreshold=.85,vignette=.26,grain=.035))
-sky(m,(0,0,-40),'p-sky-day');SUN(m,[-.34,-.86,-.38],'#ffeccb','#8fa0bc','#c8a87e');room(m,'medina')
+sky(m,(0,0,-40),'p-sky-day');SUN(m,[-.34,-.86,-.38],'#ffeccb','#8fa0bc','#c8a87e');room(m,'souk',called='Medina')
 m.mesh('Ground before the gate',(0,-.03,-82),'box','p-paving',scale=(60,.06,44),relief=.8,gloss=.5,tint='#fff2dc')
 for i,(q,x,z,t) in enumerate((('house-a',-13,-88,pi/2),('house-b',14,-86,-pi/2),('house-c',-4,-108,0),('house-d',18,-108,0))): m.mesh(f'House beyond {i+1}',(x,0,z),q,'p-houses',t,relief=.55,gloss=.3,tint='#fff4e4')
 for i,(x,z) in enumerate(((-6,-72),(7,-74),(-3,-90))): m.mesh(f'Palm beyond {i+1}',(x,0,z),'palm-b','p-green',i,gloss=.35,sway=.5,doubleSided=True)
 for i,z in enumerate((1,-3,-11,-15,-23,-31)): m.lamp(f'Lamp of a shop {i+1}',(3.0 if i%2==0 or i==1 else -3.0,2.1,z),'#ffb865',5.2,1.25)
-for i,z in enumerate((-7,-19,-27)): m.lamp(f'Lamp in the lane {i+1}',(0,3.3,z),'#ffc88a',6,.55);m.mesh(f'Lantern in the lane {i+1}',(0,3.5,z),'ball',scale=(.13,.2,.13),tint='#ffdca0',unlit=True);m.mesh(f'Chain in the lane {i+1}',(0,4.4,z),'box','t-metal',scale=(.02,1.7,.02))
+for i,z in enumerate((-5,-13,-21,-29)): m.lamp(f'Lamp in the lane {i+1}',(0,3.5,z),'#ffc88a',7,.7);m.mesh(f'Lantern in the lane {i+1}',(0,3.8,z),'ball',scale=(.16,.44,.16),tint='#ffc760',unlit=True)
+for i,(x,z) in enumerate(((2.05,-9.7),(2.05,-17.4),(2.05,-25.5),(-2.05,-15.6))): m.mesh(f'Bulb {i+1}',(x,2.5,z),'ball',scale=.11,tint='#ffffff',unlit=True);m.lamp(f'Light of a bulb {i+1}',(x*.85,2.35,z),'#e8f0ff',4.2,.9)
 h=hero(m,(0,.06,1.7));rania(m,(.9,0,1.2),props={'beside':.95,'room':1.75})
 m.take(DAY,'Listening 2','Watchmaker',(3.15,0,1.0),pi/2,None,script='folk',props={'says':'ch1-s1-saturday/watchmaker','hint':'talk_watch','near':2.7,'talks':'idle'})
 m.take(DAY,'Listening 4','Perfume Seller',(3.15,0,-3.0),pi/2,None,script='folk',props={'says':'ch1-s1-saturday/perfume','hint':'talk_perfume','near':2.7,'talks':'idle'})
@@ -123,7 +124,27 @@ G.swap('ref-eye',("    for (const name of ['hands'","    vars.set('prompted', 0)
 ("  /** The panel of the fence","  say(name: string, steps: number): void {\n    vars.set('caption', texts.get(name));\n    vars.set('captioned', steps);\n  }\n\n  /** The panel of the fence"),("[this.since, this.last, this.part] = [20, 5, 9];","[this.since, this.last, this.part] = [20, 5, 9];\n      vars.set('dry', false);\n      vars.set('heard_dry', false);"),("    const say = door ?","    const say = world.find('Talk')?.dialogue?.playing ? ' ' : door ?"))
 
 # -- 5. the church
-c=CH;jasmine(c,c.find('Youssef')['id']);c.words(L);[c.d['entities'].remove(e) for e in list(c.all) if e['name']=='Prompt'];c.cue('down',(-7.3,-.2,-33.2),'ch1-s5-church/down','heard_down',wide=1.2,deep=1.0,after='down');c.save(out)
+c=CH;jasmine(c,c.find('Youssef')['id']);c.words(L);[c.d['entities'].remove(e) for e in list(c.all) if e['name']=='Prompt'];c.cue('down',(-7.3,-.2,-33.2),'ch1-s5-church/down','heard_down',wide=1.2,deep=1.0,after='down')
+# the church after the photograph: grey piers, galleries, a dome, a painted apse, rows of chairs
+c.drop(lambda e:e['name'].startswith('church wall ') or 'mesh' in e['components'].get('MeshRenderer',{}) and str(e['components']['MeshRenderer']['mesh']).startswith('church-'))
+room(c,'nave',called='Church')
+for i in room(c,'nave',False,called='Other church'):
+    e=next(x for x in c.all if x['id']==i);q=e['components']['MeshRenderer'];q['otherSide']='part';q.update(tint='#ffe6c0',glow=q['texture'],glowStrength=.42) if q['texture']!='t-glass' else q.update(glowStrength=1.6)
+c.d['environment'].update(clearColor='#0a0a10',fogColor='#4a4854',fogNear=16,fogFar=150,haze=.45)
+c.find('Sun')['components']['Light'].update(color='#5a5c7a',ambient='#6a6a7c',ground='#4a4038',direction=[.35,-.85,.2])
+for e in c.all:
+    n=e['name'];t=e['components'].get('Transform3D');l=e['components'].get('Light')
+    if n.startswith('Chain '): t['position'][1]=5.2;t['scale'][1]=10.4
+    if n.startswith('Light of the windows'): l.update(color='#ff5a48' if n[-1] in '14' else '#6078ff',range=8,intensity=.9);t['position'][1]=3.8
+    if n=='Light of the apse': t['position']=[0,8.2,-31.6];l.update(range=10,intensity=.55,color='#ffe0b8')
+    if n.startswith('Light of ring'): l.update(range=16,intensity=.8,color='#ffd0a0')
+c.d['look'].update(glow=.45,glowThreshold=.95,vignette=.3)
+for e in c.all:
+    q=e['components'].get('MeshRenderer',{});k={'nave-limestone':'#c4ccd8','nave-slabs':'#e6e2e0','nave-fresco':'#d8c8b8'}.get(q.get('mesh'))
+    if k and e['name'].startswith('Church'): q['tint']=k
+    if q.get('mesh')=='nave-slabs': q.update(gloss=.85,relief=.35)
+c.lamp('Light under the dome',(0,18.5,-28),'#e8ecff',11,.7);c.lamp('Light behind the arches',(0,3.2,-36.2),'#ffb050',7,1.2)
+c.save(out)
 G.swap('church',("    if (atBasin && use && this.pull < 0 && !vars.get('bench')) {\n      this.pull = 0;\n      vars.set('busy', 1);\n      audio.play('drop', { at: world.find('Basin water') ?? this.entity });\n    }\n","    const talk = world.find('Talk')?.dialogue;\n    if (atBasin && use && this.pull < 0 && talk && !talk.playing) {\n      audio.play('drop', { at: world.find('Basin water') ?? this.entity });\n      talk.play('ch1-s5-church', 'basin');\n    }\n"),
 ("  onUpdate(dt: number): void {","  onDialogueEvent(name: string): void {\n    if (name !== 'pull' || vars.get('bench')) return;\n    this.pull = 0;\n    vars.set('busy', 1);\n  }\n\n  onUpdate(dt: number): void {"),("        vars.set('bench', true);\n        vars.set('busy', 0);","        vars.set('bench', true);\n        vars.set('busy', 0);\n        talk?.play('ch1-s5-church', 'church-woman');"),("    let say = ' ';\n    if (this.hint","    let say = ' ';\n    if (talk?.playing) say = ' ';\n    else if (this.hint"))
 
@@ -215,4 +236,9 @@ G.j['publish']['about']='A Saturday in Tunis: the medina, the avenue, an envelop
 T=G.j['texts'];[T.pop(k,None) for k in('day_look','day_past','church_pool','church_end')]
 T.update(talk='E: talk',talk_watch='E: ask about the watch',talk_perfume='E: talk to the perfume seller',watch_first='The watch first. It is still with the watchmaker.',kick='E: kick it back',call_rises='Youssef: Rania? The mud is standing up.',call_what='Rania: What do you mean, standing up?',call_behind='Rania: Behind you!',hold_light='Stand still: she writes by your lamp.',too_dark='It is too dark here to write. The lamp stands in the vaults.',shakes='Perpetua: The light shakes. I\'ll wait.',help='E: help him',look_back='E: look at the pool',to_ladder='E: go to the ladder',not_yet='There is still somebody at the pool.',tread='E: step on its head',climb='Up: climb     Left, right: change sides     Shift: faster',no_use='It does not feel it. It knows every blow.',twice='Every blow comes twice now.',runs_again='The watch runs again.',watch_puddle='E: call her in the water',take_cup='E: take the cup',to_her='E: go to her voice',to_puddle='To the puddle by the tower!',hear_her='Her voice comes out of the puddle by the tower.',water_basil='E: water the basil',go_basil='The basil in the window has no water.',go_her='Rania wants to show you something.',see_film='E: look at the film',chapter_over='End of chapter 1',begin_again='E: begin again')
 T.pop('church_ask');T['church_ask']='E: call her in the water'
+from places import clock_tower,smaller;clock_tower(out)
+smaller(G,{'ref-p-theatre':768,'ref-p-cathedral':768,'p-boat':512,'p-carriage':512})
+from places import soundscape,notebook
+soundscape(G,{'medina':'air-market','avenue':'air-street','evening':'air-street','reflection':'air-under','church':'air-church','below':'air-cave','ladder':'air-under','herald':'air-under','kitchen':'air-village'},[('below',("    if (hero.z < -17 && !audio.playing('deep')) audio.music('deep', { fade: 6, volume: 0.4 });","    // At the pool a single flute has the tune.\n    const small = vars.get('met_boy') === true && vars.get('boy_done') !== true;\n    if (small && !audio.playing('boy')) audio.music('boy', { fade: 2, volume: 0.45 });\n    if (!small && hero.z < -17 && !audio.playing('deep')) audio.music('deep', { fade: 6, volume: 0.4 });"))])
+notebook(G,1,'heard_gold met_mahrez met_dancer at_basin heard_down word_said diary_done at_ladder')
 G.look();G.save()

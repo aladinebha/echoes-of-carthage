@@ -14,7 +14,13 @@ clip('colossus','down','kneel',.2);clip('king','knelt','kneel',.2)
 from aim import aim
 def person(s,who,name,p,turn=0,names=('idle','talk'),script=None,props=None,**k): return s.take(L3,who,name,p,turn,names,script=script,props=props,**k)
 def prop(s,n,name,p,turn=0,scale=None,**m): return s.mesh(name,p,n+'-body','p-'+n,turn,scale,**{'relief':.4,'gloss':.25,**m})
-def tree(s,name,x,z,k=.55,turn=0,mesh='tree-far',tint='#b8c49a'): s.mesh(name,(x,-.05,z),mesh,'p-green',turn,(k*1.1,k*.85,k*1.1),tint=tint,doubleSided=True,gloss=.2,sway=.4);s.wall('Around '+name,(x,1,z),(.7,2,.7))
+def tree(s,name,x,z,k=.55,turn=0,**_):
+    """an olive tree: two kinds, turned and stretched"""
+    m='olive' if int(turn*10)%2 else 'olive2'
+    for q in('wood','twig'): s.mesh(name+(' ' if q=='wood' else ', leaves'),(x,-.05,z),f'{m}-{q}','t-'+q,turn,(k*2.1,k*1.9,k*2.1),gloss=.15,**({'sway':.3,'glow':'t-twig','glowStrength':.2} if q=='twig' else {'relief':.8}))
+    s.wall('Around '+name,(x,1,z),(.7,2,.7))
+def tufts(s,places):
+    for i,(x,z) in enumerate(places): s.mesh(f'Dry grass {i+1}',(x,0,z),'tuft-straw','t-straw',i*2.4,.75+.5*((i*7)%5)/5,sway=.4)
 def bucket(s,h):
     e=s.below(h,'RightHand');s.mesh('Bucket in his hand',(.0,.42,.0),'bucket-metal','t-metal',0,(1,-1,1),e,relief=.3,gloss=.6,metal=.6,doubleSided=True);s.all[-1]['components']['Script']={'script':'held','props':{'is':4}}
 def clay(s,h):
@@ -28,7 +34,8 @@ sky(f,(0,-20,-20),'p-sky-day');SUN(f,[-.5,-.68,-.42],'#ffeac0','#8aa6d0','#c8ac7
 for i in range(150):
     c,r=i%15,i//15;x=(c-7)*3.0+(1.2 if r%2 else 0);z=9-r*4.6
     if abs(x)<3.4 or (x<-3 and -11<z<-2.5) or (x>4 and x<16 and -24<z<-9.5) or z<-36: continue
-    f.mesh(f'Wheat {i}',(x,-.02,z),'wheat-plaster',None,(i*2.1)%6.28,(1.25,1+.12*math.sin(i*3.7),1.7),doubleSided=True,sway=.55,unlit=True)
+    f.mesh(f'Wheat {i}',(x,-.03,z),'wheat-ear','t-ear',(i*3)%4*pi/2*(1 if i%2 else 1)+.12*math.sin(i*5.1),(1.4,1+.1*math.sin(i*3.7),1.75),sway=.4,gloss=.1,glow='t-ear',glowStrength=.26)
+tufts(f,[(sd*(2.0+.5*((i*5)%4)/4),7-i*1.9) for i in range(20) for sd in(-1,1)]+[(-4.5-.9*i,-3.5-(i%3)) for i in range(6)])
 for sd in(-1,1): f.mesh('Gate left' if sd<0 else 'Gate right',(sd*1.62,0,-9.0),'span-gate' if False else 'box','t-wood',0 if sd<0 else pi,(.01,.01,.01))
 for i,(x,z,k) in enumerate(((-6.5,-32,.5),(-10.5,-36,.6),(6.8,-31.5,.55),(10.5,-35,.5),(-14.5,-31,.55),(15,-32,.6),(-20,-24,.5),(20.5,-20,.55),(-17,-2,.55),(19,1,.5),(3.9,-35.2,.42))): tree(f,f'Olive tree {i+1}',x,z,k,i*1.3)
 for i,(x,z,w,h) in enumerate(((-120,-260,150,26),(40,-300,190,34),(190,-240,120,22))): f.mesh(f'Far hill {i+1}',(x,-6,z),'ball',scale=(w,h,50),tint='#8f9c86')
@@ -61,7 +68,7 @@ h.script('The pool','house-pour',places='-1.35,-5.25 2.0,-7.1 -1.5,-8.7');drops(
 follow(h,(0,0,5.6),None,57,1600,back=3.5,high=1.55,side=.5,first=9.5,left=-7,right=7,air='air',music='day',loud=.14,echo=.5,wet=.05)
 
 # -- 3. the bridges on the other side
-w=Scene('ways','Utica on the other side',{'clearColor':'#131022','fogColor':'#2c2444','fogNear':14,'fogFar':260,'haze':.65},MODERN(glow=.8,glowThreshold=.74,glowSize=.05,vignette=.34,grain=.05))
+w=Scene('ways','Utica on the other side',{'clearColor':'#131022','fogColor':'#2c2444','fogNear':14,'fogFar':260,'haze':.65,'wet':{'height':-1.13,'strength':.95,'puddles':0,'streaks':.5,'ripples':.12}},MODERN(glow=.8,glowThreshold=.74,glowSize=.05,vignette=.34,grain=.05))
 sky(w,(0,-6,-20),'p-sky-deep');SUN(w,[.35,-.6,-.5],'#8c94dc','#443c6c','#2c2648');room(w,'ways');sea(w,-1.15,'#241c3c',-160,0,700,gloss=.95)
 for i,(a,b) in enumerate(((-6,-11.4),(-21,-29),(-34.4,-42.4))):
     g=w.add(f'Bridge {i+1}',Transform3D={'position':[0,-40,a],'scale':[1,1,a-b]})
@@ -161,4 +168,6 @@ talks=' '.join(open(q).read() for q in glob.glob(out+'/dialogues/*'))
 for a,x in J['story'].items():
     if isinstance(x,list): J['story'][a]=[q for q in x if not(isinstance(q,str) and q[:4] in('ch1-','ch2-')) and not(isinstance(q,dict) and a=='characters' and '"'+q['id']+'"' not in talks)]
 J['assets']=[a for a in J['assets'] if a['kind']!='script' or a['id'] in used]
+sys.path.insert(0,'/root/r32scripts/echo10');from places import soundscape,notebook
+soundscape(G,{'field':'air-field','house':'air-field','ways':'air-under','camp':'air-fire','hall':'air-church','measure':'air-sea','colossus':'air-sea'});notebook(G,3,'utica=met_farmer fish=heard_huts riders=can_ride camp=night_ride queen=cup_done measure=at_table')
 G.look();G.prune();G.save()

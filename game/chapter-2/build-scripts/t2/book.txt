@@ -1,0 +1,12 @@
+step 60
+press notebook
+shot page
+talk
+step 30
+press notebook
+step 40
+shot page2
+talk
+say pages_read
+step 700
+shot hint

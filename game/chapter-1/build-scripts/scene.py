@@ -97,7 +97,7 @@ class Scene:
         print(s.d['id'],'keys',*lighter(s.all),end=' · ');json.dump(s.d,open(f"{out}/scenes/{s.d['id']}.json",'w'),ensure_ascii=False)
 class Game:
     def __init__(g,out,base,labs):
-        shutil.copytree(base,out);g.out=out;g.j=json.load(open(out+'/project.json'));os.makedirs(out+'/dialogues',exist_ok=True)
+        shutil.copytree(base,out);g.out=out;g.gone=set();g.j=json.load(open(out+'/project.json'));os.makedirs(out+'/dialogues',exist_ok=True)
         for lab in labs:
             j=json.load(open(lab+'/project.json'));have={a['id'] for a in g.j['assets']}
             for a in j['assets']:
@@ -131,4 +131,16 @@ class Game:
         d.line((0,0,455,0),fill=(226,190,130,200));d.rectangle((0,63,239,80),fill=(12,12,22,214));d.line((0,63,0,80),fill=(226,190,130,255));d.line((1,63,1,80),fill=(226,190,130,255))
         for i in range(5): d.line((241+i,63+i,249-i,63+i),fill=(226,190,130,230))
         t=g.out+'/x.png';I.save(t);b=open(t,'rb').read();h=hashlib.sha256(b).hexdigest()[:32];os.replace(t,f'{g.out}/assets/{h}.png');g.j['files'][k]=h
+    def prune(g):
+        """takes out what no scene, no script and no talk names"""
+        import re;t=' '.join(open(f'{g.out}/{d}/{f}').read() for d in('scenes','scripts','dialogues') for f in os.listdir(f'{g.out}/{d}') if f.rsplit('.',1)[0] not in g.gone)
+        names=set(re.findall(r"[A-Za-z0-9_-]+",t));keep=[a for a in g.j['assets'] if a['id'] in names|{'letters','motes','box','ball','plane','round','dialogue-look'}];n=len(g.j['assets']);g.j['assets']=keep
+        src={a.get('source') for a in keep};g.j['files']={k:v for k,v in g.j['files'].items() if k in src or k.startswith('assets/dialogue')};have=set(g.j['files'].values())
+        for d,_,fs in os.walk(g.out+'/assets'):
+            for f in fs:
+                if f.split('.')[0] not in have: os.remove(os.path.join(d,f))
+        for f in os.listdir(g.out+'/scripts'):
+            if 'scripts/'+f not in src: os.remove(f'{g.out}/scripts/{f}')
+        g.j['variables']=[v for v in g.j['variables'] if v['id'] in names or v['id'][:5] in('fire_','toy_1','toy_2','toy_3')];g.j['texts']={k:v for k,v in g.j['texts'].items() if k in names}
+        print('assets',n,'kept',len(keep),'files',len(have))
     def save(g): json.dump(g.j,open(g.out+'/project.json','w'),ensure_ascii=False,indent=1)

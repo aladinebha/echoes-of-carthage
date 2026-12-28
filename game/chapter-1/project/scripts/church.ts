@@ -23,7 +23,7 @@ export default class Church extends Behavior {
 
   onStart(): void {
     saves.save(world.entered || undefined);
-    audio.ambience('air', { volume: 0.1 });
+    audio.ambience('air-church', { volume: 0.1 });
     audio.music('under', { fade: 4, volume: 0.35 });
     audio.echo(3.2, 0.42);
     vars.set('busy', 0);

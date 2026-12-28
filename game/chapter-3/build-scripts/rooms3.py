@@ -1,5 +1,6 @@
 """python3 -I rooms3.py: the places of chapter 2: the white village, the grave above the sea, the shore, the temple, and the small things"""
 import sys;sys.path.insert(0,'/root/r32scripts/echo7')
+import shape;shape.METRES.update(lime=3,studs=1,lattice=1,setts=2.4)
 from shape import *
 import random
 pi=np.pi;rnd=random.Random(9);only=sys.argv[1:]
@@ -18,48 +19,71 @@ def big_door(r,x,sd,z,tint,dots,W=.72,S=1.7):
     f=x-sd*.05
     for e in(-1,1): r.box('limestone',min(f,x),max(f,x),0,S,z+e*(W+.12)-.12,z+e*(W+.12)+.12,sides='xXyYzZ',tint=(1.1,1.02,.86))
     r.surf('limestone',lambda u,v:[x-sd*.05,S+(W+.24*v)*np.sin(pi*u),z+(W+.24*v)*np.cos(pi*u)],18,1,to=(0,S,z),uv=(3,.24),tint=(1.1,1.02,.86))
-    r.surf('plaster',lambda u,v:[x-sd*.03,(S+W*np.sin(pi*u))*v,z+W*np.cos(pi*u)],18,6,to=(0,1,z),uv=(1.4,2.4),tint=tint)
-    r.box('plaster',min(x-sd*.055,x-sd*.03),max(x-sd*.055,x-sd*.03),0,S+W-.03,z-.02,z+.02,sides='xXyYzZ',tint=tuple(.6*q for q in tint),fine=2)
+    r.surf('lime' if dots else 'studs',lambda u,v:[x-sd*.03,(S+W*np.sin(pi*u))*v,z+W*np.cos(pi*u)],18,6,to=(0,1,z),uv=(1,1),tint=tint)
+    for k in(range(22) if dots else ()): g=pi*k/21;r.lathe('metal',[(.02,-.02),(.02,.0),(0,.018)],(x-sd*.04,S+(W-.07)*np.sin(g),z+(W-.07)*np.cos(g)),6,tint=(.06,.06,.07))
+    for k in(range(16) if dots else ()): r.lathe('metal',[(.02,-.02),(.02,.0),(0,.018)],(x-sd*.04,.12+(k//2)*.21,z+(W-.07)*(1 if k%2 else -1)),6,tint=(.06,.06,.07))
+    r.box('lime',min(x-sd*.055,x-sd*.03),max(x-sd*.055,x-sd*.03),0,S+W-.03,z-.02,z+.02,sides='xXyYzZ',tint=tuple(.6*q for q in tint),fine=2)
     for(a,b) in dots:
         # seen from the lane: right is right
         r.lathe('metal',[(.03,-.03),(.03,.0),(.015,.025),(0,.03)],(x-sd*.045,1.42+b*1.25,z+a*1.25*(-1 if sd<0 else 1)),7,tint=(.06,.06,.07))
     for e in(-1,1): r.lathe('metal',[(.045,-.05),(.05,.0),(.0,.04)],(x-sd*.06,.98,z+e*.12),8,tint=(.9,.65,.3))
-def window(r,x,sd,z,y=2.7):
-    r.quad('plaster',(x-sd*.02,y,z-.42),(x-sd*.02,y,z+.42),(x-sd*.02,y+1.1,z+.42),(x-sd*.02,y+1.1,z-.42),to=(0,y,z),tint=BLUE)
-    # the grille stands out like a cage and has a belly
-    for k in range(7): q=z-.5+k*1.0/6;r.surf('plaster',lambda u,v,q=q:[x-sd*(.14+.2*np.sin(pi*np.minimum(1,(1-u)*1.6))*(1-u)),y-.1+1.35*u,q-.011+.022*v],8,1,to=(0,y,z),tint=(.12,.34,.85),uv=(1,.05))
-    for h in(-.1,.35,.8,1.25): r.box('plaster',min(x-sd*.3,x),max(x-sd*.3,x),y+h-.012,y+h+.012,z-.5,z+.5,sides='xXyY',tint=(.12,.34,.85),fine=2)
+def window(r,x,sd,z,y=2.6):
+    """a bay of blue lattice that stands out of the wall, on a belly of boards, with a small roof"""
+    w,h,d=.52,1.35,.46;o=x-sd*d;m=(x-sd*.2,y+.6,z)
+    r.quad('lattice',(o,y,z-w),(o,y,z+w),(o,y+h,z+w),(o,y+h,z-w),to=(0,y+.6,z),uv=(1,1),tint=BLUE)
+    for e in(-1,1): r.quad('lattice',(x,y,z+e*w),(o,y,z+e*w),(o,y+h,z+e*w),(x,y+h,z+e*w),away=m,uv=(.45,1),tint=BLUE)
+    r.surf('lime',lambda u,v:[x-sd*d*np.sin(pi/2*v),y-.42+.42*(1-np.cos(pi/2*v)),z-w+2*w*u],2,6,to=(0,0,z),tint=BLUE)
+    for e in(-1,1): r.surf('lime',lambda u,v:[x-sd*d*u*np.sin(pi/2*v),y-.42+.42*(1-np.cos(pi/2*v)),z+e*w],3,6,to=(x,y,z+e*9),tint=BLUE)
+    for q in(y-.02,y+h-.03): r.box('lime',min(o-sd*.04,x),max(o-sd*.04,x),q,q+.07,z-w-.05,z+w+.05,sides='xXyYzZ',tint=(.16,.46,.9))
+    r.surf('lime',lambda u,v:[x-sd*(d+.1)*(1-v),y+h+.04+.28*v,z-(w+.1)*(1-.0*v)+2*(w+.1)*u],2,2,to=(0,9,z),tint=(.18,.5,.42))
+    for e in(-1,1): r.surf('lime',lambda u,v:[x-sd*(d+.1)*(1-v)*u,y+h+.04+.28*v,z+e*(w+.1)],2,2,to=(x,y+h,z+e*9),tint=(.9,.9,.9))
+def cage(r,x,y,z,s=1.):
+    """a white cage of wire with a dome, as they hang before the shops there"""
+    for k in range(12):
+        g=k*pi/6;f=lambda v:np.where(v<.6,1.,np.cos((v-.6)/.4*pi/2));q=lambda u,v:.15*s*f(v)
+        r.surf('lime',lambda u,v:[x+q(u,v)*np.cos(g)+.004*(2*u-1)*np.sin(g),y+s*.46*np.where(v<.6,v,.6+.4*np.sin((v-.6)/.4*pi/2)),z+q(u,v)*np.sin(g)-.004*(2*u-1)*np.cos(g)],1,9,away=(x,y+.1,z),tint=(1,1,1))
+    for h in(0,.14,.28): r.lathe('lime',[(.152*s,h*s-.006),(.156*s,h*s+.006)],(x,y,z),14,tint=(.25,.5,.9))
+    r.lathe('lime',[(.0,-.03),(.15*s,-.03),(.16*s,.0)],(x,y,z),14,tint=(.25,.5,.9));r.box('metal',x-.005,x+.005,y+.46*s,y+.46*s+.35,z-.005,z+.005,fine=3)
 if want('village'):
     r=Room('village');W=2.6;L=-46
-    r.quad('slabs',(-W,0,4),(W,0,4),(W,0,L),(-W,0,L),to=(0,3,-20),fine=1.0,tint=(1.1,1.06,1));r.wall(-8,8,-.5,0,L-6,5)
+    r.quad('setts',(-W-.5,0,4),(W+.5,0,4),(W+.5,0,L),(-W-.5,0,L),to=(0,3,-20),fine=1.0,tint=(1,.98,.94));r.wall(-8,8,-.5,0,L-6,5)
     z=4.
     for i,l in enumerate((9,8,8,8,9,8)):
         for sd in(-1,1):
-            x=sd*(W+(.0 if (i+(sd>0))%2 else .25));top=[5.6,4.4,6.4,4.9,5.2,3.9][(i*2+(sd>0)*3)%6];r.quad('plaster',(x,0,z),(x,0,z-l),(x,top,z-l),(x,top,z),to=(0,2,z-l/2),fine=.7,tint=WHITE)
-            r.box('plaster',min(x-sd*.06,x+sd*.4),max(x-sd*.06,x+sd*.4),top,top+.22,z-l,z,sides='xXyYzZ',tint=WHITE)
-            for e,to in((z,20),(z-l,-90)): r.quad('plaster',(x,0,e),(x+sd*4,0,e),(x+sd*4,top,e),(x,top,e),to=(x,1,to),tint=WHITE)
+            x=sd*(W+(.0 if (i+(sd>0))%2 else .25));top=[5.6,4.4,6.4,4.9,5.2,3.9][(i*2+(sd>0)*3)%6];r.quad('lime',(x,0,z),(x,0,z-l),(x,top,z-l),(x,top,z),to=(0,2,z-l/2),fine=.7,tint=(1,1,1))
+            r.box('lime',min(x-sd*.06,x+sd*.4),max(x-sd*.06,x+sd*.4),top,top+.22,z-l,z,sides='xXyYzZ',tint=(1,1,1))
+            for e,to in((z,20),(z-l,-90)): r.quad('lime',(x,0,e),(x+sd*4,0,e),(x+sd*4,top,e),(x,top,e),to=(x,1,to),tint=(1,1,1))
             # the lower band is blue-washed or bare
-            r.box('plaster',min(x-sd*.02,x),max(x-sd*.02,x),0,.42,z-l,z,sides='xXY',tint=(.72,.84,1.1) if (i+sd)%2 else (.98,.95,.9))
-            for q in(.22,.78): window(r,x,sd,z-l*q,2.65+.3*(i%2))
+            r.box('lime',min(x-sd*.02,x),max(x-sd*.02,x),0,.42,z-l,z,sides='xXY',tint=(.62,.78,.98) if (i+sd)%2 else (.98,.95,.9))
+            for q in(.22,.78): window(r,x,sd,z-l*q,2.75+.3*(i%2))
         z-=l
     X=lambda sd,i:sd*(W+(.0 if (i+(sd>0))%2 else .25))
-    big_door(r,X(-1,2),-1,-17,BLUE,FISH);big_door(r,X(1,3),1,-26,(1.15,.85,.22),HAND);big_door(r,X(-1,4),-1,-35,BLUE,BIRD);big_door(r,X(1,1),1,-9.6,BLUE,[(-.3+.12*i,.12*j) for i in range(6) for j in(-2,0,2)]);big_door(r,X(-1,0),-1,-1.2,(.2,.6,.5),[(.3*np.cos(a),.3*np.sin(a)) for a in np.linspace(0,2*pi,14)[:-1]]);big_door(r,X(1,5),1,-42.5,BLUE,[(-.3+.12*i,.12*j) for i in range(6) for j in(-2,0,2)])
+    big_door(r,X(-1,2),-1,-17,BLUE,FISH);big_door(r,X(1,3),1,-26,(.95,.74,.22),HAND);big_door(r,X(-1,4),-1,-35,BLUE,BIRD);big_door(r,X(1,1),1,-9.6,BLUE,());big_door(r,X(-1,0),-1,-1.2,(.25,.62,.5),());big_door(r,X(1,5),1,-42.5,BLUE,())
     for sd,z,y in((-1,-12.8,3.9),(1,-20.5,4.3),(-1,-30.8,4.1),(1,-38.2,3.7)):
-        x=sd*(W-.12);leaves(r,(x,y,z),(.45,.9,1.5),330,PINK+[(.25,.55,.2),(.2,.45,.18)],.1);r.lathe('wood',[(.05,0),(.035,y-.4)],(sd*(W-.1),0,z+.5),6,tint=(.6,.5,.4))
+        x=sd*(W-.12);leaves(r,(x,y,z),(.34,.75,1.4),1100,PINK+[(.25,.55,.2),(.2,.45,.18)],.05);r.lathe('wood',[(.05,0),(.035,y-.4)],(sd*(W-.1),0,z+.5),6,tint=(.6,.5,.4))
+    # an arch across the lane with a room above it, buttresses, cages at the wall
+    for za,zb in((-19.4,-22.0),(-36.8,-38.0)):
+        w=W+.25;top=5.2 if za>-30 else 4.3;S=2.2;A=lambda u:pi*(1-u);H=lambda u:S+1.05*np.sin(pi*u)**.8
+        for q,to in((za,20),(zb,-90)): r.surf('lime',lambda u,v:[w*np.cos(A(u)),H(u)*(1-v)+top*v,q+0*u],24,6,to=(0,2,to),tint=(1,1,1))
+        r.surf('lime',lambda u,v:[w*np.cos(A(u)),H(u),za+(zb-za)*v],24,4,to=(0,0,(za+zb)/2),tint=(1,1,1));r.box('lime',-w-.3,w+.3,top,top+.2,zb-.08,za+.08,tint=(1,1,1),sides='xXyYzZ')
+        for sd in(-1,1): r.box('limestone',min(sd*w,sd*(w-.3)),max(sd*w,sd*(w-.3)),0,S,zb,za,tint=(1,.95,.82),sides='xXYzZ')
+        if za>-30:
+            for e in(-1,1): r.box('lattice',-.5+e*1.1,.5+e*1.1,3.75,4.75,za-.02,za+.03,sides='xXyYZ',tint=BLUE,fine=1);r.box('lattice',-.5+e*1.1,.5+e*1.1,3.75,4.75,zb-.03,zb+.02,sides='xXyYz',tint=BLUE,fine=1)
+    for i,(x,y,z,q) in enumerate(((-2.2,2.15,-8.6,1),(-2.2,2.3,-9.2,.8),(-2.2,2.05,-9.8,1.2),(2.2,2.2,-28.6,1),(2.2,2.35,-29.2,1.25),(2.2,2.15,-29.9,.9))): cage(r,x,y,z,q);r.box('metal',min(x,x*1.2),max(x,x*1.2),y+.46*q+.33,y+.46*q+.35,z-.008,z+.008,fine=3)
     # the cart with the hot pan
     r.box('wood',-2.35,-1.35,.35,.92,-7.7,-5.9,tint=(.4,.65,1.1));r.box('metal',-2.4,-1.3,.92,.95,-7.75,-5.85,tint=(.9,.9,.95));r.lathe('metal',[(.28,.95),(.4,1.08),(.38,1.08),(.27,.99),(0,.99)],(-1.85,0,-6.4),18,tint=(.35,.3,.3));r.wall(-2.6,-1.3,0,1.2,-7.8,-5.8)
     for i in range(12): a=rnd.uniform(0,6.3);r.lathe('gold',[(.055,.0),(.075,.02),(.055,.04),(.03,.02)],(-1.95+.09*(i%4),.955+.04*(i//4),-7.4+.1*(i%3)),10,tint=(1.1,.75,.35))
     for a in(-7.6,-6.0): r.box('wood',-2.38,-2.32,.95,2.5,a-.03,a+.03,fine=2);r.box('wood',-1.38,-1.32,.95,2.5,a-.03,a+.03,fine=2)
-    for k in range(6): r.quad('plaster',(-2.5,2.6,-7.9+k*.37),(-2.5,2.6,-7.53+k*.37),(-1.1,2.35,-7.53+k*.37),(-1.1,2.35,-7.9+k*.37),to=(-1.8,9,-6.8),tint=(1.2,1.2,1.2) if k%2 else (.2,.45,1),fine=.5);r.quad('plaster',(-2.5,2.59,-7.9+k*.37),(-2.5,2.59,-7.53+k*.37),(-1.1,2.34,-7.53+k*.37),(-1.1,2.34,-7.9+k*.37),to=(-1.8,-9,-6.8),tint=(.8,.8,.85),fine=.5)
+    for k in range(6): r.quad('lime',(-2.5,2.6,-7.9+k*.37),(-2.5,2.6,-7.53+k*.37),(-1.1,2.35,-7.53+k*.37),(-1.1,2.35,-7.9+k*.37),to=(-1.8,9,-6.8),tint=(1.2,1.2,1.2) if k%2 else (.2,.45,1),fine=.5);r.quad('lime',(-2.5,2.59,-7.9+k*.37),(-2.5,2.59,-7.53+k*.37),(-1.1,2.34,-7.53+k*.37),(-1.1,2.34,-7.9+k*.37),to=(-1.8,-9,-6.8),tint=(.8,.8,.85),fine=.5)
     # pots, a bench, a cat's place on the sill
-    for i,(x,z) in enumerate(((2.25,-4),(2.2,-13.4),(-2.25,-22.5),(2.3,-31),(-2.3,-39.5),(2.25,-45))): r.lathe('limestone',[(0,0),(.17,0),(.24,.3),(.2,.42),(.23,.46),(.18,.44),(0,.4)],(x,0,z),14,tint=(1.15,.62,.4));leaves(r,(x,.72,z),(.28,.32,.28),90,[(.2,.5,.2),(.3,.6,.25),(1.2,.3,.3) if i%2 else (.25,.5,.2)],.08);r.wall(x-.25,x+.25,0,1,z-.25,z+.25)
+    for i,(x,z) in enumerate(((2.25,-4),(2.2,-13.4),(-2.25,-22.5),(2.3,-31),(-2.3,-39.5),(2.25,-45))): r.lathe('limestone',[(0,0),(.17,0),(.24,.3),(.2,.42),(.23,.46),(.18,.44),(0,.4)],(x,0,z),14,tint=(1.15,.62,.4));leaves(r,(x,.72,z),(.28,.32,.28),170,[(.2,.5,.2),(.3,.6,.25),(1.2,.3,.3) if i%2 else (.25,.5,.2)],.055);r.wall(x-.25,x+.25,0,1,z-.25,z+.25)
     r.box('limestone',1.75,2.55,.0,.45,-24,-22.4,tint=(1.15,1.15,1.15),solid=True)
     # the terrace at the end, with a balustrade above the sea
-    r.quad('slabs',(-9,0,L),(9,0,L),(9,0,L-6),(-9,0,L-6),to=(0,3,-50),tint=(1.1,1.06,1));r.box('plaster',-9,9,0,.25,L-6.2,L-5.9,tint=WHITE);r.box('plaster',-9,9,.95,1.06,L-6.22,L-5.88,tint=WHITE)
-    for i in range(46): r.lathe('plaster',[(.05,.25),(.085,.45),(.04,.7),(.07,.95)],(-8.8+i*.39,0,L-6.05),8,tint=WHITE)
+    r.quad('slabs',(-9,0,L),(9,0,L),(9,0,L-6),(-9,0,L-6),to=(0,3,-50),tint=(1,.98,.94));r.box('lime',-9,9,0,.25,L-6.2,L-5.9,tint=(1,1,1));r.box('lime',-9,9,.95,1.06,L-6.22,L-5.88,tint=(1,1,1))
+    for i in range(46): r.lathe('lime',[(.05,.25),(.085,.45),(.04,.7),(.07,.95)],(-8.8+i*.39,0,L-6.05),8,tint=(1,1,1))
     r.wall(-9,9,0,1.2,L-6.3,L-5.6)
-    for sd in(-1,1): r.wall(sd*(W+.35)-.45,sd*(W+.35)+.45,0,5,L,5);r.box('plaster',min(sd*9,sd*9.3),max(sd*9,sd*9.3),0,1.1,L-6,L,tint=WHITE)
-    r.quad('plaster',(-W-3,0,4),(W+3,0,4),(W+3,5,4),(-W-3,5,4),to=(0,2,0),tint=WHITE);r.wall(-3,3,0,4,3.6,4.4);r.write()
+    for sd in(-1,1): r.wall(sd*(W+.35)-.45,sd*(W+.35)+.45,0,5,L,5);r.box('lime',min(sd*9,sd*9.3),max(sd*9,sd*9.3),0,1.1,L-6,L,tint=(1,1,1))
+    r.quad('lime',(-W-3,0,4),(W+3,0,4),(W+3,5,4),(-W-3,5,4),to=(0,2,0),tint=(1,1,1));r.wall(-3,3,0,4,3.6,4.4);r.write()
 if want('grave'):
     g=Room('grave')
     def land(u,v):
@@ -86,12 +110,7 @@ if want('grave'):
         x0,x1,z0,z1=min(a[0],b[0]),max(a[0],b[0]),min(a[1],b[1]),max(a[1],b[1]);g.box('plaster',x0-.18,x1+.18,0,1.05,z0-.18,z1+.18,tint=WHITE,sides='xXYzZ');g.wall(x0-.2,x1+.2,0,3,z0-.2,z1+.2)
     g.box('plaster',-11,-1.6,0,.7,-17.3,-16.95,tint=WHITE,sides='xXYzZ');g.box('plaster',1.6,11,0,.7,-17.3,-16.95,tint=WHITE,sides='xXYzZ');g.wall(-11,-1.6,0,3,-17.4,-16.9);g.wall(1.6,11,0,3,-17.4,-16.9);g.wall(-2,2,0,3,-18.6,-18.2)
     for x,z,h in((-9.9,7.7,7.5),(-9.8,-9,6.2),(9.8,-7.5,7.8),(9.9,7.9,6.5),(-9.9,-15.6,5.6),(9.8,-15.8,6.8)):
-        g.lathe('wood',[(.12,0),(.1,.8)],(x,0,z),7,tint=(.6,.5,.4));g.surf('plaster',lambda u,v,x=x,z=z,h=h:[x+(.62*np.sin(pi*np.minimum(1,v*1.02+.06)**.75)*(1+.16*np.sin(u*2*pi*5+v*17)))*np.sin(u*2*pi),.55+h*v,z+(.62*np.sin(pi*np.minimum(1,v*1.02+.06)**.75)*(1+.16*np.sin(u*2*pi*5+v*17)))*np.cos(u*2*pi)],22,22,away=(x,h/2,z),tint=(.13,.28,.13),uv=(3,9));g.wall(x-.3,x+.3,0,2,z-.3,z+.3)
-    for i in range(420):
-        x,z=rnd.uniform(-10.6,10.6),rnd.uniform(-19,8.6)
-        if abs(x)<.9 or(abs(x-6.4)<1.4 and abs(z-.2)<1.3) : continue
-        h=rnd.uniform(.12,.42);a=rnd.uniform(0,6.3);d=np.array([np.cos(a),0,np.sin(a)])*rnd.uniform(.03,.09);p=np.array([x,0,z]);t=p+np.array([rnd.uniform(-.1,.1),h,rnd.uniform(-.1,.1)])
-        for s in(1,-1): g.quad('plaster',p-d,p+d,t+d*.2,t-d*.2,to=p+np.array([-d[2],0,d[0]])*s*99,fine=1,tint=rnd.choice([(.85,.75,.35),(.6,.65,.3),(.75,.7,.4)]))
+        g.wall(x-.3,x+.3,0,2,z-.3,z+.3)
     g.write()
 if want('shore'):
     s=Room('shore')

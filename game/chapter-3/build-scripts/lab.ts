@@ -13,6 +13,7 @@ try {
   for (const n of L.rooms ?? []) for (const m of JSON.parse(readFileSync(`${G}/${n}.json`, 'utf8')).made) await call('model.import', { id: `${n}-${m}`, file: `${n}-${m}.glb`, data: b64(`${G}/${n}-${m}.glb`) });
   let i = 0; for (const [id, file, height] of L.figures ?? []) await call('model.import', { id, name: id, file: `${id}.glb`, data: b64(`${W}/stand/${file}-moves.glb`), ...(existsSync(`${W}/game/${id}.png`) ? { pictures: { 0: b64(`${W}/game/${id}.png`) } } : {}), scene: 'main', height, position: [i++ * 2, 0, 0], ...(id === 'youssef10' ? { pictures: { 0: b64(`${W}/game/youssef.png`) } } : {}) });
   for (const [id, preset, more] of L.sounds ?? []) await call('sound.make', { id, preset, ...(more ?? {}) });
+  for (const [id, more] of Object.entries(L.files ?? {})) { const f = `${W}/snd/${id}`, p = existsSync(`${f}.mp3`) ? `${f}.mp3` : `${f}.wav`; await call('sound.import', { id, data: b64(p), ...(more as any) }); }
   for (const [id, type, start, label] of L.variables ?? []) await call('variable.set', { id, type, start, label });
   for (const [id, name, color] of L.people ?? []) await call('dialogue.setCharacter', { id, name, color });
   for (const id of L.talks ?? []) {

@@ -1,0 +1,164 @@
+{
+  "id": "notebook2",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, chapter 2."
+        }
+      ]
+    },
+    {
+      "id": "signs",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook2.1v2gs",
+          "who": "notebook",
+          "text": "Mum's lid. Six signs, each with a line below it."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.ro44z",
+          "who": "notebook",
+          "text": "A bird. A wave with three fires. A boat. A bridge. A stag. A spring."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.hnbuq",
+          "who": "notebook",
+          "text": "She never drew for fun. I wish she had left a word with it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "grave",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook2.9uxum",
+          "who": "notebook",
+          "text": "Fact. In Mahdia every grave has a small basin for the birds."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.tlq0v",
+          "who": "notebook",
+          "text": "Fact, a hadith, Bukhari 2363: a man gave a thirsty dog water, and was forgiven."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.sgidj",
+          "who": "notebook",
+          "text": "Fact, the Gospel, Matthew 10:42: a cup of cold water for a little one."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.wajtb",
+          "who": "notebook",
+          "text": "Three books, one deed. I only write it down."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "monica",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook2.4zn5t",
+          "who": "notebook",
+          "text": "Fact. Augustine lied to his mother and sailed at night."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.igcrx",
+          "who": "notebook",
+          "text": "He wrote it down himself, years later."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.hk68h",
+          "who": "notebook",
+          "text": "He went to his work. People do that."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "mother",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook2.q5a1l",
+          "who": "notebook",
+          "text": "Low. Like somebody on the stairs."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.41ol9",
+          "who": "notebook",
+          "text": "I wrote down every word she said. I have not shown him the page."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "temple",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook2.wg7r6",
+          "who": "notebook",
+          "text": "Fact, as the historians tell it. 146 before Christ, the last day of Carthage."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.h2zf8",
+          "who": "notebook",
+          "text": "The general gave himself up. His wife did not."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.hxux8",
+          "who": "notebook",
+          "text": "Nobody wrote down her name. Only whose wife she was."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "salt",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook2.7hcn8",
+          "who": "notebook",
+          "text": "Not true: that the Romans ploughed salt into Carthage. No old source says it."
+        },
+        {
+          "type": "say",
+          "id": "notebook2.fue6s",
+          "who": "notebook",
+          "text": "But there was salt on his shoes. Red."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

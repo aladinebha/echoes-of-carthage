@@ -1,0 +1,12 @@
+step 30
+go 2.4 -4
+go 2.4 -7
+go 0 -7.6 
+step 60
+shot chairs
+go 0 -16
+step 60
+shot nave
+go 0 -26.5
+step 60
+shot apse

@@ -15,9 +15,87 @@
       "steps": [
         {
           "type": "say",
-          "id": "ch2-s1-village.4bzt0",
+          "id": "ch2-s1-village.51djq",
           "who": "rania",
-          "text": "I got the lid open. There are scratches inside."
+          "text": "I asked eleven people on the avenue. Nobody remembers him."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.emj4x",
+          "who": "youssef",
+          "text": "He danced there every Saturday."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.be4v3",
+          "who": "rania",
+          "text": "Where he stood there's red salt now."
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch2-s1-village.ut6wx",
+              "text": "Then we go down and fetch him.",
+              "go": "lid-down"
+            },
+            {
+              "id": "ch2-s1-village.5k9qh",
+              "text": "Why do we still know him?",
+              "go": "lid-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lid-why",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.f7xco",
+          "who": "rania",
+          "text": "We looked into that water. The others didn't."
+        },
+        {
+          "type": "go",
+          "to": "lid-down"
+        }
+      ]
+    },
+    {
+      "id": "lid-down",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.nui9e",
+          "who": "rania",
+          "text": "And then? I call you by your name, and you come."
+        },
+        {
+          "type": "say",
+          "id": "ch2-s1-village.ephfq",
+          "who": "rania",
+          "text": "What do I call him?"
+        },
+        {
+          "type": "wait",
+          "seconds": 0.8
+        },
+        {
+          "type": "go",
+          "to": "lid-signs"
+        }
+      ]
+    },
+    {
+      "id": "lid-signs",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch2-s1-village.rc2qs",
+          "who": "rania",
+          "text": "But I got the lid of Mum's watch open. Look."
         },
         {
           "type": "say",
@@ -39,19 +117,9 @@
         },
         {
           "type": "say",
-          "id": "ch2-s1-village.m1upk",
+          "id": "ch2-s1-village.ixuc5",
           "who": "rania",
-          "text": "The line is water. I think."
-        },
-        {
-          "type": "wait",
-          "seconds": 0.5
-        },
-        {
-          "type": "say",
-          "id": "ch2-s1-village.94fxt",
-          "who": "rania",
-          "text": "And it's a door. Look at the dots. Those are nails."
+          "text": "The line is water. And it's a door. Those dots are nails."
         },
         {
           "type": "end"

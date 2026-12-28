@@ -188,6 +188,8 @@ use
 step 30
 talk
 say
+go -1 2
+use 3
 go 1 2
 use 2
 go 2.45 2.2

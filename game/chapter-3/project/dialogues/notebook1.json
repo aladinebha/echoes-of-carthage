@@ -1,0 +1,210 @@
+{
+  "id": "notebook1",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, chapter 1. Every page: fact, legend or invention. The sources stand in from-claude/ch1-3-notebook_v1.md."
+        }
+      ]
+    },
+    {
+      "id": "heard_gold",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.v5546",
+          "who": "notebook",
+          "text": "Fact. Souk El Berka was built in 1612, to sell people."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.jg6kl",
+          "who": "notebook",
+          "text": "From West and Central Africa. It was forbidden in 1846."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.bcfmv",
+          "who": "notebook",
+          "text": "Today they sell earrings there. I bought one pair and never wore them."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "met_mahrez",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.1ihnn",
+          "who": "notebook",
+          "text": "Fact. Jasmine is sold in the street, in small bunches."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.hmq2s",
+          "who": "notebook",
+          "text": "Men wear it behind the ear. Dad did, on Saturdays."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "met_dancer",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.tpkxv",
+          "who": "notebook",
+          "text": "Legend. Bou Saadia looks for his daughter, who was sold."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.fw8m9",
+          "who": "notebook",
+          "text": "In no version does he find her."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.jxhw9",
+          "who": "notebook",
+          "text": "Nobody wrote down his own name either. I should have asked first."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "at_basin",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.4h0ox",
+          "who": "notebook",
+          "text": "Fact. The cathedral opened in 1897, on an old cemetery."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.yyyof",
+          "who": "notebook",
+          "text": "After 1775 enslaved people lay there in two vaults."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.544ba",
+          "who": "notebook",
+          "text": "Grown-ups in one, children in the other."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "heard_down",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.36akt",
+          "who": "notebook",
+          "text": "Fact. Makloub means \"turned over\". It is a sandwich."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.c0jfo",
+          "who": "notebook",
+          "text": "He was under the ground and thought of lunch. So he is alive."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "word_said",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.50l5w",
+          "who": "notebook",
+          "text": "Fact. Tertullian of Carthage is the first we know to write \"trinitas\"."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.34i3e",
+          "who": "notebook",
+          "text": "His picture for it: a spring, a river, a stream."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.wid98",
+          "who": "notebook",
+          "text": "Invention: the room with the three channels, and the goats."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "diary_done",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.vj6g4",
+          "who": "notebook",
+          "text": "Fact. Perpetua kept a diary in prison. She died in 203."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.znr3t",
+          "who": "notebook",
+          "text": "She wrote that one day a name came over her lips. Her brother's."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.zarvt",
+          "who": "notebook",
+          "text": "He was seven, and thirsty, and the rim was too high."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "at_ladder",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook1.6qxo3",
+          "who": "notebook",
+          "text": "Fact. The Numidian script writes hardly any vowels."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.t5o2o",
+          "who": "notebook",
+          "text": "We can read it because one stone said everything twice."
+        },
+        {
+          "type": "say",
+          "id": "notebook1.fyuuh",
+          "who": "notebook",
+          "text": "The letters on the rim: I have them. The words: not yet."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

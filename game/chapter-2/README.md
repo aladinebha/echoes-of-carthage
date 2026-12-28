@@ -24,3 +24,11 @@ A program played all six scenes in one single run on the engine without a screen
 ## How it is built
 
 `build-scripts/make2.sh` puts it together from chapter 1's project and a folder with the new figures, rooms, sounds and talks (`lab.ts`, `lab2.json`). `rooms3.py` makes the places, `build2.py` the scenes, `game2/` holds the scripts, `t2/whole.txt` the steps of the program that played it. The paths are those of the computer it was built on.
+
+## Improved on 28 December 2026
+
+- The white village has rough walls, blue lattice windows, nailed doors and a paved street now.
+- Music and sounds are our own, computed by `build-scripts/sounds.py`: one tune in several versions, a background for every kind of place, and the single sounds. Nobody has listened to them critically yet.
+- N opens Rania's notebook. The pages stand in `from-claude/ch1-3-notebook_v1.md`.
+- What was repaired in the story, and what is still open, stands in `from-claude/ch1-3-critic_v1.md`.
+- After this a program played the chapter again, from its beginning to its end. In a real Chrome only the beginning was tried.

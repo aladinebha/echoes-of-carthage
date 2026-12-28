@@ -52,6 +52,8 @@ Youssef: A cup. Of clay. It's empty.
 Rania: Good.
 Youssef: And a stick with notches.
 Rania: A measure. So that nobody gets too little.
+Rania: Now come home. Youssef!
+Youssef: Wait. There's somebody in the water.
 [end]
 
 == parents
@@ -68,4 +70,8 @@ Rania: I know.
 == parents-2
 Youssef: Then why does it feel like they did?
 [wait 2.5]
+Rania: Youssef.
+[wait 0.9]
+Rania: Come home. I'll tell you all of it.
+[wait 1.5]
 [end]

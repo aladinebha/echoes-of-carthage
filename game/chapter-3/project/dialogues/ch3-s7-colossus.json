@@ -240,6 +240,18 @@
           "text": "A measure. So that nobody gets too little."
         },
         {
+          "type": "say",
+          "id": "ch3-s7-colossus.9kjiv",
+          "who": "rania",
+          "text": "Now come home. Youssef!"
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.44pwj",
+          "who": "youssef",
+          "text": "Wait. There's somebody in the water."
+        },
+        {
           "type": "end"
         }
       ]
@@ -305,6 +317,26 @@
         {
           "type": "wait",
           "seconds": 2.5
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.7qht6",
+          "who": "rania",
+          "text": "Youssef."
+        },
+        {
+          "type": "wait",
+          "seconds": 0.9
+        },
+        {
+          "type": "say",
+          "id": "ch3-s7-colossus.h69u7",
+          "who": "rania",
+          "text": "Come home. I'll tell you all of it."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.5
         },
         {
           "type": "end"

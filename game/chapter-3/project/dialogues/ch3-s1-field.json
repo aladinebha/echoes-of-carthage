@@ -15,9 +15,21 @@
       "steps": [
         {
           "type": "say",
-          "id": "ch3-s1-field.ek946",
+          "id": "ch3-s1-field.3layu",
           "who": "youssef",
-          "text": "The second picture is a boat."
+          "text": "You still haven't told me what they chose."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.o7zf7",
+          "who": "rania",
+          "text": "The next picture is a boat."
+        },
+        {
+          "type": "say",
+          "id": "ch3-s1-field.7fshd",
+          "who": "youssef",
+          "text": "Rania."
         },
         {
           "type": "say",

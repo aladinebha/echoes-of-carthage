@@ -28,3 +28,11 @@ A program played it on the engine without a screen, in two runs that overlap: fr
 ## How it is built
 
 `build-scripts/make3.sh` puts it together from chapter 1's project, the figures of chapter 2 and a folder with the new ones (`lab.ts`, `lab3.json`). `rooms4.py` and `props3.py` make the places and things, `horse3.py` the skeleton and the moves of the horse, `aim.py` the seat of the rider, `build3.py` the scenes, `game3/` holds the scripts, `t3/` the steps of the program that played it. The paths are those of the computer it was built on.
+
+## Improved on 28 December 2026
+
+- Wheat, olive trees and dry grass are cut-out plants now, and the ground of the Reflection is wet.
+- Music and sounds are our own, computed by `build-scripts/sounds.py`: one tune in several versions, a background for every kind of place, and the single sounds. Nobody has listened to them critically yet.
+- N opens Rania's notebook. The pages stand in `from-claude/ch1-3-notebook_v1.md`.
+- What was repaired in the story, and what is still open, stands in `from-claude/ch1-3-critic_v1.md`.
+- After this a program played the chapter again, in overlapping parts. In a real Chrome only the beginning was tried.

@@ -1,0 +1,158 @@
+{
+  "id": "notebook3",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, chapter 3."
+        }
+      ]
+    },
+    {
+      "id": "utica",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook3.x4ai6",
+          "who": "notebook",
+          "text": "Fact. Utica means \"old\". It is older than Carthage."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.73cln",
+          "who": "notebook",
+          "text": "The river filled its harbour. The sea is ten kilometres away now."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.13nwx",
+          "who": "notebook",
+          "text": "Moncef hangs his gate on an anchor. Fact. I have seen it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook3.3k1xy",
+          "who": "notebook",
+          "text": "Fact. The House of the Cascade had a pool with fish made of small stones."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.j04bz",
+          "who": "notebook",
+          "text": "Invention: that one of them blinked. Youssef insists on it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook3.k78ps",
+          "who": "notebook",
+          "text": "Fact, as Polybius tells it. 203 before Christ, a camp of reeds near Utica."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.59q5z",
+          "who": "notebook",
+          "text": "It burned in the night. The people inside thought it was an accident."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.4oi0v",
+          "who": "notebook",
+          "text": "He tells who had the plan. The names of the dead are missing."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "riders",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook3.ce34v",
+          "who": "notebook",
+          "text": "Fact. Numidian riders had no saddle and no bridle."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.egt05",
+          "who": "notebook",
+          "text": "A rope, a small stick, and a horse that agreed."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "queen",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook3.pgyey",
+          "who": "notebook",
+          "text": "Fact, as Livy tells it. Masinissa sent Sophonisba the cup."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.a5up3",
+          "who": "notebook",
+          "text": "He has a speech in the book, and Scipio has one."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.420l6",
+          "who": "notebook",
+          "text": "Invention: that somebody asked her what she wanted."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook3.mdbgx",
+          "who": "notebook",
+          "text": "Fact. A market table with Punic and Roman measures stands in Lepcis Magna."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.q0t07",
+          "who": "notebook",
+          "text": "Ours in Utica is made up after it."
+        },
+        {
+          "type": "say",
+          "id": "notebook3.c4fqn",
+          "who": "notebook",
+          "text": "The stone of Dougga is real. It is in London, and nobody sees it."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

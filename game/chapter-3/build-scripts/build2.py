@@ -8,7 +8,7 @@ G7='/home/user/meshy-work/g7/'
 for f in('folk','cue','way','prompt','follow','caption'): G.script(f,H+'game/'+f+'.ts')
 for f in('held','appears','signs','grave','beach','night','oracle','temple-eye','lane'): G.script({'signs':'lid-signs','grave':'grave-water','night':'night-shore','oracle':'oracle-fights','lane':'lane-night','beach':'beach-lamp'}.get(f,f),H+'game2/'+f+'.ts')
 clips=L.find('youssef10')['components']['AnimationPlayer']['clips']
-SKIN={'limestone':{'relief':.7,'gloss':.3},'plaster':{'relief':.25,'gloss':.15},'slabs':{'relief':.8,'gloss':.4},'rock':{'relief':.6,'gloss':.25},'wood':{'relief':.5,'gloss':.45},'gold':{'relief':.5,'gloss':.8,'metal':.8},'metal':{'relief':.3,'gloss':.7,'metal':.8},'dark':{'relief':.3,'gloss':.1}}
+SKIN={'limestone':{'relief':.7,'gloss':.3},'plaster':{'relief':.25,'gloss':.15},'slabs':{'relief':.8,'gloss':.4},'rock':{'relief':.6,'gloss':.25},'wood':{'relief':.5,'gloss':.45},'gold':{'relief':.5,'gloss':.8,'metal':.8},'metal':{'relief':.3,'gloss':.7,'metal':.8},'dark':{'relief':.3,'gloss':.1},'lime':{'relief':.35,'gloss':.12},'studs':{'relief':.5,'gloss':.35},'lattice':{'relief':.4,'gloss':.3},'setts':{'relief':.9,'gloss':.35}}
 def room(s,name,solid=True,p=(0,0,0),turn=0,called=None,parent=None,scale=None,**m):
     r=json.load(open(G7+name+'.json'));ids=[s.mesh(f'{called or name.capitalize()} {k}',p,f'{name}-{k}',None if k=='plaster' and name in('village','grave') else 't-'+{'dark':'rock'}.get(k,k),turn,scale,parent,**{**({'gloss':.12} if k=='plaster' and name in('village','grave') else SKIN[k]),**m}) for k in r['made']]
     if solid:
@@ -67,7 +67,13 @@ eye=v.script('Eye','follow',(0,0,2.6),back=3.1,high=1.45,side=.4,left=-2.05,righ
 
 # -- 2. the grave above the sea
 g=Scene('grave','Above the sea',{'clearColor':'#a8cbe6','fogColor':'#d8e2e4','fogNear':40,'fogFar':1000,'haze':.4},MODERN(glow=.55,glowThreshold=.88,vignette=.22))
-sky(g,(0,-20,-20),'p-sky-day');SUN(g,[-.62,-.5,-.6],'#ffe6bc','#90a8cc','#c8b48c');room(g,'grave');sea(g,-38,'#2f86b8',-430,0,900);coast(g,(-70,-40,-560),0,1.5)
+sky(g,(0,-20,-20),'p-sky-day');SUN(g,[-.62,-.5,-.6],'#ffe6bc','#90a8cc','#c8b48c');room(g,'grave')
+for i,(x,z,k) in enumerate(((-9.9,7.7,1.05),(-9.8,-9,.88),(9.8,-7.5,1.1),(9.9,7.9,.92),(-9.9,-15.6,.8),(9.8,-15.8,.96))):
+    for q in('wood','twig'): g.mesh(f'Cypress {i+1} {q}',(x,0,z),'cypress-'+q,'t-'+q,i*1.7,(1,k,1),gloss=.12,sway=.2 if q=='twig' else 0)
+for i in range(70):
+    x=((i*37)%211)/10-10.5;z=((i*53)%277)/10-19
+    if abs(x)>1.1 and not(abs(x-6.4)<1.5 and abs(z-.2)<1.4): g.mesh(f'Dry grass {i+1}',(x,0,z),'tuft-straw','t-straw',i*2.4,.55+.5*((i*7)%5)/5,sway=.4)
+g.d;sea(g,-38,'#2f86b8',-430,0,900);coast(g,(-70,-40,-560),0,1.5)
 hg=hero(g,(0,.06,7.2));jasmine(g,hg);in_hand(g,hg);rania(g,(1.0,0,6.9),props={'beside':1.15,'room':9})
 g.mesh('Water in the basin',(0,.3,-10.13),'round','t-water',scale=(.4,.012,.4),tint='#8fd0e8',gloss=.95)
 thing(g,'cup','Cup on the ground',(.62,-9,-9.62))
@@ -156,4 +162,6 @@ for k in glob.glob(out+'/dialogues/ch1-*')+glob.glob(out+'/cinematics/*'): os.re
 for k,x in J['story'].items():
     if isinstance(x,list): J['story'][k]=[q for q in x if not(isinstance(q,str) and q.startswith('ch1-')) and not(isinstance(q,dict) and k=='characters' and q['id'] in('watchmaker','perfume-seller','mahrez','dancer','writer','perpetua','father','boy','herald','neighbour'))]
 J['assets']=[a for a in J['assets'] if a['kind']!='script' or a['id'] in used]
+sys.path.insert(0,'/root/r32scripts/echo10');from places import soundscape,notebook
+soundscape(G,{'village':'air-village','grave':'air-field','beach':'air-sea','night':'air-sea','temple':'air-fire','lane':'air-church'});notebook(G,2,'signs=heard_lid grave=grave_done monica=monica_done mother=heard_mother temple=heard_walk salt=heard_walk')
 G.look();G.prune();G.save()

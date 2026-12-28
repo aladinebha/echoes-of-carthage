@@ -104,16 +104,11 @@ go 0 352 z
 talk
 step 320
 say dry
+
 go 0 322 z
-to -14 315
-say hurts
-to -23.7 306
-say hurts
+go -20 316 z
 talk
-step 200
-say
-to -26.8 305.6
-step 30
+go -26.8 306 x
 say
 use
 wait scene church
@@ -121,15 +116,16 @@ step 40
 go 0.3 -4
 say
 use
-#shot basin
+shot basin
 talk
 step 200
-#shot pull
+shot pull
 step 240
 talk
 say bench
-go -7 -8
-go -7 -29 z
+go -3 -6
+go -7 -6
+go -7.3 -29 z
 go -7.2 -31.3 z
 use
 step 100
@@ -138,10 +134,7 @@ talk
 go -7.3 -37 z
 wait scene below
 step 60
-talk
 say
-go 0 -11 z
-go 1 -7.6 z
 go 1 -7.6 z
 use
 say lamp
@@ -174,19 +167,19 @@ go 4.6 -53
 go 4.6 -58 z
 go 4.6 -63.6 z
 step 100
-#shot diary
+shot diary
 talk
 step 200
-#shot father
+shot father
 talk
 step 420
-#shot writes
+shot writes
 talk 1
 say diary_done
 go 4.6 -71 z
 go 4.6 -76.4 z
 step 30
-#shot boy
+shot boy
 talk
 go 4.6 -76.8 z
 say
@@ -200,7 +193,7 @@ use
 step 40
 talk 2
 say boy_done jasmine jasmine_left
-#shot after
+shot after
 go 9.6 -76
 go 10 -87.6 z
 say
@@ -209,19 +202,34 @@ step 120
 say
 
 wait scene ladder
-say
-wait scene ladder
 step 90
 step 60
-#shot foot
+shot foot
 step 90
 talk
 say
 use
 step 60
-#shot tread
+shot tread
 step 60
-climb
+move 0 1 200
+shot climb
+where Youssef
+move 0 1 200
+where Youssef
+shot blades
+move 1 1 300 faster
+where Youssef
+move -1 1 300 faster
+where Youssef
+move 1 1 600 faster
+where Youssef
+move -1 1 600 faster
+where Youssef
+shot high
+say
+
+move 1 1 600 faster
 wait scene herald
 step 90
 go 2.5 -308.5 z
@@ -238,18 +246,18 @@ say
 use
 talk
 step 30
-#shot basil
+shot basil
 go -0.9 1.0 z
 go 0.5 1.1
 use
 step 60
-#shot film
+shot film
 talk
 step 200
-#shot out
+shot out
 step 160
-#shot street
+shot street
 talk
 step 260
-#shot end
+shot end
 say chapter_1

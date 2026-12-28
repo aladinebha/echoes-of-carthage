@@ -1,0 +1,34 @@
+step 60
+shot 3-start
+step 60
+talk
+go 0 -4.6 z
+use
+step 30
+shot 3-whole
+talk
+go 0 -8 z
+step 300
+say
+step 200
+go 0 -4.6 z
+use
+go 0 -13.4 z
+say
+step 10
+talk
+go 0 -19 z
+shot 3-second
+use
+go 0 -31 z
+use
+go 0 -44 z
+say
+go 0 -47 z
+step 20
+shot 3-huts
+talk
+go 0 -56.4 z
+use
+wait scene camp
+say

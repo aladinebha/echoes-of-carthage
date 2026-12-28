@@ -1,0 +1,48 @@
+say
+step 60
+shot 6-start
+go 0 3.2 z
+talk
+step 20
+talk
+step 20
+talk
+go -1 2 x
+shot 6-table
+use 3
+talk
+say
+go 0 2
+use
+go 1 2
+use 1
+go 2.45 2.2
+use
+step 30
+talk
+say
+go -1 2
+use 3
+go 1 2
+use 2
+go 2.45 2.2
+shot 6-scales
+use
+step 20
+talk
+wait scene colossus
+say
+step 100
+shot 7-start
+go -2.6 3 z
+go -2.6 -2.4 x
+go 0 -2.4 x
+step 20
+talk
+shot 7-stands
+iron
+say
+step 60
+use
+wait scene field
+say met_farmer has_cup iron chapter_3

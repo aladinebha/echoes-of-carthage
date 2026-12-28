@@ -42,7 +42,7 @@ export default class Eye extends Behavior {
       saves.save();
       cinematics.play('under');
     }
-    audio.ambience('air', { volume: 0.22 });
+    audio.ambience('air-under', { volume: 0.22 });
     audio.music('under', { fade: 4, volume: 0.4 });
     audio.echo(2.6, 0.32);
   }

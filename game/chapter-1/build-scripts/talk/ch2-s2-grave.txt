@@ -1,0 +1,51 @@
+# Chapter 2, scene 2: the grave above the sea. Nobody fights here.
+== arrive
+Rania: Hello, Mum.
+[wait 0.8]
+Youssef: The basin's empty.
+Rania: It rained on Thursday. It doesn't stay any more.
+Youssef: What's it for? The other stones haven't got one.
+Rania: In Mahdia they all do. So the birds can drink.
+-> arrive-2
+
+== arrive-2
+Rania: She asked for it once, over lunch. So I had it made.
+[wait 0.6]
+Rania: I brought the cup. The well is up there.
+[end]
+
+== first
+Youssef: That was half of it.
+Rania: You ran.
+Youssef: I walked with ambition.
+[end]
+
+== full
+# The first birds come.
+[wait 0.8]
+Rania: There they are.
+Youssef: That one stays down there. It doesn't fly.
+[wait 0.8]
+Youssef: There's a little left in the cup.
+[end]
+
+== drinks
+# The bird on the ground drinks. For a while nobody says anything.
+[wait 1.6]
+Youssef: What did her voice sound like?
+Rania: Don't you know any more?
+Youssef: I know that she laughed. I don't know how.
+[wait 1]
+Rania: Low. Like somebody on the stairs.
+-> drinks-2
+
+== drinks-2
+Rania: The second picture. A wave, and three small fires.
+Youssef: That's the beach. Down there.
+Rania: Bring the cup.
+[set grave_done]
+[end]
+
+== not-yet
+Rania: The basin first.
+[end]

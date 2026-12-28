@@ -44,7 +44,7 @@ export default class Below extends Behavior {
 
   onStart(): void {
     saves.save();
-    audio.ambience('air', { volume: 0.12 });
+    audio.ambience('air-cave', { volume: 0.12 });
     audio.music(undefined, { fade: 5 });
     audio.echo(3.6, 0.5);
     vars.set('busy', 0);
@@ -125,7 +125,10 @@ export default class Below extends Behavior {
       light.light.intensity = 1.1 + 0.1 * math.sin(this.since * 9.1) + 0.07 * math.sin(this.since * 14.7);
     }
     // The quiet of the church ends at the wall without names.
-    if (hero.z < -17 && !audio.playing('deep')) audio.music('deep', { fade: 6, volume: 0.4 });
+    // At the pool a single flute has the tune.
+    const small = vars.get('met_boy') === true && vars.get('boy_done') !== true;
+    if (small && !audio.playing('boy')) audio.music('boy', { fade: 2, volume: 0.45 });
+    if (!small && hero.z < -17 && !audio.playing('deep')) audio.music('deep', { fade: 6, volume: 0.4 });
 
     // The gates.
     let nearest = -1;

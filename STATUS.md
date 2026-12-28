@@ -1,16 +1,17 @@
 # Where the work stands
 
-27 December 2026.
+28 December 2026.
 
 - **The story:** the director has said yes to the new story, and chapters 3 and 4 play in Utica and Bizerte again. It is version 3 in `team/1-story-and-rules.md`. Nobody has read chapters 3 and 4 in this form yet.
 - **Chapters 1, 2 and 3:** playable from start to end, with first words. **Chapter 4:** in work. The director said to go on without waiting for the others.
 
 | Who | Task | Where it will be | State |
 |---|---|---|---|
-| ChatGPT | Scenes 1 and 6 as dialogue, then stop until the director has read them | `from-chatgpt/` | open |
-| ChatGPT | The other seven scenes | `from-chatgpt/` | after a yes to the first two |
-| ChatGPT | 12 key pictures, 24 sounds, 3 tunes, 10 notebook entries | `from-chatgpt/` | open |
-| Grok | Criticism, 40 references, 6 moving previews, voices of players | `from-grok/` | open |
+| ChatGPT | Scenes 1 and 6 as dialogue, then stop until the director has read them | `from-chatgpt/` | not delivered. The director asked Claude to do the work: see the row below |
+| ChatGPT | The other seven scenes | `from-chatgpt/` | not delivered. The director asked Claude to do the work: see the row below |
+| ChatGPT | 12 key pictures, 24 sounds, 3 tunes, 10 notebook entries | `from-chatgpt/` | not delivered. The director asked Claude to do the work: see the row below |
+| Grok | Criticism, 40 references, 6 moving previews, voices of players | `from-grok/` | not delivered. The director asked Claude to do the work: see the row below |
+| Claude | Instead of ChatGPT and Grok: criticism, notebook, music and sounds, better places in chapters 1 to 3 | `from-claude/`, `game/chapter-1/` to `game/chapter-3/` | done. Not done: key pictures, references, moving previews, voices of players |
 | Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `game/avenue-by-day/` | done, the director said yes. Not timed on a real device |
 | Claude | The Reflection with the city overhead | `game/reflection/` | done, the director said yes. Not timed on a real device |
