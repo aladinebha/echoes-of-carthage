@@ -1,279 +1,307 @@
 # Echoes of Carthage: the story and the rules
 
-Version 3, 27 December 2026. The director has said yes to version 2 and wanted Utica and Bizerte to stay. So chapters 3 and 4 are written anew here, with the places and guardians of the first draft. Chapter 1 is the same as in version 2.
+Version 4, 28 December 2026. The director asked for a big rework of the story, with Devil May Cry 3, Dante's Inferno and Code Vein as examples of how a story can live inside a game of fights, and wrote chapter I anew. Nothing is taken from those games. Version 3 is kept in `notes/story-version-3.md`.
 
-This file is for every AI that works on the game. The person who leads the project is called "the director" here. Only Claude changes this file, and only after the director has said yes.
+What stays from version 3: the five people, the six places, the land with all its faiths, the names, the thirst, and the question at the end. What is new: a night that never stops, guardians who were people, a rival with Youssef's face, and one truth behind everything that is found piece by piece.
 
-If something in here seems wrong to you, do your task as it is written and put your objection into your note. Do not change the story on your own.
+The person who leads the project is called "the director" here.
 
 ## 1. What we make
 
-An adventure in the third person that runs in a browser, on a PC and on a phone. A brother and a sister from Tunis. One of them is in the real city, the other in its reflection under the water. The player walks, talks, listens, solves riddles and sometimes fights.
+A dark action-adventure in the third person that runs in a browser. The player fights first, then finds out why. Six chapters, one night in each, one country.
 
-Six chapters of about 45 minutes. First we make chapter 1 alone, as a complete small game.
+**In one sentence:** the water under Tunis rises and shows the city that was, and Youssef, who is 18, fights his way down through six drowned gates to bring his sister home, while a man with his own face, 17 years older, does everything to stop them.
 
-The whole story asks one question: **When do you hold on to someone, and when do you let go?**
+**The question under it:** when do you hold on to someone, and when do you let go?
 
-One deed holds it together: **giving water to the thirsty.** The Numidian, the Christian and the Muslim worlds of this land all know it.
+**What drives every chapter:** reach Rania. Find out what our parents did. Both are always on the way, and the player can say at any moment which of the two is next.
 
 ## 2. The laws of the world
 
-You can refer to these by number.
+Nobody explains them. The player sees them happen.
 
-1. **All water under the land is one.** Springs, wells, cisterns, the old aqueduct, the sea. It keeps what it has seen.
-2. **The Reflection.** Where water is still enough to mirror, the Reflection hangs beneath it: the same place, upside down, without people. Things from different times stand there side by side. Whoever is inside sees the real city hanging overhead like a ceiling, with its lamps, trams and people. Youssef calls it El Makloub, "the upside-down one". That is also the name of a sandwich, and he knows it.
-3. **One inside, one outside.** The siblings see and hear each other only through water: a puddle, a basin, a glass. So whenever they talk to each other, water has to be in the picture. Where there is no water, they are alone.
-4. **What the one outside moves, moves inside too.** A lamp, a door, a tap. Not the other way round.
-5. **A name is the way back.** Whoever goes in needs somebody outside who says their name. Without that they do not find home. The player has to see this at the end of every chapter: one calls the name, the other follows the voice. The end of the story depends on it.
-6. **A name is a drink.** The dead whose names are still spoken are quiet. The dead whose names nobody wrote down are thirsty. All of them together are the Thirst.
-7. **Red salt.** Where the Thirst has drunk, red salt stays behind. Whomever it swallows is forgotten by everybody, except by those who have looked into the Reflection themselves.
-8. **Quiet places.** The Thirst stays outside churches and mosques and away from graves, because the dead are still called by their names there. Nobody fights there. The game saves there.
-9. **The creatures are not the dead.** They are silt and lost things that the Thirst moves. When one breaks, one ordinary thing remains: a key, an earring, a child's shoe. The player never kills a dead person.
-10. **The guardians** are memories that cannot let go of somebody. A fight with one ends when it lets go, not when it is dead.
-11. **Water does not know before from after.** So somebody can come through it who has not happened yet.
+1. **All water under the land is one, and it keeps what it has seen.** What it keeps is an Echo.
+2. **Where water is still, the other side hangs beneath it:** the same place, upside down, from all times at once. Youssef calls it El Makloub, "the upside-down one". That is also the name of a sandwich, and he knows it.
+3. **Six gates stand between the two sides:** Tunis, Carthage, Utica, Bizerte, Ichkeul, Zaghouan. In each lies a shard of fired clay with one old sign on it. Everybody calls them seals. Nobody knows what they were once part of.
+4. **A gate turns on somebody who has been on both sides.** Such a one is a Hinge.
+5. **A gate that is open has to be held from inside.** Whoever holds it too long puts on the greatest loss of that place like a coat, and becomes its guardian.
+6. **A guardian is not killed.** A fight with one ends when it lets go.
+7. **The creatures are not the dead.** They are silt and lost things that the water moves. When one breaks, one ordinary thing remains: a key, an earring, a child's shoe.
+8. **A name is the way back.** Somebody outside has to say it. Whoever stays inside too long forgets their own.
+9. **Red salt** stays where the water has taken somebody. The people outside begin to forget them.
+10. **Water does not know before from after.** So somebody can come through it who has not happened yet. And an hour inside is not an hour outside.
+11. **Quiet places.** The water stays out of churches and mosques and away from graves. Nobody fights there.
 
-Nobody in the game explains these laws. The player sees them happen. Then somebody makes a joke or guesses wrong.
+## 3. The truth, which the player finds piece by piece
 
-## 3. The people
+In October 2016 a family spends a Friday at the old temple of the waters in Zaghouan. The father measures the spring for his work. The boy, eight years old, falls into the basin. He is under for four minutes. When they pull him out he breathes, and does not wake up.
 
-**Youssef, 18.** He has just finished school. He jokes when he is afraid, and the more afraid he is, the shorter the jokes get. When it is really serious he goes quiet. He wants everything to stay as it is. His wound: his father said "I'll be home before you wake up", and did not come. His mistake, which the player should notice only late: **he never asks anybody for a name.**
+The mother restores old things and has read about the six gates. The father knows where every old water runs. What the water has taken can walk out again, if all six gates are open at the same hour and somebody holds each one. They ask the four people of the father's team for that one hour. They believe that it is an hour.
 
-**Rania, 23, his sister.** She restores old things in a museum. She has been half a mother to him since their parents died. She speaks precisely and dryly, and hides behind facts when something hurts. She asks everybody for their name and writes it into her notebook. Two things she keeps from him: she has an offer to work abroad for two years, and she knows that their parents went on purpose.
+At the bed in the hospital the father says: "I'll be home before you wake up."
 
-**The older Youssef, 35.** He comes from a time in which Rania went into the water and did not come back. He says little and never finishes a sentence that has her name in it. In his time nobody else remembers that he ever had a sister. He ran in after her, and for 17 years he has been in the Reflection, calling one name. That was his mistake, and he understands it only in chapter 6. Since the first Saturday he can come out for a short while.
+Youssef wakes up at ten past four in the morning. Five of the six hold their gates until they are closed. The sixth, Nader, hears his dead mother in the water, and runs. So his gate stays open a hand's breadth, and the other five have to stay where they are, to hold what presses through it. In the newspaper it says: accident in a flooded gallery, five dead.
 
-**The boy, about 7.** He stands at a pool and cannot reach the water. He is polite and patient, like a child who was told to wait. He never complains, never threatens and never asks for pity. He is no single person from history. **His name is the last secret of the story. Nobody writes it down, not in a text, a note or a file name. Where you need it, write [NAME].**
+- **Youssef knows** that his parents died at work. He remembers only the sentence, and thinks that it belongs to an ordinary evening.
+- **Rania knows** that he was in the water, and that they went for him. She was thirteen and swore that he would never hear it. For ten years she has watched him feel left behind, and has said nothing.
+- **Nader knows** all of it, and builds wells for dry villages.
+- **Nobody knows** that when the boy was over there, somebody was with him at the pool: another child, who had been waiting for a very long time, and who said: "Go. They are calling you. Nobody is calling me." Youssef has forgotten it. He remembers it in the last chapter.
 
-**The Thirst.** Everybody whose name was not written down. It speaks with many voices and always says "we". It does not hate. "We were here too." It never uses holy words.
+## 4. The people
 
-**Leila and Hatem, the parents.** She restored old things and was funny. Youssef has his jokes from her and does not know it. He was a water engineer and promised too easily. In 2016 something began to call from the spring of Zaghouan. They closed it from the inside, both together, and so nobody was left outside to call them (law 5). The player can work that out. Nobody says it. Only Leila's watch came back. It has run backwards ever since.
+**Youssef, 18.** Quick, funny, tired of being the one who is looked after. The more he is afraid, the shorter his jokes. When it is really serious, he goes quiet. In chapter I he fights like somebody who has never done it, in chapter VI like somebody who wishes that he had never learnt it. He is angry about one thing: that everybody calls him something, Hinge, boy, brother, and nobody Youssef. **His own mistake, which the player should notice only late: he never asks anybody for a name.** He says big guy, chief, lady.
 
-**Nader, about 50.** He runs NORIA, a project that is to bring water to dry villages. He comes from such a village. He is no villain. On the first Saturday his new pump draws the old water from under the city, and that wakes the Thirst. He knew Hatem, and says so too late.
+**Rania, 23, his sister.** Restores old things in a museum, like their mother. Precise and dry, and hides behind facts when something hurts. She asks everybody for their name. She keeps three things from him: that he was in the water; that the signal from under the avenue is a knock she knows; and that she means to go down to the last gate and open it, because five people went in there and nobody ever came to call them. She is not a prize at the end of the way. She has a plan, and it is the more dangerous one.
 
-**The Keeper.** A woman of no clear age who kept the list of names. Kings, saints and generals are on it. For the others there "was not enough room". She has forgotten her own name.
+**The older Youssef, 35.** In his time Rania opened the sixth gate. The water came out, the country forgot itself, and she did not come back. Nobody but him remembers that he had a sister. He ran in after her, so nobody stood outside any more to call them, and for 17 years he has called one name from inside. Now he goes from gate to gate to stop her, and if he cannot, he knows an earlier place to do it: the night of 2016. If nobody comes for the boy, nobody will ever have to go. He fights with the same moves as the player, only that he has finished practising. He is right about what will happen and wrong about what follows from it. He never finishes a sentence that has her name in it.
 
-**The dancer.** A Black Tunisian of about 55. On Saturdays he dances Bou Saadia, as his father did. He is funny, dignified and never a joke. "Bou Saadia is not a name. It only says whose father I am." To call him back, the siblings would need his real name. That is why they set out. The director chooses it; until then write [DANCER].
+**The Keeper.** A woman of no clear age who writes down names on the other side, one after the other. The player meets her at the basins where the game is saved. She asks "Name?" every time, and writes it down. She has forgotten her own. **She is the older Youssef's Rania.** He has called her for 17 years, and she has heard it, and did not know that it was meant for her.
 
-**The watchmaker,** old, in the medina. **Mahrez,** who sells jasmine. **The woman who locks up the cathedral** after Mass on Saturday evening. She asks no questions and puts a chair next to Rania.
+**Nader, about 50.** Runs NORIA, which pumps water for dry villages. He comes from such a village, where it runs on Tuesdays. He is no villain. He ran away once, for a reason that everybody would understand. On the first night his pump under the avenue breaks into the old water, because he did not dare to tell his people why they must not drill there.
 
-## 4. The three cups
+**Hatem and Leila, the parents.** He was a water engineer, and at home he knocked the same way every evening: three short, one long. She restored old things and was funny. Youssef has his jokes from her and does not know it.
 
-In the Reflection they are precious. In the real world they are ordinary: one of clay, one of tin, one of wood. Each one remains where a guardian has let go.
+**The boy, about 7.** He stands at a pool whose rim is too high. He is polite and patient, like a child who was told to wait. He never complains and never threatens. **His name is the last secret of the story. Nobody writes it down, not in a text, a note or a file name.**
 
-| Cup | What is told | What it teaches | Who carries it at the end |
-|---|---|---|---|
-| Numidian, 203 BC. Clay, from chapter 3 (Utica) | King Masinissa sent poison to his wife Sophonisba, so that Rome could not show her as a prisoner. She drank it | Nobody owns another person | The older Youssef |
-| Christian, AD 203. Tin, from chapter 1 | The golden cup in Perpetua's dream, which never runs dry | You can help someone you have lost, and still let them go | Youssef |
-| Muslim, 670, a legend. Wood, from chapter 4 (Bizerte), where a pilgrim from Kairouan tells it | A golden cup lost in Mecca was found in the sand of Kairouan, and a spring rose there | What was lost can come back, but not as you left it | Rania |
+**The Thirst.** Everybody whose name was not written down, all together. It says "we". It does not hate. It never uses holy words.
 
-## 5. What the thinkers of this land give to the world
+## 5. The guardians
 
-The player does not get lectures. The ideas are the riddles.
+| Gate | Who it was | The loss of the place that it wears | How it fights | It lets go when | What stays |
+|---|---|---|---|---|---|
+| I Tunis, the Pulse | **The Crimson Herald: Hatem** | everybody who ever stood at a door here and waited | in the rhythm of a knock, three short, one long; he drives Youssef away from the water, and never strikes at Rania | his three ties to the water are cut, and he sees who it is | first shard, Echo Step, a house key |
+| II Carthage, the Witness | **The Ashen Oracle: Leila** | the wife of Hasdrubal, who walked into the burning temple with her children | she knows every move of his before he makes it; what he repeats, she turns against him | he does something that she has never seen him do | second shard, the bar grows an edge, the echo of a blow |
+| III Utica, the Measure | **The Iron Colossus: Salah,** the foreman | everything with which people wanted to protect Sophonisba | whole in one time, broken in the other; "Behind me you are safe" | it opens its hand and sees that nobody is in it any more | third shard, the staff |
+| IV Bizerte, the Return | **The Abyssal Admiral: Mourad,** the diver | the harbour of all the ships that never arrived | a chain, the tide, ships that he calls | somebody calls out the names, and he may land | fourth shard, the chain |
+| V Ichkeul, the Balance | **The Hollow Stag: Ines,** who counted the birds of the lake | the year in which the lake turned to salt and the birds stayed away | it cannot be beaten, only calmed | Rania stands still in front of it | fifth shard, two short blades |
+| VI Zaghouan, the Source | **Nobody. It was Nader's.** The older Youssef takes the place | himself | everything that the player can do, better | his younger self stops, stays outside, and says his name | the sixth shard |
 
-- **Tertullian of Carthage** explained the Trinity with a spring, a river and a stream: one water, three forms, never cut off from each other. In chapter 1 this is a riddle with one spring and three channels. In chapter 6 it comes back: three people fill three cups from one spring.
-- **Augustine**, who studied and taught in Carthage, found three times inside us: memory, sight and expectation. Rania is memory, Youssef is sight, the older Youssef is expectation.
-- **The stone of Dougga** carried the same text twice, in Punic and in Numidian. That is how the Numidian letters could be read again. Its two halves are in London today, and are not on display. In chapter 3 each of the siblings sees one half of every answer.
-- **Ibn Khaldun of Tunis** wrote that the past resembles the future more than one drop of water another. That is law 11.
+The shards are pieces of one plain cup. Nobody finds that out before the last scene.
 
-## 6. Chapter 1, The Night That Never Ended, nine scenes
+The weapons are used against silt and salt, and against guardians, never against people. The one exception is the older Youssef.
 
-The names in brackets are used in every file name.
+## 6. Chapter I, The Night That Never Ended
 
-### Scene 1: A Saturday (ch1-s1-saturday), 8 minutes
+Tunis, the avenue. The director's plan is the base: six parts, one night. The lines marked with **D** are the director's and stay word for word.
 
-A Saturday in September, bright and warm. It has not rained since spring. Places: the perfume market next to the Zaytuna mosque, the watchmaker, the street of the goldsmiths (until the 19th century people were sold there), the Sea Gate, the avenue under its trees.
+**Three short, one long.** This knock is the signal that Rania follows, the beat under the pavement, the rhythm of the pressure in the pipes, and the rhythm of the Herald. The player learns it by ear, in the fight. In chapter IV somebody knocks at a kitchen door.
 
-- The watchmaker gives Rania the watch of their mother. "It runs backwards. I have repaired it three times." "So it's broken." "No. Broken things don't do the same thing every time."
-- In the perfume market a seller remembers which scent Leila took. Youssef had forgotten it. He knows it at once.
-- Youssef buys jasmine from Mahrez, two small bunches: one goes behind his ear, one is for the photograph of their mother.
-- The dancer looks at every girl and asks whether anybody has seen his daughter. Rania films him with her phone. Then she asks for his real name. He laughs and takes a breath, and Youssef says: "Rania. The shop is closing." The dancer: "Another time." Do not stress it. It is the most expensive sentence in the story, and nobody may notice that yet.
-- Behind a fence stands Nader's new pump. "NORIA, water for tomorrow."
-- A ball rolls to Youssef's foot. He kicks it back without looking up. Rania: "Who was that?" Youssef: "Some kid."
-- He pulls the envelope from her bag because he is looking for change.
+### A. The Invitation (`CIN-CH01-01`)
 
-The feeling goes from light to a small cold spot.
+The avenue at night, after rain. Lamps, trams, the clock at the far end.
 
-### Scene 2: The puddle (ch1-s2-puddle), 2 minutes
+> **D** Youssef: You said ten minutes.
+> **D** Rania: And?
+> **D** Youssef: It's been forty.
+> **D** Rania: You're getting good at counting.
+> **D** Youssef: I'm getting good at regretting things.
+> (She stops. On her phone a line jumps: three short, one long.)
+> Rania: There. That was on Mum's paper.
+> Youssef: What paper?
+> (The lamps flicker. Water runs up the kerb.)
+> Youssef: Rania. The water is going up.
+> (Three short, one long, under their feet. The ground opens between them.)
 
-Evening. The first rain since spring has just stopped. People stand in the street and laugh. This dialogue is finished, please keep it word for word:
+The player has control.
 
-> Youssef: When?
-> Rania: January.
-> Youssef: And I hear it from an envelope.
-> Rania: I wanted to tell you at home.
-> Youssef: You wanted to tell me at the airport.
-> Rania: It's two years, Youssef. People come back.
-> Youssef: Dad said he'd be home before I woke up.
-> (She has no answer to that.)
-> Youssef: Then go.
+### B. First Blood
 
-Behind them the dancer stands still, out of breath. His drum does not stop. It comes from the puddle, where his reflection goes on dancing.
+A piece of the avenue in front of the theatre, closed by water that stands like a wall. Youssef pulls an iron bar out of the fence of a building site.
 
-### Scene 3: The fall (ch1-s3-fall), 4 minutes
+> Youssef: No. No, no. Absolutely not.
+> Rania: Don't let it touch you!
+> Youssef: That was the plan!
 
-The pump starts. The water rises instead of running off. The dancer is gone without a sound. The ground breaks, Rania holds Youssef by the hand, and he lets go so that she does not fall too. He runs along the avenue, and above him hangs the real one, with people who walk there upside down and do not see him. Rania kneels up there and beats on the water.
+The Siltbound teach striking, the Glass Echoes stepping aside, the Wisps moving on. The street helps: a barrier on wheels, a mast with a floodlight, a box full of current.
 
-> Rania: What is it like?
-> Youssef: Like here. Only the sky is missing.
-> Rania: What's above you?
-> Youssef: You.
+> Rania: That box is live! Get them close to it!
+> Youssef: Now you tell me.
 
-### Scene 4: The first fight (ch1-s4-siltbound), 4 minutes
+What lies in the mud at the end: a shoe, a pair of glasses, a tram ticket.
 
-A creature of mud and lost things climbs out of the ground: the Siltbound. Youssef has an iron bar from the fence of the building site. He has no idea how to fight. When it falls apart, a house key lies in the mud. He takes it and does not know why. The puddles above are drying, and Rania's voice breaks off again and again. She needs water that does not dry up.
+> Youssef: Is that all?
+> (Three short, one long, from below.)
+> Youssef: I take it back.
 
-### Scene 5: The only lit door (ch1-s5-church), 4 minutes
+### C. The Road Beneath
 
-The cathedral. The creatures stop at the steps. Inside it is quiet for the first time. In the basin at the door he sees Rania, who sits in the real church. The woman who locks up has put a chair there for her. In the water their mother's watch runs the right way. What she moves there moves here: together they open the door that leads down.
+> Youssef: Tell me you saw that.
+> Rania: I saw that.
+> Youssef: Good. I was hoping it was only me.
+> (She looks down the shaft.)
+> Rania: It comes from down there.
+> Youssef: Then we go the other way.
+> Rania: Youssef. It's Mum's signal.
+> (He is quiet. Then he climbs in first.)
+> Youssef: Ten minutes.
 
-Here he gives the place its name. She has to laugh, although she does not want to. An example of the tone, which you may improve:
+Service tunnels, pipes, red lamps. A radio of the site still talks: "Site four, this is Nader. Nobody starts the pump before I'm there. Nobody." On an old plate stand three letters and a year.
 
-> Youssef: El Makloub.
-> Rania: That's a sandwich.
-> Youssef: It's upside down and I'm hungry.
+> Youssef: H. B. S. That's Dad.
+> Rania: He was wherever there was water.
 
-### Scene 6: Under the church (ch1-s6-below), 12 minutes
+**The emergency valve.** The pressure wanders through three pipes, three short, one long.
 
-First the vaults. This was a cemetery for Christians, and slaves were buried here, grown-ups and children apart from each other. One wall carries names. The other one is empty. Up in the church the dead are called by their names. These here were never written down, and so the quiet ends at the empty wall. Below the vaults lie caves, and they are older than everything above them. There is no fight down here.
+> Rania: Turn the one that's quiet. When it shakes, let go.
+> Youssef: And if I don't?
+> Rania: Then you'll know.
 
-**Room 1, the word.** A man from Carthage paces up and down and dictates, some years after AD 200. He looks for a word that does not exist in his language yet, and then he makes it. (The scene is invented. What we know is that he is the first writer known to use the word.) The riddle: one spring, three channels. If you cut one off, all three run dry. Youssef says that this is not their faith. Rania: "You can listen to a neighbour without moving into his house."
+When the water has run off:
 
-**Room 2, the diary.** A cell. Perpetua, about 22, writes. She has a small child. The player holds the lamp for her, and if the lamp shakes, she waits. Her father comes and begs her to save herself. She points to a pitcher: can you call it anything but what it is? There is no fight and no right answer. When she stops writing, a name comes over her lips, and it surprises her: Dinocrates.
+> Rania: You have Dad's hands.
+> (He looks at them.)
 
-**Room 3, the pool.** The rim is as high as a man's chest. The boy stands on the tips of his toes. Youssef sees him, and Rania does not. On the inner side of the rim stands a line in Numidian letters. Rania sees it from the water and takes a picture, and Youssef does not see it. So each of them has one half, and neither understands the other. This dialogue is finished, please keep it word for word:
+**The First Echo** (`CIN-CH01-02`). She kneels at the water. In it stands the same room, whole, with lamps.
 
-> Youssef: Hey. Hey, little man. Are you lost?
-> Boy: It's too high.
-> Youssef: Wait. I'll help you.
-> (Youssef can lift him: the rim rises with him. Youssef can carry water in his hands: they are empty when he gets there. Youssef can break a stone out of the rim: the water sinks by the same measure.)
-> Youssef: How long have you been standing here?
-> Boy: What day is it?
-> Youssef: Saturday.
-> Boy: Then not long.
-> (Rania's face appears in the water. She looks past the boy.)
-> Rania: Who are you talking to?
-> Youssef: To him.
-> Rania: Youssef. There is nobody there.
-> Boy: It's all right. The others couldn't see me either.
-> (In the dark behind the pool many people breathe in at the same moment.)
-> Boy: You should go now. When they wake up, I'm not so small.
-> (Youssef takes the jasmine from behind his ear and lays it on the rim.)
-> Boy: Is that for me?
+> Rania: It's the same room. Only whole.
+> Youssef: How many people do you see in there?
+> Rania: Two. Why?
+> Youssef: I see three.
+> (He turns round. Nobody.)
 
-Then the player can leave. The game does not say that anything is wrong. Whoever looks back sees the boy on the tips of his toes again.
+### D. The Forgotten Chamber
 
-### Scene 7: The ladder (ch1-s7-ladder), 4 minutes
+A round hall as high as a church, under the avenue. A broken water wheel. Three channels run to a stone ring in the middle, and the ring beats.
 
-A ladder of bronze that ends in the dark. Swords, hooks and knives stick out on both sides. A serpent lies at its foot, and the first step is on its head. There is no water on the ladder. So for the first time he will not hear her. At the last puddle in front of it:
+> Youssef: People eat ice cream up there.
 
-> Rania: There was something written on the rim. On the inside.
-> Youssef: I didn't see anything.
-> Rania: And I didn't see him.
-> Youssef: What does it say?
-> Rania: I can read the letters. Not the words.
+At the first basin a voice comes out of the water. The game is saved here.
 
-She says his name. He answers with a joke that does not work. After that nobody speaks until he is at the top.
+> The Keeper: Name?
+> Youssef: Youssef.
+> The Keeper: And the one with you?
+> Youssef: Rania.
+> (A pencil. Then nothing for a while.)
+> The Keeper: Say it again. I like how it sounds.
 
-### Scene 8: The Crimson Herald (ch1-s8-herald), 7 minutes
+In the ring lies a piece of fired clay.
 
-The ladder ends on the red avenue below the clock tower. At the top he calls for Rania. Not she answers but the Herald. It is tall, made of red salt and black water, with a round mask.
+> Rania: Wait, don't
+> (It is in his hand.)
+> Youssef: Too late?
+> Voices: Hinge.
+> Youssef: Wrong number.
 
-> Herald: Which name are you calling?
-> Youssef: My sister's.
-> Herald: Always the same one.
+**Echo Step.** He moves, and somebody of him stays behind for a moment.
 
-Three phases. First it strikes in the rhythm of the clock. Then its own earlier movements come back as echoes. Then Rania, on the real avenue, holds the watch into the water: the clock above the Herald stands still for some seconds. That is the opening. His bar breaks. The last line of the Herald: "You came back too early." The voice seems familiar to Youssef. Where it stood lies a cup, and it looks like gold. Then Rania calls his name, and he follows her voice up.
+> Youssef: I was just over there.
+> Rania: You still are.
 
-### Scene 9: Morning (ch1-s9-morning), 3 minutes
+In a side room, for whoever looks: a basin with a rim as high as a man's chest. In the stone floor before it two small hollows, worn by feet that stood on tiptoe. Neither of them finds anything to say about it.
 
-Sunday. Their kitchen. Coffee. The envelope lies on the table, and both look past it. The cup from below stands there too. Here it is only tin, with a dent.
+### E. The Crimson Herald (`CIN-CH01-03`, `04`, `05`)
 
-- In the cup stands the jasmine, fresh. Rania: "You kept it." He puts his hand to his ear. He had left it at the pool.
-- Rania waters the basil on the window sill from the cup. When she puts it down, it is full again. Neither of them sees it. The player does.
-- She wants to show him the film of the dancer. The crowd claps, in a circle, around an empty place. She asks the neighbour. What dancer? Rania: "I never got his name." Youssef says nothing.
-- Across the street stands a man with Youssef's face. He says, to himself: "Not this time."
+> **D** Rania: Youssef... don't.
+> **D** Youssef: I wasn't planning to.
+> **D** Herald: The Hinge has awakened.
+> **D** Youssef: I really need people to stop calling me that.
 
-## 7. Chapters 2 to 6
+- **First phase, Awakening.** Two blows, a blow from above that waits, a wave through the ground, a short charge. It knocks before it strikes.
+- **Second phase, Displacement.** It sinks into the water and comes out somewhere else. The channel turns red there first. Rania: "The water goes red where it comes out!"
+- **The Broken Weapon.** The bar breaks.
 
-Every chapter begins in daylight at a beautiful real place with ordinary people, and it is about one kind of goodbye. These are outlines. We write them out one after the other, each time before the chapter is built.
+> **D** Rania: The chamber! It's reacting to it!
+> **D** Youssef: What does that mean?
+> **D** Rania: I need to reach the controls!
+> **D** Youssef: Of course you do!
 
-What leads them from place to place: in the lid of the watch their mother scratched six small signs, one for each place where the old water comes close to the surface. Each guardian also leaves a weapon, as in the first draft: Witness Edge (2), Measure Staff (3), Return Chain (4), Balance Blades (5). They are used against silt and salt, never against people.
+- **Third phase, The Pulse.** Rania starts the ring. It beats, three short, one long, and each beat runs through the hall as a wave. The Herald hangs on three channels. The player cuts them, one after the other, and steps through the waves.
+- **The end** is a last combination, and the player strikes it.
 
-**Chapter 2, The Blood Remembers. Goodbye to mothers.** Sidi Bou Said and the shore of Carthage. The siblings fill the small basin on their mother's gravestone, from which the birds drink. (The custom is known from Mahdia. The Muslim reader says whether it fits here.) The player does it with their own hands: water, set down low, for the smallest. That is the key to the end, and nobody says so. They live through the night in which Monica prayed on the shore, while her son Augustine secretly sailed away. They hear their own mother for the first time: "If they ever ask, tell them that we chose." Guardian: the Ashen Oracle, the wife of Hasdrubal, who walked into the burning temple with her children. At the end the older Youssef sees Rania's face in a puddle, for the first time in 17 years. "You're alive."
+The mask cracks. The Herald lifts one hand, slowly, as if to lay it on Youssef's hair. It falls apart before it gets there. Only Rania sees that.
 
-**Chapter 3, The Man From Tomorrow. Goodbye to the one you love.** Utica and the fields around it. The siblings look for the old harbour and ask a farmer. "Where is the harbour?" "You're standing in it." The river Medjerda has brought earth for so long that the sea is ten kilometres away now. In the House of the Cascade Rania pours water over a mosaic, and the fish in it come alive: the sea is back, on the other side.
+> **D** Herald: You came back too early.
+> **D** Youssef: What?
 
-- *New for the player:* a place has two states, as it is and as the water remembers it. A broken bridge is whole while Youssef touches the water. Rania: "It's remembering." Youssef: "I don't like it when you say things like that." Rania: "Neither do I."
-- *What they live through:* the Numidian camp before Utica in 203 BC, huts of reeds, an ordinary evening. The riders have no reins. Youssef learns to ride like them: if he pulls, the horse stops, and if he lets go, it runs. In the night the camp burns. Then the evening on which Sophonisba gets the cup from the man who said he would protect her.
-- *The riddle:* the Measure, a stone table of the harbour with hollows for grain, oil and water. Every line on it is carved twice, in Punic and in Numidian. Rania sees one half, Youssef the other. Here he finds out why she wants to go away: the stone with which these letters were read lies in a store room in London, and she could work on it. "You never told me why." "You never asked."
-- *Nader* drills in the next field. "In my village the water comes on Tuesdays." He is not wrong, and that is the difficulty.
-- *Guardian: the Iron Colossus,* an armour as high as a house, with nobody inside. It is made of everything with which people wanted to protect Sophonisba, and in its chest there is a small chair behind bars. "Behind me you are safe." It changes between whole and broken. When it is whole, it opens its chest to look at her, and only then can it be reached. It ends when it opens its hand. In it lies a cup of clay.
-- *The older Youssef* stops the younger one before he touches the core. They fight, and the older one leaves an opening on purpose. "Better." "What is wrong with you?" "Everything."
-- *The end:* in the water of the Measure they see their parents at Zaghouan. Hatem: "There is no other way." Leila: "Then we do it together." Youssef: "They didn't abandon us." Rania: "I know." Youssef: "Then why does it feel like they did?" From here on, whoever remembers the line on the rim of the pool can read it.
+In the salt lie the shard, bright now, and a house key on a blue ribbon.
 
-**Chapter 4, The World That Was Lost. Goodbye to fathers.** Bizerte. The old harbour, blue boats, nets, the smell of bread and diesel, the bridge that lifts for the ships while the whole town waits. Hatem worked here in his last week. An old fisherman still has his boots. "He said he'd fetch them tomorrow." In the quarter that refugees from Andalusia built, a family shows them a key. "Our house in Spain." "And where is the door?" "There is no door any more." "Then what is the key for?" "So that the children know there was one." Youssef thinks of the key in his pocket. On the wall hangs a photograph of the clock of Testour, which runs backwards like their mother's watch.
+> Youssef: A key. From him.
+> (Rania looks at it for too long.)
 
-- *What they live through:* on the other side lies the harbour of the ships that never arrived, from all times, side by side. The lamps are lit, everybody stands on deck with their luggage, and nobody gets off. On the quay a man waits for his wife and his children. It is Ibn Khaldun, who could explain how kingdoms fall and cannot explain this one ship.
-- *Nader's* new pump on the lake makes the water of the harbour rise and fall within seconds. That is the riddle: two harbours, of today and of then, have to be brought to the same height, with three signals of light and sound, so that a way across appears.
-- *Guardian: the Abyssal Admiral.* He gave his word to bring everybody home. As long as he does not land, nobody is lost: "They are not late. They are still on their way." He throws a chain, and he calls ships into the fight. It takes place out on the lake, far from the mosque by the harbour. In the middle of it Youssef goes under, and a hand reaches for him: Rania, but older. A voice calls his name, and he comes up. Nobody explains it.
-- *How it ends:* not with a blow. Rania asks the man on the quay for the names, and he calls them out. A ship's horn covers them, because no book that we know has written them down. Youssef catches the chain and lays it over the bollard. "You have arrived." On one ship after another the lamps go out. A pilgrim from Kairouan had told the children on board of a cup that was lost in Mecca and came up again out of the sand. Her bowl of wood stays behind.
-- *The older Youssef* tells it. "Seventeen years." "What?" "That's how long I've been trying." "Trying to do what?" "Bring you home." He looks at Rania.
-- *The end:* Youssef: "He's wrong." Rania: "Maybe." Youssef: "We can still change it." Rania: "Maybe we can." Youssef: "Then why are you looking at me like that?" Rania: "Because I think he isn't lying." He walks away. It is the first evening on which they do not eat together.
+### F. The Reflection (`CIN-CH01-06`)
 
-**Chapter 5, The Last Memory. Goodbye to a sister.** Lake Ichkeul and its birds. Now the player is Rania. She understands that somebody has to go in and find the names. She goes at night, while her brother sleeps, as Augustine left his mother. She does not promise to be home before he wakes up. She writes: "Stay by the water. Say my name." The Keeper asks: "Who will call you?" "My brother." Then she shows her the list. "You kept the kings," says Rania. Guardian: the Hollow Stag. It is not killed. It lets her pass. Outside, people begin to forget that Youssef had a sister. In the photograph there is an empty chair.
+The avenue. The crack is still there. The trams run again.
 
-**Chapter 6, The Man Who Broke Time. Goodbye to yourself.** Zaghouan, the temple above the spring, Nader's pumps. Youssef has written her name on his hand. The older Youssef wants to empty the spring and get her out by force. They fight, and the younger one wins because he does not follow him into the water.
+> **D** Youssef: So... are we done?
+> **D** Rania: No.
+> **D** Youssef: I had a feeling.
+> **D** Rania: We need to go to Carthage.
+> **D** Youssef: Tomorrow?
+> **D** Rania: Yes. You need sleep.
+> **D** Youssef: Finally, something sensible.
+> (They go. In a puddle somebody stands behind them. He has Youssef's face, and it is older.)
+> **D** The older Youssef: Don't let her open it.
+> (He turns round. Nobody. Black.)
 
-> Older Youssef: I called her for seventeen years.
+## 7. Chapters II to VI
+
+These are outlines. They are not built before chapter I is good enough.
+
+**II. The Blood Remembers. Carthage.** Morning, the ruins above the sea, school classes, cats. The sign on the shard leads under the old cisterns, into a part that is on no plan. There the walls keep what was said between them: the player fights through rooms in which 2016 still goes on, and hears two people argue about one hour. New enemies burn and leave ash that shows where they will be. *The Oracle* calls out every blow before it comes, in a voice that laughs at the wrong moments, like Youssef does. When she falls, she says: "If they ever ask, tell them that we chose." Rania knows the voice and is one second too late. The gate stands open, and she goes after her. It closes. **Now Youssef is alone.** "I told you," says somebody behind him. First duel with the older Youssef. The player cannot win it, only last. He leaves him alive: "Go home. Forget her. You'll be good at it."
+
+**III. The Man From Tomorrow. Utica.** Fields, a harbour without sea. Rania has left signs for him, scratched into stone. The first is an hour old: "Third day. Eat something." The next has lichen on it. The next is worn away by a thousand years of rain, and still says: "Y. Left at the well." Time runs faster where she is. **From here on every sign is a race.** The player changes between the field of today and the harbour of then by touching water, also in the middle of a fight. Nader drills in the next field and gives him a ride and half of the truth. *The Colossus* protects an empty hand. The older Youssef fights on his side for the length of one battle, and the player sees what the two could be together. "Better." "What is wrong with you?" "Everything." At the end Youssef is caught on the other side with nobody to call him back, and the older one has to say a name that he has not used for 17 years. His own.
+
+**IV. The World That Was Lost. Bizerte.** The old harbour stands under water that rises and falls within seconds, and the fight goes up the walls, over masts and roofs, with a chain. Hatem worked here in his last week, and an old fisherman still has his boots. The house key opens a flat. Inside it is a Tuesday in 2015. A child comes home from school. Somebody is baking and hides something behind his back. **Three short, one long. "You came back too early!"** The player understands it before Youssef does. Then comes the fight against the *Admiral*, and he fights it like somebody who does not want to hear anything. Rania's last sign, in a hand that has almost forgotten how to write: "I am looking for a boy. I don't remember why."
+
+**V. The Last Memory. Ichkeul.** Now the player is Rania, from the moment when the gate closed behind her. Marsh, forest, mountain, one long night that lasts for years. She does not fight like her brother: she is quick, she parries, and when she finds the name of a thing in the silt and says it, the creature stands still or goes with her. We see her write the signs that we have read. We see what she knew, and how long. The Keeper teaches her to write the names, and never asks her for hers, because she is afraid of the answer. *The Stag* is not beaten. At the end the game asks the player to write a name on a stone, and it does not come.
+
+**VI. The Man Who Broke Time. Zaghouan.** The temple, the aqueduct, and under it the oldest halls, with everything that the player has learnt. Nader comes back to his gate after ten years. "I'll hold it. This time I'll hold it." The older Youssef wants the last shard, to go back to the night in 2016 and see to it that nobody comes for the boy.
+
+> Rania: They chose. You don't get to take that away from them.
+
+Last duel. The younger one wins because he does not follow him into the water.
+
+> The older Youssef: I called her for seventeen years.
 > Youssef: From inside.
 > (Silence.)
 > Youssef: You went in after her. Nobody was left outside.
 
-Nader switches the pumps off. It is too late, and the Thirst comes out into the real world.
+Then he stands at the rim and calls: "Rania!" **And two heads turn.** The girl with the wet hair, and the Keeper.
 
 ## 8. The end
 
-The three fill the three cups from one spring: Rania inside, Youssef outside, the older one between them. The last fight cannot be won. When Youssef stops, it becomes quiet, and the boy stands at the basin, on the tips of his toes.
+The Thirst comes, and it cannot be beaten. The player may fight for as long as they like. When they stop, it becomes quiet, and the boy stands at the pool, on the tips of his toes. Now Youssef remembers him.
 
-What the player does now is the ending. There is no menu.
+What the player does is the ending. There is no menu.
 
-- **He calls only for Rania.** She comes, but it is only her reflection. "You came for me." "Of course I did." "Then why are you crying?" The tragic ending.
-- **He takes the place of the boy.** The world is saved, and he stands at the pool. "Are you still there?" "Always." The sacrifice.
-- **He kneels down, puts the cup on the ground and asks: "What is your name?"** The true ending. The rim was always too high. Nobody had thought of bringing the water down to him, and nobody had asked. We do not hear the answer. From the water we hear Rania's pencil. The boy drinks and runs off to play. Then the others come, one after the other, and each says a name. One voice laughs while it does, and that is the dancer.
+- **He calls only for Rania.** She comes, and behind her the gate stays open. The tragic ending.
+- **He takes the place of the boy.** The country is saved, and he stands at the pool. "Are you still there?" "Always." The sacrifice.
+- **He puts the six shards together.** They are a cup. With every shard one of his powers goes out. He fills it, kneels down, puts it on the ground, where a child can reach it, and asks: **"What is your name?"** The true ending. We do not hear the answer. We hear Rania's pencil. The boy drinks and runs off to play. Then the others come, one after the other, and each says a name.
 
-Rania comes back on her own feet, wet, her notebook full. The older Youssef has to go.
+The older Youssef and the Keeper have to go. She asks him to say it once more. He says her name, and for the first time to the end of the sentence.
 
-> Older Youssef: Nobody is outside for me.
-> Youssef: I am. I'll say your name.
-> Older Youssef: It's yours.
-> Youssef: Then I won't forget it.
+**The last scene.** January, the avenue, a café. Beside the table stands a suitcase: Rania has an offer to work abroad, and has had it since before that night. "I'll call you when I land." "You'd better." Then: "Go. You'll miss it." A ball rolls to his foot. He looks up. "What's your name?"
 
-**The last scene.** January, the avenue, the café. The dancer dances, and a girl beats the drum. Beside the table stands a suitcase. Rania does not promise anything. "I'll call you when I land." "You'd better." Then: "Go. You'll miss it." He stays on the avenue. A ball rolls to his foot. This time he looks up. "What's your name?"
+At home somebody knocks: three short, one long. It is Youssef, who has forgotten his key.
 
 ## 9. What is planted and comes back
 
-| Planted in chapter 1 | Comes back |
+| Planted | Comes back |
 |---|---|
-| "Then go." | "Go. You'll miss it." in the last scene |
-| The ball, and "Some kid" | The last scene |
-| The jasmine on the rim | The cup in the kitchen, and the rim in chapter 6 |
-| The watch that runs backwards | Right in the water (scene 5), the Herald (scene 8), the photograph of the clock of Testour (chapter 4), forward again at the end |
-| "Rania. The shop is closing." | Nobody can call the dancer back, because nobody knows his name |
-| The dancer | The empty film (scene 9), the last scene, where a girl beats the drum |
-| The house key | The key of the family in Bizerte (chapter 4). Each thing from the mud belongs to one of the names at the end |
-| The line on the rim | Can be read after chapter 3. It is the question of the end |
-| The basin for the birds on the grave (chapter 2) | The cup that is put on the ground at the end |
-| "I'll be home before you wake up" | Rania goes at night and does not promise it |
-| The Herald: "Always the same one" | The older Youssef called one name for 17 years |
-| Youssef never asks for a name | The end |
+| Three short, one long (I: the signal, the pipes, the Herald) | The kitchen door in IV. The last sound of the game |
+| "You came back too early." (I) | IV, and nobody has to explain it |
+| The Herald's hand that does not get there (I) | VI, Rania does it for him |
+| The house key on a blue ribbon (I) | The flat in IV |
+| Rania looks for too long, and says nothing (I) | V, where we are inside her head |
+| "Say it again. I like how it sounds." (I) | VI: two heads turn |
+| "I see three." (I) | The older Youssef was there from the start |
+| The basin with the high rim, the two hollows in the floor (I) | The pool in VI |
+| "Hinge." "Wrong number." (I) | The end: "My name is Youssef." |
+| Youssef never asks for a name | The last line but one |
+| The Oracle laughs at the wrong moment (II) | He gets that from her |
+| "Ten minutes." (I) | Rania, on the first stone in III: "Ten minutes, I said." |
+| The shard is curved (I) | A cup |
 
 ## 10. Who knows what, and when
 
-- Until chapter 2 the siblings do not know who the man with Youssef's face is. No text may hint at it more than scene 9 does.
-- Until chapter 4 nobody explains that Rania will be lost. "You're alive" at the end of chapter 2 is the only hint.
-- Until chapter 6 nobody notices that Youssef never asks for names. No text may point to it. The critics may tell us if they find it too early.
-- That the boy and the Thirst are the same is felt from scene 6 on, and never said.
-- Whether the Herald is an earlier Youssef who never let go is open. Do not decide it. Write it so that both are possible.
+- In chapter I nobody may guess that the Herald is their father. Whoever plays it a second time should see it everywhere: that he never strikes at Rania, that he drives Youssef away from the water, the hand, her look.
+- Rania knows the knock from the first minute. She says "Mum's paper", and not "Dad's knock". That is her first lie in the game.
+- The Oracle is their mother: at the end of II.
+- The Herald was their father: the player in the kitchen in IV, Youssef at the end of IV. Rania has known it since the key.
+- That Youssef was in the water: Nader begins to say it in III, the player sees it in V.
+- That the Keeper is the older Rania: only in VI. She may show it in small things. Nobody may write it into a note that players see.
+- That the boy and the Thirst are the same is felt, and never said.
+- Until VI nobody mentions that Youssef never asks for names. If somebody finds it out early, they should tell us.
 
 ## 11. Respect
 
@@ -285,9 +313,9 @@ Faith is the strongest part of this story and also the riskiest.
 4. No enemy belongs to a faith or wears its signs.
 5. Youssef and Rania are a Muslim family and stay one. They listen, and nobody is converted. The game never says who is right, and never says that all faiths are the same.
 6. Slavery is told from the side of those who were sold, those from Europe and those from Africa. No faith and no people is the guilty one of this story.
-7. Sophonisba's death is not shown and not praised. We see the cup come back empty, and we feel what others did to her. It never looks like a way out.
+7. Nobody's death is praised, and none looks like a way out: not Sophonisba's, not that of the wife of Hasdrubal, not the parents', and not what the older Youssef plans. The story answers him: they chose, and he was worth it.
 8. The dead of the sea are not a sensation. No wreck of today, no bodies, no hint at real accidents.
-9. No real living people, no politicians, no parties, no flags in a fight.
+9. No real living people, no politicians, no parties. Tunisian flags hang where they hang in the real street. Nobody fights under one, and none is damaged.
 10. For people of antiquity we say "from this land", not "Tunisian". Augustine was born in what is today Algeria.
 11. Before release a Christian, a Muslim and an Amazigh reader from Tunisia read everything. An AI cannot replace them. The words of the Numidian line on the rim come from the Amazigh reader, not from an AI.
 
@@ -359,25 +387,14 @@ A test for every page: read it aloud. Then delete the last line. It is often bet
 
 ## 14. How it looks
 
-The picture that comes with this file shows Youssef, Rania, the Siltbound and the avenue as they are in the game today. Keep faces, hair, build and clothes. In the picture of the avenue, take the paving, the trees and the light. The red salt belongs only to the other side.
+- **The avenue at night:** wet paving, warm lamps, a dark violet sky, long upright reflections. It stays recognisable, also when the water stands like a wall.
+- **Under the avenue:** wet concrete and red emergency lamps first, then old limestone, and light that comes out of the water.
+- **The other side:** cold violet stone, black water, red salt. The only warm light comes from the real city, which hangs overhead.
 
-- **The Saturday:** warm sun, white walls, blue doors, deep shade under the trees, dust in the light. Beautiful, not a postcard. Cables, scooters, plastic chairs and repaired pavement belong to it.
-- **The evening:** wet paving, warm lamps, violet sky, long upright reflections.
-- **The Reflection:** cold violet stone, black water without waves, red salt. The only warm light comes from the real city, which hangs overhead. It is empty and very clear.
-- **Under the church:** pale limestone, one lamp, light that comes out of the water.
+Every colour means one thing. **Red:** the water has taken somebody here, or is about to strike. **Blue:** something is remembered, and Youssef's own power. **Warm yellow:** home, or somebody who is alive.
 
-Every colour means one thing. **Red:** the Thirst has drunk here. **Blue:** something is remembered. **Warm yellow:** home, or somebody who is alive.
+Figures stand out from what is behind them: an edge of light, a clear outline, room around them. Faces can be seen. The picture is sharp. Effects show what happens and never hide it.
 
-People have natural proportions and ordinary clothes. The camera stands low, and there is space around the people.
+Not in any picture: writing that means nothing, logos, names of real shops, faces of real people, weapons from today. On the other side also no vines, no roots, no red lightning, no drifting ash or spores.
 
-Not in any picture: writing, logos, names of real shops, faces of real people, flags, weapons from today. In the Reflection also no vines, no roots, no red lightning, no drifting ash or spores: that belongs to Stranger Things. The air there is empty and clear, with a little mist over the water.
-
-Nothing is made "in the style of" a studio, a game, a film or an artist, and nothing is copied from one. That goes for Devil May Cry, God of War and Stranger Things above all.
-
-## 15. How you hand in
-
-- In the repository: into your own folder, on your own branch, as `AGENTS.md` says. Without it: as files, and the director puts them there.
-- One file for each thing. The name has the scene, the thing and a version: `ch1-s6-below_v1.txt`, `ch1-s6-pool_v1.png`. Sounds have the name from the list: `day-ball_v1.wav`.
-- Never the same name twice. An improvement is `_v2`, and the old one stays.
-- With every delivery comes one short note, `note-chatgpt_v1.md` or `note-grok_v1.md`: what it is, for which scene, "story version 3", new facts with links, what you invented, and what you are not sure about.
-- Say honestly what is missing or did not work. A gap that is named costs us a minute. A hidden one costs us a day.
+Nothing is made "in the style of" a studio, a game, a film or an artist, and nothing is copied from one.

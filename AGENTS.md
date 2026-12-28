@@ -4,7 +4,7 @@ Three AIs work here at the same time: ChatGPT, Grok and Claude. The owner of the
 
 ## Before you begin
 
-1. Read `team/1-story-and-rules.md` completely, then your own list: `team/2-for-chatgpt.md` or `team/3-for-grok.md`. Look at `team/4-how-it-looks.jpg`.
+1. Read `team/1-story-and-rules.md` completely (version 4 since 28 December 2026; the lists of tasks were written for version 3, so ask before you begin), then your own list: `team/2-for-chatgpt.md` or `team/3-for-grok.md`. Look at `team/4-how-it-looks.jpg`.
 2. Get the newest `main` and begin a new branch from it.
 
 ## So that nobody overwrites anybody
