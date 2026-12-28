@@ -82,11 +82,11 @@ export default class Kitchen extends Behavior {
         if (this.dark > 1.4) {
           [me.x, me.y, me.z] = [0, -300, 0];
           title.text = texts.get('chapter_over');
-          say = texts.get('begin_again');
+          say = texts.get('go_on');
           vars.set('chapter_1', true);
           if (this.dark > 2.8 && input.pressed('use')) {
             saves.forget();
-            world.newGame();
+            world.nextGame();
           }
         }
       } else this.out = this.said ? this.out : math.clamp(this.out, 0, 5.7);

@@ -82,12 +82,12 @@ for i in('follow','folk'):
     p=f'{out}/scripts/{i}.ts';t=open(p).read();assert "world.find('Youssef')" in t,i;open(p,'w').write(t.replace("world.find('Youssef')","world.find(String(vars.get('player')))"))
 G.swap('ref-walker',("'Siltbound 4', 'Herald'];","'Siltbound 4', 'Older Youssef'];"),("(hands === 2 ? 'guard' : 'calm')","(hands === 4 ? 'guard' : 'calm')"),("const top = hands === 2 ?","const top = hands === 4 ?"),("hands === 2 && input.pressed('faster')","hands === 4 && input.pressed('faster')"),("hands === 2 && input.pressed('use')","hands === 2 && input.pressed('use')"))
 J=G.j;J['scenes']=['temple','gallery','chamber','flood'];J['entryScene']='temple';J['cinematics']=[];J['name']='Echoes of Carthage, chapter 6'
-J['publish'].update(key='echoesofcarthage6',about='A temple above a spring, a name that washes off a hand, two brothers who are the same one, and water that goes on rising. Chapter 6.')
+J['publish'].update(key='echoesofcarthage6',next='../the-end/',about='A temple above a spring, a name that washes off a hand, two brothers who are the same one, and water that goes on rising. Chapter 6.')
 J['texts'].update(talk='E: talk',day_walk='Arrow keys, WASD or stick: walk     Shift: faster',nothing=' ',say_her_name='E: say her name',she_answers='Youssef: Rania.     Rania: Here.',on_your_hand='On your hand:',
  to_basin='To the basin. She hears him where there is water.',call_her='E: call her',to_nader='The man with the pumps is on the right.',to_altar='Up the steps. The door is behind the altar.',go_down='E: go down',
  to_wheel='Along the hoses, to the next wheel.',shut_wheel='E: shut the wheel',wheel_open='It is dry here. A wheel is still open.',to_light='Towards the light.',
  to_gate='Round the water, to the gate.',look_gate='E: look at the gate',step_aside="Don't strike back.  Shift: step aside",stay_out="Stay out of the water.",to_the_rim='To the edge of the water. Not in.',say_at_rim='E: say her name',again_1='Older Youssef: Come in. She is down here.',again_2='Older Youssef: Shouting. That is all you do?',again_3='Older Youssef: Come in!',what_was_her_name='What was her name? R. A.',
- three_switches='Three switches: one in the court, two on the terrace.',switch_off='E: switch it off',to_older='To the older one, at the basin. Touch nobody.',give_clay='E: give him the cup of clay',chapter_over='End of chapter 6',begin_again='E: begin again')
+ three_switches='Three switches: one in the court, two on the terrace.',switch_off='E: switch it off',to_older='To the older one, at the basin. Touch nobody.',give_clay='E: give him the cup of clay',chapter_over='End of chapter 6',go_on='E: go on')
 used=set()
 for u in glob.glob(out+'/scenes/*.json'):
     if os.path.basename(u)[:-5] not in J['scenes']: os.remove(u);continue

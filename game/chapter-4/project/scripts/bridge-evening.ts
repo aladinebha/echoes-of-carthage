@@ -79,12 +79,12 @@ export default class Bridge extends Behavior {
     const say = texts.get('chapter_over');
     if (line.text !== say) line.text = say;
     vars.set('busy', 1);
-    vars.set('prompt', texts.get('begin_again'));
+    vars.set('prompt', texts.get('go_on'));
     vars.set('prompted', 2);
     if (vars.get('chapter_4') !== true) vars.set('chapter_4', true);
     else if (input.pressed('use')) {
       saves.forget();
-      world.newGame();
+      world.nextGame();
     }
   }
 

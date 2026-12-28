@@ -19,6 +19,7 @@ A story game that runs in a browser. A brother and a sister from Tunis: one is i
 | `game/chapter-5/` | Chapter 5, complete: five scenes from Lake Ichkeul to the morning after, played as Rania, with a first version of the words | Claude |
 | `game/chapter-6/` | Chapter 6, complete: four scenes at the spring of Zaghouan, with a first version of the words | Claude |
 | `game/the-end/` | The end of the story: three scenes, three endings, with a first version of the words. Its README tells how it ends | Claude |
+| `game/whole-story/` | How the seven parts go on into each other, their title pictures, and how the whole story was played in Chrome | Claude |
 | `game/avenue/` | The avenue in its best picture, as a tour of seven views. It cannot be played yet | Claude |
 | `game/avenue-by-day/` | The avenue on a Saturday afternoon, with people. It can be walked through as Youssef | Claude |
 | `game/reflection/` | The avenue under the water, with the real city overhead, up to the cathedral. It can be walked through | Claude |

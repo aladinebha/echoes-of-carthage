@@ -3757,14 +3757,15 @@
   "go_her": "Rania wants to show you something.",
   "see_film": "E: look at the film",
   "chapter_over": "End of chapter 1",
-  "begin_again": "E: begin again",
+  "go_on": "E: go on",
   "church_ask": "E: call her in the water",
   "notes_new": "N: a new page in Rania's notebook"
  },
  "publish": {
   "key": "echoesofcarthage",
   "by": "returnzerohub",
-  "about": "A Saturday in Tunis: the medina, the avenue, an envelope, and a puddle that should not be there. Chapter 1. Map data © OpenStreetMap contributors."
+  "about": "A Saturday in Tunis: the medina, the avenue, an envelope, and a puddle that should not be there. Chapter 1. Map data © OpenStreetMap contributors.",
+  "next": "../chapter-2/"
  },
  "files": {
   "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",

@@ -1,0 +1,2 @@
+# bash rec.sh <chapter folder> <first scene> <file of steps> <out.json>: plays a whole chapter by program, without pictures, and keeps every input
+D=/tmp/at/rec-$1-$RANDOM; cd /root/r32scripts/echo10; mkdir -p /tmp/rec; python3 -I at.py /root/echoes-of-carthage/game/$1/project $2 $D && ONLY=none SAVE=$4 timeout 560 node play.ts $D $2 $3 /tmp/rec/$1 > /tmp/rec/$1.txt 2>&1; tail -4 /tmp/rec/$1.txt | cut -c1-260; ls -la $4

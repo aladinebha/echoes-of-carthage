@@ -58,3 +58,9 @@ A program played it on the engine without a screen, in one run from the first ta
 ## How it is built
 
 `build-scripts/make4.sh` puts it together from chapter 1's project, the figures of chapter 2 and a folder with the new ones (`lab.ts`, `lab4.json`). `rooms7.py` and `props3.py` make the places and things, `build4.py` the scenes, `game4/` holds the scripts, `t4/` the steps of the program that played it. The paths are those of the computer it was built on. The figures and the two ships were made with Meshy (349 credits).
+
+## What follows
+
+When this chapter is over and the player presses E, the website goes on with chapter 5 by itself (`publish.next` in `project/project.json`, `world.nextGame()` in the last script). Opened in the engine, the chapter begins again instead. What the player has done here is not carried over into chapter 5.
+
+On 28 December 2026 the whole story was played in Chrome from the first scene to the last, over all six changes of chapter. The keys were those of the program that had played each chapter before, handed to the published page, and the state of the game was the same at every point where the two were compared.

@@ -2188,7 +2188,7 @@
  "texts": {
   "talk": "E: talk",
   "chapter_over": "End of chapter 5",
-  "begin_again": "E: begin again",
+  "go_on": "E: go on",
   "notes_new": "N: a new page in Rania's notebook",
   "nothing": " ",
   "stand_still": "Stand still.",
@@ -2233,7 +2233,8 @@
  "publish": {
   "key": "echoesofcarthage5",
   "by": "returnzerohub",
-  "about": "A lake full of birds, a letter that promises nothing, a list with only kings on it, and a stag who lets nobody through. Chapter 5. The player is Rania."
+  "about": "A lake full of birds, a letter that promises nothing, a list with only kings on it, and a stag who lets nobody through. Chapter 5. The player is Rania.",
+  "next": "../chapter-6/"
  },
  "files": {
   "assets/p-sky-day.png": "9df65cb3c5e998d5ceaed54775524890",

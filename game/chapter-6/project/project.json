@@ -2113,7 +2113,7 @@
   "shakes": "Perpetua: The light shakes. I'll wait.",
   "help": "E: help him",
   "chapter_over": "End of chapter 6",
-  "begin_again": "E: begin again",
+  "go_on": "E: go on",
   "notes_new": "N: a new page in Rania's notebook",
   "nothing": " ",
   "say_her_name": "E: say her name",
@@ -2146,7 +2146,8 @@
  "publish": {
   "key": "echoesofcarthage6",
   "by": "returnzerohub",
-  "about": "A temple above a spring, a name that washes off a hand, two brothers who are the same one, and water that goes on rising. Chapter 6."
+  "about": "A temple above a spring, a name that washes off a hand, two brothers who are the same one, and water that goes on rising. Chapter 6.",
+  "next": "../the-end/"
  },
  "files": {
   "assets/p-sky-day.png": "9df65cb3c5e998d5ceaed54775524890",

@@ -92,7 +92,7 @@ for i in('follow','folk'):
     p=f'{out}/scripts/{i}.ts';t=open(p).read();assert "world.find('Youssef')" in t,i;open(p,'w').write(t.replace("world.find('Youssef')","world.find(String(vars.get('player')))"))
 G.swap('church-walker',("    // He stands still while he does something","    if (Number(vars.get('kneels')) > 0) {\n      [body.velocityX, body.velocityZ] = [0, 0];\n      return;\n    }\n    // He stands still while he does something"))
 J=G.j;J['scenes']=['cups','rim','january'];J['entryScene']='cups';J['cinematics']=[];J['name']='Echoes of Carthage, the end'
-J['publish'].update(key='echoesofcarthage7',about='Three cups from one spring, a boy who has waited for a very long time, and a Saturday in January. The end of the story.')
+J['publish'].pop('next',None);J['publish'].update(key='echoesofcarthage7',about='Three cups from one spring, a boy who has waited for a very long time, and a Saturday in January. The end of the story.')
 J['texts'].update(talk='E: talk',day_walk='Arrow keys, WASD or stick: walk     Shift: faster',nothing=' ',
  to_spring='To the basin, to the light in the water.',hold_cup='E: hold the cup into the spring',fill_now='E: now, when the rings meet',count_1='Rania: One.',count_2='Rania: Two. It stays in.',count_3='Rania: Three!',too_early='Rania: Too early. Mine is still empty.',too_late='Rania: Too late. Once more.',
  strike='E: strike',strike_or_not='E: strike     Or stop.',more_1='Rania: When you hit one, I hear two.',more_2="Older Youssef: I've been doing that for seventeen years.",more_3='Rania: Youssef. Put it down.',

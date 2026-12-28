@@ -32,3 +32,9 @@ A program played all six scenes in one single run on the engine without a screen
 - N opens Rania's notebook. The pages stand in `from-claude/ch1-3-notebook_v1.md`.
 - What was repaired in the story, and what is still open, stands in `from-claude/ch1-3-critic_v1.md`.
 - After this a program played the chapter again, from its beginning to its end. In a real Chrome only the beginning was tried.
+
+## What follows
+
+When this chapter is over and the player presses E, the website goes on with chapter 3 by itself (`publish.next` in `project/project.json`, `world.nextGame()` in the last script). Opened in the engine, the chapter begins again instead. What the player has done here is not carried over into chapter 3.
+
+On 28 December 2026 the whole story was played in Chrome from the first scene to the last, over all six changes of chapter. The keys were those of the program that had played each chapter before, handed to the published page, and the state of the game was the same at every point where the two were compared.

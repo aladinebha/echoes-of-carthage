@@ -2535,7 +2535,7 @@
   "talk": "E: talk",
   "twice": "Every blow comes twice now.",
   "chapter_over": "End of chapter 3",
-  "begin_again": "E: begin again",
+  "go_on": "E: go on",
   "notes_new": "N: a new page in Rania's notebook",
   "gate_shut": "The gate is held by an anchor. Ask the farmer.",
   "to_drill": "Water. From the man with the drill, on the right.",
@@ -2588,7 +2588,8 @@
  "publish": {
   "key": "echoesofcarthage3",
   "by": "returnzerohub",
-  "about": "A harbour that has become a field, bridges that the water remembers, a horse without reins and an armour with nobody inside. Chapter 3."
+  "about": "A harbour that has become a field, bridges that the water remembers, a horse without reins and an armour with nobody inside. Chapter 3.",
+  "next": "../chapter-4/"
  },
  "files": {
   "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",

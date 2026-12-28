@@ -2398,7 +2398,7 @@
   "to_her": "E: follow her voice",
   "hear_her": "Rania is calling. At the basin.",
   "chapter_over": "End of chapter 2",
-  "begin_again": "E: begin again",
+  "go_on": "E: go on",
   "notes_new": "N: a new page in Rania's notebook",
   "find_bird": "The bird from the lid is on one of the blue doors.",
   "look_nails": "E: look at the nails",
@@ -2436,7 +2436,8 @@
  "publish": {
   "key": "echoesofcarthage2",
   "by": "returnzerohub",
-  "about": "The white village above the sea, a basin for the birds, a night on the shore and a temple that burns. Chapter 2."
+  "about": "The white village above the sea, a basin for the birds, a night on the shore and a temple that burns. Chapter 2.",
+  "next": "../chapter-3/"
  },
  "files": {
   "assets/p-houses.png": "ecdbd0aad410c99437b824f88bfea609",
