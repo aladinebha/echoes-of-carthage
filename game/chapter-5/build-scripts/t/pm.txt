@@ -1,0 +1,4 @@
+step 60
+go 0.2 -8 z
+step 60
+shot big-medina

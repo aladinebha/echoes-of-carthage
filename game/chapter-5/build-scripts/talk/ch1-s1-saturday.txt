@@ -1,0 +1,143 @@
+# Scene 1, a Saturday. First version by Claude, until the one from ChatGPT comes.
+== watchmaker
+[if met_watchmaker] -> watchmaker-again
+Watchmaker: It runs backwards. I have repaired it three times.
+Rania: So it's broken.
+Watchmaker: No. Broken things don't do the same thing every time.
+- What do we owe you? -> watchmaker-pay
+- Can't you just stop it? -> watchmaker-stop
+
+== watchmaker-stop
+Watchmaker: Of course. Then you have a stopped watch.
+-> watchmaker-pay
+
+== watchmaker-pay
+Watchmaker: Nothing. I did nothing. That is what bothers me.
+[wait 0.5]
+Watchmaker: Your mother never complained about it.
+Rania: She said it was early for tomorrow.
+[set met_watchmaker]
+[end]
+
+== watchmaker-again
+Watchmaker: Still backwards?
+Rania: Still.
+[end]
+
+== perfume
+[if met_perfume] -> perfume-again
+Perfume Seller: Wait. Don't tell me. Leila's two.
+Rania: You remember her?
+Perfume Seller: Faces, no. I remember what people take.
+Perfume Seller: Orange blossom, and one drop of something bitter.
+# Youssef had forgotten it. He knows it at once.
+[wait 0.8]
+- Can I smell it again? -> perfume-scent
+- She smelled of soap. -> perfume-soap
+
+== perfume-soap
+Rania: On Mondays.
+Youssef: And the kitchen, the other days.
+-> perfume-scent
+
+== perfume-scent
+Youssef: ...
+Rania: What?
+Youssef: Nothing. The corridor. When she came home.
+[set met_perfume]
+[end]
+
+== perfume-again
+Perfume Seller: The bottle is open. Smelling costs nothing.
+[end]
+
+== goldsmiths
+Youssef: Gold, gold, gold. Who buys all this?
+Rania: People who marry. Before that they sold people here.
+Youssef: Here? Where the earrings are?
+Rania: Until 1846. My notebook has eleven names. There were more.
+[set saw_goldsmiths]
+[end]
+
+== jasmine
+[if met_mahrez] -> jasmine-again
+Mahrez: Jasmine! Picked this morning by my own aunt.
+Youssef: You said that last week.
+Mahrez: She is very hard-working, my aunt.
+- Two, please. -> jasmine-two
+- One is enough. -> jasmine-one
+
+== jasmine-one
+Rania: Two. One is for the photograph.
+-> jasmine-two
+
+== jasmine-two
+Mahrez: One for the ear, one for the lady on the wall. I know.
+[sound take]
+[event jasmine]
+Youssef: How do I look?
+Rania: Like Dad on a Saturday.
+[set met_mahrez]
+[end]
+
+== jasmine-again
+Mahrez: Behind the ear, not in it. We are not tourists.
+[end]
+
+== dancer
+[if met_dancer] -> dancer-again
+Dancer: You, with the green jacket! Have you seen my daughter?
+Rania: What does she look like?
+Dancer: Like every girl who doesn't turn round.
+Youssef: He asks everybody that. It's the dance.
+Dancer: My father asked it too. And his father. Good knees, no luck.
+Rania: May I film you?
+Dancer: Film the feet. The feet are the good part.
+[wait 0.6]
+Rania: What's your name? Your real one, I mean.
+Dancer: Bou Saadia is not a name. It only says whose father I am.
+# He laughs, and takes a breath.
+[event breath]
+[wait 1.1]
+Youssef: Rania. The shop is closing.
+Dancer: Another time.
+[set met_dancer]
+[end]
+
+== dancer-again
+Dancer: Walk with a beat, boy. The street is free.
+[end]
+
+== pump
+Youssef: "NORIA. Water for tomorrow." And today?
+Rania: Today they dig up the pavement.
+Youssef: Dad would have looked through the fence for an hour.
+Rania: Dad would have climbed over it.
+[set saw_pump]
+[end]
+
+== ball
+[sound step]
+Rania: Who was that?
+Youssef: Some kid.
+[set kicked]
+[end]
+
+== cafe
+Youssef: I'll pay for the coffee. Do you have change?
+Rania: In the bag. In front.
+Youssef: There's only paper in here.
+Rania: Youssef. Wait.
+[wait 0.6]
+-> envelope
+
+== envelope
+# He holds a long envelope with a foreign stamp.
+Youssef: London. "We are happy to offer you."
+Rania: Give it to me.
+Youssef: "For a period of two years."
+[wait 1]
+Rania: Your coffee gets cold.
+[set envelope]
+[event evening]
+[end]

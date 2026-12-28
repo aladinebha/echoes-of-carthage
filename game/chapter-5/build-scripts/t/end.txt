@@ -1,0 +1,18 @@
+step 100
+talk
+use
+talk
+go -0.9 1.0 z
+go 0.5 1.1
+use
+step 60
+talk
+step 200
+shot street
+step 160
+shot look
+step 160
+shot dark
+step 160
+shot end
+say

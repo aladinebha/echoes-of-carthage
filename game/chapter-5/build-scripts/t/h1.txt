@@ -1,0 +1,106 @@
+wait scene medina
+#shot start
+go 1.4 1.2
+say
+use
+talk 0
+#shot watch
+go 1.3 -3
+use
+talk 0
+go 0.3 -15
+talk
+#shot gold
+go 0 -36
+talk
+go 0 -36
+go 0 -43.4 z
+talk 0
+#shot jasmine
+say jasmine met_mahrez
+go 0 -58
+#shot gate
+go 0 -60 z
+step 60
+say
+
+go 0 -43.4 z
+talk
+go 0.3 -57 z
+go 0 -60 z
+wait scene avenue
+step 100
+say
+go -0.6 226.4 z
+step 60
+#shot dancer
+talk
+say met_dancer
+go 0 211 z
+talk
+go 0.6 201 z
+#shot ball
+step 60
+say
+use
+step 90
+talk
+say kicked
+go 0 188 z
+#shot cafe
+talk
+say
+step 60
+say
+
+wait scene evening
+step 60
+#shot start
+go 0 195.5 z
+step 60
+#shot quarrel
+talk
+go 0.4 180 z
+talk
+go 0.6 178.3 z
+step 40
+#shot breaks
+step 90
+#shot hand
+talk
+step 40
+#shot fall
+step 60
+#shot lean
+step 60
+say
+
+wait scene reflection
+step 60
+step 420
+say
+go 0 414 z
+talk
+go 0 404 z
+talk
+go 0 395 z
+talk
+go 0 386.5 z
+talk
+go 0 384.7 z
+say beat hands
+use
+step 200
+say beat
+step 120
+#shot rises
+say
+
+silt
+say beat key hurts
+step 280
+talk
+go 0 352 z
+talk
+step 320
+say dry

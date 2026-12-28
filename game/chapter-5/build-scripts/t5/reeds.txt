@@ -1,0 +1,8 @@
+step 100
+shot start
+stag
+step 60
+shot voices
+talk
+step 420
+say

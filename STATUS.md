@@ -2,8 +2,8 @@
 
 28 December 2026.
 
-- **The story:** the director has said yes to the new story, and chapters 3 and 4 play in Utica and Bizerte again. It is version 3 in `team/1-story-and-rules.md`. Nobody but Claude has checked chapters 3 and 4 in this form yet.
-- **Chapters 1 to 4:** playable from start to end, with first words. **Chapter 5:** in work. The director said to go on without waiting for the others.
+- **The story:** the director has said yes to the new story, and chapters 3 and 4 play in Utica and Bizerte again. It is version 3 in `team/1-story-and-rules.md`. Nobody but Claude has checked chapters 3 to 5 in this form yet.
+- **Chapters 1 to 5:** playable from start to end, with first words. **Chapter 6:** in work. The director said to go on without waiting for the others.
 
 | Who | Task | Where it will be | State |
 |---|---|---|---|
@@ -20,6 +20,7 @@
 | Claude | Chapter 2 as one game, all six scenes | `game/chapter-2/` | done, playable from the white village to the puddle. First words by Claude, they can be replaced one by one. The director has not judged them |
 | Claude | Chapter 3 as one game, all seven scenes | `game/chapter-3/` | done, playable from the wheat field to the Iron Colossus. First words by Claude, they can be replaced one by one. Sophonisba and the riders still need human readers. The director has not judged it |
 | Claude | Chapter 4 as one game, all five scenes | `game/chapter-4/` | done, playable from the old harbour of Bizerte to the evening at the bridge. First words by Claude, they can be replaced one by one. Ibn Khaldun still needs a historian. The director has not judged it |
+| Claude | Chapter 5 as one game, all five scenes | `game/chapter-5/` | done, playable from Lake Ichkeul to the morning after. The player is Rania. First words by Claude, they can be replaced one by one. The director has not judged it |
 | Claude | The game on a website | branch `gh-pages` | done: the whole way, and each place alone |
 | Director | The speed test on both devices | | put off by the director for now |
 

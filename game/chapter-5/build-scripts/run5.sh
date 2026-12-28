@@ -1,0 +1,1 @@
+P=$1; N=$2; S=$3; shift 3; D=/tmp/at/$N-$RANDOM; mkdir -p /tmp/at; cd /root/r32scripts/echo10; python3 -I at.py $P $S $D "$@" && timeout ${T:-280} node play.ts $D $S t5/$N.txt /tmp/k10/5$N > /tmp/k10-5$N.txt 2>&1; tail -${L:-70} /tmp/k10-5$N.txt

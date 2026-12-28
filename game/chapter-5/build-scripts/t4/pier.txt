@@ -1,0 +1,20 @@
+step 80
+shot start
+go 0 1.4 z
+step 20
+shot meet
+talk
+admiral
+say posts
+shot land
+step 500
+shot lamps
+go 3 3
+go 5.8 3.0
+say
+use
+step 20
+step 40
+shot pilgrim
+talk
+wait scene bridge

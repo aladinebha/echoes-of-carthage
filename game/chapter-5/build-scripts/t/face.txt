@@ -1,0 +1,7 @@
+step 30
+use
+step 90
+shot lift
+talk 2
+step 10
+shot rim

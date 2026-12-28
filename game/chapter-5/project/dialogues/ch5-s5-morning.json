@@ -1,0 +1,289 @@
+{
+  "id": "ch5-s5-morning",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 5, scene 5: the morning after. The player is Youssef again."
+        }
+      ]
+    },
+    {
+      "id": "wakes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.i21im",
+          "who": "youssef",
+          "text": "Rania, you've left the door open."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.8
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.w9fdh",
+          "who": "youssef",
+          "text": "Rania?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "steps": [
+        {
+          "type": "note",
+          "text": "The words of the letter are finished in the story."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.o56n7",
+          "who": "youssef",
+          "text": "\"Stay by the water. Say my name.\""
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.jqf7f",
+          "who": "youssef",
+          "text": "It doesn't say when she'll be back."
+        },
+        {
+          "type": "set",
+          "var": "read_letter",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "saw_empty",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "warden-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.0473f",
+          "who": "warden",
+          "text": "Good morning! Not too cold, all alone in there?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.3gi8a",
+          "who": "youssef",
+          "text": "Where did my sister go?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.f0uvz",
+          "who": "warden",
+          "text": "Which sister?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.ifetm",
+          "who": "youssef",
+          "text": "Rania. She counted the birds for you."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.hkopj",
+          "who": "warden",
+          "text": "You counted them, my boy. Seven, three, five."
+        },
+        {
+          "type": "go",
+          "to": "warden-2"
+        }
+      ]
+    },
+    {
+      "id": "warden-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.8tgg3",
+          "who": "warden",
+          "text": "Look, your photograph is ready."
+        },
+        {
+          "type": "event",
+          "name": "picture"
+        },
+        {
+          "type": "wait",
+          "seconds": 3
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.e70ii",
+          "who": "youssef",
+          "text": "There are two chairs."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.vbuzz",
+          "who": "warden",
+          "text": "Yes. I always wonder why I put two."
+        },
+        {
+          "type": "set",
+          "var": "saw_empty",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "warden-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.tc4nf",
+          "who": "warden",
+          "text": "Are you all right? Should I call somebody for you?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.kdz13",
+          "who": "youssef",
+          "text": "Yes. No. I'll do it myself."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.j2oe1",
+          "who": "youssef",
+          "text": "R, A, N, I, A."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.sfs0a",
+          "who": "youssef",
+          "text": "On paper it can get lost. So, on my hand."
+        },
+        {
+          "type": "set",
+          "var": "wrote_hand",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "say-1",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.7fshd",
+          "who": "youssef",
+          "text": "Rania."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "say-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.ba82r",
+          "who": "youssef",
+          "text": "Rania! I found your letter. It's a stupid letter."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "say-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.olnn4",
+          "who": "youssef",
+          "text": "Rania. I'm here. I'm staying here."
+        },
+        {
+          "type": "event",
+          "name": "answer"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "steps": [
+        {
+          "type": "note",
+          "text": "From the water comes the sound of a pencil."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.h0fpc",
+          "who": "youssef",
+          "text": "You're writing."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s5-morning.fvxl5",
+          "who": "youssef",
+          "text": "Good. Then I'll keep saying it."
+        },
+        {
+          "type": "event",
+          "name": "over"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

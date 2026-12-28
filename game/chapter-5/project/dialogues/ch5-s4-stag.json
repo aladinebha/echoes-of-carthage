@@ -1,0 +1,184 @@
+{
+  "id": "ch5-s4-stag",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 5, scene 4: the Hollow Stag. He never speaks. He is not fought and not killed."
+        }
+      ]
+    },
+    {
+      "id": "reeds",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.qxc2x",
+          "who": "rania",
+          "text": "Somebody has been standing here for a very long time."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.v443h",
+          "who": "rania",
+          "text": "Good. When he looks, I'm a reed."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "pushed",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.xpncn",
+          "who": "rania",
+          "text": "All right. All right. I'm going back."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "nest",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.4jdut",
+          "who": "rania",
+          "text": "There are nests in him. He isn't guarding himself."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "blades",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.1j4is",
+          "who": "rania",
+          "text": "Two blades. Somebody wanted to fight here once."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.oj2pg",
+          "who": "rania",
+          "text": "Not me."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "steps": [
+        {
+          "type": "note",
+          "text": "He stands before her. She must not move."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.cqc3c",
+          "who": "rania",
+          "text": "I'm not taking anybody away from you."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.868q8",
+          "who": "rania",
+          "text": "I'm only writing them down."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.f0smb",
+          "who": "rania",
+          "text": "Barbary stag."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.9q8gh",
+          "who": "rania",
+          "text": "One."
+        },
+        {
+          "type": "event",
+          "name": "counted"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "voices",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Many voices. No name can be understood yet."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.urlmv",
+          "who": "voices",
+          "text": "We were here too."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.xs4ko",
+          "who": "rania",
+          "text": "I know. I've brought paper."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch5-s4-stag.h2p2t",
+          "who": "rania",
+          "text": "One after the other. What is your name?"
+        },
+        {
+          "type": "event",
+          "name": "writes"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

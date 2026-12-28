@@ -1,0 +1,31 @@
+step 150
+talk
+shot start
+walk 1.75 -1.7 z
+say
+use
+step 20
+shot letter
+talk
+say wrote_letter
+walk 0.6 0.5 x
+walk -1.2 0.8 x
+say
+use
+talk
+walk -1.3 -0.5 z
+say
+use
+step 20
+talk
+shot laid
+say set_cup gave_jacket
+walk 0 -1.2 x
+walk 0 -2.9 z
+say
+use
+talk
+step 80
+shot door
+step 200
+say

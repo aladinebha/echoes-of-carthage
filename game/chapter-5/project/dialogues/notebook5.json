@@ -1,0 +1,154 @@
+{
+  "id": "notebook5",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Rania's notebook, chapter 5."
+        }
+      ]
+    },
+    {
+      "id": "lake",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.26tdq",
+          "who": "notebook",
+          "text": "Fact. Ichkeul is fresh in winter and salty in summer."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.boaf4",
+          "who": "notebook",
+          "text": "Dams took its rivers, and it turned to salt. The birds left."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.rjkwu",
+          "who": "notebook",
+          "text": "After heavy rain they came back."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "geese",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.qxugc",
+          "who": "notebook",
+          "text": "Fact. In the 1970s up to 18,000 grey geese spent the winter here."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.09480",
+          "who": "notebook",
+          "text": "Later it was fewer than 1,000."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "buffalo",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.n2u2i",
+          "who": "notebook",
+          "text": "Fact. In 1240 this was a hunting ground of the Hafsids."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.0w2fg",
+          "who": "notebook",
+          "text": "In 1729 water buffaloes were brought here from Italy."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "stag",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.trc5m",
+          "who": "notebook",
+          "text": "Fact. The Barbary stag is the only deer native to Africa."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.uix89",
+          "who": "notebook",
+          "text": "Invention: that one was at Ichkeul. Saida keeps a line free."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "leaving",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.rcrfm",
+          "who": "notebook",
+          "text": "Fact. Augustine wrote down how he lied to his mother and sailed."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.fidlg",
+          "who": "notebook",
+          "text": "He was sorry for it. He wrote that down too."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "kings",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.n2meg",
+          "who": "notebook",
+          "text": "Fact. The names of kings are cut in stone."
+        },
+        {
+          "type": "say",
+          "id": "notebook5.wr38p",
+          "who": "notebook",
+          "text": "\"Father of Saadia\" is not a name. It says whose father he is."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "steps": [
+        {
+          "type": "say",
+          "id": "notebook5.gmfq7",
+          "who": "notebook",
+          "text": "Barbary stag: 1."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

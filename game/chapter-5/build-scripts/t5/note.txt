@@ -1,0 +1,8 @@
+step 150
+talk
+press notebook
+step 40
+shot n1
+press notebook
+step 40
+shot n2

@@ -1,0 +1,177 @@
+{
+  "id": "ch5-s2-hut",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 5, scene 2: the hut at the lake, night. He sleeps. Every line of hers is whispered."
+        }
+      ]
+    },
+    {
+      "id": "wakes",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.t4ru3",
+          "who": "rania",
+          "text": "He's asleep with his shoes on. Like when he was eight."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "steps": [
+        {
+          "type": "note",
+          "text": "These words are finished in the story."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.xd9vo",
+          "who": "rania",
+          "text": "Stay by the water. Say my name."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.aiizm",
+          "who": "rania",
+          "text": "No. I'm not writing when I'll be back."
+        },
+        {
+          "type": "set",
+          "var": "wrote_letter",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "bowl",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.w0bx7",
+          "who": "rania",
+          "text": "The tin cup stays with him. Full, so that he can hear me."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.boj8o",
+          "who": "rania",
+          "text": "The wooden one comes with me."
+        },
+        {
+          "type": "set",
+          "var": "set_cup",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "jacket",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.6vk5c",
+          "who": "rania",
+          "text": "He'll be cold."
+        },
+        {
+          "type": "set",
+          "var": "gave_jacket",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "stirs",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.w9fdh",
+          "who": "youssef",
+          "text": "Rania?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "stirs-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.hh9fv",
+          "who": "youssef",
+          "text": "Is it Saturday?"
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "stirs-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.3woqx",
+          "who": "youssef",
+          "text": "The ball. Give him the ball."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.qn1qh",
+          "who": "rania",
+          "text": "A man once left his mother like this. At night, by ship."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.bz38q",
+          "who": "rania",
+          "text": "He told her he was only seeing off a friend."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s2-hut.ljtzd",
+          "who": "rania",
+          "text": "At least I'm leaving a letter."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

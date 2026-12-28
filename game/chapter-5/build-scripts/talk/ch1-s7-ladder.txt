@@ -1,0 +1,13 @@
+== foot
+Rania: There was something written on the rim. On the inside.
+Youssef: I didn't see anything.
+Rania: And I didn't see him.
+Youssef: What does it say?
+Rania: I can read the letters. Not the words.
+[wait 0.8]
+Rania: Youssef.
+Youssef: If I fall, you can have my room.
+# It does not work.
+[wait 1]
+[set at_ladder]
+[end]

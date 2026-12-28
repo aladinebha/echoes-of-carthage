@@ -1,0 +1,593 @@
+{
+  "id": "ch5-s1-lake",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 5, scene 1: Lake Ichkeul, an afternoon in winter. The player is Rania. Yesterday they did not eat together."
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.dc1mg",
+          "who": "youssef",
+          "text": "Fifth sign on the lid. A bird, and water below it."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.t12j2",
+          "who": "rania",
+          "text": "You're talking to me again."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.mnm3g",
+          "who": "youssef",
+          "text": "I'm talking to the lake."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "birds_done",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "warden-photo"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "var": "met_warden",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "warden-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.rof2c",
+          "who": "warden",
+          "text": "Slowly, please. They fly up when somebody is in a hurry."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.rup55",
+          "who": "rania",
+          "text": "Good afternoon. I'm Rania. What is your name?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.spell",
+          "who": "warden",
+          "text": "Saida. I count the birds here."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.w7vti",
+          "who": "rania",
+          "text": "All of them?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.0hjot",
+          "who": "warden",
+          "text": "Whoever isn't counted isn't missed."
+        },
+        {
+          "type": "go",
+          "to": "warden-2"
+        }
+      ]
+    },
+    {
+      "id": "warden-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.wkvwu",
+          "who": "warden",
+          "text": "My eyes are tired today. Count for me, there are three places."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.jcqsr",
+          "who": "warden",
+          "text": "Stand still there until they come. Then count."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.c5l0w",
+          "who": "youssef",
+          "text": "And if I sneeze?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.6jpkp",
+          "who": "warden",
+          "text": "Then you begin again."
+        },
+        {
+          "type": "set",
+          "var": "met_warden",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "warden-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.a3s6r",
+          "who": "warden",
+          "text": "Three places along the boards. Stand still, then count."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "flamingos",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.j6a0z",
+          "who": "rania",
+          "text": "How many are they?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch5-s1-lake.6s61a",
+              "text": "Six.",
+              "go": "flamingos-6"
+            },
+            {
+              "id": "ch5-s1-lake.h6mux",
+              "text": "Seven.",
+              "go": "flamingos-7"
+            },
+            {
+              "id": "ch5-s1-lake.alxfl",
+              "text": "Nine.",
+              "go": "again"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flamingos-6",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.3jwxv",
+          "who": "rania",
+          "text": "Six flamingos."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.a4ju0",
+          "who": "youssef",
+          "text": "Seven. One is standing behind another one."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.ziwz7",
+          "who": "rania",
+          "text": "You're right. Seven."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.cy5p4",
+          "who": "youssef",
+          "text": "Write down that I was right."
+        },
+        {
+          "type": "set",
+          "var": "flamingos_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "flamingos-7",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.m5hpc",
+          "who": "youssef",
+          "text": "Six."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.ptps6",
+          "who": "rania",
+          "text": "Seven. One is standing behind another one."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.3wvwu",
+          "who": "youssef",
+          "text": "It's hiding from the list."
+        },
+        {
+          "type": "set",
+          "var": "flamingos_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "buffalo",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.kho0p",
+          "who": "rania",
+          "text": "How many are they?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch5-s1-lake.8sc4e",
+              "text": "Two.",
+              "go": "again"
+            },
+            {
+              "id": "ch5-s1-lake.i51ay",
+              "text": "Three.",
+              "go": "buffalo-3"
+            },
+            {
+              "id": "ch5-s1-lake.afcdj",
+              "text": "Four.",
+              "go": "again"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buffalo-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.5osg3",
+          "who": "rania",
+          "text": "Three buffaloes. They were here long before the park."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.mmokt",
+          "who": "youssef",
+          "text": "The small one is looking at me."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.hvg4c",
+          "who": "rania",
+          "text": "It thinks you're a reed."
+        },
+        {
+          "type": "set",
+          "var": "buffalo_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "geese",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.hkhzi",
+          "who": "rania",
+          "text": "How many are they?"
+        },
+        {
+          "type": "choose",
+          "choices": [
+            {
+              "id": "ch5-s1-lake.94yct",
+              "text": "Four.",
+              "go": "again"
+            },
+            {
+              "id": "ch5-s1-lake.2fwp3",
+              "text": "Five.",
+              "go": "geese-5"
+            },
+            {
+              "id": "ch5-s1-lake.5hs0k",
+              "text": "Six.",
+              "go": "again"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geese-5",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.txr9e",
+          "who": "rania",
+          "text": "Five grey geese. There used to be thousands."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.3f2mr",
+          "who": "youssef",
+          "text": "Do the five know that?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.5eo2d",
+          "who": "rania",
+          "text": "I hope not."
+        },
+        {
+          "type": "set",
+          "var": "geese_done",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.hd1rx",
+          "who": "rania",
+          "text": "That isn't right. Once more, slowly."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "warden-photo",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "took_photo",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "warden-last"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.v1e10",
+          "who": "warden",
+          "text": "Seven, three, five. Thank you."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.njhd5",
+          "who": "rania",
+          "text": "Here is a line with a zero. Barbary stag."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.p1tqa",
+          "who": "warden",
+          "text": "Nobody has ever seen one here. I write the line anyway."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.r3dzt",
+          "who": "youssef",
+          "text": "Why?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.kqnmj",
+          "who": "warden",
+          "text": "So that there is room for it if it comes."
+        },
+        {
+          "type": "go",
+          "to": "warden-photo-2"
+        }
+      ]
+    },
+    {
+      "id": "warden-photo-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.n7oc5",
+          "who": "warden",
+          "text": "Now sit down, both of you. Everybody who helps gets a photograph."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.owirk",
+          "who": "youssef",
+          "text": "We're not talking to each other today."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.p6uim",
+          "who": "warden",
+          "text": "That can't be seen in a photograph."
+        },
+        {
+          "type": "event",
+          "name": "photo"
+        },
+        {
+          "type": "wait",
+          "seconds": 2.2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.wyki8",
+          "who": "warden",
+          "text": "The hut is open. It gets cold here at night."
+        },
+        {
+          "type": "set",
+          "var": "took_photo",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "warden-last",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.4osse",
+          "who": "warden",
+          "text": "The hut is over there. Lift the door a little, it drags."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "jetty",
+      "steps": [
+        {
+          "type": "note",
+          "text": "In front of the hut. She does not answer the important question."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.a4xwu",
+          "who": "youssef",
+          "text": "Nobody goes in any more. You don't, and I don't."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.n3eyq",
+          "who": "rania",
+          "text": "And the dancer?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.iqa23",
+          "who": "youssef",
+          "text": "We don't even know his name."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.vex4z",
+          "who": "rania",
+          "text": "No. Somebody would have to go and find it."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.2
+        },
+        {
+          "type": "go",
+          "to": "jetty-2"
+        }
+      ]
+    },
+    {
+      "id": "jetty-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.ha2ib",
+          "who": "youssef",
+          "text": "Not you. Promise me."
+        },
+        {
+          "type": "wait",
+          "seconds": 2
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.hbsf7",
+          "who": "rania",
+          "text": "Eat something. There's bread in the bag."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.m2p24",
+          "who": "youssef",
+          "text": "That's not a promise."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s1-lake.mgadj",
+          "who": "rania",
+          "text": "No."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

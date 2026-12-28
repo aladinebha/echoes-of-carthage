@@ -1,0 +1,19 @@
+step 150
+talk
+walk 0 -1.2 x
+walk 0 -2.9 z
+use
+talk
+where Camera
+where Eye
+step 30
+shot d1
+where Camera
+step 50
+shot d2
+where Camera
+where Eye
+where Rania
+step 60
+shot d3
+where Camera

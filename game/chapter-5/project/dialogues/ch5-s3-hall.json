@@ -1,0 +1,405 @@
+{
+  "id": "ch5-s3-hall",
+  "passages": [
+    {
+      "id": "start",
+      "steps": [
+        {
+          "type": "note",
+          "text": "Chapter 5, scene 3: the hall of the names, below the lake. She is inside now, and nobody outside is awake."
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.t1np0",
+          "who": "rania",
+          "text": "So this is what it's like. He never said that it's quiet."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "keeper",
+      "steps": [
+        {
+          "type": "if",
+          "when": {
+            "var": "keeper_opens",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "keeper-last"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "var": "sorted",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "keeper-room"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "when": {
+            "var": "met_keeper",
+            "equals": true
+          },
+          "then": [
+            {
+              "type": "go",
+              "to": "keeper-again"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.755td",
+          "who": "keeper",
+          "text": "Name."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.wx61f",
+          "who": "rania",
+          "text": "Rania."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.ciq4b",
+          "who": "keeper",
+          "text": "Who will call you?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.jd9xu",
+          "who": "rania",
+          "text": "My brother."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.5og48",
+          "who": "keeper",
+          "text": "Is he awake?"
+        },
+        {
+          "type": "wait",
+          "seconds": 1.5
+        },
+        {
+          "type": "go",
+          "to": "keeper-2"
+        }
+      ]
+    },
+    {
+      "id": "keeper-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.5yibg",
+          "who": "rania",
+          "text": "He will be."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.k0q0h",
+          "who": "keeper",
+          "text": "They all say that. Here is the list."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.cswfg",
+          "who": "rania",
+          "text": "Masinissa. Hannibal. Genseric. Where are the others?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.pw39b",
+          "who": "keeper",
+          "text": "There was not enough room."
+        },
+        {
+          "type": "wait",
+          "seconds": 1
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.h2y29",
+          "who": "rania",
+          "text": "You kept the kings."
+        },
+        {
+          "type": "go",
+          "to": "keeper-3"
+        }
+      ]
+    },
+    {
+      "id": "keeper-3",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.u7uqf",
+          "who": "keeper",
+          "text": "They came with stone and gold. The others came with this."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.f7dtv",
+          "who": "rania",
+          "text": "A shoe. An earring. A needle for nets."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.f198f",
+          "who": "keeper",
+          "text": "I couldn't throw them away. I didn't know where they belong."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.t43gs",
+          "who": "rania",
+          "text": "Give them to me. That's my job."
+        },
+        {
+          "type": "set",
+          "var": "met_keeper",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "keeper-again",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.izauf",
+          "who": "keeper",
+          "text": "Three things, three empty drawers. Read what stands on them."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.r2sbe",
+          "who": "rania",
+          "text": "No. That isn't where you were lost."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "shoe",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.ih8ue",
+          "who": "rania",
+          "text": "Two vaults, and one was only for children."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.nq6mp",
+          "who": "rania",
+          "text": "\"A child. Left shoe. Somebody tied it with a double knot.\""
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "earring",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.ub5cp",
+          "who": "rania",
+          "text": "Not everybody who was sold there was sold in gold."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.doddl",
+          "who": "rania",
+          "text": "\"A woman. One earring. She kept the other one.\""
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "needle",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.pizul",
+          "who": "rania",
+          "text": "\"A man who mended nets. Left-handed, the wood is worn there.\""
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "steps": [
+        {
+          "type": "note",
+          "text": "A drawer that is already written on: Father of Saadia."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.8x9cm",
+          "who": "rania",
+          "text": "Father of Saadia. That isn't his name."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.t2424",
+          "who": "keeper",
+          "text": "Nobody asked for more."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.4
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.ok4fs",
+          "who": "rania",
+          "text": "I bought jasmine next to him for ten years."
+        },
+        {
+          "type": "set",
+          "var": "saw_mask",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "keeper-room",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.ulik0",
+          "who": "keeper",
+          "text": "That is not a name, what you write there."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.8qi70",
+          "who": "rania",
+          "text": "No. But it is somebody."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.xbyrs",
+          "who": "keeper",
+          "text": "I had a name too. I took it out first, to make room."
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.8pfna",
+          "who": "rania",
+          "text": "Then this line is yours. I'm leaving it free."
+        },
+        {
+          "type": "go",
+          "to": "keeper-room-2"
+        }
+      ]
+    },
+    {
+      "id": "keeper-room-2",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.guz39",
+          "who": "keeper",
+          "text": "They know their names themselves. All of them. You only have to ask."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.fqoip",
+          "who": "rania",
+          "text": "Where?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.43lpz",
+          "who": "keeper",
+          "text": "Behind the reeds. But he lets nobody through."
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.a46ae",
+          "who": "rania",
+          "text": "Who?"
+        },
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.d4dum",
+          "who": "keeper",
+          "text": "The last one. He thinks everybody wants to take something from him."
+        },
+        {
+          "type": "set",
+          "var": "keeper_opens",
+          "value": true
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "id": "keeper-last",
+      "steps": [
+        {
+          "type": "say",
+          "id": "ch5-s3-hall.07jxo",
+          "who": "keeper",
+          "text": "Behind the reeds. And don't run."
+        },
+        {
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}

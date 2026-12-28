@@ -1,0 +1,34 @@
+# Chapter 3, scene 2: the House of the Cascade.
+== arrive
+Rania: The water came down those steps. Every day, for the guests.
+Youssef: And the fish?
+Rania: Under the dust. Pour slowly.
+[end]
+
+== first
+Rania: A bream. Look, they gave him an eyebrow.
+Youssef: He blinked.
+Rania: Stone doesn't blink.
+[wait 0.8]
+Rania: Pour again.
+[end]
+
+== second
+Youssef: He's gone. He was right there.
+Rania: He's over there now.
+[end]
+
+== third
+Rania: I can smell the sea.
+Youssef: Ten kilometres, the man said.
+Rania: It isn't coming from there.
+[wait 0.8]
+Rania: There's a quay down there. With ropes on it.
+[end]
+
+== goes
+Youssef: I'll be right back.
+Rania: Say something else.
+[wait 0.8]
+Youssef: Don't let anybody take the bucket.
+[end]

@@ -1,0 +1,22 @@
+step 60
+shot l-start
+go 0 -7 z
+talk
+go 0 -27.4 z
+step 10
+shot l-shoe
+talk
+step 60
+shot l-lace
+step 90
+step 80
+shot l-older
+step 90
+step 60
+shot l-close
+talk
+step 90
+step 90
+step 90
+shot l-end
+say chapter_2

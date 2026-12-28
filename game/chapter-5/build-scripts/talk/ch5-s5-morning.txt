@@ -1,0 +1,65 @@
+# Chapter 5, scene 5: the morning after. The player is Youssef again.
+== wakes
+Youssef: Rania, you've left the door open.
+[wait 1.8]
+Youssef: Rania?
+[end]
+
+== letter
+# The words of the letter are finished in the story.
+Youssef: "Stay by the water. Say my name."
+[wait 2]
+Youssef: It doesn't say when she'll be back.
+[set read_letter]
+[end]
+
+== warden
+[if saw_empty] -> warden-again
+Warden: Good morning! Not too cold, all alone in there?
+Youssef: Where did my sister go?
+Warden: Which sister?
+Youssef: Rania. She counted the birds for you.
+Warden: You counted them, my boy. Seven, three, five.
+-> warden-2
+
+== warden-2
+Warden: Look, your photograph is ready.
+[event picture]
+[wait 3]
+Youssef: There are two chairs.
+Warden: Yes. I always wonder why I put two.
+[set saw_empty]
+[end]
+
+== warden-again
+Warden: Are you all right? Should I call somebody for you?
+Youssef: Yes. No. I'll do it myself.
+[end]
+
+== hand
+Youssef: R, A, N, I, A.
+[wait 1]
+Youssef: On paper it can get lost. So, on my hand.
+[set wrote_hand]
+[end]
+
+== say-1
+Youssef: Rania.
+[end]
+
+== say-2
+Youssef: Rania! I found your letter. It's a stupid letter.
+[end]
+
+== say-3
+Youssef: Rania. I'm here. I'm staying here.
+[event answer]
+[end]
+
+== after
+# From the water comes the sound of a pencil.
+Youssef: You're writing.
+[wait 2]
+Youssef: Good. Then I'll keep saying it.
+[event over]
+[end]

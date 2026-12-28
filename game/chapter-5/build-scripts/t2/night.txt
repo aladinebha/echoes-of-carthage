@@ -1,0 +1,75 @@
+step 60
+shot n-start
+go 3.6 -6.6
+step 20
+use
+step 60
+shot n-monica
+talk 1
+step 40
+use
+step 20
+shot n-flame
+walk 3.4 -11.6 
+walk 2.75 -11.8 x
+tide
+move -1 0 42
+move 0 1 146
+walk 3 -14.6 x
+say
+walk 3.4 -18.4
+say flame
+use
+step 60
+shot n-fire
+talk
+walk 3.4 -23.6 z
+walk 2.75 -23.8 x
+tide
+move -1 0 42
+move 0 1 146
+walk 3 -26.6 x
+say
+walk 2.8 -30
+say
+use
+step 30
+talk 0
+walk 3.4 -35.6 z
+walk 2.75 -35.8 x
+tide
+move -1 0 42
+move 0 1 146
+walk 3 -38.6 x
+say
+walk 2.95 -41.8 z
+say
+use
+step 60
+shot n-third
+talk
+say fire_1 fire_2 fire_3
+go 1.8 -40
+go 1.8 -9 z
+go 3.4 -6.4
+say
+use
+step 60
+shot n-away
+talk 0
+step 60
+say
+go 0 -6
+step 100
+shot n-mother
+talk
+step 60
+say
+go 3 -4
+go 3 4.4 z
+step 40
+shot n-hill
+say
+use
+wait scene temple
+say
