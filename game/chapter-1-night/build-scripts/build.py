@@ -18,7 +18,7 @@ g.picture('hud',G8+'/hud.png','atlas',rects=hj['rects'],frameData=[{'frame':i,'p
 g.j['assets'].append({'id':'gem','kind':'mesh','source':'builtin:gem'})
 for id,side in(('p-cathedral',1024),('p-citadis',640),('p-houses-glow',512),('p-bands',768),('p-car3',768),('t-plaster',512)): g.small(id,side)
 for id,side in(('t-rust',256),('t-limestone',256),('t-metal',256),('t-gold',128),('t-face',256)): g.small(id,side,'c'+id[1:]) # the clock tower stands more than 400 metres away from him
-g.j['publish']={'key':'echoesofcarthagenight','by':'returnzerohub','about':'Chapter I: The Night That Never Ended. An action game on the Avenue Habib Bourguiba in Tunis, and below it. Map data © OpenStreetMap contributors. You can choose Tunisian or English voices. They are made by a computer (VoxCPM2, Chatterbox).','picture':'low'}
+g.j['publish']={'key':'echoesofcarthagenight','by':'AladineBHA','about':'Chapter I: The Night That Never Ended. An action game on the Avenue Habib Bourguiba in Tunis, and below it. Map data © OpenStreetMap contributors. You can choose Tunisian or English voices. They are made by a computer (VoxCPM2, Chatterbox).','picture':'low'}
 S=g.j['settings']; S['render3d'].update(internalWidth=1280,internalHeight=720); S['look']={'preset':'modern','output':'window'}
 A=lambda keys,pad=None,mouse=None: {'keys':keys,**({'gamepad':pad} if pad else {}),**({'mouse':mouse} if mouse else {})}
 S['input']={'actions':{

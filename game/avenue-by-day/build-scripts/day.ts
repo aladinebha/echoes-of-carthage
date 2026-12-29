@@ -61,6 +61,6 @@ try {
   for (const [e, s] of [[hero, 'walker'], [rania, 'sister'], [eye, 'eye']] as const) await set(e, 'Script', { script: s });
   const shots = (process.env.EYES ?? '').split(' ').filter(Boolean);
   if (shots.length) await call('cinematic.create', { id: 'viewing', scene: S, seconds: 60, opens: true, tracks: [{ id: 'c', type: 'camera', view: '3d', shots: shots.map((e, i) => { const [x, y, z, a, b, c, f] = e.split(',').map(Number) as number[]; return { time: i * 2, keys: [{ time: 0, eye: [x, y, z], target: [a, b, c], fovY: f ?? 50 }] }; }) }] } as JsonObject);
-  await call('project.update', { publish: { by: 'returnzerohub', about: 'A Saturday in September on the avenue in Tunis. Walk through it with Youssef and Rania. Map data © OpenStreetMap contributors.' } } as JsonObject);
+  await call('project.update', { publish: { by: 'AladineBHA', about: 'A Saturday in September on the avenue in Tunis. Walk through it with Youssef and Rania. Map data © OpenStreetMap contributors.' } } as JsonObject);
   await call('project.save', {}); console.log(JSON.stringify(await call('project.validate', {})).slice(0, 600), 'people', n, 'sitting', r);
 } catch (e: any) { console.log(e?.message ?? e, JSON.stringify(e?.data ?? e?.details ?? '').slice(0, 1500)); } finally { await host.close(); } process.exit(0);

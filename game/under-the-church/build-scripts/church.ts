@@ -114,6 +114,6 @@ try {
   await add('Mist over the pool', { Transform3D: { position: [EX, Y2 + 1.6, QZ] }, ParticleEmitter: { atlas: 'motes', frame: 0, rate: 5, life: [5, 9], speed: [0.05, 0.18], direction: [0, 1, 0], spread: 50, area: [5, 0.2, 5], size: [0.5, 1.3], color: '#a0e8ec14', colorEnd: '#a0e8ec00' } } as JsonObject);
   await lamp('Faint light at the ladder', [P.LX, Y2 + 3, P.LZ + 1.2], '#c89858', 6, 0.9);
   const eye2 = await add('Eye', { Transform3D: { position: [0, 0.06, 0.6] }, Script: { script: 'below' } }); await words(); await camera(eye2, [0, 1.25, 0], 58, 'below');
-  await call('project.update', { publish: { by: 'returnzerohub', about: 'The only lit door leads into the church, and from there down: the vaults, and the caves with one spring and three channels.' } } as JsonObject);
+  await call('project.update', { publish: { by: 'AladineBHA', about: 'The only lit door leads into the church, and from there down: the vaults, and the caves with one spring and three channels.' } } as JsonObject);
   await call('project.save', {}); console.log(JSON.stringify(await call('project.validate', {})).slice(0, 700), 'things', (await all()).length);
 } catch (e: any) { console.log(e?.message ?? e, JSON.stringify(e?.data ?? e?.details ?? '').slice(0, 1500)); } finally { await host.close(); } process.exit(0);
