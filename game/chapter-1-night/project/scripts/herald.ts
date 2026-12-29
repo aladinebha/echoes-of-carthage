@@ -203,6 +203,8 @@ export interface Hall {
  * not move it, but they cost it its balance: when that is gone, it stands open for some seconds.
  */
 export class Herald extends Foe {
+  /** It stands there in the films, before the fight. */
+  protected override readonly waits = false;
   readonly letter = 'h';
   /** 1: Awakening. 2: Displacement. 3: The Pulse, when it is not tied. */
   phase = 1;

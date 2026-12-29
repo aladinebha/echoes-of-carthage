@@ -9,6 +9,7 @@ import { Ripples } from './ripples';
 import { Silt } from './silt';
 import { Stage } from './stage';
 import { Waters } from './street';
+import { VOICES } from './voices-gate';
 import { type Shot, shotsOf, Wisp } from './wisp';
 
 /** Bab el Bhar on the map. The avenue lies before it, towards smaller z. */
@@ -21,6 +22,7 @@ const LIFE = 1500;
 
 /** Past the cathedral, through the arcades, to the gate of the sea. Somebody stands in it, and knocks. */
 export default class Gate extends Stage {
+  protected override readonly voices = VOICES;
   private rania!: Friend;
   private herald!: Herald;
   private ripples!: Ripples;

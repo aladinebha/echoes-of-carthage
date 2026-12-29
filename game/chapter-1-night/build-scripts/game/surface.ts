@@ -3,6 +3,7 @@ import { Friend } from './friend';
 import { bearing, long, smooth, type Tale, until, wait } from './kit';
 import { Page } from './page';
 import { Stage } from './stage';
+import { VOICES } from './voices-surface';
 
 /** The way from the gate of the building site to the taxi. */
 const WAY = [
@@ -15,6 +16,7 @@ const TAXI = { x: 13.4, z: 131, r: 2.0 } as const;
 
 /** F: the avenue again, and somebody in a puddle. After it the page with what was reached. */
 export default class Surface extends Stage {
+  protected override readonly voices = VOICES;
   private rania!: Friend;
   private leads = 0;
   private tram = 0;

@@ -8,6 +8,7 @@ import { HIGH, LOW, Ripples } from './ripples';
 import { Silt } from './silt';
 import { Stage } from './stage';
 import { Waters } from './street';
+import { VOICES } from './voices-chamber';
 import { type Shot, shotsOf, Wisp } from './wisp';
 import { Beat, Channel, Knot, Sluice } from './works';
 
@@ -39,6 +40,7 @@ const AFTER = [LIFE * 0.66, LIFE * 0.32, 0] as const;
 
 /** D and E: the forgotten chamber, what the ring gives him, and who comes for it. */
 export default class Chamber extends Stage {
+  protected override readonly voices = VOICES;
   private rania!: Friend;
   private shots: Shot[] = [];
   private channels: Channel[] = [];
@@ -87,6 +89,13 @@ export default class Chamber extends Stage {
   }
 
   // ---- where one can stand ----
+
+  /** Never behind the wall of the hall, where the way to the doorway would be free. */
+  protected override room(x: number, z: number, radius: number): readonly [number, number] {
+    const most = ROOM - radius;
+    const far = long(x, z);
+    return this.pen || far <= most ? this.inside(x, z, radius) : this.inside((x / far) * most, (z / far) * most, radius);
+  }
 
   override inside(x: number, z: number, radius: number, who?: Body): readonly [number, number] {
     let [ax, az] = [x, z];

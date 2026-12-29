@@ -36,7 +36,7 @@ class Life:
     def cars(t,places):
         old={k:next(e for e in t.ev.all if e['components'].get('MeshRenderer',{}).get('mesh')==k)['components']['MeshRenderer'] for k in('taxi3','car3')}
         for i,(kind,x,z,turn,moving) in enumerate(places):
-            m=copy.deepcopy(old[kind]); m['range']=[0,26]; n=f'{"Car" if moving else "Parked"} {i+1}'; r=t.s.add(n,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))}); along=yaw(math.pi/2) # the models lie along x, with the front at +x
+            m=copy.deepcopy(old[kind]); m['range']=[0,26]; n=f'{"Car" if moving else "Parked"} {i+1}'; r=t.s.add(n,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))}); along=yaw(-math.pi/2) # the models lie along x, with the front at -x: it has to look where the car drives and where its white lamps are (-z)
             t.s.add('Near',r,Transform3D={'position':[0,0,0],'rotation':along},MeshRenderer=m)
             t.s.add('Far',r,Transform3D={'position':[0,0,0],'rotation':along},MeshRenderer={**copy.deepcopy(m),'mesh':'lite-'+kind,'range':[26,240]})
             for q,(c,zz) in enumerate((('#fff0d0',-1.72),('#ff3020',1.72))):

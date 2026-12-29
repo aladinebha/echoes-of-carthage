@@ -1004,6 +1004,22 @@
      "sound": "echo-step"
     },
     {
+     "time": 6.8,
+     "sound": "say-9d884003"
+    },
+    {
+     "time": 9.2,
+     "sound": "say-cb64d034"
+    },
+    {
+     "time": 11.0,
+     "sound": "say-c180a13b"
+    },
+    {
+     "time": 13.6,
+     "sound": "say-092d0646"
+    },
+    {
      "time": 15.4,
      "sound": "creak"
     },

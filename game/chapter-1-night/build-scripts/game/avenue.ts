@@ -10,6 +10,7 @@ import { Page } from './page';
 import { Silt } from './silt';
 import { type Line, Stage } from './stage';
 import { Barrier, Cabinet, Mast, Waters } from './street';
+import { VOICES } from './voices-avenue';
 import { type Shot, shotsOf, Wisp } from './wisp';
 
 /** The piece of Avenue de Paris with the stop Ibn Rachiq, and the piece in front of the theatre with the corner where the building site is. */
@@ -24,6 +25,7 @@ type Where = 'walk' | 'stop' | 'steps' | 'open';
 
 /** A and B: the avenue at night. An evening walk, the knock under the rails, and the first blood. */
 export default class Avenue extends Stage {
+  protected override readonly voices = VOICES;
   private rania!: Friend;
   private mouths: Mouth[] = [];
   private shots: Shot[] = [];

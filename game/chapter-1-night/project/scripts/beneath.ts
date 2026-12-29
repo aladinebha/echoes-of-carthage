@@ -5,6 +5,7 @@ import { bearing, long, type Tale, until, wait } from './kit';
 import { Jet, Pressure, Valve } from './pressure';
 import { Silt } from './silt';
 import { Stage } from './stage';
+import { VOICES } from './voices-beneath';
 import { type Shot, shotsOf, Wisp } from './wisp';
 
 /** The floor of everything behind the broken well. */
@@ -22,6 +23,7 @@ const STEPS = ['', 'well', 'pumps', 'valves', 'still'] as const;
 
 /** C: the road beneath. The way down, what the pipes say, and the first echo. */
 export default class Beneath extends Stage {
+  protected override readonly voices = VOICES;
   private rania!: Friend;
   private shots: Shot[] = [];
   private jets: Jet[] = [];

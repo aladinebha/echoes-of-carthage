@@ -1069,6 +1069,34 @@
      "volume": 0.5
     },
     {
+     "time": 6.6,
+     "sound": "say-afd77f44"
+    },
+    {
+     "time": 9.0,
+     "sound": "say-00a53c6d"
+    },
+    {
+     "time": 10.2,
+     "sound": "say-3e74722f"
+    },
+    {
+     "time": 12.2,
+     "sound": "say-827c4210"
+    },
+    {
+     "time": 14.5,
+     "sound": "say-1dd27bde"
+    },
+    {
+     "time": 16.0,
+     "sound": "say-c57bce92"
+    },
+    {
+     "time": 18.4,
+     "sound": "say-664a10b8"
+    },
+    {
      "time": 24.6,
      "sound": "drop"
     },
@@ -1076,6 +1104,10 @@
      "time": 24.7,
      "sound": "deep",
      "volume": 0.4
+    },
+    {
+     "time": 27.2,
+     "sound": "say-a5bdc89e"
     },
     {
      "time": 30.3,

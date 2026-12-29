@@ -1,0 +1,1376 @@
+{
+"say-c6cb4349": {
+"who": "Youssef",
+"text": "You said ten minutes.",
+"seconds": 1.055,
+"talk": 1.055
+},
+"say-66a11b95": {
+"who": "Rania",
+"text": "And?",
+"seconds": 0.637,
+"talk": 0.637
+},
+"say-b86fbb5a": {
+"who": "Youssef",
+"text": "It's been forty.",
+"seconds": 1.003,
+"talk": 1.003
+},
+"say-f6ccbdea": {
+"who": "Rania",
+"text": "You're getting good at counting.",
+"seconds": 1.276,
+"talk": 1.276
+},
+"say-79ed1fdc": {
+"who": "Youssef",
+"text": "I'm getting good at regretting things.",
+"seconds": 1.58,
+"talk": 1.58
+},
+"say-4239e737": {
+"who": "Rania",
+"text": "Youssef! Your metro is back there.",
+"seconds": 1.714,
+"talk": 1.714
+},
+"say-1d446292": {
+"who": "Rania",
+"text": "Not that way. The stop is in the side street.",
+"seconds": 2.461,
+"talk": 2.461
+},
+"say-3e429e15": {
+"who": "Rania",
+"text": "He walked this every evening. Clock to cathedral.",
+"seconds": 2.592,
+"talk": 2.592
+},
+"say-82520468": {
+"who": "Youssef",
+"text": "I know. I was always too slow for him.",
+"seconds": 1.762,
+"talk": 1.762
+},
+"say-8ac7c45d": {
+"who": "Rania",
+"text": "Ten years tonight.",
+"seconds": 1.09,
+"talk": 1.09
+},
+"say-d62ee973": {
+"who": "Youssef",
+"text": "Three days of rain. Where does it all go?",
+"seconds": 1.785,
+"talk": 1.785
+},
+"say-d4054d49": {
+"who": "Rania",
+"text": "Into the cellars. They've been pumping at the theatre since morning.",
+"seconds": 3.252,
+"talk": 3.252
+},
+"say-f32aaaab": {
+"who": "Rania",
+"text": "Look around. You live here and never look.",
+"seconds": 2.119,
+"talk": 2.119
+},
+"say-50586aea": {
+"who": "Youssef",
+"text": "I look. Mostly for the metro.",
+"seconds": 1.401,
+"talk": 1.401
+},
+"say-6aa211d4": {
+"who": "Rania",
+"text": "In old times the lake came up to here.",
+"seconds": 1.89,
+"talk": 1.89
+},
+"say-a95ea4e6": {
+"who": "Youssef",
+"text": "And now?",
+"seconds": 0.726,
+"talk": 0.726
+},
+"say-ee360a43": {
+"who": "Rania",
+"text": "Now there's a metro on top.",
+"seconds": 1.446,
+"talk": 1.446
+},
+"say-c1d908cf": {
+"who": "Youssef",
+"text": "There's my metro. Goodnight.",
+"seconds": 1.277,
+"talk": 1.277
+},
+"say-0c6ffb10": {
+"who": "Rania",
+"text": "Be quiet. Listen.",
+"seconds": 1.147,
+"talk": 1.147
+},
+"say-0f0e199f": {
+"who": "Youssef",
+"text": "That's how Dad knocked. When he'd forgotten his key.",
+"seconds": 2.231,
+"talk": 2.231
+},
+"say-2c6ea834": {
+"who": "Rania",
+"text": "Every evening.",
+"seconds": 0.985,
+"talk": 0.985
+},
+"say-50ece742": {
+"who": "Youssef",
+"text": "Rania. Dad's been dead for ten years.",
+"seconds": 1.959,
+"talk": 1.959
+},
+"say-260caa6b": {
+"who": "Rania",
+"text": "I know. So who's knocking?",
+"seconds": 1.343,
+"talk": 1.343
+},
+"say-4d2a1693": {
+"who": "Youssef",
+"text": "No. No, no. Absolutely not.",
+"seconds": 1.416,
+"talk": 1.416
+},
+"say-629d5cf9": {
+"who": "Youssef",
+"text": "They walked right past you!",
+"seconds": 1.118,
+"talk": 1.118
+},
+"say-2c107296": {
+"who": "Rania",
+"text": "They only want you!",
+"seconds": 0.977,
+"talk": 0.977
+},
+"say-83b13e12": {
+"who": "Youssef",
+"text": "I'm flattered!",
+"seconds": 0.82,
+"talk": 0.82
+},
+"say-9dd679f1": {
+"who": "Rania",
+"text": "The points iron! On the other platform!",
+"seconds": 1.904,
+"talk": 1.904
+},
+"say-cd6db464": {
+"who": "Youssef",
+"text": "What's this for?",
+"seconds": 0.963,
+"talk": 0.963
+},
+"say-c35c3692": {
+"who": "Rania",
+"text": "Moving the points.",
+"seconds": 1.075,
+"talk": 1.075
+},
+"say-a691e7ee": {
+"who": "Youssef",
+"text": "Not tonight.",
+"seconds": 0.879,
+"talk": 0.879
+},
+"say-9625f38a": {
+"who": "Rania",
+"text": "The light in its hand! They come where it burns!",
+"seconds": 2.125,
+"talk": 2.125
+},
+"say-b9ec65c1": {
+"who": "Youssef",
+"text": "Then I put it out.",
+"seconds": 0.917,
+"talk": 0.917
+},
+"say-c67ee38c": {
+"who": "Rania",
+"text": "That lamp is Punic. More than two thousand years old.",
+"seconds": 2.91,
+"talk": 2.91
+},
+"say-5bf0e238": {
+"who": "Youssef",
+"text": "And?",
+"seconds": 0.582,
+"talk": 0.582
+},
+"say-4a10b907": {
+"who": "Rania",
+"text": "It's still warm.",
+"seconds": 1.004,
+"talk": 1.004
+},
+"say-971164ab": {
+"who": "A passenger",
+"text": "The door! Please, the door!",
+"seconds": 1.293,
+"talk": 1.293
+},
+"say-3b964f19": {
+"who": "A passenger",
+"text": "Your sister! She's still in there!",
+"seconds": 1.526,
+"talk": 1.526
+},
+"say-d4662747": {
+"who": "Youssef",
+"text": "I know. She won't leave.",
+"seconds": 0.946,
+"talk": 0.946
+},
+"say-69ded2ac": {
+"who": "Youssef",
+"text": "That one looks like me.",
+"seconds": 1.031,
+"talk": 1.031
+},
+"say-9c490318": {
+"who": "Rania",
+"text": "It runs better.",
+"seconds": 1.055,
+"talk": 1.055
+},
+"say-a781d384": {
+"who": "Youssef",
+"text": "It comes where I am.",
+"seconds": 0.99,
+"talk": 0.99
+},
+"say-f4bed32d": {
+"who": "Rania",
+"text": "Yes.",
+"seconds": 0.643,
+"talk": 0.643
+},
+"say-6d2ad860": {
+"who": "Youssef",
+"text": "There's a whole city here.",
+"seconds": 1.167,
+"talk": 1.167
+},
+"say-76e454ae": {
+"who": "Rania",
+"text": "Then let's go where nobody is.",
+"seconds": 1.557,
+"talk": 1.557
+},
+"say-9abb4311": {
+"who": "Rania",
+"text": "The pump at the theatre. Three short, one long.",
+"seconds": 2.41,
+"talk": 2.41
+},
+"say-ed3aef54": {
+"who": "Youssef",
+"text": "Somebody should switch that off.",
+"seconds": 1.159,
+"talk": 1.159
+},
+"say-baefebdf": {
+"who": "Rania",
+"text": "The pump drives them up! I'll switch it off!",
+"seconds": 1.887,
+"talk": 1.887
+},
+"say-8b436fa7": {
+"who": "Youssef",
+"text": "Take your time!",
+"seconds": 0.796,
+"talk": 0.796
+},
+"say-5cbe6e2f": {
+"who": "Rania",
+"text": "The switch is stuck! Keep them off me!",
+"seconds": 1.698,
+"talk": 1.698
+},
+"say-cfa1a009": {
+"who": "Youssef",
+"text": "They're not ON you!",
+"seconds": 0.878,
+"talk": 0.878
+},
+"say-c2636233": {
+"who": "Rania",
+"text": "The barriers have wheels! Push one into them!",
+"seconds": 2.104,
+"talk": 2.104
+},
+"say-52b777d6": {
+"who": "Youssef",
+"text": "You could have said that earlier.",
+"seconds": 1.206,
+"talk": 1.206
+},
+"say-d56ca767": {
+"who": "Rania",
+"text": "The mast! It won't stand much longer!",
+"seconds": 1.776,
+"talk": 1.776
+},
+"say-46080c3d": {
+"who": "Youssef",
+"text": "Neither will I!",
+"seconds": 0.833,
+"talk": 0.833
+},
+"say-ae53fd39": {
+"who": "Rania",
+"text": "Got it!",
+"seconds": 0.663,
+"talk": 0.663
+},
+"say-1bcc3164": {
+"who": "Youssef",
+"text": "A bead. With a face on it.",
+"seconds": 1.255,
+"talk": 1.255
+},
+"say-4ade1976": {
+"who": "Rania",
+"text": "Glass, from Carthage. People wore them against bad luck.",
+"seconds": 2.939,
+"talk": 2.939
+},
+"say-aeb44783": {
+"who": "Youssef",
+"text": "It didn't work.",
+"seconds": 0.83,
+"talk": 0.83
+},
+"say-4802bf6f": {
+"who": "Youssef",
+"text": "A key.",
+"seconds": 0.671,
+"talk": 0.671
+},
+"say-2175d3b7": {
+"who": "Rania",
+"text": "They locked up. They thought they'd be back.",
+"seconds": 1.847,
+"talk": 1.847
+},
+"say-3e7d5be0": {
+"who": "Youssef",
+"text": "It's off. So that was that.",
+"seconds": 1.171,
+"talk": 1.171
+},
+"say-c536dbcc": {
+"who": "Youssef",
+"text": "I take it back.",
+"seconds": 0.826,
+"talk": 0.826
+},
+"say-a9a4ae7d": {
+"who": "Rania",
+"text": "That wasn't the pump.",
+"seconds": 1.111,
+"talk": 1.111
+},
+"say-6122e4b0": {
+"who": "Youssef",
+"text": "Where?",
+"seconds": 0.626,
+"talk": 0.626
+},
+"say-2e4821f0": {
+"who": "Rania",
+"text": "Further west. By the old gate.",
+"seconds": 1.705,
+"talk": 1.705
+},
+"say-a1cc3b92": {
+"who": "Youssef",
+"text": "Ten minutes.",
+"seconds": 0.819,
+"talk": 0.819
+},
+"say-9a7d3c1c": {
+"who": "Rania",
+"text": "Ten minutes.",
+"seconds": 0.829,
+"talk": 0.829
+},
+"say-65149c65": {
+"who": "Rania",
+"text": "Look at the sky.",
+"seconds": 0.953,
+"talk": 0.953
+},
+"say-4a262168": {
+"who": "Youssef",
+"text": "That's not the sun. That was hours ago.",
+"seconds": 1.843,
+"talk": 1.843
+},
+"say-c7e8433b": {
+"who": "Rania",
+"text": "It stands right over Bab el Bhar.",
+"seconds": 1.835,
+"talk": 1.835
+},
+"say-de23a3e4": {
+"who": "Rania",
+"text": "Ibn Khaldun. He was born here, in 1332.",
+"seconds": 3.045,
+"talk": 3.045
+},
+"say-7460e5ef": {
+"who": "Youssef",
+"text": "Did he say anything about nights like this?",
+"seconds": 2.0,
+"talk": 2.0
+},
+"say-4035647e": {
+"who": "Rania",
+"text": "That the past is like the future. As one drop is like the next.",
+"seconds": 3.427,
+"talk": 3.427
+},
+"say-03f3112a": {
+"who": "Youssef",
+"text": "Cheerful.",
+"seconds": 0.74,
+"talk": 0.74
+},
+"say-4f6e0df5": {
+"who": "The radio",
+"text": "Site four! Who switched off the pump?",
+"seconds": 2.088,
+"talk": 2.088
+},
+"say-738f8a19": {
+"who": "Youssef",
+"text": "You should have seen what it pumped.",
+"seconds": 1.218,
+"talk": 1.218
+},
+"say-06febb6f": {
+"who": "The radio",
+"text": "…Who is this?",
+"seconds": 1.135,
+"talk": 1.135
+},
+"say-1c01926d": {
+"who": "Rania",
+"text": "Nader? It's Rania. Hatem's Rania.",
+"seconds": 2.159,
+"talk": 2.159
+},
+"say-bbda17fe": {
+"who": "The radio",
+"text": "Rania. Go home. Is your brother with you?",
+"seconds": 2.456,
+"talk": 2.456
+},
+"say-3f51a573": {
+"who": "Rania",
+"text": "Why?",
+"seconds": 0.564,
+"talk": 0.564
+},
+"say-0a22be7d": {
+"who": "The radio",
+"text": "Don't let the boy near it. Whatever you do.",
+"seconds": 2.576,
+"talk": 2.576
+},
+"say-d1c1be68": {
+"who": "Youssef",
+"text": "The boy is eighteen. And he heard that.",
+"seconds": 1.607,
+"talk": 1.607
+},
+"say-768f3279": {
+"who": "Rania",
+"text": "He was with Dad that night. He ran.",
+"seconds": 1.786,
+"talk": 1.786
+},
+"say-cf7b023d": {
+"who": "Youssef",
+"text": "From what?",
+"seconds": 0.707,
+"talk": 0.707
+},
+"say-e61e31cc": {
+"who": "Rania",
+"text": "From where we're going.",
+"seconds": 0.969,
+"talk": 0.969
+},
+"say-6fa5be67": {
+"who": "Rania",
+"text": "Avenue de France. After this comes the gate.",
+"seconds": 2.419,
+"talk": 2.419
+},
+"say-d96874d4": {
+"who": "Youssef",
+"text": "And the shops are open. Of course.",
+"seconds": 1.746,
+"talk": 1.746
+},
+"say-20ff6d10": {
+"who": "Youssef",
+"text": "No pump this time!",
+"seconds": 1.075,
+"talk": 1.075
+},
+"say-4f763fd0": {
+"who": "Rania",
+"text": "It doesn't need one! It's near!",
+"seconds": 1.472,
+"talk": 1.472
+},
+"say-d84c2f7b": {
+"who": "Youssef",
+"text": "They all looked at me. Every single one.",
+"seconds": 2.002,
+"talk": 2.002
+},
+"say-1461557f": {
+"who": "Rania",
+"text": "Not at you. Past you. To the gate.",
+"seconds": 1.844,
+"talk": 1.844
+},
+"say-97f1e5df": {
+"who": "Rania",
+"text": "Bab el Bhar. The gate of the sea.",
+"seconds": 1.886,
+"talk": 1.886
+},
+"say-6b32968c": {
+"who": "Youssef",
+"text": "There's no sea here.",
+"seconds": 1.026,
+"talk": 1.026
+},
+"say-afdcf5d8": {
+"who": "Rania",
+"text": "There was.",
+"seconds": 0.754,
+"talk": 0.754
+},
+"say-15b5a9e2": {
+"who": "Rania",
+"text": "He's hitting them, too!",
+"seconds": 1.009,
+"talk": 1.009
+},
+"say-d4206839": {
+"who": "Youssef",
+"text": "Then we have something in common.",
+"seconds": 1.286,
+"talk": 1.286
+},
+"say-2c1ab7f3": {
+"who": "Youssef",
+"text": "Big one!",
+"seconds": 0.691,
+"talk": 0.691
+},
+"say-9b3cbb2e": {
+"who": "Rania",
+"text": "It doesn't let anybody near the gate!",
+"seconds": 1.694,
+"talk": 1.694
+},
+"say-c570025d": {
+"who": "Rania",
+"text": "Youssef!",
+"seconds": 0.597,
+"talk": 0.597
+},
+"say-a9f89a98": {
+"who": "Rania",
+"text": "Youssef! Say something!",
+"seconds": 1.253,
+"talk": 1.253
+},
+"say-8cfe0ec0": {
+"who": "Youssef",
+"text": "Something.",
+"seconds": 0.728,
+"talk": 0.728
+},
+"say-6f92338a": {
+"who": "Rania",
+"text": "He could have hit you. He hit the ground.",
+"seconds": 1.885,
+"talk": 1.885
+},
+"say-477b3fa8": {
+"who": "Youssef",
+"text": "I'll thank him later.",
+"seconds": 1.002,
+"talk": 1.002
+},
+"say-904abc62": {
+"who": "The radio",
+"text": "Rania. If you're below: there's a wall that isn't on the plan.",
+"seconds": 3.43,
+"talk": 3.43
+},
+"say-48730f2e": {
+"who": "The radio",
+"text": "Whatever knocks behind it, don't knock back.",
+"seconds": 2.437,
+"talk": 2.437
+},
+"say-87a0b9af": {
+"who": "Youssef",
+"text": "He sounds relaxed.",
+"seconds": 0.974,
+"talk": 0.974
+},
+"say-8f2a96db": {
+"who": "Youssef",
+"text": "H. B. S. That's Dad.",
+"seconds": 1.308,
+"talk": 1.308
+},
+"say-c24bd363": {
+"who": "Rania",
+"text": "October 2016.",
+"seconds": 1.504,
+"talk": 1.504
+},
+"say-328f4102": {
+"who": "Youssef",
+"text": "That's the week he died.",
+"seconds": 1.071,
+"talk": 1.071
+},
+"say-127363d3": {
+"who": "Rania",
+"text": "He walled this up. From out here.",
+"seconds": 1.618,
+"talk": 1.618
+},
+"say-08920d36": {
+"who": "Youssef",
+"text": "And tonight it opened from in there.",
+"seconds": 1.524,
+"talk": 1.524
+},
+"say-e8070d17": {
+"who": "Youssef",
+"text": "You knew about the knocking.",
+"seconds": 1.058,
+"talk": 1.058
+},
+"say-f057297c": {
+"who": "Rania",
+"text": "I heard it on Tuesday. I wanted you to hear it, too.",
+"seconds": 2.595,
+"talk": 2.595
+},
+"say-f6e74030": {
+"who": "Youssef",
+"text": "You could have called.",
+"seconds": 0.92,
+"talk": 0.92
+},
+"say-f76942c2": {
+"who": "Rania",
+"text": "You'd have said it's the pipes.",
+"seconds": 1.23,
+"talk": 1.23
+},
+"say-50662819": {
+"who": "Rania",
+"text": "Listen. Three short, one long.",
+"seconds": 1.661,
+"talk": 1.661
+},
+"say-c434d38e": {
+"who": "Youssef",
+"text": "And then it breathes in.",
+"seconds": 1.018,
+"talk": 1.018
+},
+"say-69dbb79e": {
+"who": "Rania",
+"text": "Then you go.",
+"seconds": 0.887,
+"talk": 0.887
+},
+"say-4dce87fb": {
+"who": "Youssef",
+"text": "There was a floor on your plan.",
+"seconds": 1.243,
+"talk": 1.243
+},
+"say-f7f21765": {
+"who": "Rania",
+"text": "There's a crawlway. I fit. You don't.",
+"seconds": 1.773,
+"talk": 1.773
+},
+"say-d13f8556": {
+"who": "Youssef",
+"text": "Lucky me.",
+"seconds": 0.79,
+"talk": 0.79
+},
+"say-02f0d623": {
+"who": "Youssef",
+"text": "You again.",
+"seconds": 0.789,
+"talk": 0.789
+},
+"say-b96a9c11": {
+"who": "Rania",
+"text": "What was that noise?",
+"seconds": 1.063,
+"talk": 1.063
+},
+"say-8b7f903e": {
+"who": "Youssef",
+"text": "Plumbing.",
+"seconds": 0.608,
+"talk": 0.608
+},
+"say-1acca415": {
+"who": "Rania",
+"text": "The way on is under water. These three hold it.",
+"seconds": 2.417,
+"talk": 2.417
+},
+"say-c59d9291": {
+"who": "Rania",
+"text": "Turn the one that's quiet. When it shakes, let go.",
+"seconds": 2.407,
+"talk": 2.407
+},
+"say-ba767941": {
+"who": "Youssef",
+"text": "And if I don't?",
+"seconds": 0.93,
+"talk": 0.93
+},
+"say-d2951905": {
+"who": "Rania",
+"text": "Then you'll know.",
+"seconds": 0.934,
+"talk": 0.934
+},
+"say-189093e0": {
+"who": "Youssef",
+"text": "It shakes!",
+"seconds": 0.679,
+"talk": 0.679
+},
+"say-698a3e52": {
+"who": "Rania",
+"text": "I said let go!",
+"seconds": 0.954,
+"talk": 0.954
+},
+"say-8b8f22f6": {
+"who": "Rania",
+"text": "One. Two to go.",
+"seconds": 1.129,
+"talk": 1.129
+},
+"say-be180cd0": {
+"who": "Youssef",
+"text": "It knocks harder now.",
+"seconds": 1.119,
+"talk": 1.119
+},
+"say-af4dd9dc": {
+"who": "Rania",
+"text": "It doesn't like you.",
+"seconds": 1.035,
+"talk": 1.035
+},
+"say-9f263361": {
+"who": "Rania",
+"text": "You have Dad's hands.",
+"seconds": 1.178,
+"talk": 1.178
+},
+"say-19cda88e": {
+"who": "Youssef",
+"text": "Did he close these, too?",
+"seconds": 1.147,
+"talk": 1.147
+},
+"say-7fbf1459": {
+"who": "Rania",
+"text": "Every one of them.",
+"seconds": 1.028,
+"talk": 1.028
+},
+"say-f9bbac71": {
+"who": "Rania",
+"text": "When Carthage burned, thousands hid down here.",
+"seconds": 2.336,
+"talk": 2.336
+},
+"say-8ea1205b": {
+"who": "Rania",
+"text": "They had a sign. Three short, one long: open, it is us.",
+"seconds": 3.023,
+"talk": 3.023
+},
+"say-9ed36ea6": {
+"who": "Rania",
+"text": "Somebody had shut the door behind them. And did not come back.",
+"seconds": 3.096,
+"talk": 3.096
+},
+"say-b9ffa7c9": {
+"who": "Youssef",
+"text": "So those things are…",
+"seconds": 1.097,
+"talk": 1.097
+},
+"say-7c7ee6c2": {
+"who": "Rania",
+"text": "No. Those people are gone. That's mud.",
+"seconds": 1.953,
+"talk": 1.953
+},
+"say-87050d28": {
+"who": "Rania",
+"text": "It lay beside them, and it learnt one thing: knock, and get out.",
+"seconds": 3.278,
+"talk": 3.278
+},
+"say-794aa0e8": {
+"who": "Rania",
+"text": "Youssef?",
+"seconds": 0.674,
+"talk": 0.674
+},
+"say-7e6a87c1": {
+"who": "Youssef",
+"text": "Nothing. Come.",
+"seconds": 0.91,
+"talk": 0.91
+},
+"say-d539cb06": {
+"who": "Youssef",
+"text": "People eat ice cream up there.",
+"seconds": 1.423,
+"talk": 1.423
+},
+"say-f3e19a83": {
+"who": "Rania",
+"text": "It's on Dad's plan. He crossed it out.",
+"seconds": 2.191,
+"talk": 2.191
+},
+"say-a9d02555": {
+"who": "The Keeper",
+"text": "Name?",
+"seconds": 2.24,
+"talk": 0.855
+},
+"say-edabfc7f": {
+"who": "Youssef",
+"text": "Youssef.",
+"seconds": 0.72,
+"talk": 0.72
+},
+"say-963f738d": {
+"who": "The Keeper",
+"text": "And the one with you?",
+"seconds": 2.768,
+"talk": 1.384
+},
+"say-1f11e4fd": {
+"who": "Youssef",
+"text": "Rania.",
+"seconds": 0.705,
+"talk": 0.705
+},
+"say-effd2466": {
+"who": "The Keeper",
+"text": "Good. The last time, nobody wrote them down.",
+"seconds": 4.023,
+"talk": 2.639
+},
+"say-24b71a00": {
+"who": "Rania",
+"text": "Who are you talking to?",
+"seconds": 1.171,
+"talk": 1.171
+},
+"say-c30caa85": {
+"who": "Youssef",
+"text": "A basin. It has manners.",
+"seconds": 1.37,
+"talk": 1.37
+},
+"say-75afc2ce": {
+"who": "Rania",
+"text": "They melt into the ground! Get them off it!",
+"seconds": 2.012,
+"talk": 2.012
+},
+"say-740d00a2": {
+"who": "Youssef",
+"text": "Up. Naturally.",
+"seconds": 0.928,
+"talk": 0.928
+},
+"say-027c48aa": {
+"who": "Rania",
+"text": "A water wheel. And only one channel is running.",
+"seconds": 2.64,
+"talk": 2.64
+},
+"say-c769fa15": {
+"who": "Rania",
+"text": "There are two more wheels. Up there, and up there.",
+"seconds": 2.28,
+"talk": 2.28
+},
+"say-aa357687": {
+"who": "Youssef",
+"text": "Why is it always up there?",
+"seconds": 1.183,
+"talk": 1.183
+},
+"say-610f3006": {
+"who": "Rania",
+"text": "It runs! That was the first one!",
+"seconds": 1.596,
+"talk": 1.596
+},
+"say-d8779f79": {
+"who": "Youssef",
+"text": "I hit it. That was the whole trick.",
+"seconds": 1.347,
+"talk": 1.347
+},
+"say-f63ff843": {
+"who": "Youssef",
+"text": "Water!",
+"seconds": 0.627,
+"talk": 0.627
+},
+"say-c5cd6c9f": {
+"who": "Rania",
+"text": "That's engineering!",
+"seconds": 0.978,
+"talk": 0.978
+},
+"say-893eaa69": {
+"who": "Youssef",
+"text": "That's how Dad knocked. When he'd lost his key.",
+"seconds": 2.077,
+"talk": 2.077
+},
+"say-e5945cdd": {
+"who": "Rania",
+"text": "Now you know where he had it from.",
+"seconds": 1.515,
+"talk": 1.515
+},
+"say-0e7af152": {
+"who": "Rania",
+"text": "Wait, don't",
+"seconds": 0.874,
+"talk": 0.874
+},
+"say-6e6da6c6": {
+"who": "Youssef",
+"text": "Too late?",
+"seconds": 0.742,
+"talk": 0.742
+},
+"say-4ced3fba": {
+"who": "Voices",
+"text": "Hinge.",
+"seconds": 2.213,
+"talk": 0.964
+},
+"say-51de6dab": {
+"who": "Youssef",
+"text": "Wrong number.",
+"seconds": 0.869,
+"talk": 0.869
+},
+"say-8a230079": {
+"who": "Youssef",
+"text": "I was just over there.",
+"seconds": 1.077,
+"talk": 1.077
+},
+"say-1985f984": {
+"who": "Rania",
+"text": "You still are.",
+"seconds": 0.883,
+"talk": 0.883
+},
+"say-557701cb": {
+"who": "Rania",
+"text": "Youssef! It's closing!",
+"seconds": 1.225,
+"talk": 1.225
+},
+"say-c26ee9ff": {
+"who": "Youssef",
+"text": "I noticed!",
+"seconds": 0.762,
+"talk": 0.762
+},
+"say-e27c8f8a": {
+"who": "Youssef",
+"text": "It called me a hinge.",
+"seconds": 1.009,
+"talk": 1.009
+},
+"say-93dfb758": {
+"who": "Rania",
+"text": "That's in Mum's notes. One who was behind the door, and came back.",
+"seconds": 3.342,
+"talk": 3.342
+},
+"say-f073b9b1": {
+"who": "Rania",
+"text": "With them, it opens.",
+"seconds": 1.248,
+"talk": 1.248
+},
+"say-99c11e87": {
+"who": "Youssef",
+"text": "I've never been behind any door.",
+"seconds": 1.482,
+"talk": 1.482
+},
+"say-1b41dc16": {
+"who": "Rania",
+"text": "That's all it says.",
+"seconds": 1.046,
+"talk": 1.046
+},
+"say-60f50c36": {
+"who": "Rania",
+"text": "There is water in that doorway, too.",
+"seconds": 1.607,
+"talk": 1.607
+},
+"say-6b056e45": {
+"who": "Youssef",
+"text": "Later. Or now.",
+"seconds": 0.888,
+"talk": 0.888
+},
+"say-2b3cf714": {
+"who": "Rania",
+"text": "It moves like the knocking!",
+"seconds": 1.229,
+"talk": 1.229
+},
+"say-c55505d3": {
+"who": "Rania",
+"text": "The water goes red where it comes out!",
+"seconds": 1.731,
+"talk": 1.731
+},
+"say-e3f6bd71": {
+"who": "Youssef",
+"text": "Then tell it to stay in!",
+"seconds": 1.076,
+"talk": 1.076
+},
+"say-a4cafde6": {
+"who": "Rania",
+"text": "It is tied to the water! Cut it loose!",
+"seconds": 1.916,
+"talk": 1.916
+},
+"say-db101afe": {
+"who": "Youssef",
+"text": "With what? Half a bar?",
+"seconds": 1.125,
+"talk": 1.125
+},
+"say-7d40b091": {
+"who": "Rania",
+"text": "You are still holding the other half!",
+"seconds": 1.414,
+"talk": 1.414
+},
+"say-b6e72225": {
+"who": "Youssef",
+"text": "One.",
+"seconds": 0.533,
+"talk": 0.533
+},
+"say-86a81a32": {
+"who": "Rania",
+"text": "One more, Youssef!",
+"seconds": 1.022,
+"talk": 1.022
+},
+"say-814e26cc": {
+"who": "Rania",
+"text": "Now!",
+"seconds": 0.576,
+"talk": 0.576
+},
+"say-b308dd0c": {
+"who": "Youssef",
+"text": "He wasn't keeping us out.",
+"seconds": 1.076,
+"talk": 1.076
+},
+"say-f50c086a": {
+"who": "Rania",
+"text": "He was keeping them in!",
+"seconds": 1.051,
+"talk": 1.051
+},
+"say-8e8c049d": {
+"who": "Rania",
+"text": "The wheel! It has to stand still!",
+"seconds": 1.612,
+"talk": 1.612
+},
+"say-74b24cec": {
+"who": "Youssef",
+"text": "They knocked. And we shut the door again.",
+"seconds": 1.638,
+"talk": 1.638
+},
+"say-605431db": {
+"who": "Rania",
+"text": "Nobody's knocking there any more. Only the mud.",
+"seconds": 2.458,
+"talk": 2.458
+},
+"say-fef01109": {
+"who": "Youssef",
+"text": "You keep saying that.",
+"seconds": 0.952,
+"talk": 0.952
+},
+"say-897ee6f3": {
+"who": "Youssef",
+"text": "The last tram. As if nothing had happened.",
+"seconds": 1.991,
+"talk": 1.991
+},
+"say-741e1fc0": {
+"who": "Rania",
+"text": "Come. I want to see something.",
+"seconds": 1.509,
+"talk": 1.509
+},
+"say-baac2c75": {
+"who": "Youssef",
+"text": "We went the whole avenue back. Underneath it.",
+"seconds": 2.106,
+"talk": 2.106
+},
+"say-4efb39c5": {
+"who": "Youssef",
+"text": "That's Mum's notebook.",
+"seconds": 1.11,
+"talk": 1.11
+},
+"say-f8dd1286": {
+"who": "Rania",
+"text": "The last thing she drew.",
+"seconds": 1.09,
+"talk": 1.09
+},
+"say-24fed7c2": {
+"who": "Youssef",
+"text": "Six rings, six letters. The one in Tunis is an H.",
+"seconds": 2.842,
+"talk": 2.842
+},
+"say-7a1fc5a9": {
+"who": "Rania",
+"text": "It's late, Youssef.",
+"seconds": 1.033,
+"talk": 1.033
+},
+"say-54555116": {
+"who": "Youssef",
+"text": "That thing had a key. With a blue ribbon.",
+"seconds": 1.888,
+"talk": 1.888
+},
+"say-acd7829e": {
+"who": "Rania",
+"text": "Lots of keys have a ribbon.",
+"seconds": 1.437,
+"talk": 1.437
+},
+"say-abd281f7": {
+"who": "Youssef",
+"text": "Ours has a blue one.",
+"seconds": 1.11,
+"talk": 1.11
+},
+"say-915145f2": {
+"who": "Youssef",
+"text": "It's still knocking. Only further away.",
+"seconds": 1.845,
+"talk": 1.845
+},
+"say-eaed06af": {
+"who": "Rania",
+"text": "It's the same room. Only whole.",
+"seconds": 1.655,
+"talk": 1.655
+},
+"say-f44fb215": {
+"who": "Youssef",
+"text": "How many people do you see in there?",
+"seconds": 1.529,
+"talk": 1.529
+},
+"say-de237ce1": {
+"who": "Rania",
+"text": "Two. Why?",
+"seconds": 0.815,
+"talk": 0.815
+},
+"say-c6b7d315": {
+"who": "Youssef",
+"text": "I see three.",
+"seconds": 0.929,
+"talk": 0.929
+},
+"say-19818208": {
+"who": "Rania",
+"text": "Youssef... don't.",
+"seconds": 1.13,
+"talk": 1.13
+},
+"say-daf64a9c": {
+"who": "Youssef",
+"text": "I wasn't planning to.",
+"seconds": 1.119,
+"talk": 1.119
+},
+"say-2de8154a": {
+"who": "The Herald",
+"text": "The Hinge has awakened.",
+"seconds": 3.033,
+"talk": 1.943
+},
+"say-052f9932": {
+"who": "Youssef",
+"text": "I really need people to stop calling me that.",
+"seconds": 2.132,
+"talk": 2.132
+},
+"say-9d884003": {
+"who": "Rania",
+"text": "The chamber! It's reacting to it!",
+"seconds": 1.517,
+"talk": 1.517
+},
+"say-cb64d034": {
+"who": "Youssef",
+"text": "What does that mean?",
+"seconds": 0.81,
+"talk": 0.81
+},
+"say-c180a13b": {
+"who": "Rania",
+"text": "I need to reach the controls!",
+"seconds": 1.49,
+"talk": 1.49
+},
+"say-092d0646": {
+"who": "Youssef",
+"text": "Of course you do!",
+"seconds": 0.977,
+"talk": 0.977
+},
+"say-9f7b0a7d": {
+"who": "The Herald",
+"text": "You came back too early.",
+"seconds": 3.031,
+"talk": 1.941
+},
+"say-09ff2255": {
+"who": "Youssef",
+"text": "What?",
+"seconds": 0.562,
+"talk": 0.562
+},
+"say-80ef9b00": {
+"who": "Youssef",
+"text": "A key. From him.",
+"seconds": 0.988,
+"talk": 0.988
+},
+"say-afd77f44": {
+"who": "Youssef",
+"text": "So... are we done?",
+"seconds": 0.947,
+"talk": 0.947
+},
+"say-00a53c6d": {
+"who": "Rania",
+"text": "No.",
+"seconds": 0.587,
+"talk": 0.587
+},
+"say-3e74722f": {
+"who": "Youssef",
+"text": "I had a feeling.",
+"seconds": 0.839,
+"talk": 0.839
+},
+"say-827c4210": {
+"who": "Rania",
+"text": "We need to go to Carthage.",
+"seconds": 1.35,
+"talk": 1.35
+},
+"say-1dd27bde": {
+"who": "Youssef",
+"text": "Tomorrow?",
+"seconds": 0.72,
+"talk": 0.72
+},
+"say-c57bce92": {
+"who": "Rania",
+"text": "Yes. You need sleep.",
+"seconds": 1.146,
+"talk": 1.146
+},
+"say-664a10b8": {
+"who": "Youssef",
+"text": "Finally, something sensible.",
+"seconds": 1.376,
+"talk": 1.376
+},
+"say-a5bdc89e": {
+"who": "The older Youssef",
+"text": "Don't let her open it.",
+"seconds": 2.462,
+"talk": 1.239
+}
+}

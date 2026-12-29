@@ -1039,8 +1039,16 @@
      "sound": "crack"
     },
     {
+     "time": 5.6,
+     "sound": "say-9f7b0a7d"
+    },
+    {
      "time": 8.6,
      "sound": "breath"
+    },
+    {
+     "time": 10.2,
+     "sound": "say-09ff2255"
     },
     {
      "time": 15.9,
@@ -1057,6 +1065,10 @@
     {
      "time": 24.2,
      "sound": "take"
+    },
+    {
+     "time": 25.2,
+     "sound": "say-80ef9b00"
     }
    ]
   },

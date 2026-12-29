@@ -90,6 +90,9 @@ export abstract class Foe extends Body {
     this.gravity = 22;
   }
 
+  /** Nobody sees it before it wakes. */
+  protected readonly waits: boolean = true;
+
   /** The letter by which a fight calls it. */
   abstract readonly letter: string;
 
@@ -142,7 +145,11 @@ export abstract class Foe extends Body {
   protected abstract bleeds(b: Blow, x: number, y: number, z: number): void;
 
   update(dt: number): void {
-    if (this.doing === 'asleep' || this.doing === 'gone') return;
+    const away = this.doing === 'asleep' || this.doing === 'gone';
+    // Whoever waits far below the street is still in the picture, behind the ground: that would cost as much as if it stood here.
+    const m = this.waits ? this.body?.mesh : undefined;
+    if (m && m.visible === away) m.visible = !away;
+    if (away) return;
     this.read();
     this.since += dt;
     this.calm += dt;

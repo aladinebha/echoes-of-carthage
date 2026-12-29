@@ -23,6 +23,16 @@ The way follows the map (OpenStreetMap, © OpenStreetMap contributors): the cloc
 - **Jolt Physics:** loose things that are knocked over, the lumps of the mud, the shards of the glass.
 - **Effekseer:** hits, parry, falling apart, breaking, Echo Step, the opening ground, the blow of the Herald. The sources are in `build-scripts/effects/*.efkproj` and open in the Effekseer editor; `efk.py` wrote them.
 
+## The voices
+
+All 229 spoken lines are recordings made by a computer, no person was recorded: with the free speech model **Kokoro-82M** (Apache-2.0) and the pronunciation of **misaki** (MIT). `build-scripts/voices/` holds them, `voices.json` says who
+says what. `tools/lines.py` gathers the lines from the scripts and scenes, `tools/voices.py` speaks those that are new or changed (it needs the model, which is not in this repository), and `saying.py` puts them into the project. To replace a
+voice by an actor's, put a recording with the same name in the folder, write its length in seconds in `voices.json`, and build again.
+
+## The picture
+
+The game begins with the picture "Low", so that it runs on a laptop without a graphics card of its own. The first page says that it can be better: Picture, then "Normal" or "Top". This is `publish.picture` in `project/project.json`.
+
 ## The six scenes that are placeholders
 
 Five of them play by themselves in the engine, with cameras, movements, words and sounds. Each one is a file of its own in `project/cinematics/` and can be changed in the editor (Animate, Cinematic Studio) or replaced as a whole: a file with

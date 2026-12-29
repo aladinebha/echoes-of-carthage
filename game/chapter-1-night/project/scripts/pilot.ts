@@ -69,10 +69,15 @@ export class Bot implements Pilot {
   /** What there is to see, in one line, for whoever reads along. */
   report(): void {
     const { hero, foes, goal, hud, check, clock } = this.stage;
-    const there = foes.filter((f) => f.doing !== 'asleep' && f.doing !== 'gone').map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing}`);
+    const there = foes
+      .filter((f) => f.doing !== 'asleep' && f.doing !== 'gone')
+      .map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing} ${Math.round(f.x)} ${f.y.toFixed(1)} ${Math.round(f.z)}`);
     vars.set(
       'state',
-      `${clock.toFixed(1)} s, ${check || 'beginning'}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(' ') || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : 'nothing')}`,
+      `${clock.toFixed(1)} s, ${check || 'beginning'}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(' ') || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : 'nothing')}`.slice(
+        0,
+        127,
+      ),
     );
   }
 

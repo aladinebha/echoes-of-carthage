@@ -732,12 +732,20 @@
      "sound": "drum"
     },
     {
+     "time": 0.7,
+     "sound": "say-19818208"
+    },
+    {
      "time": 1.0,
      "sound": "drum"
     },
     {
      "time": 1.6,
      "sound": "drum"
+    },
+    {
+     "time": 2.8,
+     "sound": "say-daf64a9c"
     },
     {
      "time": 3.4,
@@ -754,6 +762,14 @@
     {
      "time": 8.9,
      "sound": "growl"
+    },
+    {
+     "time": 9.3,
+     "sound": "say-2de8154a"
+    },
+    {
+     "time": 13.4,
+     "sound": "say-052f9932"
     },
     {
      "time": 17.3,

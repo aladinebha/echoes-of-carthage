@@ -368,14 +368,30 @@
      "sound": "drop"
     },
     {
+     "time": 3.2,
+     "sound": "say-eaed06af"
+    },
+    {
      "time": 6.2,
      "sound": "spring",
      "volume": 0.5
     },
     {
+     "time": 8.4,
+     "sound": "say-f44fb215"
+    },
+    {
+     "time": 13.4,
+     "sound": "say-de237ce1"
+    },
+    {
      "time": 18.4,
      "sound": "deep",
      "volume": 0.6
+    },
+    {
+     "time": 18.6,
+     "sound": "say-c6b7d315"
     },
     {
      "time": 22.3,
