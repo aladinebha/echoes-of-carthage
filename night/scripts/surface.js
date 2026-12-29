@@ -44,6 +44,41 @@ function* until(what) {
   while (!what()) yield;
 }
 
+// project:scripts/way.ts
+var AGAIN = 0.4;
+var Way = class {
+  corners = [];
+  next = 1;
+  left = 0;
+  toX = 0;
+  toZ = 0;
+  /** The scene has no surface to walk on: then everybody goes straight on. */
+  none = false;
+  constructor() {
+    this.left = rng.range(0, AGAIN);
+  }
+  /** In which direction to go now, one metre long, and whether something stands in between. */
+  toward(x, y, z, tx, ty, tz, dt) {
+    this.left -= dt;
+    if (!this.none && (this.left <= 0 || long(tx - this.toX, tz - this.toZ) > 2.5)) {
+      [this.left, this.toX, this.toZ] = [AGAIN, tx, tz];
+      try {
+        this.corners = physics.path3D({ x, y, z }, { x: tx, y: ty, z: tz })?.points ?? [];
+      } catch {
+        this.none = true;
+        this.corners = [];
+      }
+      this.next = 1;
+    }
+    let c = this.corners[this.next];
+    while (c && this.next < this.corners.length - 1 && long(c.x - x, c.z - z) < 0.45) c = this.corners[++this.next];
+    const bent = c !== void 0 && this.next < this.corners.length - 1;
+    const [dx, dz] = bent && c ? [c.x - x, c.z - z] : [tx - x, tz - z];
+    const far = Math.max(1e-3, math.sqrt(dx * dx + dz * dz));
+    return [dx / far, dz / far, bent];
+  }
+};
+
 // project:scripts/friend.ts
 var Friend = class {
   constructor(entity) {
@@ -64,6 +99,7 @@ var Friend = class {
   leader;
   crumbs = [];
   speed = 0;
+  way = new Way();
   acting = 0;
   put(x, y, z, yaw) {
     [this.x, this.y, this.z, this.yaw, this.to, this.speed] = [x, y, z, yaw, void 0, 0];
@@ -73,14 +109,20 @@ var Friend = class {
     if (t) t.yaw = yaw;
   }
   goes(x, z, run = false) {
+    this.at = void 0;
     this.to = { x, z, run };
     this.leader = void 0;
   }
   follows(leader) {
-    this.leader = leader;
+    [this.leader, this.at] = [leader, void 0];
     this.crumbs.length = 0;
     this.to = void 0;
   }
+  /** Walks at somebody's side, a little ahead, wherever they go. */
+  walksWith(leader) {
+    [this.at, this.leader, this.to] = [leader, void 0, void 0];
+  }
+  at;
   get there() {
     return this.to === void 0;
   }
@@ -101,7 +143,14 @@ var Friend = class {
     this.acting -= dt;
     let [tx, tz, ty, want] = [this.x, this.z, this.y, 0];
     const l = this.leader;
-    if (l) {
+    if (this.at) {
+      const { x: x2, y, z: z2, yaw } = this.at;
+      const [s, k] = [math.sin(yaw), math.cos(yaw)];
+      const side = (this.x - x2) * k - (this.z - z2) * s >= 0 ? 1.15 : -1.15;
+      [tx, tz, ty] = [x2 + k * side - s * 0.5, z2 - s * side - k * 0.5, y];
+      const left = long(tx - this.x, tz - this.z);
+      want = left > 0.35 ? Math.min(7.6, left * 3.2) : 0;
+    } else if (l) {
       const last = this.crumbs[this.crumbs.length - 1];
       if (!last || long(l.x - last.x, l.z - last.z) > 0.35 || Math.abs(l.y - last.y) > 0.3) this.crumbs.push({ x: l.x, y: l.y, z: l.z });
       while (this.crumbs.length > 1 && this.crumbs[0] && long(this.crumbs[0].x - this.x, this.crumbs[0].z - this.z) < 0.4) this.crumbs.shift();
@@ -109,7 +158,12 @@ var Friend = class {
       if (next && left > 2.1) [tx, tz, ty, want] = [next.x, next.z, next.y, left > 4.5 ? 5.2 : 1.6 + (left - 2.1) * 1.2];
     } else if (this.to) {
       [tx, tz, want] = [this.to.x, this.to.z, this.to.run ? 4.6 : 1.5];
-      if (long(tx - this.x, tz - this.z) < 0.15) [this.to, want] = [void 0, 0];
+      const left = long(tx - this.x, tz - this.z);
+      if (left < 0.15) [this.to, want] = [void 0, 0];
+      else if (left > 1) {
+        const [wx, wz, bent] = this.way.toward(this.x, this.y, this.z, tx, this.y, tz, dt);
+        if (bent) [tx, tz] = [this.x + wx, this.z + wz];
+      }
     }
     this.speed += (want - this.speed) * soft(8, dt);
     const [x, z] = [tx - this.x, tz - this.z];
@@ -243,8 +297,11 @@ var INK = 15921128;
 var QUIET = 12109008;
 var GOLD = 15784104;
 var PARTS = [
-  { name: "The invitation", scene: "avenue", check: "begin" },
-  { name: "First blood", scene: "avenue", check: "bar" },
+  { name: "The evening walk", scene: "avenue", check: "begin" },
+  { name: "The metro stop", scene: "avenue", check: "stop" },
+  { name: "The steps of the theatre", scene: "avenue", check: "steps" },
+  { name: "The cathedral, and Avenue de France", scene: "gate", check: "" },
+  { name: "The gate of the sea", scene: "gate", check: "gate" },
   { name: "The road beneath", scene: "beneath", check: "" },
   { name: "The forgotten chamber", scene: "chamber", check: "" },
   { name: "Echo Step", scene: "chamber", check: "echo" },
@@ -277,6 +334,10 @@ var Page = class {
   heading(title, below, much) {
     this.text("Title", title, INK, much);
     this.text("Title below", below, GOLD, much);
+  }
+  /** Lines to read, one below the other. */
+  body(lines, much) {
+    this.text("Note text", lines.join("\n"), INK, much);
   }
   /** All of it in one word. */
   mark(text, much) {
@@ -2102,6 +2163,174 @@ var WAY = {
     ]
   },
   silt: {
+    climb: [
+      0,
+      0,
+      -7e-3,
+      -3e-3,
+      -0.016,
+      -7e-3,
+      -0.027,
+      -0.01,
+      -0.037,
+      -0.013,
+      -0.046,
+      -0.014,
+      -0.053,
+      -0.013,
+      -0.058,
+      -0.012,
+      -0.06,
+      -9e-3,
+      -0.06,
+      -6e-3,
+      -0.056,
+      -3e-3,
+      -0.048,
+      0,
+      -0.035,
+      1e-3,
+      -0.017,
+      2e-3,
+      4e-3,
+      1e-3,
+      0.027,
+      0,
+      0.05,
+      0,
+      0.074,
+      1e-3,
+      0.096,
+      4e-3,
+      0.118,
+      9e-3,
+      0.137,
+      0.016,
+      0.152,
+      0.025,
+      0.163,
+      0.037,
+      0.167,
+      0.05,
+      0.165,
+      0.065,
+      0.157,
+      0.079,
+      0.146,
+      0.093,
+      0.132,
+      0.105,
+      0.118,
+      0.115,
+      0.104,
+      0.123,
+      0.091,
+      0.129,
+      0.077,
+      0.134,
+      0.063,
+      0.139,
+      0.049,
+      0.144,
+      0.035,
+      0.151,
+      0.022,
+      0.158,
+      8e-3,
+      0.165,
+      -4e-3,
+      0.171,
+      -0.016,
+      0.177,
+      -0.027,
+      0.181,
+      -0.037,
+      0.184,
+      -0.047,
+      0.187,
+      -0.055,
+      0.192,
+      -0.061,
+      0.203,
+      -0.064,
+      0.224,
+      -0.065,
+      0.252,
+      -0.061,
+      0.287,
+      -0.055,
+      0.324,
+      -0.047,
+      0.359,
+      -0.039,
+      0.39,
+      -0.031,
+      0.416,
+      -0.024,
+      0.44,
+      -0.018,
+      0.464,
+      -0.015,
+      0.492,
+      -0.014,
+      0.525,
+      -0.016,
+      0.562,
+      -0.02,
+      0.603,
+      -0.027,
+      0.646,
+      -0.036,
+      0.692,
+      -0.045,
+      0.739,
+      -0.054,
+      0.788,
+      -0.064,
+      0.836,
+      -0.072,
+      0.883,
+      -0.08,
+      0.927,
+      -0.085,
+      0.966,
+      -0.089,
+      1.002,
+      -0.09,
+      1.033,
+      -0.091,
+      1.062,
+      -0.091,
+      1.089,
+      -0.091,
+      1.115,
+      -0.089,
+      1.141,
+      -0.086,
+      1.166,
+      -0.08,
+      1.192,
+      -0.072,
+      1.216,
+      -0.061,
+      1.24,
+      -0.047,
+      1.261,
+      -0.031,
+      1.281,
+      -0.013,
+      1.297,
+      4e-3,
+      1.31,
+      0.021,
+      1.322,
+      0.036,
+      1.331,
+      0.048,
+      1.337,
+      0.056,
+      1.341
+    ],
     slam: [
       0,
       0,
@@ -5856,10 +6085,63 @@ function apart(a, b, share) {
   b.asideZ += z / far * by * (1 - share);
 }
 
+// project:scripts/thin.ts
+var ThinThings = class {
+  all = [];
+  constructor() {
+    for (const e of world.withTag("thin")) {
+      const t = e.transform3D;
+      if (!t) continue;
+      const [x, z] = [t.x, t.z];
+      const had = this.all.find((o) => Math.abs(o.x - x) < 0.01 && Math.abs(o.z - z) < 0.01);
+      if (had) had.parts.push(e);
+      else {
+        const [w, d] = e.name.startsWith("Shelter") ? [3.3, 1.1] : e.name.startsWith("Stop name") ? [1, 0.05] : [0.1, 0.1];
+        this.all.push({ parts: [e], x, z, w, d, away: false });
+      }
+    }
+  }
+  /** From the camera to him, and to whom he means. */
+  update(x, z, toX, toZ, foe) {
+    for (const o of this.all) {
+      const near = Math.abs(o.x - x) < 12 && Math.abs(o.z - z) < 12;
+      if (!near && !o.away) continue;
+      const room = o.away ? 0.55 : 0.3;
+      const away = near && (this.between(o, x, z, toX, toZ, room) || foe !== void 0 && this.between(o, x, z, foe.x, foe.z, room));
+      if (away === o.away) continue;
+      o.away = away;
+      for (const e of o.parts) if (e.mesh) e.mesh.visible = !away;
+    }
+  }
+  /** Whether the line meets the thing, with so much room round it. The last part of the line is his own place. */
+  between(o, x, z, toX, toZ, room) {
+    let [from, to] = [0, 0.86];
+    for (const [a, b, half] of [
+      [x - o.x, toX - x, o.w + room],
+      [z - o.z, toZ - z, o.d + room]
+    ]) {
+      if (Math.abs(b) < 1e-4) {
+        if (Math.abs(a) > half) return false;
+        continue;
+      }
+      const [p, q] = [(-half - a) / b, (half - a) / b];
+      from = Math.max(from, Math.min(p, q));
+      to = Math.min(to, Math.max(p, q));
+    }
+    return from < to;
+  }
+};
+
 // project:scripts/eye.ts
 var WALLS = 1;
 var LOWEST = -0.5;
 var HIGHEST = 1.05;
+function view(from, to, fov, then, much = 0) {
+  const mix = (a, b) => a + ((b ?? a) - a) * much;
+  const [x, y, z] = [mix(from[0], then?.[0][0]), mix(from[1], then?.[0][1]), mix(from[2], then?.[0][2])];
+  const [tx, ty, tz] = [mix(to[0], then?.[1][0]), mix(to[1], then?.[1][1]), mix(to[2], then?.[1][2])];
+  return { x, y, z, yaw: bearing(tx - x, tz - z), pitch: math.atan2(y - ty, long(tx - x, tz - z)), fov: mix(fov, then?.[2]) };
+}
 var Eye = class {
   constructor(entity, camera, field) {
     this.entity = entity;
@@ -5877,6 +6159,8 @@ var Eye = class {
   watch;
   /** A view that stands still, behind a page: where it is, and which way it looks. */
   still;
+  /** A street between two rows of houses along x: from this z to that one it stays in it, and does not go under their arches. */
+  street;
   /** Added to the distance: a boss is big. */
   back = 0;
   /** The opening of the view, in radians. */
@@ -5890,6 +6174,7 @@ var Eye = class {
   lockSide = 1;
   round;
   light = world.find("Light of the eye");
+  thin = new ThinThings();
   /** The room is round: it stays inside the circle. */
   within(x, z, r) {
     this.round = { x, z, r };
@@ -5982,6 +6267,8 @@ var Eye = class {
     else this.far += (Math.min(free, want) - this.far) * soft(3.2, dt);
     this.wide += (0 - this.wide) * soft(5, dt);
     this.show(this.far);
+    const [bx, , bz] = this.back3();
+    this.thin.update(this.x + bx * this.far, this.z + bz * this.far, hero.x, hero.z, locked ?? foes.find((f) => f.solid && hero.gap(f) < 4));
   }
   /** How far it can go back from where it looks at. */
   room(want) {
@@ -5989,10 +6276,15 @@ var Eye = class {
     let free = want;
     const from = { x: this.x, y: this.y, z: this.z };
     for (const lean of [0, 0.09, -0.09]) {
-      const [s, k] = [math.sin(lean), math.cos(lean)];
-      const way = { x: cx * k + cz * s, y: cy, z: cz * k - cx * s };
+      const [s2, k] = [math.sin(lean), math.cos(lean)];
+      const way = { x: cx * k + cz * s2, y: cy, z: cz * k - cx * s2 };
       const hit = physics.raycast3D(from, way, { maxDistance: want + 0.4, mask: WALLS });
       if (hit) free = Math.min(free, Math.max(0.7, hit.distance - 0.35));
+    }
+    const s = this.street;
+    if (s && this.z > s[0] && this.z < s[1]) {
+      if (cz > 0.01) free = Math.min(free, Math.max(0.9, (s[1] - this.z) / cz));
+      else if (cz < -0.01) free = Math.min(free, Math.max(0.9, (s[0] - this.z) / cz));
     }
     const r = this.round;
     if (r) {
@@ -6025,6 +6317,115 @@ var Eye = class {
     this.yaw = turned(this.yaw, bearing(x - h.x, z - h.z), 0.12);
   }
 };
+
+// project:scripts/cards.ts
+var CARDS = [
+  {
+    id: "clock",
+    name: "The clock tower",
+    x: 3.4,
+    z: -252,
+    eye: [4.6, 1.3, -272],
+    at: [2.5, 13, -340],
+    fov: 0.95,
+    facts: ["It stands on the Place du 14 Janvier, at the end of the avenue.", "A paper of Tunis wrote that it looks like a huge rusty object."]
+  },
+  {
+    id: "avenue",
+    name: "Avenue Habib Bourguiba",
+    x: -3.4,
+    z: -150,
+    eye: [0.4, 2.4, -136],
+    at: [0, 3.2, 60],
+    fov: 0.8,
+    facts: ["60 metres wide. First it was the Promenade de la Marine.", "It once had four rows of ficus trees. Since 2001 there are two."]
+  },
+  {
+    id: "lake",
+    name: "Where the lake began",
+    x: 3.2,
+    z: 84,
+    eye: [6, 2.6, 78],
+    at: [-60, 2, 97],
+    fov: 0.85,
+    facts: ["Around 1855 the lake of Tunis reached as far as this crossing.", "There were holes full of mud here, and open sewers."]
+  },
+  {
+    id: "metro",
+    name: "The light metro, Ibn Rachiq",
+    x: -106.4,
+    z: 86.6,
+    eye: [-101.5, 1.7, 94.3],
+    at: [-126, 2, 90.4],
+    fov: 0.9,
+    facts: ["The first line opened on 13 October 1985. Today there are six.", "Lines 2, 3, 4 and 5 stop here."]
+  },
+  {
+    id: "theatre",
+    name: "The municipal theatre",
+    x: 11.6,
+    z: 137.4,
+    eye: [6, 1.7, 146],
+    at: [44, 8.2, 153.5],
+    fov: 0.95,
+    facts: ["It opened on 20 November 1902, in the style called Art Nouveau.", "1,350 people can sit in it."]
+  },
+  {
+    id: "cathedral",
+    name: "Cathedral and Ibn Khaldun",
+    x: 4,
+    z: 292,
+    eye: [10, 1.6, 296],
+    at: [-46, 11, 306],
+    fov: 0.95,
+    facts: ["The cathedral of Saint Vincent de Paul opened in 1897.", "Ibn Khaldun, the historian, was born in Tunis in 1332."]
+  },
+  {
+    id: "gate",
+    name: "Bab el Bhar, the gate of the sea",
+    x: -4,
+    z: 574,
+    eye: [-5, 1.6, 584],
+    at: [-9.6, 5, 611],
+    fov: 0.9,
+    facts: ["Once the shore was not far from it. Behind it the Medina begins.", "The French called it Porte de France."]
+  }
+];
+var has = (id) => String(vars.get("cards")).split(" ").includes(id);
+var owned = () => CARDS.filter((c) => has(c.id));
+function edge(card, much) {
+  const a = Math.round(much * 255);
+  for (let i = 1; i < 5; i += 1) {
+    const s = world.find(`Card edge ${i}`)?.sprite;
+    if (s) [s.visible, s.tint] = [much > 0.01, (4143048192 | a) >>> 0];
+  }
+  for (const [name, text] of [
+    ["Card name", card?.name ?? ""],
+    ["Card where", "Tunis"]
+  ]) {
+    const t = world.find(name)?.text2D;
+    if (t) [t.visible, t.text, t.tint, t.shadow] = [much > 0.01, text || " ", (707010815 & (4294967040 | a)) >>> 0, 0];
+  }
+}
+function* shows(card, eye, say) {
+  if (!has(card.id)) vars.set("cards", `${String(vars.get("cards"))} ${card.id}`.trim());
+  audio.play("take", { volume: 0.5, pitch: 1.5 });
+  world.look.fadeColor = 4294967295;
+  for (let i = 0; i < card.facts.length; i += 1) {
+    say(card.facts[i] ?? "");
+    for (let t = 0; t < 5.2; t += 1 / 60) {
+      const all = i * 5.2 + t;
+      eye.still = view([card.eye[0] + all * 0.03, card.eye[1], card.eye[2]], card.at, card.fov - all * 4e-3);
+      world.look.fade = i === 0 ? 1 - smooth(t / 0.5) : 0;
+      edge(card, 1);
+      yield;
+      if (t > 0.5 && (pressed("use") || pressed("light") || pressed("jump"))) break;
+    }
+  }
+  edge(void 0, 0);
+  world.look.fade = 0;
+  eye.still = void 0;
+}
 
 // project:scripts/fx.ts
 function some(name) {
@@ -6090,6 +6491,37 @@ var Effects = class {
     const t = e.transform3D;
     if (t) t.yaw = this.face;
   }
+  /** A blow that lands, in the colour of what it meets. */
+  hit(x, y, z, heavy, color) {
+    world.effect(heavy ? "fx-hit-heavy" : "fx-hit-light", { x, y, z }, { color, size: heavy ? 0.85 : 1 });
+    this.flash(x, y, z, 4292915455, heavy ? 0.8 : 0.4, heavy ? 0.12 : 0.08);
+  }
+  /** Iron that is met by iron in the right moment. */
+  parry(x, y, z) {
+    world.effect("fx-parry", { x, y, z });
+    this.flash(x, y, z, 4292911359, 1.8, 0.18);
+  }
+  /** Nothing holds the mud together any more. */
+  apart(x, y, z, size = 1) {
+    world.effect("fx-fall-apart", { x, y, z }, { size });
+  }
+  shatters(x, y, z) {
+    world.effect("fx-shatter", { x, y, z });
+    this.flash(x, y, z, 2834104319, 2, 0.25);
+  }
+  /** What stays where he was when he steps out of a moment, and where he comes back. */
+  steps(x, y, z, size = 1) {
+    world.effect("fx-echo-step", { x, y: y + 0.02, z }, { size });
+  }
+  /** The ground breaks open. */
+  opens(x, y, z) {
+    world.effect("fx-mouth", { x, y, z });
+    this.flash(x, y + 1, z, 4284100863, 2, 0.7);
+  }
+  /** Something very heavy comes down. */
+  quake(x, y, z, size = 1) {
+    world.effect("fx-quake", { x, y, z }, { size });
+  }
   /** A ring that runs over the ground. */
   ring(x, y, z, size, tint, seconds) {
     const e = this.take("Ring");
@@ -6123,9 +6555,9 @@ var Effects = class {
     if (c === this.wasCold) return;
     this.wasCold = c;
     const look = world.look;
-    look.vignette = this.edges + (0.85 - this.edges) * c;
+    look.vignette = this.edges + (0.7 - this.edges) * c;
     look.fadeColor = 1066389759;
-    look.fade = c * 0.16;
+    look.fade = c * 0.07;
   }
   shake(strength, seconds) {
     world.shake(strength, seconds);
@@ -6750,6 +7182,8 @@ var Hero = class extends Body {
       [this.wayX, this.wayZ] = [x / Math.max(0.1, long(x, z)), z / Math.max(0.1, long(x, z))];
     }
   }
+  /** Which stroke of the blow is under way, so that each throws what is loose once. */
+  swept = -1;
   blow(dt) {
     const m = MOVES[this.name ?? "one"];
     const { pad, fx, can } = this.field;
@@ -6777,7 +7211,10 @@ var Hero = class extends Body {
     }
     this.gravity = high ? 6 : GRAVITY;
     this.trail(this.at > first - 0.1 && this.at < last + 0.06);
-    if (m.hits.some(([a, b]) => this.at >= a && this.at <= b)) {
+    const now = m.hits.findIndex(([a, b]) => this.at >= a && this.at <= b);
+    if (now >= 0 && now !== this.swept) this.field.pieces.blow(this, m.kind);
+    this.swept = now;
+    if (now >= 0) {
       this.hit(m, this.charge > 0.55 ? 1.9 : 1);
       if (this.name === "launch" && pad.down("heavy") && this.at > last - 0.05 && this.met.size > 0 && can.launch) {
         this.begin("air");
@@ -7024,6 +7461,7 @@ var Hero = class extends Body {
     const seen = this.body?.mesh;
     if (seen) seen.visible = false;
     fx.streak(true);
+    fx.steps(this.x, this.y, this.z);
     fx.flash(this.x, this.y + 1.1, this.z, 2682847231, 2.4, 0.22);
     eye.push(0.11);
     audio.play("echo-step", { at: this.entity, volume: 0.8 });
@@ -7034,6 +7472,7 @@ var Hero = class extends Body {
     const { fx } = this.field;
     if (this.body?.mesh) this.body.mesh.visible = true;
     fx.streak(false);
+    fx.steps(this.x, this.y, this.z, 0.7);
     this.safe = 0.12;
     this.glow = 1.4;
     [this.vx, this.vz] = [this.vx * 0.12, this.vz * 0.12];
@@ -7058,7 +7497,8 @@ var Hero = class extends Body {
     const face = Math.abs(this.off(by.x, by.z)) < 1.9;
     if (this.doing === "guard" && face && h.pale) {
       const [x2, z2] = [this.x + this.aheadX * 0.6, this.z + this.aheadZ * 0.6];
-      fx.sparks(x2, this.y + 1.25, z2, 16);
+      if (this.since < PARRY) fx.parry(x2, this.y + 1.25, z2);
+      else fx.sparks(x2, this.y + 1.25, z2, 16);
       audio.play("clang", { at: this.entity, volume: 0.8, pitch: rng.range(0.95, 1.1) });
       if (this.since < PARRY) {
         this.answer = 0.9;
@@ -7360,16 +7800,16 @@ var Hud = class {
       this.picture(`Echo ${i + 1}`, full >= 1 ? 9431807 : 4876920, can.echo ? all * (full >= 1 ? 1 : 0.35 + full * 0.4) : 0);
     }
     this.picture("Pain", 16724e3, Math.max(this.hurt * 0.5, life < 0.3 ? 0.2 : 0) * all);
-    const rank = style.rank;
-    if (rank !== this.rank) [this.rank, this.styleIn] = [rank, 1];
+    const rank2 = style.rank;
+    if (rank2 !== this.rank) [this.rank, this.styleIn] = [rank2, 1];
     this.styleIn = Math.max(0, this.styleIn - dt * 2.6);
-    const ink = RANK_INK[rank] ?? INK2;
+    const ink = RANK_INK[rank2] ?? INK2;
     const st = this.part("Style")?.transform2D;
     const big = 0.62 + smooth(this.styleIn) * 0.3;
     if (st) [st.scaleX, st.scaleY] = [big, big];
-    this.text("Style", RANKS[rank] ?? "", ink, rank > 0 ? all : 0);
-    this.bar("Style bar", style.full, ink, rank > 0 ? all * 0.9 : 0);
-    this.picture("Style back", 658452, rank > 0 ? all * 0.55 : 0);
+    this.text("Style", RANKS[rank2] ?? "", ink, rank2 > 0 ? all : 0);
+    this.bar("Style bar", style.full, ink, rank2 > 0 ? all * 0.9 : 0);
+    this.picture("Style back", 658452, rank2 > 0 ? all * 0.55 : 0);
     this.text("Style said", style.said.join("\n"), INK2, all * 0.8);
     this.bossLoss = this.bossLife > this.bossLoss ? this.bossLife : this.bossLoss + (this.bossLife - this.bossLoss) * soft(1.6, dt);
     const b = this.boss ? all : 0;
@@ -7407,6 +7847,217 @@ var Hud = class {
 function less(v, dt) {
   return Math.sign(v) * Math.max(0, Math.abs(v) - dt * 1.2);
 }
+
+// project:scripts/notebook.ts
+var WAY2 = [
+  ["avenue", ["", "begin", "bar", "stop", "door", "steps", "last", "after"]],
+  ["gate", ["", "france", "gate"]],
+  ["beneath", [""]],
+  ["chamber", ["", "echo", "herald", "second", "third"]],
+  ["surface", [""]]
+];
+var NOTES = [
+  {
+    name: "The knock",
+    kind: "Invented for this story",
+    scene: "avenue",
+    check: "",
+    lines: ["Three short, one long.", "Dad knocked like that on our bedroom door, every night.", "Rania has heard it from under the theatre since Tuesday."]
+  },
+  {
+    name: "The year 146",
+    kind: "True",
+    scene: "avenue",
+    check: "stop",
+    lines: [
+      "Rome took Carthage in 146 before our era, after three years of siege.",
+      "The houses of Carthage had cisterns for rain below them.",
+      "Appian tells of the last days of the city."
+    ]
+  },
+  {
+    name: "What comes up",
+    kind: "Invented for this story",
+    scene: "avenue",
+    check: "steps",
+    lines: ["Not the dead. Mud, light and glass from the old lake.", "It lay before a shut door for a very long time.", "It has learnt one thing: to get out."]
+  },
+  {
+    name: "The lamps",
+    kind: "True",
+    scene: "gate",
+    check: "",
+    lines: ["In Carthage people burnt oil in small lamps of clay,", "folded like a shell, with room for two flames.", "Museums keep many of them."]
+  },
+  {
+    name: "The galleries",
+    kind: "Invented for this story",
+    scene: "beneath",
+    check: "",
+    lines: [
+      "When the city fell, thousands hid in old galleries for water.",
+      "Somebody shut the doors from outside, and promised to come back.",
+      "No old text tells of this. We made it up."
+    ]
+  },
+  {
+    name: "The wall of October 2016",
+    kind: "Invented for this story",
+    scene: "beneath",
+    check: "",
+    lines: ["Dad walled up the door below the theatre ten years ago.", "Water stood before the wall until tonight.", "NORIA pumped it away."]
+  },
+  {
+    name: "The Hinge",
+    kind: "Invented for this story",
+    scene: "chamber",
+    check: "herald",
+    lines: ["One who was behind the door, and came back.", "I was eight. I was in there for four minutes.", "That is why they only want me."]
+  },
+  {
+    name: "The Herald",
+    kind: "Invented for this story",
+    scene: "surface",
+    check: "",
+    lines: ["It did not keep us out.", "It kept them in.", "Rania knows more about it than she says."]
+  }
+];
+function rank(scene, check) {
+  const at = WAY2.findIndex((w) => w[0] === scene);
+  return at * 20 + Math.max(0, WAY2[at]?.[1].indexOf(check) ?? 0);
+}
+function* notebook(page, scene) {
+  const now = rank(scene, String(vars.get("check")));
+  const known = NOTES.filter((n) => rank(n.scene, n.check) <= now);
+  audio.play("page-turn", { volume: 0.6 });
+  page.night(0.86);
+  for (; ; ) {
+    const cards = owned();
+    page.heading("Notebook", "Every page says what is true and what we made up", 1);
+    const part = yield* page.choose(
+      [`Postcards of Tunis   ${cards.length} of ${CARDS.length}`, `What we know   ${known.length} of ${NOTES.length}`, "Back"],
+      270,
+      0,
+      true
+    );
+    if (part !== 0 && part !== 1) break;
+    const pages = part === 0 ? cards.map((c) => ({ name: c.name, kind: "True", lines: c.facts })) : known;
+    let at = 0;
+    for (; ; ) {
+      page.heading(part === 0 ? "Postcards of Tunis" : "What we know", pages.length ? " " : "Look around at the famous places of the avenue", 1);
+      at = yield* page.choose([...pages.map((p2) => p2.name), "Back"], 236, at, true);
+      const p = pages[at];
+      if (!p) break;
+      audio.play("page-turn", { volume: 0.5 });
+      yield;
+      for (let t = 0; !(t > 0.3 && (pressed("use") || pressed("light") || pressed("jump") || pressed("dodge"))); t += 1 / 60) {
+        const much = smooth(t / 0.25);
+        page.heading(p.name, p.kind, much);
+        page.body(p.lines, much);
+        yield;
+      }
+      page.body([], 0);
+    }
+  }
+  page.heading("", "", 0);
+  page.night(0);
+  audio.play("page-turn", { volume: 0.4, pitch: 0.8 });
+}
+
+// project:scripts/pieces.ts
+var DEEP = -80;
+var NOISE = {
+  Chair: ["clang", 1.25, 0.34],
+  Table: ["clang", 0.8, 0.5],
+  Barrier: ["clang", 0.7, 0.7],
+  Cone: ["thud", 1.5, 0.35],
+  Box: ["thud", 1.1, 0.45],
+  Splinter: ["hit-glass", 1.7, 0.16],
+  Lump: ["splash", 0.7, 0.22]
+};
+var Pieces = class _Pieces {
+  splinters = _Pieces.all("Splinter");
+  lumps = _Pieces.all("Lump");
+  quiet = 0;
+  static all(name) {
+    const out = [];
+    for (let i = 1; i < 80; i += 1) {
+      const entity = world.find(`${name} ${i}`);
+      if (!entity) break;
+      out.push({ entity, left: 0, seconds: 1, from: 1 });
+    }
+    return out;
+  }
+  /** The one that has been lying about the longest. */
+  static next(all) {
+    let best = all[0];
+    for (const p of all) if (best && p.left < best.left) best = p;
+    return best;
+  }
+  throws(all, x, y, z, way, spin, seconds, size) {
+    const p = _Pieces.next(all);
+    const t = p?.entity.transform3D;
+    if (!p || !t) return;
+    [t.scaleX, t.scaleY, t.scaleZ] = [size, size, size];
+    t.yaw = rng.range(-3, 3);
+    p.entity.teleport(x, y, z);
+    p.entity.body3D?.push({ x: way[0], y: way[1], z: way[2] }, { x: rng.range(-spin, spin), y: rng.range(-spin, spin), z: rng.range(-spin, spin) });
+    [p.left, p.seconds, p.from] = [seconds, seconds, size];
+  }
+  /** Somebody of glass breaks. `x` and `z` say which way the blow went, and how hard. */
+  glass(of, wayX, wayZ) {
+    for (let i = 0; i < 14; i += 1) {
+      const [a, up] = [rng.range(0, 6.28), rng.range(0.25, 1.65)];
+      const [ox, oz] = [math.sin(a) * rng.range(0.05, 0.28), math.cos(a) * rng.range(0.05, 0.28)];
+      const out = rng.range(1.2, 3.6);
+      const way = [wayX * rng.range(0.4, 1.1) + math.sin(a) * out, rng.range(0.8, 4.2), wayZ * rng.range(0.4, 1.1) + math.cos(a) * out];
+      this.throws(this.splinters, of.x + ox, of.y + up, of.z + oz, way, 14, rng.range(4.5, 7), rng.range(0.75, 1.15));
+    }
+  }
+  /** Somebody of mud falls to pieces, from the head down. */
+  mud(of, wayX, wayZ) {
+    const parts = [1.6, 1.4, 1.25, 1.2, 1, 0.85, 0.7, 0.5, 0.35, 0.2];
+    for (const [i, up] of parts.entries()) {
+      const a = i * 2.4 + rng.range(-0.4, 0.4);
+      const off = up > 0.9 && up < 1.5 ? 0.26 : 0.12;
+      const k = 0.35 + up * 0.45;
+      const way = [wayX * k + math.sin(a) * rng.range(0.3, 1.5), rng.range(0.2, 1.4) + up * 0.6, wayZ * k + math.cos(a) * rng.range(0.3, 1.5)];
+      this.throws(this.lumps, of.x + math.sin(a) * off, of.y + up, of.z + math.cos(a) * off, way, 6, rng.range(3.2, 5), rng.range(0.6, 1.05));
+    }
+  }
+  /** What stands before somebody who strikes flies away with the blow. */
+  blow(by, kind) {
+    const hard = kind === "light" ? 3.2 : kind === "slam" ? 8 : 6;
+    const at = { x: by.x + by.aheadX * 0.55, y: by.y + 0.55, z: by.z + by.aheadZ * 0.55 };
+    physics.blast(at, kind === "slam" ? 3.4 : 1.9, hard, 0.45);
+  }
+  update(dt) {
+    for (const all of [this.splinters, this.lumps])
+      for (const p of all) {
+        if (p.left <= 0) continue;
+        p.left -= dt;
+        const t = p.entity.transform3D;
+        if (!t) continue;
+        if (p.left <= 0) p.entity.teleport(p.entity.id % 9, DEEP, 0);
+        else if (p.left < 0.8) {
+          const much = Math.max(0.02, p.from * (p.left / 0.8));
+          [t.scaleX, t.scaleY, t.scaleZ] = [much, much * 0.6, much];
+        }
+      }
+    this.quiet -= dt;
+    if (this.quiet > 0) return;
+    let loudest;
+    for (const k of physics.knocks()) {
+      const name = k.entity.name.split(" ")[0] ?? "";
+      const [, , loud] = NOISE[name] ?? ["", 1, 0];
+      if (loud > 0 && k.speed * loud > (loudest?.speed ?? 0.6)) loudest = { name, speed: k.speed * loud, at: k.entity };
+    }
+    const noise = loudest && NOISE[loudest.name];
+    if (!loudest || !noise) return;
+    audio.play(noise[0], { at: loudest.at, volume: math.clamp(loudest.speed / 5, 0.08, 0.7) * 0.9, pitch: noise[1] * rng.range(0.9, 1.12) });
+    this.quiet = 0.07;
+  }
+};
 
 // project:scripts/pilot.ts
 var Bot = class {
@@ -7538,6 +8189,8 @@ var Bot = class {
 
 // project:scripts/stage.ts
 var VOICE = {
+  "": 15921128,
+  "A passenger": 14209216,
   Youssef: 10472447,
   Rania: 16762506,
   "The Herald": 16743014,
@@ -7553,6 +8206,7 @@ var Stage = class extends Behavior {
   pad;
   eye;
   fx;
+  pieces;
   style;
   hud;
   foes = [];
@@ -7605,6 +8259,7 @@ var Stage = class extends Behavior {
     if (!at) throw new Error("nobody here is called Youssef");
     this.pad = new Pad();
     this.fx = new Effects();
+    this.pieces = new Pieces();
     this.style = new Style();
     this.hud = new Hud(this);
     this.hero = new Hero(at, this);
@@ -7669,6 +8324,56 @@ var Stage = class extends Behavior {
     this.hero.release();
     this.eye.settle(this.hero.yaw);
   }
+  /**
+   * A piece of film made of views, played here and now: each says from where, at what, how wide, and for how long, and where the camera is then. `beat`
+   * is asked in every step, with the number of the view and its seconds. Two presses skip it; what it changes in the world has to be done by `beat` or after it.
+   */
+  *film(shots, beat) {
+    const { hud, hero, eye, pad } = this;
+    hero.hold(hero.clip === "ready" ? "ready" : "calm");
+    [hud.shown, this.goal, hud.prompt] = [false, void 0, ""];
+    let asked = 0;
+    const bot = this.number("bot") > 0;
+    film: for (const [i, s] of shots.entries()) {
+      for (let t = 0; t < s.seconds; t += 1 / 60) {
+        eye.still = view(s.from, s.to, s.fov ?? 0.85, s.ends, smooth(t / s.seconds));
+        beat?.(i, t, t - 1 / 60);
+        asked -= 1 / 60;
+        if (pad.want("use", 1) || pad.want("jump", 1) || bot && t > 1) {
+          if (asked > 0 || bot) break film;
+          asked = 3;
+        }
+        this.asks(asked);
+        yield;
+      }
+    }
+    this.asks(0);
+    eye.still = void 0;
+    hud.shown = true;
+    pad.forget();
+    hero.release();
+    eye.settle(hero.yaw);
+  }
+  asks(much) {
+    const t = world.find("Skip hint")?.text2D;
+    if (t) t.visible = much > 0;
+  }
+  /** A real place that can be looked at like a postcard. */
+  card(c) {
+    if (owned().includes(c)) return;
+    const stage = this;
+    this.offers.push({
+      ...{ x: c.x, y: 0, z: c.z, near: 2.2, prompt: "Look around", found: false },
+      *does() {
+        stage.hud.shown = false;
+        yield* shows(c, stage.eye, (words) => stage.hud.say("", words, 15921128, 5));
+        stage.hud.say("", "", 0, 0);
+        stage.hud.shown = true;
+        stage.eye.settle(stage.hero.yaw);
+        if (owned().length === 1) stage.hud.hint("Your notebook keeps it:  N,  or  Back", 7);
+      }
+    });
+  }
   /** A scene that begins when everything else of this step is done: what somebody does in the same step would otherwise lie over it. */
   opens = "";
   *till(what) {
@@ -7693,6 +8398,12 @@ var Stage = class extends Behavior {
     const { hero, hud, pad } = this;
     hud.prompt = "";
     if (hero.busy || this.doing || !hud.shown) return;
+    if (input.pressed("notebook") && !this.fighting && hero.ground) {
+      this.reading = notebook(new Page(), world.scene);
+      hud.shown = false;
+      hero.hold();
+      return;
+    }
     let [best, what] = [99, void 0];
     for (const g of [this.goal, ...this.fighting ? [] : this.offers]) {
       if (!g?.prompt || !this.at(g)) continue;
@@ -7871,8 +8582,18 @@ var Stage = class extends Behavior {
     if (of === "guard") foe.turnedAside();
     else this.hero.answer = 0.7;
   }
+  /** The notebook is open: nothing else goes on. */
+  reading;
   onUpdate(dt) {
     const { hero, foes, pad } = this;
+    if (this.reading) {
+      this.hud.update(dt);
+      if (!this.reading.next().done) return;
+      this.reading = void 0;
+      this.hud.shown = true;
+      pad.forget();
+      hero.release();
+    }
     this.clock += dt;
     this.bot?.update(dt);
     pad.read();
@@ -7899,6 +8620,7 @@ var Stage = class extends Behavior {
     this.fx.face = this.eye.yaw;
     this.fx.follow(hero.x, hero.y, hero.z);
     this.fx.update(dt);
+    this.pieces.update(dt);
     this.mark();
     this.guide();
     this.hud.update(dt);
@@ -7985,7 +8707,7 @@ var Stage = class extends Behavior {
 };
 
 // project:scripts/surface.ts
-var WAY2 = [
+var WAY3 = [
   [27.8, 158.6],
   [23, 151.2],
   [15.6, 138.6],
@@ -8022,11 +8744,11 @@ var Surface = class extends Stage {
   }
   always(dt) {
     const { rania } = this;
-    const to = WAY2[this.leads];
+    const to = WAY3[this.leads];
     if (to && rania.there && (this.leads < 1 || long(this.hero.x - rania.x, this.hero.z - rania.z) < 6.5)) {
       rania.goes(to[0], to[1]);
       this.leads += 1;
-      if (this.leads === WAY2.length) this.run(this.opens2());
+      if (this.leads === WAY3.length) this.run(this.opens2());
     }
     rania.update(dt);
     this.tram += dt;
@@ -8052,7 +8774,11 @@ var Surface = class extends Stage {
     this.run(this.dawn(1.6));
     audio.play("tram", { volume: 0.35 });
     yield* wait(1.7);
-    this.chat(["Youssef", "The last tram. As if nothing had happened."], ["Rania", "Come. I want to see something."]);
+    this.chat(
+      ["Youssef", "The last tram. As if nothing had happened."],
+      ["Rania", "Come. I want to see something."],
+      ["Youssef", "We went the whole avenue back. Underneath it."]
+    );
     yield* wait(1.4);
     this.leads = 0;
     this.offers.push({
@@ -8067,7 +8793,13 @@ var Surface = class extends Stage {
     hero.hold("calm", 0.2);
     this.faces(12.84, 132.1);
     yield* until(() => rania.there);
-    yield* this.talk(["Youssef", "That's Mum's notebook."], ["Rania", "The last thing she drew."]);
+    yield* this.talk(
+      ["Youssef", "That's Mum's notebook."],
+      ["Rania", "The last thing she drew."],
+      ["Youssef", "Six rings, six letters. The one in Tunis is an H."],
+      ["Rania", "It's late, Youssef."]
+    );
+    yield* this.talk(["Youssef", "That thing had a key. With a blue ribbon."], ["Rania", "Lots of keys have a ribbon."], ["Youssef", "Ours has a blue one."]);
     yield* this.scene("cin-ch01-06");
     yield* this.end();
   }
