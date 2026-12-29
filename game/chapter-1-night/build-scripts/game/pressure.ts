@@ -73,7 +73,12 @@ export class Valve {
   constructor(wheel: Entity, n: number) {
     const t = wheel.transform3D;
     [this.wheel, this.x, this.y, this.z] = [wheel, t?.x ?? 0, t?.y ?? 0, t?.z ?? 0];
-    [this.needle, this.lamp, this.bulb, this.steam] = [world.find(`Needle ${n}`), world.find(`Signal ${n}`), world.find(`Signal bulb ${n}`), world.find(`Steam ${n}`)];
+    [this.needle, this.lamp, this.bulb, this.steam] = [
+      world.find(`Needle ${n}`),
+      world.find(`Signal ${n}`),
+      world.find(`Signal bulb ${n}`),
+      world.find(`Steam ${n}`),
+    ];
   }
 
   get done(): boolean {

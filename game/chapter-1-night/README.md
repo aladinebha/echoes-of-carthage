@@ -1,10 +1,32 @@
 # Chapter I, new: The Night That Never Ended
 
-This is the new first chapter, made after the director's two briefs of 28 December 2026. It is in the making. The old chapter 1 (`../chapter-1`) stays as it is until this one is finished.
+The new first chapter, made after the director's two briefs of 28 December 2026. It can be played from the first page to the page with the result. The old chapter 1 (`../chapter-1`) stays as it is.
 
 | Folder | What it is |
 |---|---|
-| `build-scripts/` | Everything that makes the chapter: the places (`site.py`, `under.py`, `hall.py`), the scenes (`avenue.py`, `beneath.py`, …), the scripts of the game (`game/*.ts`), and the tools with which it is tried (`run.sh`, `views.py`) |
+| `project/` | The chapter as a project of the engine: open this folder in the editor of Retro32 |
+| `build-scripts/` | Everything that makes the project: the places (`site.py`, `under.py`, `hall.py`), the scenes (`avenue.py`, `beneath.py`, `chamber.py`, `surface.py`), the scripts of the game (`game/*.ts`), and the tools with which it is tried (`run.sh`, `whole.sh`) |
 | `figures/` | The figures that existed already, with their new movements in one file each. No figure is new |
 
 What works, and what does not yet, stands in `../../STATUS.md`.
+
+## The six scenes that are placeholders
+
+They play by themselves in the engine, with cameras, movements, words and sounds. Each one is a file of its own in `project/cinematics/` and can be changed in the editor (Animate, Cinematic Studio) or replaced as a whole: a file with
+the same `id` is played in the same place. Whether a scene is watched, skipped or missing, the game goes on at the same point. Skip: press `E`, `Enter`, `Space`, the left mouse button or `A` twice. At the bottom of the picture stands
+which placeholder it is; that line is the track `label`.
+
+| Scene | When it begins | Length | What is seen (cameras, where everybody stands) | What they say | Movements that a final version wants | Where the game goes on |
+|---|---|---|---|---|---|---|
+| **CIN-CH01-01 The Invitation** | "Begin" on the first page | 35 s, 7 shots | The empty walk between the trees, the clock tower at its end. The two from the front, walking (z 205 to 182). Rania behind the fence of the building site. Drops leave a puddle, going up. From above: the ground opens. Youssef on the ground. He gets up in front of the crack | "You said ten minutes." "And?" "It's been forty." "You're getting good at counting." "I'm getting good at regretting things." "There. That was on Mum's paper." "What paper?" "Rania. The water is going up." "Youssef! The gate won't open!" "No. No, no. Absolutely not." | Two people who walk beside each other and talk; Rania pulls at the gate; Youssef loses his feet and gets up | Youssef at (20, 154) with empty hands, Rania behind the fence at (30.2, 162.9), the walls of water stand |
+| **CIN-CH01-02 The First Echo** | At the still water, at the end of the road beneath | 26 s, 5 shots | From above: the two at the edge of the water, the room is whole in the mirror. Their faces. The mirror shows three people | "It's the same room. Only whole." "How many people do you see in there?" "Two. Why?" "I see three." | Rania bends to the water; both look up slowly | Youssef at (24, -71.2), Rania beside him, both walk on to the door |
+| **CIN-CH01-03 The Herald Awakens** | When the last sluice runs and somebody comes to the ring | 22.5 s, 6 shots | The two before the ring, the floor lights up in the knock. The water turns red, the Herald comes out of it. Its face. Youssef's face. It strikes the ground behind the ring | "Youssef... don't." "I wasn't planning to." "The Hinge has awakened." "I really need people to stop calling me that." | The Herald pulls itself out of the ring; a step back by Youssef | First phase. Youssef at the south of the ring, the Herald behind it, Rania at the wall |
+| **CIN-CH01-04 The Broken Weapon** | When the second phase is won | 21 s, 7 shots | The blow, the bar breaks. Youssef with half of it. Rania at the edge of the hall. The three channels light up and tie themselves to the Herald | "The chamber! It's reacting to it!" "What does that mean?" "I need to reach the controls!" "Of course you do!" | The bar breaks in his hands; Rania runs along the wall and works at the controls | Third phase. Youssef at (4, 9.6), the Herald hangs over the ring, Rania at the controls |
+| **CIN-CH01-05 The Herald Defeated** | After the third of the last blows | 29 s, 7 shots | The Herald on its knees before the ring, its face cracks. It lifts its hand to him. It falls to clay. A house key lies in the clay | "You came back too early." "What?" "A key. From him." | The Herald kneels down and falls apart; Youssef picks up the key | The picture goes dark, then the avenue |
+| **CIN-CH01-06 The Reflection** | When the shard is laid down on the notebook | 40 s, 6 shots | The shard beside Mum's drawing of the same sign, the sign answers. The last tram. The two at the taxi. A puddle: in the mirror stands an older man where nobody stands. Youssef's face. The empty avenue | "So... are we done?" "No." "I had a feeling." "We need to go to Carthage." "Tomorrow?" "Yes. You need sleep." "Finally, something sensible." "Don't let her open it." | Both lean over the notebook; Youssef stops and turns around | Black, then the page with the result |
+
+## Trying one thing alone
+
+`build-scripts/run.sh` builds the project, plays it without a window and takes pictures. `check=` begins at a step (`avenue`: bar, three, echoes, wisps, last, after; `beneath`: well, pumps, valves, still; `chamber`: basin, wheels, shard,
+echo, herald, second, third). `test=` lets the Herald do only one thing (wait, wave, charge, leap, sweep, slash, two, thrust, sink, nothing) or plays only one scene (`test=cin-ch01-03`). `whole.sh` lets the test player play everything.
+The scripts contain the paths of the computer that they were made on.

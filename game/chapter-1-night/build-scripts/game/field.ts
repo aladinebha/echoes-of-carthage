@@ -44,7 +44,9 @@ export interface Field {
   /** What the hero has learnt. */
   readonly can: { readonly launch: boolean; readonly echo: boolean; readonly climb: boolean };
   /** Keeps a place inside the part where the fight is. */
-  inside(x: number, z: number, radius: number): readonly [number, number];
+  inside(x: number, z: number, radius: number, who?: Body): readonly [number, number];
+  /** Where an Echo Step ends that would end at a place. It may go through what stops everybody who walks. */
+  lands(x: number, z: number, radius: number): readonly [number, number];
   /** Somebody has struck him: for the count at the end. */
   wasStruck(): void;
   /** A well timed step: time stretches. */

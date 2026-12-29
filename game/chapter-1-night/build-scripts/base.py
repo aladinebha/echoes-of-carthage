@@ -14,6 +14,9 @@ class Game(Old):
     def picture(g,id,path,kind='texture',**more):
         b=open(path,'rb').read(); h=hashlib.sha256(b).hexdigest()[:32]; shutil.copy(path,f'{g.out}/assets/{h}.png'); g.j['files'][f'assets/{id}.png']=h
         g.j['assets']=[a for a in g.j['assets'] if a['id']!=id]+[{'id':id,'kind':kind,'source':f'assets/{id}.png',**more}]
+    def small(g,id,side,new=None):
+        """the same picture with fewer points: for what stands far away, or shines softly"""
+        from PIL import Image; a=next(a for a in g.j['assets'] if a['id']==id); I=Image.open(f"{g.out}/assets/{g.j['files'][a['source']]}.png"); w,h=I.size; t=g.out+'/small.png'; I.resize((side,round(h*side/w)),Image.LANCZOS).save(t,optimize=True); g.picture(new or id,t); os.remove(t)
 class Stage(Scene):
     """a place of the new chapter with everything that a fight needs"""
     def figure(s,src,name,new,p,turn,clips,body,radius,tall,tags=None,speed=5.9):
@@ -77,8 +80,13 @@ class Stage(Scene):
         q('Hint back',(480,96),'ground',scale=(.95,.5)); s.words2('Hint',(480,96),'sans',.3,'center','middle')
         s.words2('Task',(34,84),'sans',.27)
         q('Prompt back',(480,336),'ground',scale=(.6,.42)); s.words2('Prompt',(480,336),'bold',.28,'center','middle')
-        s.words2('Scene label',(480,516),'sans',.22,'center','middle')
+        s.words2('Scene label',(480,516),'sans',.22,'center','middle'); s.words2('Skip hint',(930,516),'sans',.26,'right','middle'); s.all[-1]['components']['Text2D'].update(text='Press again to skip the scene',tint='#ffe2b0')
         q('Aim left',(0,270),'side left',scale=.8); q('Aim right',(960,270),'side right',scale=.8)
+    def page(s):
+        """the page before the chapter and after it: a name, what was reached, what can be chosen"""
+        s.picture2('Night',(0,0),'dot',scale=(82,46),layer=19); s.words2('Mark',(480,384),'serif',.62,'center','middle'); s.words2('Title',(480,146),'serif',.78,'center','middle'); s.words2('Title below',(480,196),'sans',.38,'center','middle')
+        s.words2('Rows',(468,234),'sans',.38,'right','top'); s.words2('Values',(492,234),'bold',.38,'left','top'); s.picture2('Chosen',(480,300),'ground',scale=(.9,.32),layer=21)
+        for i in range(10): s.words2(f'Choice {i+1}',(480,300+27*i),'sans',.36,'center','middle')
     def place(s,id): return next(e for e in s.all if e['id']==id)['components']['Transform3D']
     def built(s,name,room,look={},at=None,turn=0,parent=None,thin=False):
         """everything that a script has modelled, one thing for each material; its walls too"""
@@ -102,9 +110,9 @@ class Stage(Scene):
         for i,(n,items) in enumerate(dict(shows).items()): T.append({'id':f'show-{i+1}','type':'show','entity':ID(n),'items':[{'time':t,'visible':v} for t,v in items]})
         if looks: T.append({'id':'look','type':'look','keys':[{'time':t,**k} for t,k in looks]})
         if events: T.append({'id':'events','type':'event','items':[{'time':t,'type':'event','name':n} for t,n in events]})
-        d={'id':id,'name':name,'scene':s.d['id'],'seconds':seconds,'skippable':True,'bars':.11,'tracks':T,**more}
+        d={'id':id,'name':name,'scene':s.d['id'],'seconds':seconds,'skippable':True,'skipHint':ID('Skip hint'),'bars':.11,'tracks':T,**more}
         json.dump(d,open(f'{g.out}/cinematics/{id}.json','w'),ensure_ascii=False,indent=1); g.j['cinematics'].append(id)
     def camera(s,far=700): s.add('Camera',Transform3D={'position':[0,2,5]},Camera3D={'follow':next(e['id'] for e in s.all if e['name']=='Eye'),'offset':[0,1.2,4.4],'lookOffset':[0,0,0],'fovY':52,'near':.12,'far':far},Tags=['main-camera'])
-LOOKS={'rust':('t-rust',{'relief':.4,'gloss':.45,'metal':.6,'doubleSided':True}),'floor':('p-asphalt',{'relief':.6,'gloss':.45,'tint':'#c8c2b8'}),'concrete':('n-concrete',{'relief':.5,'gloss':.35}),'iron':('n-iron',{'relief':.3,'gloss':.45,'metal':.5}),'pipe':('n-pipe',{'relief':.3,'gloss':.5,'metal':.35}),'red':('n-red',{'relief':.3,'gloss':.5,'metal':.2}),'yellow':('n-yellow',{'relief':.3,'gloss':.5,'metal':.2}),
+LOOKS={'clay':('n-clay',{'relief':.8,'gloss':.25,'doubleSided':True}),'page':('n-page',{'relief':.15,'gloss':.1,'doubleSided':True}),'rust':('t-rust',{'relief':.4,'gloss':.45,'metal':.6,'doubleSided':True}),'floor':('p-asphalt',{'relief':.6,'gloss':.45,'tint':'#c8c2b8'}),'concrete':('n-concrete',{'relief':.5,'gloss':.35}),'iron':('n-iron',{'relief':.3,'gloss':.45,'metal':.5}),'pipe':('n-pipe',{'relief':.3,'gloss':.5,'metal':.35}),'red':('n-red',{'relief':.3,'gloss':.5,'metal':.2}),'yellow':('n-yellow',{'relief':.3,'gloss':.5,'metal':.2}),
  'plate':('n-plate',{'relief':.6,'gloss':.5,'metal':.6}),'hut':('n-hut',{'relief':.5,'gloss':.4,'metal':.2}),'board':('n-board',{'gloss':.4}),'dark':('n-iron',{'tint':'#3a3c42','gloss':.4}),'cable':('n-iron',{'tint':'#26262a','gloss':.5}),'lamp':('white',{'glow':'white','glowStrength':1.7}),'plaster':('t-plaster',{'relief':.3}),'wood':('t-wood',{'relief':.4,'gloss':.2}),
  'white':('white',{'unlit':True}),'asphalt':('p-asphalt',{'relief':.8,'gloss':.3}),'light':('wave',{'blend':'light','doubleSided':True,'unlit':True}),'stone':('n-stone',{'relief':.7,'gloss':.4}),'paved':('n-paved',{'relief':.7,'gloss':.5}),'black':('n-dark',{'relief':.7,'gloss':.5}),'round':('n-round',{'relief':.6,'gloss':.5}),'rock':('t-rock',{'relief':.6,'gloss':.3}),'brick':('t-brick',{'relief':.5,'gloss':.3}),'limestone':('t-limestone',{'relief':.5,'gloss':.3}),'salt':('p-salt',{'relief':.6,'gloss':.4})}

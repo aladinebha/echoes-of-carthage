@@ -5,8 +5,46 @@ import { bearing, long, smooth } from './kit';
 import type { Blow } from './moves';
 
 /** It runs straight through him. No bar stops glass: only a step to the side helps, and then it stands there and has to catch its breath. */
-const DASH: Harm = { name: 'dash', clip: 'thrust', from: 0.1, hold: 0.3, warn: 0.62, quick: 1, hits: [[0.3, 0.76]], end: 0.8, rest: 1.25, reach: 0.95, arc: 1.4, high: 2, harm: 13, push: 5, throws: true, pale: false, step: 0, turn: 9 };
-const CUT: Harm = { name: 'cut', clip: 'l1', from: 0.05, hold: 0.2, warn: 0.42, quick: 1.3, hits: [[0.29, 0.43]], end: 0.75, rest: 0.55, reach: 1.7, arc: 1.2, high: 2, harm: 8, push: 3, throws: false, pale: true, step: 1.3, turn: 5 };
+const DASH: Harm = {
+  name: 'dash',
+  clip: 'thrust',
+  from: 0.1,
+  hold: 0.3,
+  warn: 0.62,
+  quick: 1,
+  hits: [[0.3, 0.76]],
+  end: 0.8,
+  rest: 1.25,
+  reach: 0.95,
+  arc: 1.4,
+  high: 2,
+  harm: 13,
+  push: 5,
+  throws: true,
+  pale: false,
+  step: 0,
+  turn: 9,
+};
+const CUT: Harm = {
+  name: 'cut',
+  clip: 'l1',
+  from: 0.05,
+  hold: 0.2,
+  warn: 0.42,
+  quick: 1.3,
+  hits: [[0.29, 0.43]],
+  end: 0.75,
+  rest: 0.55,
+  reach: 1.7,
+  arc: 1.2,
+  high: 2,
+  harm: 8,
+  push: 3,
+  throws: false,
+  pale: true,
+  step: 1.3,
+  turn: 5,
+};
 const FAST = 17;
 /** How fast its feet go in the run as it was made. */
 const NATURAL = 4.84;

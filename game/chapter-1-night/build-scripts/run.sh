@@ -8,6 +8,7 @@ for q in v:
     k,x=q.split('=',1); a=next(a for a in j['variables'] if a['id']==k); a['start']=float(x) if not isinstance(a['start'],(str,bool)) else x
 json.dump(j,open(p,'w'))
 PY
+if [ -n "$BARE" ]; then python3 bare.py $D; fi
 O=/tmp/gy/out-$N; mkdir -p $O; rm -f $O/*.png; timeout ${T:-280} node fight.ts $D "$ST" $O 2>&1 | tail -${L:-60}
 ls $O/*.png > /dev/null 2>&1 && python3 -I sheet.py /tmp/gy/$N.jpg ${COLS:-4} $O/*.png
 find $D -type f -delete; find $D -depth -type d -empty -delete; true

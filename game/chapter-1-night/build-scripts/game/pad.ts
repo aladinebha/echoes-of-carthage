@@ -3,6 +3,19 @@ import { input } from 'retro32';
 export type Button = 'light' | 'heavy' | 'jump' | 'dodge' | 'lock' | 'next' | 'use' | 'guard' | 'echo';
 
 const BUTTONS: readonly Button[] = ['light', 'heavy', 'jump', 'dodge', 'lock', 'next', 'use', 'guard', 'echo'];
+/** What the buttons are called in the list of keys that the player reads. */
+const CALLED: Readonly<Partial<Record<Button, string>>> = {
+  light: 'strike',
+  heavy: 'heavyBlow',
+  lock: 'lockOn',
+  next: 'nextEnemy',
+  use: 'interact',
+  echo: 'echoStep',
+};
+
+/** Whether it was pressed in this step, and whether it is held. */
+export const pressed = (b: Button): boolean => input.pressed(CALLED[b] ?? b);
+export const held = (b: Button): boolean => input.down(CALLED[b] ?? b);
 const LONG_AGO = 999;
 
 /** Somebody else who plays: the test player says what it holds and where it goes. */
@@ -37,8 +50,8 @@ export class Pad {
     this.free.clear();
     for (const b of BUTTONS) {
       const was = this.holds.has(b);
-      const is = by ? by.holds.has(b) : input.down(b);
-      const fresh = by ? is && !was : input.pressed(b);
+      const is = by ? by.holds.has(b) : held(b);
+      const fresh = by ? is && !was : pressed(b);
       this.age.set(b, fresh ? 0 : (this.age.get(b) ?? LONG_AGO) + 1);
       if (is) this.holds.add(b);
       else this.holds.delete(b);

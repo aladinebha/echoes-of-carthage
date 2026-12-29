@@ -63,3 +63,8 @@ if want('crash'):
     x=add(1.8,(0,1.2,tone(.8,120,34,.05,.2)),(0,1.,noise(.6,200,5000)*env(int(.6*SR),.001,.11)),(.02,.7,metal(1.6,[(233,1),(389,.8),(611,.7),(1013,.6),(1670,.4),(2417,.3)],.4,5)),(.16,.6,metal(1.2,[(311,1),(733,.7),(1530,.5)],.25,6)),(.3,.4,shards(1.1,30,1500,6000,7))); save('crash',hall(fade(np.tanh(x),.2),1.2,.25),.95)
 if want('heart'):
     x=add(.6,(0,1.,tone(.3,90,38,.04,.09)),(.17,.6,tone(.3,80,36,.04,.08))); save('heart',fade(x),.8,mono=True)
+if want('tram'): # wheels in a rail, a motor under them, and the bell of the driver, twice
+    s=7.5; t=T(s); near=np.exp(-((t-3.9)/1.9)**2); x=noise(s,60,420)*.8+.35*noise(s,900,2600)*(.6+.4*np.sin(2*pi*3.1*t)); hum=sum(a*np.sin(2*pi*f*t*(1+.004*np.sin(t))) for f,a in((92,.5),(184,.35),(276,.2),(611,.06))); x=(x+hum)*near
+    for at in(2.2,2.62): x=x+add(s,(at,.42,metal(1.6,[(1046,1),(2093,.45),(2794,.5),(4186,.25)],.5)))
+    save('tram',hall(fade(x,.4),.9,.2,6000),.55,mono=True)
+if want('page-turn'): s=.5; t=T(s); x=noise(s,1800,8000)*(np.exp(-((t-.12)/.05)**2)+.7*np.exp(-((t-.3)/.07)**2)); save('page-turn',fade(x,.05),.35,mono=True)

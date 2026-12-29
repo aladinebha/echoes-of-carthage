@@ -31,9 +31,29 @@ export interface Harm {
   readonly step: number;
   /** How quickly it goes on turning to him while it raises itself. */
   readonly turn: number;
+  /** Seconds until it is raised. It then holds still until the warning is over: a blow that waits. */
+  readonly up?: number;
 }
 
-export type FoeDoing = 'asleep' | 'rises' | 'comes' | 'warns' | 'strikes' | 'rests' | 'flinches' | 'flies' | 'lies' | 'gets up' | 'dazed' | 'dies' | 'gone' | 'held';
+export type FoeDoing =
+  | 'asleep'
+  | 'rises'
+  | 'comes'
+  | 'warns'
+  | 'strikes'
+  | 'rests'
+  | 'flinches'
+  | 'flies'
+  | 'lies'
+  | 'gets up'
+  | 'dazed'
+  | 'dies'
+  | 'gone'
+  | 'held'
+  | 'runs'
+  | 'sinks'
+  | 'hangs'
+  | 'open';
 export type Struck = 'hit' | 'missed' | 'turned';
 
 /** What all have in common who fight against him: they warn, strike, rest, flinch, fly, fall, and end. */
@@ -52,8 +72,8 @@ export abstract class Foe extends Body {
   protected glow = 0;
   protected quietGlow = 0;
   private shown = -1;
-  private glinted = false;
-  private stunned = 0;
+  protected glinted = false;
+  protected stunned = 0;
 
   constructor(
     entity: Entity,
@@ -133,9 +153,6 @@ export abstract class Foe extends Body {
     }
     this.act(dt);
     if (this.over) return;
-    const [x, z] = this.field.inside(this.x, this.z, this.radius);
-    this.asideX += (x - this.x) * 0.5;
-    this.asideZ += (z - this.z) * 0.5;
     this.shine(dt);
     this.move(dt);
   }
@@ -225,13 +242,14 @@ export abstract class Foe extends Body {
     this.met.clear();
     [this.glinted, this.fooled] = [false, false];
     this.begin('warns');
-    this.play(h.clip, (h.hold - h.from) / h.warn, 0.18, h.from);
+    this.play(h.clip, (h.hold - h.from) / Math.min(h.up ?? h.warn, h.warn), 0.18, h.from);
   }
 
-  private warns(dt: number): void {
+  protected warns(dt: number): void {
     const h = this.harm;
     if (!h) return;
     this.stop(dt);
+    if (this.at >= h.hold) this.rate = 0;
     const { ghost, fx } = this.field;
     if (ghost.there && !this.fooled) this.fooled = true;
     const left = h.warn - this.since;
@@ -257,7 +275,7 @@ export abstract class Foe extends Body {
     return [this.x + this.aheadX * 0.45, this.y + this.tall * 0.9, this.z + this.aheadZ * 0.45];
   }
 
-  private strikes(): void {
+  protected strikes(): void {
     const h = this.harm;
     if (!h) return;
     const first = h.hits[0]?.[0] ?? 0;

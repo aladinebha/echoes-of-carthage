@@ -1,8 +1,11 @@
 # Where the work stands
 
-28 December 2026.
+29 December 2026.
 
-- **The overhaul:** on 28 December the director rated the game 3 out of 10 and gave two new briefs: a real action game, and chapter 1 made completely new. What was weak, with measurements, is in `notes/audit-2026-12-28.md`. The new chapter 1 is being built in `game/chapter-1-night/`: the avenue (opening scene, fight, way down) and the road beneath (tunnel, pumps, valves, first echo) can be played from beginning to end by a test program; the chamber, the Herald and the ending are not there yet. Until it is finished, what is described below is the first version.
+- **The overhaul:** on 28 December the director rated the game 3 out of 10 and gave two new briefs: a real action game, and chapter 1 made completely new. What was weak, with measurements, is in `notes/audit-2026-12-28.md`. The new chapter 1 is in `game/chapter-1-night/` and on the website. It can be played from the first page to the page with the result: the avenue, the road beneath, the chamber, the Crimson Herald in three phases, the reflection. The six scenes between are placeholders that can be replaced one by one; the README there says where each of them begins and where the game goes on.
+  - *Tried:* a test program plays all of it, from the first page to the last, in one go. In headless Chrome with real keys and a mouse: the first page, the list of parts, walking, striking, jumping, dodging, looking, pausing, skipping a scene, saving, going on after a reload. A picture of it in a browser with the size and the touch of a phone.
+  - *Not tried:* a person who plays it from beginning to end, a real gamepad, a real phone, Safari and Firefox.
+  - *Shorter than the brief asks:* the test program needs about ten minutes of pure play and three minutes of scenes. The brief wants 45 to 55 minutes for a person who does not hurry. Nobody has timed a person yet.
 - **The story:** version 4 in `team/1-story-and-rules.md`, written by Claude after the director's request for a big rework. The director has not judged it yet. Version 3, on which the first version of the game is built, is in `notes/story-version-3.md`.
 - **The whole story** can be played as one game, chapters 1 to 6 and the end with its three endings, with first words. When a chapter ends, the next one begins by itself on the same page. Every chapter is still a project of its own and has a link of its own. The director said to go on without waiting for the others.
 
@@ -15,6 +18,7 @@
 | Claude | Instead of ChatGPT and Grok: criticism, notebook, music and sounds, better places in chapters 1 to 3 | `from-claude/`, `game/chapter-1/` to `game/chapter-3/` | done. Not done: key pictures, references, moving previews, voices of players |
 | Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `game/avenue-by-day/` | done, the director said yes. Not timed on a real device |
+| Claude | Chapter I, new: The Night That Never Ended | `game/chapter-1-night/` | first complete version, see above. The director has not judged it |
 | Claude | The Reflection with the city overhead | `game/reflection/` | done, the director said yes. Not timed on a real device |
 | Claude | Church, vaults and caves as plain rooms with their riddles | `game/under-the-church/` | done; the people, the lamp and the boy are in `game/chapter-1/` |
 | Claude | Chapter 1 as one game, all nine scenes | `game/chapter-1/` | done, playable from the medina to the kitchen. The words are a first version by Claude, because none had come; they can be replaced one by one. The director has not judged them |

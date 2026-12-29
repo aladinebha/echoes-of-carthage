@@ -5,7 +5,26 @@ import { Foe, type Harm, type Struck } from './foe';
 import { bearing, long, smooth, soft } from './kit';
 import type { Blow } from './moves';
 
-const DROP: Harm = { name: 'drop', clip: '', from: 0, hold: 0, warn: 0, quick: 1, hits: [], end: 0, rest: 0, reach: 0.5, arc: 4, high: 2, harm: 9, push: 3, throws: false, pale: true, step: 0, turn: 0 };
+const DROP: Harm = {
+  name: 'drop',
+  clip: '',
+  from: 0,
+  hold: 0,
+  warn: 0,
+  quick: 1,
+  hits: [],
+  end: 0,
+  rest: 0,
+  reach: 0.5,
+  arc: 4,
+  high: 2,
+  harm: 9,
+  push: 3,
+  throws: false,
+  pale: true,
+  step: 0,
+  turn: 0,
+};
 const SPEED = 9.5;
 
 /** A drop that flies. Whoever strikes it at the right moment sends it back to where it came from. */
@@ -78,9 +97,16 @@ export class Shot implements Thing {
       if (this.fresh === 0) this.line(true);
     }
     if (this.back) {
-      const to = foes.find((f) => f.solid && Math.abs(f.x - this.x) + Math.abs(f.z - this.z) < f.radius + 0.7 && this.y > f.y - 0.4 && this.y < f.y + f.tall + 0.4);
+      const to = foes.find(
+        (f) => f.solid && Math.abs(f.x - this.x) + Math.abs(f.z - this.z) < f.radius + 0.7 && this.y > f.y - 0.4 && this.y < f.y + f.tall + 0.4,
+      );
       if (to) {
-        to.take({ name: 'Back to you', harm: 40, daze: 20, push: 6, lift: 2.6, stop: 5, kind: 'heavy', sound: 'hit-glass' }, hero, this.x - this.vx, this.z - this.vz);
+        to.take(
+          { name: 'Back to you', harm: 40, daze: 20, push: 6, lift: 2.6, stop: 5, kind: 'heavy', sound: 'hit-glass' },
+          hero,
+          this.x - this.vx,
+          this.z - this.vz,
+        );
         this.burst();
       }
     } else if (long(hero.x - this.x, hero.z - this.z) < 0.55 && this.y > hero.y && this.y < hero.y + hero.tall && this.from) {

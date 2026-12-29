@@ -33,7 +33,13 @@ export default class Beneath extends Stage {
     this.can = { launch: false, echo: false, climb: true };
     this.shots = shotsOf(this);
     for (let i = 1; i < 6; i += 1) {
-      const [s, g, w, j, v] = [world.find(`Siltbound ${i}`), world.find(`Glass Echo ${i}`), world.find(`Echo Wisp ${i}`), world.find(`Jet ${i}`), world.find(`Valve ${i}`)];
+      const [s, g, w, j, v] = [
+        world.find(`Siltbound ${i}`),
+        world.find(`Glass Echo ${i}`),
+        world.find(`Echo Wisp ${i}`),
+        world.find(`Jet ${i}`),
+        world.find(`Valve ${i}`),
+      ];
       if (s) this.foes.push(new Silt(s, this));
       if (g) this.foes.push(new GlassEcho(g, this));
       if (w) this.foes.push(new Wisp(w, this, this.shots));
@@ -145,7 +151,11 @@ export default class Beneath extends Stage {
         ...{ x: -1.0, y: 0, z: -7.8, near: 1.3, prompt: 'Listen' },
         *does(): Tale {
           audio.play('ticks', { at: { x: -1.6, y: 1, z: -7.8 }, volume: 0.6 });
-          yield* talk(['The radio', "Site four, this is Nader. Nobody starts the pump before I'm there."], ['The radio', 'Nobody.'], ['Youssef', 'He sounds relaxed.']);
+          yield* talk(
+            ['The radio', "Site four, this is Nader. Nobody starts the pump before I'm there."],
+            ['The radio', 'Nobody.'],
+            ['Youssef', 'He sounds relaxed.'],
+          );
         },
       },
       {
@@ -207,7 +217,12 @@ export default class Beneath extends Stage {
     const p = new Pressure(valves);
     let words = 0;
     let shocks = 0;
-    this.chat(['Rania', 'The way on is under water. These three hold it.'], ['Rania', "Turn the one that's quiet. When it shakes, let go."], ['Youssef', "And if I don't?"], ['Rania', "Then you'll know."]);
+    this.chat(
+      ['Rania', 'The way on is under water. These three hold it.'],
+      ['Rania', "Turn the one that's quiet. When it shakes, let go."],
+      ['Youssef', "And if I don't?"],
+      ['Rania', "Then you'll know."],
+    );
     hud.task('Close the three valves', 8);
     hud.hint('Hold  E  or  LT  at a valve whose lamp is green', 9);
     yield* wait(0.5);

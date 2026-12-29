@@ -1,6 +1,7 @@
-import { type Entity, input, math, world } from 'retro32';
+import { type Entity, math, world } from 'retro32';
 import type { Field } from './field';
 import { smooth, soft } from './kit';
+import { held } from './pad';
 import { RANKS } from './style';
 
 const INK = 0xf2efe8;
@@ -175,7 +176,7 @@ export class Hud {
 
   /** Whether the player uses the keys or a pad could not be known: the hints name both. */
   static get idle(): boolean {
-    return !input.down('light');
+    return !held('light');
   }
 }
 

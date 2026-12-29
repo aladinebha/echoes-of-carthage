@@ -1,7 +1,8 @@
 import { audio, world } from 'retro32';
 import { Friend } from './friend';
 import { GlassEcho } from './glass';
-import { before, bearing, type Tale, until, wait } from './kit';
+import { bearing, before, PI, smooth, type Tale, until, wait } from './kit';
+import { Page } from './page';
 import { Silt } from './silt';
 import { type Line, Stage } from './stage';
 import { Barrier, Cabinet, Mast, Waters } from './street';
@@ -23,6 +24,8 @@ export default class Avenue extends Stage {
   private street: { update(dt: number): void }[] = [];
   private waters!: Waters;
   private open = false;
+  /** The page with the name comes first: nothing to save before it. */
+  protected override saves = false;
 
   protected ready(): void {
     this.can = { launch: false, echo: false, climb: false };
@@ -67,6 +70,24 @@ export default class Avenue extends Stage {
     return [ax, az];
   }
 
+  /** What happens in the street while the scene at the beginning plays by itself. */
+  onCinematicEvent(name: string): void {
+    if (name === 'cracks') {
+      this.fx.shake(0.12, 0.6);
+      for (const [x, z] of [
+        [12.6, 143.6],
+        [17.9, 149.9],
+        [23.4, 156.8],
+      ] as const)
+        this.fx.dust(x, 0.1, z, 14);
+    }
+    if (name !== 'rise' && name !== 'fall') return;
+    for (const i of [1, 2]) {
+      const drops = world.find(`Drops going up ${i}`)?.particles;
+      if (drops) drops.playing = name === 'rise';
+    }
+  }
+
   protected override always(dt: number): void {
     for (const s of this.street) s.update(dt);
     this.rania.update(dt);
@@ -78,6 +99,7 @@ export default class Avenue extends Stage {
     rania.put(30.2, 0, 162.9, bearing(-8, -8));
     if (from === 0) {
       hero.carry(false);
+      if (!this.check && this.number('bot') === 0) yield* this.title();
       yield* this.scene('cin-ch01-01', () => {
         hero.put(20, 0.06, 154, bearing(-4, -8));
         rania.put(30.2, 0, 162.9, bearing(-8, -8));
@@ -101,6 +123,37 @@ export default class Avenue extends Stage {
     yield* this.quiet();
   }
 
+  /** The name of the game over the empty walk, before anything has happened. */
+  private *title(): Tale {
+    const [page, { eye, hud }] = [new Page(), this];
+    hud.shown = false;
+    this.hero.hold();
+    world.look.fadeColor = 0x04060cff;
+    for (let t = 0; ; t += 1 / 60) {
+      eye.still = { x: -1.6, y: 1.5, z: 196, yaw: PI, pitch: -0.06, fov: 0.86 };
+      world.look.fade = 1 - smooth(t / 1.6);
+      page.heading('ECHOES OF CARTHAGE', 'Chapter I:  The Night That Never Ended', smooth((t - 0.6) / 1.2));
+      if (t > 1.8) break;
+      yield;
+    }
+    for (;;) {
+      const at = yield* page.choose(['Begin', 'Choose a part'], 400);
+      if (at === 0) break;
+      page.heading('', '', 0);
+      yield* page.parts(140);
+      page.heading('ECHOES OF CARTHAGE', 'Chapter I:  The Night That Never Ended', 1);
+    }
+    page.fresh();
+    this.keep('begin');
+    for (let t = 0; t < 1; t += 1 / 50) {
+      world.look.fade = smooth(t);
+      page.heading('ECHOES OF CARTHAGE', 'Chapter I:  The Night That Never Ended', 1 - smooth(t));
+      yield;
+    }
+    page.heading('', '', 0);
+    eye.still = undefined;
+  }
+
   /** The first of them, and nothing in his hands: he can only step aside, until he has something. */
   private *unarmed(): Tale {
     const { hero, hud, rania } = this;
@@ -110,7 +163,7 @@ export default class Avenue extends Stage {
     this.chat(['Rania', "Don't let it touch you!"], ['Youssef', 'That was the plan!']);
     rania.act('look', 2);
     yield* wait(0.8);
-    hud.hint('Step aside:  Shift  or  B,  and the way you want to go', 8);
+    hud.hint('Dodge:  Shift  or  B,  and the way you want to go', 8);
     let stepped = 0;
     let was = '';
     yield* before(9, () => {
@@ -119,6 +172,7 @@ export default class Avenue extends Stage {
       return stepped >= 2;
     });
     this.chat(['Rania', 'The fence! There is a loose bar!'], ['Youssef', 'A loose bar. Of course.']);
+    hud.hint('Interact:  E,  Enter  or  LT,  where something can be done', 9);
     yield* this.reach({ x: 25.2, y: 0, z: 159.2, near: 1.5, prompt: 'Take the bar' });
     hero.hold('pick', 0.1);
     hero.safe = 2;
@@ -143,7 +197,7 @@ export default class Avenue extends Stage {
     yield* until(() => this.standing === 0);
     this.chat(['Youssef', "It's mud. I hit mud."], ['Rania', 'It hit back.']);
     yield* wait(1.4);
-    hud.hint('Keep one in view:  Q,  middle mouse button  or  RB', 8);
+    hud.hint('Lock on:  Q,  middle mouse button  or  RB.   It keeps one of them in view', 8);
     yield* this.flood('ss', 2);
     this.keep('three');
     this.mend(25);
@@ -155,7 +209,7 @@ export default class Avenue extends Stage {
     const { hud } = this;
     this.run(this.flood('sssss', 3));
     yield* wait(1.2);
-    hud.hint('A heavy blow:  right mouse button,  K  or  Y.   Hold it, and it gets heavier', 8);
+    hud.hint('Heavy blow:  right mouse button,  K  or  Y.   Hold it, and it gets heavier', 8);
     yield* wait(5);
     this.chat(['Rania', 'The barriers have wheels! Push one into them!'], ['Youssef', 'You could have said that earlier.']);
     yield* until(() => this.standing === 0);
@@ -173,12 +227,12 @@ export default class Avenue extends Stage {
     yield* wait(1.1);
     this.eye.watch = undefined;
     this.chat(['Youssef', 'That one looks like me.'], ['Rania', 'It runs better.']);
-    hud.hint('Red light:  no bar stops that.   Step to the side at the last moment', 9);
+    hud.hint('Red light:  no bar stops that.   Dodge to the side at the last moment', 9);
     yield* until(() => this.standing === 0);
     yield* wait(0.8);
     this.run(this.flood('gsgs', 3, 5, 8));
     yield* wait(2.5);
-    hud.hint('Hold the bar before you:  F  or  LB.   Pale blows can be turned aside', 8);
+    hud.hint('Guard:  F  or  LB.   Hold it early.   Press it at the last moment, and a pale blow is turned aside', 8);
     yield* until(() => this.standing === 0);
     yield* wait(1);
     this.keep('wisps');

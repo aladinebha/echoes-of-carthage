@@ -1,5 +1,5 @@
 import { type Entity, math } from 'retro32';
-import { PI, soft, wrap } from './kit';
+import { long, PI, soft, wrap } from './kit';
 import { WAY } from './roots';
 
 /** How often a second the way of a movement over the ground is written down. */
@@ -130,6 +130,9 @@ export class Body {
     return [-(read(to, 0) - read(from, 0)), read(to, 1) - read(from, 1)];
   }
 
+  /** Where it may be, as the place sees it: asked for every step before it is done, so that nobody trembles at a border. */
+  keeps: ((x: number, z: number) => readonly [number, number]) | undefined;
+
   /** Does the step: called once, after everything that this body decided. */
   move(dt: number): void {
     const [c, a, me] = [this.entity.controller3D, this.entity.animation, this.entity.transform3D];
@@ -154,6 +157,15 @@ export class Body {
     x += this.asideX * press;
     z += this.asideZ * press;
     [this.asideX, this.asideZ] = [0, 0];
+    if (this.keeps) {
+      const own = long(x, z) * dt;
+      const [tx, tz] = this.keeps(this.x + x * dt, this.z + z * dt);
+      const [ox, oz] = [tx - this.x, tz - this.z];
+      // Whoever has got far out comes back quickly, and does not jump.
+      const far = long(ox, oz);
+      const much = Math.min(1, Math.max(own, 0.12) / Math.max(far, 0.0001)) / dt;
+      [x, z] = [ox * much, oz * much];
+    }
     if (this.ground) this.vy = 0;
     else this.vy = Math.max(this.vy - this.gravity * dt, -26);
     [c.velocityX, c.velocityY, c.velocityZ] = [x, this.ground ? -4 : this.vy, z];

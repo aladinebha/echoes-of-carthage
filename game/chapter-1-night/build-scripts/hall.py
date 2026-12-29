@@ -39,7 +39,8 @@ if __name__=='__main__':
     s.disc('round',(0,0),6.0,.44,uv=6.0,sides=60,rings=8,inner=1.55)
     s.lathe('limestone',[(2.3,0),(2.3,.34),(2.2,.42),(1.75,.42),(1.65,.36),(1.65,-.9)],(0,.44,0),40); s.disc('black',(0,0),1.66,-.4,uv=2,sides=30)
     # the wall and its half columns, a cornice, the dome
-    band(s,'stone',R,0,H,fine=1.5)
+    # with the doorway in the west left open
+    band(s,'stone',R,0,H,242.6,360+235.6,fine=1.5); band(s,'stone',R,2.8,H,235.6,242.6,fine=1.2)
     n=18
     for i in range(n):
         a=360/n*(i+.5); 
@@ -106,8 +107,7 @@ if __name__=='__main__':
     for r,y in((7.2,.22),(6.6,.44)):
         k=round(2*r/.55)
         for i in range(k): z0=-r+2*r*i/k; z1=z0+2*r/k; zz=min(abs(z0),abs(z1)) if z0*z1>0 else 0; x=math.sqrt(max(.01,r*r-((z0+z1)/2)**2)); s.wall(-x,x,-.5,y,z0,z1)
-    # the ring: a low wall, eight small boxes
-    for i in range(12): a=2*math.pi*(i+.5)/12; x,z=1.98*math.sin(a),1.98*math.cos(a); s.wall(x-.42,x+.42,.4,.84,z-.42,z+.42)
+    # the ring in the middle has no walls of its own: chamber.ts keeps everybody out of it who does not jump over it
     s.write()
     # ---------------- the wheel that has come off its beam: it turns when water runs again
     s=Room('bigwheel',.2,1.6,.7); r=4.3
@@ -125,7 +125,10 @@ if __name__=='__main__':
     s.box('black',-1.5,1.5,-.02,.02,-4.6,4.6,'Y'); s.write()
     # ---------------- the shard: a piece of a fired cup, curved, its edge worn
     s=Room('shard',.02,.2,.3); f=lambda q:(lambda u,v:[(.13+q)*np.sin((u-.5)*1.5*(1-.35*np.abs(v-.4))),(v-.5)*.19+.012*np.sin(u*9),(.13+q)*np.cos((u-.5)*1.5*(1-.35*np.abs(v-.4)))-.12])
-    s.surf('brick',f(.012),12,8,to=(0,0,9),uv=(1,1)); s.surf('brick',f(0),12,8,to=(0,0,-.12),uv=(1,1)); s.write()
+    s.surf('clay',f(.012),16,10,to=(0,0,9),uv=(1,1)); s.surf('brick',f(0),16,10,to=(0,0,-.12),uv=(1,1)); s.write()
+    # ---------------- their mother's notebook, open, as wide as two hands
+    s=Room('notebook',.03,.2,.3); s.box('dark',-.158,.158,0,.004,-.112,.112,fine=.1)
+    s.surf('page',lambda u,v:[-.15+.3*u,.006+.012*np.abs(np.sin(np.clip(np.abs(u-.5)*2,0,1)*np.pi))**.7*(1-.55*np.abs(u-.5)*2),.105-.21*v],24,3,to=(0,9,0),uv=(1,1)); s.write()
     # ---------------- what holds the Herald: a knot of red light at the head of a channel
     s=Room('knot',.05,.4,.3)
     for i in range(3): s.tube('lamp',[(.42*math.cos(a)*(1 if i else .8),.42*math.sin(a),.16*math.sin(2*a+i*2.1)) if i==0 else ((.16*math.sin(2*a+i),.42*math.cos(a),.42*math.sin(a)) if i==1 else (.42*math.cos(a),.16*math.sin(2*a),.42*math.sin(a))) for a in np.linspace(0,2*math.pi,29)],.035,6,caps=False)
@@ -135,4 +138,11 @@ if __name__=='__main__':
     # ---------------- a wave that runs over the floor: a low wall of light, one metre in radius and one high
     s=Room('ripple',.5,1,0)
     for k in range(6): s.surf('light',lambda u,v,k=k:[np.sin((k+u)*np.pi/3)*(1+.06*v),v,np.cos((k+u)*np.pi/3)*(1+.06*v)],12,2,away=(0,.5,0),uv=(2,1))
+    s.write()
+    # ---------------- a house key on a blue ribbon
+    s=Room('housekey',.02,.1,.3); s.tube('iron',[(.028*math.cos(a),.0,-.03+.028*math.sin(a)) for a in np.linspace(0,2*math.pi,17)],.006,8,caps=False); s.tube('iron',[(0,0,0),(0,0,.085)],.0055,8); s.box('iron',.002,.02,-.004,.004,.062,.069); s.box('iron',.002,.026,-.004,.004,.074,.083)
+    s.surf('cable',lambda u,v:[-.03-.12*u+.01*np.sin(u*9),.004+.012*np.sin(u*7)**2,-.05+(v-.5)*.018-.05*u*u+.01*np.sin(u*6)],14,1,to=(0,1,0)); s.surf('cable',lambda u,v:[-.02-.10*u,.004+.01*np.sin(u*6+1)**2,-.055+(v-.5)*.018-.12*u*u],14,1,to=(0,1,0)); s.write()
+    # ---------------- a heap of salt: what is left of it
+    s=Room('heap',.2,.8,.4); r2=lambda a: 1+.18*np.sin(3*a)+.1*np.sin(7*a+1)
+    for k in range(6): s.surf('salt',lambda u,v,k=k:[(1-v)*.95*r2((k+u)*np.pi/3)*np.sin((k+u)*np.pi/3),.34*np.sin(v*np.pi/2)**1.4+.02*np.sin(9*u+5*v),(1-v)*.95*r2((k+u)*np.pi/3)*np.cos((k+u)*np.pi/3)],6,6,to=(0,9,0),uv=(1,1))
     s.write()

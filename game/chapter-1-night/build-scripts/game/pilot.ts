@@ -42,8 +42,23 @@ export class Bot implements Pilot {
     const way = this.stage.route();
     // Somebody who looks at everything on the way.
     const offer = this.skill > 0.4 ? this.stage.offers.find((o) => !o.again) : undefined;
+    const wave = this.stage.comes();
+    if (
+      wave &&
+      wave.soon < (wave.high ? 0.1 : 0.2) &&
+      wave.soon > -0.04 &&
+      hero.ground &&
+      this.press <= 0 &&
+      math.sin(this.t * 53.3) * 0.5 + 0.5 < this.skill + 0.2
+    ) {
+      this.tap(wave.high ? 'dodge' : 'jump', 20);
+      return;
+    }
     if (way) this.travels(way.x, way.z, way.hop, dt);
-    else if (this.stage.fighting) this.fights();
+    else if (goal?.strike && !this.threatened()) {
+      this.travels(goal.x, goal.z, false, dt);
+      if (long(goal.x - hero.x, goal.z - hero.z) < 1.1 && this.press <= 0) this.tap('heavy', 26);
+    } else if (this.stage.fighting) this.fights();
     else if (goal ?? offer) {
       const to = offer ?? (goal as Goal);
       this.travels(to.x, to.z, false, dt);
@@ -55,7 +70,16 @@ export class Bot implements Pilot {
   report(): void {
     const { hero, foes, goal, hud, check, clock } = this.stage;
     const there = foes.filter((f) => f.doing !== 'asleep' && f.doing !== 'gone').map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing}`);
-    vars.set('state', `${clock.toFixed(1)} s, ${check || 'beginning'}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(' ') || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : 'nothing')}`);
+    vars.set(
+      'state',
+      `${clock.toFixed(1)} s, ${check || 'beginning'}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(' ') || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : 'nothing')}`,
+    );
+  }
+
+  /** Somebody stands so near that he has to see to them first. */
+  private threatened(): boolean {
+    const { hero, foes } = this.stage;
+    return foes.some((f) => f.solid && f.doing !== 'hangs' && long(f.x - hero.x, f.z - hero.z) < 5);
   }
 
   private tap(b: Button, every: number): void {
@@ -81,6 +105,8 @@ export class Bot implements Pilot {
     else this.stuck = Math.max(0, this.stuck - dt * 2);
     [this.wasX, this.wasZ] = [hero.x, hero.z];
     const climbs = this.stage.can.climb;
+    // Water stands there: only an Echo Step gets through.
+    if (this.stage.can.echo && this.stuck > 0.25 && this.stuck < 0.5 && hero.charges >= 1 && this.press <= 0) this.tap('echo', 12);
     // Over it, if it can be climbed; round it, if not.
     if (climbs && this.stuck > 0.25 && far > 0.6 && this.around <= 0 && this.press <= 0) this.tap('jump', 24);
     if (this.stuck > (climbs ? 1.5 : 0.5) && far > 0.6) [this.around, this.stuck, this.side] = [0.7, 0, -this.side];

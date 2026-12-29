@@ -15,16 +15,19 @@ for id in('ring','star','soft','wave','beam','arc','rim-hero','rim-pale','rim-re
 for f in sorted(glob.glob(G8+'/n-*.png')): g.picture(os.path.basename(f)[:-4],f)
 g.picture('hud',G8+'/hud.png','atlas',rects=hj['rects'],frameData=[{'frame':i,'pivot':p} for i,p in enumerate(hj['pivots'])]); g.picture('bits',G8+'/bits.png','atlas',grid={'cell':[128,128],'columns':8,'frames':8},pivot=[64,64]); g.picture('pain',G8+'/pain.png','atlas',grid={'cell':[320,180],'columns':1,'frames':1},pivot=[160,90])
 g.j['assets'].append({'id':'gem','kind':'mesh','source':'builtin:gem'})
+for id,side in(('p-cathedral',1024),('p-citadis',640),('p-houses-glow',512),('p-bands',768),('p-car3',768),('t-plaster',512)): g.small(id,side)
+for id,side in(('t-rust',256),('t-limestone',256),('t-metal',256),('t-gold',128),('t-face',256)): g.small(id,side,'c'+id[1:]) # the clock tower stands more than 400 metres away from him
+g.j['publish']={'key':'echoesofcarthagenight','by':'returnzerohub','about':'Chapter I: The Night That Never Ended. An action game on the Avenue Habib Bourguiba in Tunis, and below it. Map data © OpenStreetMap contributors.'}
 S=g.j['settings']; S['render3d'].update(internalWidth=1280,internalHeight=720); S['look']={'preset':'modern','output':'window'}
 A=lambda keys,pad=None,mouse=None: {'keys':keys,**({'gamepad':pad} if pad else {}),**({'mouse':mouse} if mouse else {})}
 S['input']={'actions':{
  'move':{'axis':{'left':['ArrowLeft','KeyA'],'right':['ArrowRight','KeyD'],'up':['ArrowUp','KeyW'],'down':['ArrowDown','KeyS']},'gamepad':['LeftStick','DPad']},
  'look':{'mouse':True,'gamepad':['RightStick']},
- 'light':A(['KeyJ'],['X'],['Left']),'heavy':A(['KeyK'],['Y'],['Right']),'jump':A(['Space'],['A']),'dodge':A(['ShiftLeft','KeyL'],['B']),
- 'echo':A(['KeyR','KeyO'],['RT']),'guard':A(['KeyF','KeyI'],['LB']),'lock':A(['KeyQ','KeyU'],['RB'],['Middle']),'use':A(['KeyE','Enter'],['LT']),
- 'next':A(['Tab'],['RightStick'],['WheelUp','WheelDown']),'pause':A(['Escape'],['Start'])}}
+ 'strike':A(['KeyJ'],['X'],['Left']),'heavyBlow':A(['KeyK'],['Y'],['Right']),'jump':A(['Space'],['A']),'dodge':A(['ShiftLeft','KeyL'],['B']),
+ 'echoStep':A(['KeyR','KeyO'],['RT']),'guard':A(['KeyF','KeyI'],['LB']),'lockOn':A(['KeyQ','KeyU'],['RB'],['Middle']),'interact':A(['KeyE','Enter'],['LT']),
+ 'nextEnemy':A(['Tab'],['RightStick'],['WheelUp','WheelDown']),'confirm':A(['Enter'],None,['Left']),'pause':A(['Escape'],['Start'])}} # `jump`, `interact` and `confirm` also skip a scene that plays by itself
 V=g.variable
-V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('tries','number',0,'How often he has died here')
+V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
 for n in WANT: importlib.import_module(n).make(g,lab,OUT)
 g.j['scenes']=WANT; g.j['entryScene']=WANT[0]
 for f in sorted(glob.glob(HERE+'/game/*.ts')):

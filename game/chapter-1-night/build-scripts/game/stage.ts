@@ -1,9 +1,9 @@
-import { audio, Behavior, cinematics, type Entity, math, rng, vars, world } from 'retro32';
-import { apart } from './body';
-import { Effects } from './fx';
-import type { Field, Thing } from './field';
+import { audio, Behavior, cinematics, type Entity, math, rng, saves, vars, world } from 'retro32';
+import { apart, type Body } from './body';
 import { Eye } from './eye';
-import { Foe } from './foe';
+import type { Field, Thing } from './field';
+import type { Foe } from './foe';
+import { Effects } from './fx';
 import { Ghost, Hero } from './hero';
 import { Hud } from './hud';
 import { bearing, long, smooth, type Tale, wait } from './kit';
@@ -32,6 +32,8 @@ export interface Goal {
   readonly near: number;
   /** What can be done there. Empty: it is enough to come. */
   readonly prompt: string;
+  /** Something stands there that has to be struck. */
+  readonly strike?: boolean;
 }
 
 /** Something that can be done at a place by whoever wants to: it is offered as long as nobody has done it. */
@@ -84,8 +86,11 @@ export abstract class Stage extends Behavior implements Field {
   private beam: Entity | undefined;
   private beamRing: Entity | undefined;
   private dying = 0;
-  /** Counts for the end of the chapter. */
+  /** Counts for the end of the chapter: how often he was struck, and what has been written down already. */
   private struck = 0;
+  private counted = { clock: 0, sum: 0, struck: 0 };
+  /** Whoever comes here for the first time can go on here another day. */
+  protected saves = true;
 
   readonly turns = {
     ask: (foe: Foe): boolean => {
@@ -125,8 +130,11 @@ export abstract class Stage extends Behavior implements Field {
     if (bot > 0) this.pad.pilot = this.bot = new Bot(this, bot);
     this.mercy = tries > 3 ? 0.5 : tries > 1 ? 0.7 : 1;
     this.ready();
+    for (const b of [this.hero, ...this.foes]) b.keeps = (x, z) => this.inside(x, z, b.radius, b);
     this.eye.settle(this.hero.yaw);
-    this.run(this.tale());
+    if (this.saves && !this.check) saves.save();
+    const film = String(vars.get('test'));
+    this.run(film.startsWith('cin-') ? this.scene(film) : this.tale());
   }
 
   /** Where the player goes on: what the last place to save has written down. Empty at the beginning. */
@@ -136,8 +144,10 @@ export abstract class Stage extends Behavior implements Field {
 
   /** From here on he goes on when he has died. */
   keep(check: string): void {
+    this.count();
     vars.set('check', check);
     vars.set('tries', 0);
+    saves.save();
   }
 
   // ---- what can be told in a tale ----
@@ -264,6 +274,8 @@ export abstract class Stage extends Behavior implements Field {
       audio.play('heart', { volume: 0.8 });
       audio.music(undefined, { fade: 1.2 });
       vars.set('tries', this.number('tries') + 1);
+      vars.set('falls', this.number('falls') + 1);
+      this.count();
       this.locked = undefined;
     }
     this.dying += dt;
@@ -316,10 +328,12 @@ export abstract class Stage extends Behavior implements Field {
 
   /** Writes down what the page at the end of the chapter shows. */
   protected count(): void {
-    vars.set('time', this.number('time') + this.clock);
-    vars.set('best', Math.max(this.number('best'), this.style.best));
-    vars.set('style', this.number('style') + this.style.sum);
-    vars.set('struck', this.number('struck') + this.struck);
+    const { counted, clock, style, struck } = this;
+    vars.set('time', this.number('time') + clock - counted.clock);
+    vars.set('best', Math.max(this.number('best'), style.best));
+    vars.set('style', this.number('style') + style.sum - counted.sum);
+    vars.set('struck', this.number('struck') + struck - counted.struck);
+    this.counted = { clock, sum: style.sum, struck };
   }
 
   /** Something heals him. */
@@ -376,8 +390,17 @@ export abstract class Stage extends Behavior implements Field {
     return this.foes.filter((f) => f.doing !== 'asleep' && f.doing !== 'gone').length;
   }
 
-  inside(x: number, z: number, _radius: number): readonly [number, number] {
+  inside(x: number, z: number, _radius: number, _who?: Body): readonly [number, number] {
     return [x, z];
+  }
+
+  lands(x: number, z: number, radius: number): readonly [number, number] {
+    return this.inside(x, z, radius);
+  }
+
+  /** For the test player: a wave over the floor that reaches him in so many seconds, and whether it is too high to jump. */
+  comes(): { readonly soon: number; readonly high: boolean } | undefined {
+    return undefined;
   }
 
   wellTimed(of: 'dodge' | 'guard', foe: Foe): void {
@@ -415,8 +438,6 @@ export abstract class Stage extends Behavior implements Field {
         if (b?.solid) apart(a, b, 0.5);
       }
     }
-    const [x, z] = this.inside(hero.x, hero.z, hero.radius);
-    if (x !== hero.x || z !== hero.z) [hero.asideX, hero.asideZ] = [x - hero.x, z - hero.z];
     this.style.update(dt);
     for (const t of [...this.tales]) if (t.next().done) this.tales = this.tales.filter((o) => o !== t);
     this.always(dt);

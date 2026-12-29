@@ -1,11 +1,8 @@
 """A and B: the avenue at night in front of the theatre. The invitation, and the first blood"""
 from base import *
 MID=(22,152)
-def make(g,lab,OUT):
-    ev=Scene.read(BASE+'/scenes/evening.json'); av=Scene.read(BASE+'/scenes/avenue.json')
-    s=Stage('avenue','The avenue, at night',{'clearColor':'#0c1224','fogColor':'#141c34','fogNear':26,'fogFar':620,'haze':.62,'wet':{'height':0,'strength':.8,'puddles':.5,'streaks':.4,'ripples':.12}},{**NIGHT,'glow':1.15},1.2)
-    s.add('Moon',Light={'kind':'sun','direction':[.42,-.78,.34],'color':'#7c98dc','ambient':'#28324e','ground':'#1b1d2c'},Tags=['light'])
-    # --- the town, out of the evening of the first version: what is far is made of little, what nobody can see is left out
+def town(s,ev,cars=True):
+    """the avenue itself, out of the evening of the first version: what is far is made of little, what nobody can see is left out"""
     keep=0
     for e in ev.all:
         m=e['components'].get('MeshRenderer')
@@ -21,15 +18,22 @@ def make(g,lab,OUT):
         if n=='mast' and far>170: continue
         if n=='dome': m.update(texture='n-sky',tint='#ffffff')
         if n=='theatre': m['glowStrength']=.55
+        if n.startswith('clock'): m.update({k:'c'+m[k][1:] for k in('texture','glow') if m.get(k,'')[:2]=='t-'})
+        if n=='kiosk': m['glowStrength']=.3
         s.n+=1; q['id']=s.n; s.all.append(q); keep+=1
     # --- cars: a few along the far side, two in the arena that nobody has moved in time
     cars=[('taxi3',13.4,131.0,64,'Taxi'),('car3',29.6,130.6,-72,'Car'),('car3',-14.9,144.8,-90,'Parked 1'),('taxi3',-14.9,157.6,-90,'Parked 2'),('car3',-14.9,170.4,-90,'Parked 3'),('car3',14.9,186,90,'Parked 4'),('taxi3',14.9,192.4,90,'Parked 5'),('car3',14.9,122,90,'Parked 6')]
     old={k:next(e for e in ev.all if e['components'].get('MeshRenderer',{}).get('mesh')==k)['components']['MeshRenderer'] for k in('taxi3','car3')}
     for m,x,z,turn,name in cars: s.add(name,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))},MeshRenderer=copy.deepcopy(old[m]))
+    return keep
+def make(g,lab,OUT):
+    ev=Scene.read(BASE+'/scenes/evening.json'); av=Scene.read(BASE+'/scenes/avenue.json')
+    s=Stage('avenue','The avenue, at night',{'clearColor':'#0c1224','fogColor':'#141c34','fogNear':26,'fogFar':620,'haze':.62,'wet':{'height':0,'strength':.8,'puddles':.5,'streaks':.4,'ripples':.12}},{**NIGHT,'glow':1.15},1.2)
+    s.add('Moon',Light={'kind':'sun','direction':[.42,-.78,.34],'color':'#7c98dc','ambient':'#28324e','ground':'#1b1d2c'},Tags=['light'])
+    keep=town(s,ev)
     # --- the building site, and what can be struck
     s.built('Site',room='site',look={'lamp':{'tint':'#ffd9a0','glowStrength':1.5}})
     s.built('Crack',room='crack'); s.mesh('Crack light',(0,0,0),'crackle-light','wave',blend='light',tint='#58c8ff88',doubleSided=True,unlit=True)
-    s.mesh('Lid plate',(28,.32,165.5),'lid-plate','n-plate',relief=.6,gloss=.5,metal=.6); s.mesh('Board of the company',(24,1.55,165.3),'plane','noria',scale=[.01,.01,.01],visible=False)
     # --- light: the lamps of the avenue, the theatre lit from below, the site, the crack
     for i,(x,z) in enumerate(((4.7,144.4),(4.7,166.8),(17,156),(17,129),(-4.7,155.6))): s.lamp(f'Lamp of the street {i+1}',(x,4.1 if abs(x)<6 else 6.6,z),'#ffb668',15 if abs(x)<6 else 19,1.5)
     for i,z in enumerate((143,152.5,162)): s.lamp(f'Light on the theatre {i+1}',(33.2,1.6,z),'#ffc27a',12,.6)
@@ -55,6 +59,8 @@ def make(g,lab,OUT):
         for k,(mesh,tex,blend,off) in enumerate((('fx-curtain','white','glass',0),('fx-curtain','wave','light',.12),('fx-curtain','wave','light',-.25))):
             n+=1; a=math.radians(t); s.mesh(f'Water wall {n}',(x+math.sin(a)*off,-.05,z+math.cos(a)*off),mesh,tex,turn=a,scale=[w*(1 if k<2 else -1),(4.6,4.9,3.4)[k],1],blend=blend,tint='#16405a96' if k==0 else '#58b8f080',doubleSided=True,unlit=k>0,**({'gloss':.9,'edge':.5} if k==0 else {})); s.all[-1]['components']['Tags']=['sheet'] if k==0 else ['strand']
     for i,(x,z,a) in enumerate(((22,134.2,[13,.1,.5]),(22,171.4,[13,.1,.5]),(9.4,152.8,[.5,.1,19]))): s.add(f'Rising water {i+1}',Transform3D={'position':[x,.05,z]},ParticleEmitter={'atlas':'bits','frame':5,'rate':34,'life':[.8,1.9],'speed':[.5,1.6],'spread':12,'direction':[0,1,0],'pull':[0,2.4,0],'area':a,'size':[.22,.05],'color':'#a8dcf8b0','colorEnd':'#6fc0f000'})
+    # --- drops that leave the ground, in the scene at the beginning
+    for i,(x,z,a,rate,size) in enumerate(((15.2,152.4,3.2,170,.12),(18.6,155.2,1.3,46,.06))): s.add(f'Drops going up {i+1}',Transform3D={'position':[x,.03,z]},ParticleEmitter={'atlas':'bits','frame':7,'playing':False,'rate':rate,'life':[1.0,2.6],'speed':[.25,1.3],'spread':4,'direction':[0,1,0],'pull':[0,1.1,0],'area':[a,.02,a],'size':[size,size*.5],'color':'#dcf4ffff','colorEnd':'#9fe0ff00','blend':'additive'})
     # --- where nobody can go, and where the camera cannot
     for n,p,z in (('West',(9.9,1.5,152.8),(.4,3,40)),('North',(22,1.5,134.6),(27,3,.4)),('South',(16.6,1.5,171.0),(15,3,.4)),('East',(33.9,1.5,147),(.4,3,27))): s.fence(n,p,z)
     for n,p,z in (('West far',(8.6,4,152.8),(.4,8,42)),('North far',(22,4,133.2),(30,8,.4)),('South far',(22,4,172.4),(30,8,.4)),('Theatre',(36.0,6,152),(1,12,42))): s.wall(n,p,z)
@@ -62,7 +68,7 @@ def make(g,lab,OUT):
     s.hero(lab,None,(20,.06,154),0); s.take(av,'Rania','Rania',p=(30.2,0,162.9),turn=2.3,clips=['idle','walk','run','look','talk','phone','bend'],free=True)
     for e in s.all:
         if e['name']=='Rania': a=e['components']['AnimationPlayer']; a['blend']=.25; [c.update(loop=k not in('bend',)) for k,c in a['clips'].items()]
-    s.silts(lab,4); s.glasses(lab,2); s.wisps(2); s.pools(); s.camera(); s.over()
+    s.silts(lab,4); s.glasses(lab,2); s.wisps(2); s.pools(); s.camera(); s.over(); s.page()
     s.wall('Floor',(0,-.5,150),(120,1,420))
     invitation(s,g); s.script('Stage','avenue')
     s.save(OUT); print('avenue things',len(s.all),'of the town',keep)
@@ -76,10 +82,10 @@ def invitation(s,g):
     """CIN-CH01-01. She has called him to the avenue at night, and he is not happy about it"""
     Y,R='Youssef','Rania'
     s.cine(g,'cin-ch01-01','THE INVITATION',35,[
-        (0,[(0,(3.4,5.6,214),(0,2.6,150),46),(6.4,(1.4,2.5,207),(-.2,2.4,150),44)]),
+        (0,[(0,(.5,4.5,217),(0,2.7,150),46),(6.4,(.8,2.3,208),(-.1,2.4,150),44)]),
         (6.4,[(0,(1.9,1.62,184.2),(-.3,1.45,190.6),36),(6.6,(1.7,1.6,174.6),(-.4,1.45,181.2),34)]),
         (13,[(0,(24.6,1.75,157.2),(29.0,1.35,163.0),40),(5.4,(25.3,1.7,157.6),(28.9,1.35,163.0),34)]),
-        (18.4,[(0,(19.2,.42,160.4),(13.5,.5,150),52),(4.0,(18.6,.5,159.4),(14.5,1.1,150),50)]),
+        (18.4,[(0,(20.8,.34,158.0),(13.2,.75,149.6),50),(4.0,(20.2,.5,157.2),(13.4,1.35,149.8),48)]),
         (22.4,[(0,(17.0,13,171.5),(21.5,0,154.5),50),(4.4,(17.6,10.5,169.5),(20.5,0,152),50)],{'shake':{'strength':.12,'speed':14}}),
         (26.8,[(0,(23.2,1.1,150.6),(20.6,1.1,155),46),(3.2,(23.8,1.4,149.8),(20.4,1.2,154.6),44)],{'shake':{'strength':.05,'speed':16}}),
         (30,[(0,(21.6,2.6,161),(19,1.6,146),52),(5,(21.2,2.3,159),(19.4,1.5,147),52)]),
@@ -89,6 +95,6 @@ def invitation(s,g):
     lines=[(1.4,1.9,'youssef','You said ten minutes.'),(4.0,1.4,'rania','And?'),(6.6,1.7,'youssef',"It's been forty."),(8.5,2.0,'rania',"You're getting good at counting."),(10.7,2.2,'youssef',"I'm getting good at regretting things."),
            (13.6,2.4,'rania',"There. That was on Mum's paper."),(16.4,1.6,'youssef','What paper?'),(19.4,2.4,'youssef','Rania. The water is going up.'),(27.4,2.2,'rania',"Youssef! The gate won't open!"),(30.6,3.2,'youssef','No. No, no. Absolutely not.')],
     sounds=[(18.5,'spark'),(18.9,'spring'),(22.4,'drum'),(22.75,'drum'),(23.1,'drum'),(23.7,'drum',{'volume':1}),(23.8,'crack'),(25.2,'scrape'),(26.9,'splash')],
-    shows={'Crack light':[(0,False),(23.8,True)],'Loose bar':[(0,True)],**{f'Water wall {i}':[(0,False),(26.2,True)] for i in range(1,10)}},
+    shows={**{f'Crack {k}':[(0,False),(23.8,True)] for k in('light',*[m for m in json.load(open(G8+'/crack.json'))['made']])},'Loose bar':[(0,True)],**{f'Water wall {i}':[(0,False),(26.2,True)] for i in range(1,10)}},
     looks=[(0,{'fade':1,'fadeColor':'#04060c'}),(1.2,{'fade':0}),(18.4,{'glow':1.15}),(18.6,{'glow':.2}),(18.8,{'glow':1.4}),(19.0,{'glow':.3}),(19.3,{'glow':1.15})],
-    events=[(23.8,'cracks')])
+    events=[(18.7,'rise'),(23.8,'cracks'),(31,'fall')])

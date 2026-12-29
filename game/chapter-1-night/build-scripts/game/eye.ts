@@ -18,6 +18,8 @@ export class Eye {
   far = 4.4;
   /** Set by a scene: a place that it should look at, and how much. */
   watch: { x: number; y: number; z: number; much: number } | undefined;
+  /** A view that stands still, behind a page: where it is, and which way it looks. */
+  still: { readonly x: number; readonly y: number; readonly z: number; readonly yaw: number; readonly pitch: number; readonly fov: number } | undefined;
   /** Added to the distance: a boss is big. */
   back = 0;
   /** The opening of the view, in radians. */
@@ -65,6 +67,14 @@ export class Eye {
 
   update(dt: number): void {
     const { hero, locked, pad, foes, fighting } = this.field;
+    if (this.still) {
+      const s = this.still;
+      [this.yaw, this.pitch, this.fov, this.wide] = [s.yaw, s.pitch, s.fov, 0];
+      const k = math.cos(s.pitch);
+      [this.x, this.y, this.z] = [s.x - math.sin(s.yaw) * k, s.y - math.sin(s.pitch), s.z - math.cos(s.yaw) * k];
+      this.show(1);
+      return;
+    }
     const looked = Math.abs(pad.lookX) + Math.abs(pad.lookY) > 0.02;
     this.idle = looked ? 0 : this.idle + dt;
     this.yaw = wrap(this.yaw - (pad.lookX * PI) / 180);

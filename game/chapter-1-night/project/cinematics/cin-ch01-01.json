@@ -1,0 +1,1558 @@
+{
+ "id": "cin-ch01-01",
+ "name": "THE INVITATION",
+ "scene": "avenue",
+ "seconds": 35,
+ "skippable": true,
+ "skipHint": 1111,
+ "bars": 0.11,
+ "tracks": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "view": "3d",
+   "back": 0.8,
+   "shots": [
+    {
+     "time": 0,
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        0.5,
+        4.5,
+        217
+       ],
+       "target": [
+        0,
+        2.7,
+        150
+       ],
+       "fovY": 46
+      },
+      {
+       "time": 6.4,
+       "eye": [
+        0.8,
+        2.3,
+        208
+       ],
+       "target": [
+        -0.1,
+        2.4,
+        150
+       ],
+       "fovY": 44
+      }
+     ]
+    },
+    {
+     "time": 6.4,
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        1.9,
+        1.62,
+        184.2
+       ],
+       "target": [
+        -0.3,
+        1.45,
+        190.6
+       ],
+       "fovY": 36
+      },
+      {
+       "time": 6.6,
+       "eye": [
+        1.7,
+        1.6,
+        174.6
+       ],
+       "target": [
+        -0.4,
+        1.45,
+        181.2
+       ],
+       "fovY": 34
+      }
+     ]
+    },
+    {
+     "time": 13,
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        24.6,
+        1.75,
+        157.2
+       ],
+       "target": [
+        29.0,
+        1.35,
+        163.0
+       ],
+       "fovY": 40
+      },
+      {
+       "time": 5.4,
+       "eye": [
+        25.3,
+        1.7,
+        157.6
+       ],
+       "target": [
+        28.9,
+        1.35,
+        163.0
+       ],
+       "fovY": 34
+      }
+     ]
+    },
+    {
+     "time": 18.4,
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        20.8,
+        0.34,
+        158.0
+       ],
+       "target": [
+        13.2,
+        0.75,
+        149.6
+       ],
+       "fovY": 50
+      },
+      {
+       "time": 4.0,
+       "eye": [
+        20.2,
+        0.5,
+        157.2
+       ],
+       "target": [
+        13.4,
+        1.35,
+        149.8
+       ],
+       "fovY": 48
+      }
+     ]
+    },
+    {
+     "time": 22.4,
+     "shake": {
+      "strength": 0.12,
+      "speed": 14
+     },
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        17.0,
+        13,
+        171.5
+       ],
+       "target": [
+        21.5,
+        0,
+        154.5
+       ],
+       "fovY": 50
+      },
+      {
+       "time": 4.4,
+       "eye": [
+        17.6,
+        10.5,
+        169.5
+       ],
+       "target": [
+        20.5,
+        0,
+        152
+       ],
+       "fovY": 50
+      }
+     ]
+    },
+    {
+     "time": 26.8,
+     "shake": {
+      "strength": 0.05,
+      "speed": 16
+     },
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        23.2,
+        1.1,
+        150.6
+       ],
+       "target": [
+        20.6,
+        1.1,
+        155
+       ],
+       "fovY": 46
+      },
+      {
+       "time": 3.2,
+       "eye": [
+        23.8,
+        1.4,
+        149.8
+       ],
+       "target": [
+        20.4,
+        1.2,
+        154.6
+       ],
+       "fovY": 44
+      }
+     ]
+    },
+    {
+     "time": 30,
+     "keys": [
+      {
+       "time": 0,
+       "eye": [
+        21.6,
+        2.6,
+        161
+       ],
+       "target": [
+        19,
+        1.6,
+        146
+       ],
+       "fovY": 52
+      },
+      {
+       "time": 5,
+       "eye": [
+        21.2,
+        2.3,
+        159
+       ],
+       "target": [
+        19.4,
+        1.5,
+        147
+       ],
+       "fovY": 52
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-1",
+   "name": "Youssef goes",
+   "type": "move",
+   "entity": 628,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      0.9,
+      0,
+      205
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "time": 13,
+     "position": [
+      0.9,
+      0,
+      182
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "time": 13.01,
+     "position": [
+      23.2,
+      0.0,
+      158.6
+     ],
+     "rotation": [
+      0,
+      -2.2,
+      0
+     ]
+    },
+    {
+     "time": 18.4,
+     "position": [
+      23.2,
+      0,
+      158.6
+     ],
+     "rotation": [
+      0,
+      -2.2,
+      0
+     ]
+    },
+    {
+     "time": 18.41,
+     "position": [
+      21.6,
+      0,
+      157
+     ],
+     "rotation": [
+      0,
+      -2.0,
+      0
+     ]
+    },
+    {
+     "time": 25,
+     "position": [
+      20.6,
+      0,
+      155.2
+     ],
+     "rotation": [
+      0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      20,
+      0,
+      154
+     ],
+     "rotation": [
+      0,
+      0.45,
+      0
+     ]
+    },
+    {
+     "time": 35,
+     "position": [
+      20,
+      0.0,
+      154
+     ],
+     "rotation": [
+      0,
+      0.46,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-2",
+   "name": "Rania goes",
+   "type": "move",
+   "entity": 763,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      -0.5,
+      0,
+      203.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "time": 13,
+     "position": [
+      -0.5,
+      0,
+      180.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "time": 13.01,
+     "position": [
+      28.9,
+      0,
+      162.95
+     ],
+     "rotation": [
+      0,
+      0.9,
+      0
+     ]
+    },
+    {
+     "time": 18.4,
+     "position": [
+      28.9,
+      0,
+      162.95
+     ],
+     "rotation": [
+      0,
+      0.9,
+      0
+     ]
+    },
+    {
+     "time": 24,
+     "position": [
+      29.4,
+      0,
+      162.9
+     ],
+     "rotation": [
+      0,
+      0.9,
+      0
+     ]
+    },
+    {
+     "time": 35,
+     "position": [
+      30.2,
+      0,
+      162.9
+     ],
+     "rotation": [
+      0,
+      0.9,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-3",
+   "name": "Water wall 1 goes",
+   "type": "move",
+   "entity": 605,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      22.0,
+      -0.05,
+      133.6
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.2,
+     "position": [
+      22.0,
+      -0.05,
+      133.6
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.7,
+     "position": [
+      22.0,
+      -0.05,
+      133.6
+     ],
+     "scale": [
+      27,
+      2.76,
+      1
+     ]
+    },
+    {
+     "time": 27.3,
+     "position": [
+      22.0,
+      -0.05,
+      133.6
+     ],
+     "scale": [
+      27,
+      5.152,
+      1
+     ]
+    },
+    {
+     "time": 28.0,
+     "position": [
+      22.0,
+      -0.05,
+      133.6
+     ],
+     "scale": [
+      27,
+      4.6,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-4",
+   "name": "Water wall 2 goes",
+   "type": "move",
+   "entity": 606,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      22.0,
+      -0.05,
+      133.72
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.2,
+     "position": [
+      22.0,
+      -0.05,
+      133.72
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.7,
+     "position": [
+      22.0,
+      -0.05,
+      133.72
+     ],
+     "scale": [
+      27,
+      2.94,
+      1
+     ]
+    },
+    {
+     "time": 27.3,
+     "position": [
+      22.0,
+      -0.05,
+      133.72
+     ],
+     "scale": [
+      27,
+      5.488000000000001,
+      1
+     ]
+    },
+    {
+     "time": 28.0,
+     "position": [
+      22.0,
+      -0.05,
+      133.72
+     ],
+     "scale": [
+      27,
+      4.9,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-5",
+   "name": "Water wall 3 goes",
+   "type": "move",
+   "entity": 607,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      22.0,
+      -0.05,
+      133.35
+     ],
+     "scale": [
+      -27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.2,
+     "position": [
+      22.0,
+      -0.05,
+      133.35
+     ],
+     "scale": [
+      -27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.7,
+     "position": [
+      22.0,
+      -0.05,
+      133.35
+     ],
+     "scale": [
+      -27,
+      2.04,
+      1
+     ]
+    },
+    {
+     "time": 27.3,
+     "position": [
+      22.0,
+      -0.05,
+      133.35
+     ],
+     "scale": [
+      -27,
+      3.8080000000000003,
+      1
+     ]
+    },
+    {
+     "time": 28.0,
+     "position": [
+      22.0,
+      -0.05,
+      133.35
+     ],
+     "scale": [
+      -27,
+      3.4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-6",
+   "name": "Water wall 4 goes",
+   "type": "move",
+   "entity": 608,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      22.0,
+      -0.05,
+      172.0
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.7,
+     "position": [
+      22.0,
+      -0.05,
+      172.0
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      22.0,
+      -0.05,
+      172.0
+     ],
+     "scale": [
+      27,
+      2.76,
+      1
+     ]
+    },
+    {
+     "time": 27.8,
+     "position": [
+      22.0,
+      -0.05,
+      172.0
+     ],
+     "scale": [
+      27,
+      5.152,
+      1
+     ]
+    },
+    {
+     "time": 28.5,
+     "position": [
+      22.0,
+      -0.05,
+      172.0
+     ],
+     "scale": [
+      27,
+      4.6,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-7",
+   "name": "Water wall 5 goes",
+   "type": "move",
+   "entity": 609,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      22.0,
+      -0.05,
+      172.12
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.7,
+     "position": [
+      22.0,
+      -0.05,
+      172.12
+     ],
+     "scale": [
+      27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      22.0,
+      -0.05,
+      172.12
+     ],
+     "scale": [
+      27,
+      2.94,
+      1
+     ]
+    },
+    {
+     "time": 27.8,
+     "position": [
+      22.0,
+      -0.05,
+      172.12
+     ],
+     "scale": [
+      27,
+      5.488000000000001,
+      1
+     ]
+    },
+    {
+     "time": 28.5,
+     "position": [
+      22.0,
+      -0.05,
+      172.12
+     ],
+     "scale": [
+      27,
+      4.9,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-8",
+   "name": "Water wall 6 goes",
+   "type": "move",
+   "entity": 610,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      22.0,
+      -0.05,
+      171.75
+     ],
+     "scale": [
+      -27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 26.7,
+     "position": [
+      22.0,
+      -0.05,
+      171.75
+     ],
+     "scale": [
+      -27,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      22.0,
+      -0.05,
+      171.75
+     ],
+     "scale": [
+      -27,
+      2.04,
+      1
+     ]
+    },
+    {
+     "time": 27.8,
+     "position": [
+      22.0,
+      -0.05,
+      171.75
+     ],
+     "scale": [
+      -27,
+      3.8080000000000003,
+      1
+     ]
+    },
+    {
+     "time": 28.5,
+     "position": [
+      22.0,
+      -0.05,
+      171.75
+     ],
+     "scale": [
+      -27,
+      3.4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-9",
+   "name": "Water wall 7 goes",
+   "type": "move",
+   "entity": 611,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      8.8,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      8.8,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.7,
+     "position": [
+      8.8,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      2.76,
+      1
+     ]
+    },
+    {
+     "time": 28.3,
+     "position": [
+      8.8,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      5.152,
+      1
+     ]
+    },
+    {
+     "time": 29.0,
+     "position": [
+      8.8,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      4.6,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-10",
+   "name": "Water wall 8 goes",
+   "type": "move",
+   "entity": 612,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      8.92,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      8.92,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.7,
+     "position": [
+      8.92,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      2.94,
+      1
+     ]
+    },
+    {
+     "time": 28.3,
+     "position": [
+      8.92,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      5.488000000000001,
+      1
+     ]
+    },
+    {
+     "time": 29.0,
+     "position": [
+      8.92,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      39,
+      4.9,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-11",
+   "name": "Water wall 9 goes",
+   "type": "move",
+   "entity": 613,
+   "interpolation": "linear",
+   "keys": [
+    {
+     "time": 0,
+     "position": [
+      8.55,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      -39,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.2,
+     "position": [
+      8.55,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      -39,
+      0.01,
+      1
+     ]
+    },
+    {
+     "time": 27.7,
+     "position": [
+      8.55,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      -39,
+      2.04,
+      1
+     ]
+    },
+    {
+     "time": 28.3,
+     "position": [
+      8.55,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      -39,
+      3.8080000000000003,
+      1
+     ]
+    },
+    {
+     "time": 29.0,
+     "position": [
+      8.55,
+      -0.05,
+      152.8
+     ],
+     "scale": [
+      -39,
+      3.4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clip-1",
+   "name": "Youssef acts",
+   "type": "clip",
+   "entity": 628,
+   "items": [
+    {
+     "time": 0,
+     "clip": "walk",
+     "speed": 1.25,
+     "blend": 0.25
+    },
+    {
+     "time": 13.01,
+     "clip": "calm",
+     "speed": 1,
+     "blend": 0
+    },
+    {
+     "time": 25.3,
+     "clip": "hurt",
+     "speed": 0.9,
+     "blend": 0.1
+    },
+    {
+     "time": 27,
+     "clip": "ready",
+     "speed": 1,
+     "blend": 0.3
+    }
+   ]
+  },
+  {
+   "id": "clip-2",
+   "name": "Rania acts",
+   "type": "clip",
+   "entity": 763,
+   "items": [
+    {
+     "time": 0,
+     "clip": "walk",
+     "speed": 1.28,
+     "blend": 0.25
+    },
+    {
+     "time": 13.01,
+     "clip": "phone",
+     "speed": 1,
+     "blend": 0
+    },
+    {
+     "time": 18.6,
+     "clip": "look",
+     "speed": 1,
+     "blend": 0.25
+    },
+    {
+     "time": 26,
+     "clip": "talk",
+     "speed": 1,
+     "blend": 0.25
+    }
+   ]
+  },
+  {
+   "id": "words",
+   "type": "text",
+   "entity": 1104,
+   "speaker": 1103,
+   "items": [
+    {
+     "time": 1.4,
+     "seconds": 1.9,
+     "who": "youssef",
+     "text": "You said ten minutes."
+    },
+    {
+     "time": 4.0,
+     "seconds": 1.4,
+     "who": "rania",
+     "text": "And?"
+    },
+    {
+     "time": 6.6,
+     "seconds": 1.7,
+     "who": "youssef",
+     "text": "It's been forty."
+    },
+    {
+     "time": 8.5,
+     "seconds": 2.0,
+     "who": "rania",
+     "text": "You're getting good at counting."
+    },
+    {
+     "time": 10.7,
+     "seconds": 2.2,
+     "who": "youssef",
+     "text": "I'm getting good at regretting things."
+    },
+    {
+     "time": 13.6,
+     "seconds": 2.4,
+     "who": "rania",
+     "text": "There. That was on Mum's paper."
+    },
+    {
+     "time": 16.4,
+     "seconds": 1.6,
+     "who": "youssef",
+     "text": "What paper?"
+    },
+    {
+     "time": 19.4,
+     "seconds": 2.4,
+     "who": "youssef",
+     "text": "Rania. The water is going up."
+    },
+    {
+     "time": 27.4,
+     "seconds": 2.2,
+     "who": "rania",
+     "text": "Youssef! The gate won't open!"
+    },
+    {
+     "time": 30.6,
+     "seconds": 3.2,
+     "who": "youssef",
+     "text": "No. No, no. Absolutely not."
+    }
+   ]
+  },
+  {
+   "id": "label",
+   "type": "text",
+   "entity": 1110,
+   "items": [
+    {
+     "time": 0,
+     "seconds": 35,
+     "text": "CIN-CH01-01  THE INVITATION  ·  placeholder"
+    }
+   ]
+  },
+  {
+   "id": "sounds",
+   "type": "sound",
+   "items": [
+    {
+     "time": 18.5,
+     "sound": "spark"
+    },
+    {
+     "time": 18.9,
+     "sound": "spring"
+    },
+    {
+     "time": 22.4,
+     "sound": "drum"
+    },
+    {
+     "time": 22.75,
+     "sound": "drum"
+    },
+    {
+     "time": 23.1,
+     "sound": "drum"
+    },
+    {
+     "time": 23.7,
+     "sound": "drum",
+     "volume": 1
+    },
+    {
+     "time": 23.8,
+     "sound": "crack"
+    },
+    {
+     "time": 25.2,
+     "sound": "scrape"
+    },
+    {
+     "time": 26.9,
+     "sound": "splash"
+    }
+   ]
+  },
+  {
+   "id": "show-1",
+   "type": "show",
+   "entity": 542,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 23.8,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-2",
+   "type": "show",
+   "entity": 540,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 23.8,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-3",
+   "type": "show",
+   "entity": 541,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 23.8,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-4",
+   "type": "show",
+   "entity": 594,
+   "items": [
+    {
+     "time": 0,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-5",
+   "type": "show",
+   "entity": 605,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-6",
+   "type": "show",
+   "entity": 606,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-7",
+   "type": "show",
+   "entity": 607,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-8",
+   "type": "show",
+   "entity": 608,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-9",
+   "type": "show",
+   "entity": 609,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-10",
+   "type": "show",
+   "entity": 610,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-11",
+   "type": "show",
+   "entity": 611,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-12",
+   "type": "show",
+   "entity": 612,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "show-13",
+   "type": "show",
+   "entity": 613,
+   "items": [
+    {
+     "time": 0,
+     "visible": false
+    },
+    {
+     "time": 26.2,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "type": "look",
+   "keys": [
+    {
+     "time": 0,
+     "fade": 1,
+     "fadeColor": "#04060c"
+    },
+    {
+     "time": 1.2,
+     "fade": 0
+    },
+    {
+     "time": 18.4,
+     "glow": 1.15
+    },
+    {
+     "time": 18.6,
+     "glow": 0.2
+    },
+    {
+     "time": 18.8,
+     "glow": 1.4
+    },
+    {
+     "time": 19.0,
+     "glow": 0.3
+    },
+    {
+     "time": 19.3,
+     "glow": 1.15
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "type": "event",
+   "items": [
+    {
+     "time": 18.7,
+     "type": "event",
+     "name": "rise"
+    },
+    {
+     "time": 23.8,
+     "type": "event",
+     "name": "cracks"
+    },
+    {
+     "time": 31,
+     "type": "event",
+     "name": "fall"
+    }
+   ]
+  }
+ ]
+}

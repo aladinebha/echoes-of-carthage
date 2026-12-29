@@ -21,7 +21,15 @@ export type Doing = 'free' | 'blow' | 'air' | 'plunge' | 'dodge' | 'guard' | 'hu
 
 /** What follows on what: a light blow, and a heavy one. */
 const LIGHT: Readonly<Partial<Record<MoveName, MoveName>>> = { one: 'two', two: 'three', sweep: 'two', thrust: 'two', counter: 'two', leap: 'one' };
-const HEAVY: Readonly<Partial<Record<MoveName, MoveName>>> = { one: 'sweep', two: 'launch', three: 'leap', chop: 'leap', sweep: 'chop', thrust: 'sweep', counter: 'chop' };
+const HEAVY: Readonly<Partial<Record<MoveName, MoveName>>> = {
+  one: 'sweep',
+  two: 'launch',
+  three: 'leap',
+  chop: 'leap',
+  sweep: 'chop',
+  thrust: 'sweep',
+  counter: 'chop',
+};
 
 /** Youssef. He is new to this, but he does what the player says at once. */
 export class Hero extends Body {
@@ -225,7 +233,11 @@ export class Hero extends Body {
     const top = physics.raycast3D({ x: this.x + nx * on, y: over, z: this.z + nz * on }, { x: 0, y: -1, z: 0 }, { maxDistance: most + 0.2, mask: WALLS });
     if (!top || top.distance < 0.05) return false;
     const y = over - top.distance;
-    if (y - this.y < 0.42 || physics.raycast3D({ x: this.x + nx * on, y: y + 0.1, z: this.z + nz * on }, { x: 0, y: 1, z: 0 }, { maxDistance: 1.55, mask: WALLS })) return false;
+    if (
+      y - this.y < 0.42 ||
+      physics.raycast3D({ x: this.x + nx * on, y: y + 0.1, z: this.z + nz * on }, { x: 0, y: 1, z: 0 }, { maxDistance: 1.55, mask: WALLS })
+    )
+      return false;
     const high = y - this.y;
     this.begin('climb');
     [this.wayX, this.wayZ, this.toY] = [nx, nz, y];
@@ -317,9 +329,27 @@ export class Hero extends Body {
     [this.name, this.aim, this.charge] = [name, aim, 0];
     this.met.clear();
     [this.wayX, this.wayZ] = want > 0.2 ? [wx, wz] : [this.aheadX, this.aheadZ];
+    if (!aim) this.means();
     this.play(m.clip, m.quick, name === 'one' || name === 'chop' ? 0.06 : 0.09, m.from);
     this.answer = 0;
     audio.play('swing', { at: this.entity, volume: m.kind === 'light' ? 0.5 : 0.75, pitch: (m.kind === 'light' ? 1.15 : 0.85) * rng.range(0.94, 1.06) });
+  }
+
+  /** How far he can go for a blow that means nobody. */
+  private room = 9;
+
+  /** Nobody is near, but something stands there that can be struck: then he means that. */
+  private means(): void {
+    let best = 2.7;
+    this.room = 9;
+    for (const t of this.field.things) {
+      const [x, z] = [t.x - this.x, t.z - this.z];
+      const far = long(x, z) - t.radius;
+      if (far > best || !t.ready || Math.abs(wrap(bearing(x, z) - bearing(this.wayX, this.wayZ))) > 1.4) continue;
+      best = far;
+      this.room = Math.max(0, far - 0.8);
+      [this.wayX, this.wayZ] = [x / Math.max(0.1, long(x, z)), z / Math.max(0.1, long(x, z))];
+    }
   }
 
   private blow(dt: number): void {
@@ -340,8 +370,10 @@ export class Hero extends Body {
       const face = aim ? bearing(aim.x - this.x, aim.z - this.z) : bearing(this.wayX, this.wayZ);
       this.yaw = turned(this.yaw, face, dt * 22);
       const left = Math.max(dt, (first - this.at) / Math.max(0.4, m.quick));
-      const far = aim ? math.clamp(this.gap(aim) - (aim.lies ? 0.75 : 0.62), -0.15, m.step) : m.step * 0.35;
-      const speed = Math.min(far / left, 26);
+      // With nobody before him it is only a step, as long as the way up to the blow lasts.
+      const speed = aim
+        ? Math.min(math.clamp(this.gap(aim) - (aim.lies ? 0.75 : 0.62), -0.15, m.step) / left, 26)
+        : Math.min(m.step * 0.35, this.room) / Math.max(0.05, (first - m.from) / m.quick);
       [this.vx, this.vz] = [this.aheadX * speed, this.aheadZ * speed];
       if (high && aim) this.vy = math.clamp((aim.y - this.y) / Math.max(left, 0.08), -4, 5);
     } else {
@@ -538,7 +570,12 @@ export class Hero extends Body {
 
   private dodge(wx: number, wz: number, want: number): void {
     const foe = this.field.locked;
-    const [x, z] = want > 0.2 ? [wx, wz] : foe ? [(this.x - foe.x) / Math.max(0.1, long(this.x - foe.x, this.z - foe.z)), (this.z - foe.z) / Math.max(0.1, long(this.x - foe.x, this.z - foe.z))] : [-this.aheadX, -this.aheadZ];
+    const [x, z] =
+      want > 0.2
+        ? [wx, wz]
+        : foe
+          ? [(this.x - foe.x) / Math.max(0.1, long(this.x - foe.x, this.z - foe.z)), (this.z - foe.z) / Math.max(0.1, long(this.x - foe.x, this.z - foe.z))]
+          : [-this.aheadX, -this.aheadZ];
     const to = bearing(x, z);
     const off = wrap(to - this.yaw);
     this.begin('dodge');
@@ -609,14 +646,15 @@ export class Hero extends Body {
     this.charges -= 1;
     const wall = physics.raycast3D({ x: this.x, y: this.y + 0.9, z: this.z }, { x, y: 0, z }, { maxDistance: far + 0.5, mask: WALLS });
     if (wall) far = Math.max(0.3, wall.distance - 0.5);
-    const [toX, toZ] = this.field.inside(this.x + x * far, this.z + z * far, this.radius);
+    const [toX, toZ] = this.field.lands(this.x + x * far, this.z + z * far, this.radius);
     this.begin('step');
     [this.wayX, this.wayZ] = [(toX - this.x) / STEP.seconds, (toZ - this.z) / STEP.seconds];
     this.aim = aim;
     this.yaw = bearing(x, z);
     this.airBlows = 0;
     this.play(this.ground ? 'sprint' : 'fall', 1.5, 0.03);
-    this.body?.mesh && (this.body.mesh.visible = false);
+    const seen = this.body?.mesh;
+    if (seen) seen.visible = false;
     fx.streak(true);
     fx.flash(this.x, this.y + 1.1, this.z, 0x9fe8ffff, 2.4, 0.22);
     eye.push(0.11);
@@ -774,6 +812,18 @@ export class Hero extends Body {
     this.armed = bar;
     const m = this.bar?.mesh;
     if (m) m.visible = bar;
+  }
+
+  /** The bar has broken. He holds one half of it, and the echo of the other half is still there. */
+  breaks(): void {
+    for (const [name, on] of [
+      ['Bar', false],
+      ['Half bar', true],
+      ['Echo of the bar', true],
+    ] as const) {
+      const m = this.entity.find(name)?.mesh;
+      if (m) m.visible = on;
+    }
   }
 }
 

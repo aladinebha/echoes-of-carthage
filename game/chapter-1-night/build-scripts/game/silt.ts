@@ -5,9 +5,69 @@ import { bearing, long, smooth, wrap } from './kit';
 import type { Blow } from './moves';
 
 /** Its three blows: from above, twice with the hands, and a throw of the whole body. */
-const SLAM: Harm = { name: 'slam', clip: 'slam', from: 0.1, hold: 1.45, warn: 0.95, quick: 1.15, hits: [[1.58, 1.78]], end: 2.2, rest: 0.9, reach: 1.75, arc: 0.8, high: 2.2, harm: 14, push: 4, throws: true, pale: true, step: 0.5, turn: 2.6 };
-const SWIPE: Harm = { name: 'swipe', clip: 'swipe', from: 0.05, hold: 0.27, warn: 0.62, quick: 0.95, hits: [[0.42, 0.62], [0.9, 1.1]], end: 1.4, rest: 0.7, reach: 1.6, arc: 1.2, high: 2.2, harm: 9, push: 3, throws: false, pale: true, step: 0.5, turn: 3 };
-const LURCH: Harm = { name: 'lurch', clip: 'wild', from: 1.05, hold: 2.05, warn: 0.85, quick: 1.2, hits: [[2.2, 2.44]], end: 2.75, rest: 1.1, reach: 1.7, arc: 0.9, high: 2.2, harm: 12, push: 4, throws: false, pale: true, step: 2.4, turn: 2.2 };
+const SLAM: Harm = {
+  name: 'slam',
+  clip: 'slam',
+  from: 0.1,
+  hold: 1.45,
+  warn: 0.95,
+  quick: 1.15,
+  hits: [[1.58, 1.78]],
+  end: 2.2,
+  rest: 0.9,
+  reach: 1.75,
+  arc: 0.8,
+  high: 2.2,
+  harm: 14,
+  push: 4,
+  throws: true,
+  pale: true,
+  step: 0.5,
+  turn: 2.6,
+};
+const SWIPE: Harm = {
+  name: 'swipe',
+  clip: 'swipe',
+  from: 0.05,
+  hold: 0.27,
+  warn: 0.62,
+  quick: 0.95,
+  hits: [
+    [0.42, 0.62],
+    [0.9, 1.1],
+  ],
+  end: 1.4,
+  rest: 0.7,
+  reach: 1.6,
+  arc: 1.2,
+  high: 2.2,
+  harm: 9,
+  push: 3,
+  throws: false,
+  pale: true,
+  step: 0.5,
+  turn: 3,
+};
+const LURCH: Harm = {
+  name: 'lurch',
+  clip: 'wild',
+  from: 1.05,
+  hold: 2.05,
+  warn: 0.85,
+  quick: 1.2,
+  hits: [[2.2, 2.44]],
+  end: 2.75,
+  rest: 1.1,
+  reach: 1.7,
+  arc: 0.9,
+  high: 2.2,
+  harm: 12,
+  push: 4,
+  throws: false,
+  pale: true,
+  step: 2.4,
+  turn: 2.2,
+};
 
 /** How fast its feet go in the movement as it was made. */
 const NATURAL = 0.37;

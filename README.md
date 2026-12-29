@@ -12,6 +12,7 @@ A story game that runs in a browser. A brother and a sister from Tunis: one is i
 | `from-chatgpt/` | Dialogue, pictures, sounds, notebook entries | ChatGPT |
 | `from-grok/` | Criticism, references, moving previews. Nothing from here goes into the game | Grok |
 | `from-claude/` | Rooms and scenes to judge, before they come into the game | Claude |
+| `game/chapter-1-night/` | Chapter I, new, after the overhaul of 28 December: an action game from the avenue at night down to the Crimson Herald. Its six scenes are placeholders to replace | Claude |
 | `game/chapter-1/` | Chapter 1, complete: nine scenes from the medina to the kitchen, with a first version of the words | Claude |
 | `game/chapter-2/` | Chapter 2, complete: six scenes from the white village to the puddle, with a first version of the words | Claude |
 | `game/chapter-3/` | Chapter 3, complete: seven scenes from the wheat field to the Iron Colossus, with a first version of the words | Claude |

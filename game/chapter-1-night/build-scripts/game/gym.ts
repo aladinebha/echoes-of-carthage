@@ -1,6 +1,6 @@
 import { vars, world } from 'retro32';
-import { type Tale, until, wait } from './kit';
 import { GlassEcho } from './glass';
+import { type Tale, until, wait } from './kit';
 import { Silt } from './silt';
 import { Stage } from './stage';
 import { type Shot, shotsOf, Wisp } from './wisp';
