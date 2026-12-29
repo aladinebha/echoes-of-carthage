@@ -271,6 +271,21 @@ var Eye = class {
     const l = this.light?.transform3D;
     if (l) [l.x, l.y, l.z] = [this.x + x * 1.6, this.y + 1.5, this.z + z * 1.6];
   }
+  /** Where a place of the world is in the picture, which is 960 wide and 540 high. What is not in it is put at the edge where one has to turn to. */
+  picture(x, y, z) {
+    const [bx, by, bz] = this.back3();
+    const [dx, dy, dz] = [x - this.x - bx * this.far, y - this.y - by * this.far, z - this.z - bz * this.far];
+    const [s, k] = [math.sin(this.yaw), math.cos(this.yaw)];
+    const deep = -(dx * bx + dy * by + dz * bz);
+    const right = dx * k - dz * s;
+    const up = -(dx * s + dz * k) * math.sin(this.pitch) + dy * math.cos(this.pitch);
+    const half = math.clamp(this.fov + this.wide, 0.3, 1.8) / 2;
+    const size = 270 * math.cos(half) / math.sin(half) / Math.max(0.3, Math.abs(deep));
+    const [px, py] = [480 + right * size, 270 - up * size];
+    if (deep < 0.3) return { x: right < 0 ? 40 : 920, y: 300, out: true };
+    const at = { x: math.clamp(px, 40, 920), y: math.clamp(py, 124, 380) };
+    return { ...at, out: at.x !== px };
+  }
   /** Turns by itself towards somebody who has just been locked on. */
   meet(x, z) {
     const h = this.field.hero;
@@ -731,6 +746,14 @@ var Friend = class {
     else if (this.acting <= 0) this.play(this.rest, 0.35);
   }
 };
+
+// project:scripts/floor.ts
+function floorAt(x, z, near) {
+  const from = near.y + 0.9;
+  const hit = physics.raycast3D({ x, y: from, z }, { x: 0, y: -1, z: 0 }, { maxDistance: 9, mask: 1 });
+  if (hit && hit.distance > 0.02) return Math.max(from - hit.distance, 0.05);
+  return near.y > 0.5 && near.ground ? near.y : 0.05;
+}
 
 // project:scripts/roots.ts
 var WAY = {
@@ -6869,7 +6892,7 @@ var GlassEcho = class extends Foe {
   wake(x, z) {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side] = [this.most, 0, rng.chance(0.5) ? 1 : -1];
-    this.put(x, hero.y > 0.5 ? hero.y : 0.05, z, bearing(hero.x - x, hero.z - z));
+    this.put(x, floorAt(x, z, hero), z, bearing(hero.x - x, hero.z - z));
     this.begin("rises");
     this.play("run", 0.4, 0);
     this.show(0);
@@ -7432,7 +7455,7 @@ var Silt = class extends Foe {
   wake(x, z) {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side] = [this.most, 0, rng.chance(0.5) ? 1 : -1];
-    this.put(x, hero.y > 0.5 ? hero.y : 0.05, z, bearing(hero.x - x, hero.z - z));
+    this.put(x, floorAt(x, z, hero), z, bearing(hero.x - x, hero.z - z));
     this.begin("rises");
     this.play("idle", 1, 0);
     this.tall3(0.03);
@@ -7447,7 +7470,7 @@ var Silt = class extends Foe {
   climbs(x, z, yaw) {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side, this.climbing] = [this.most, 0, rng.chance(0.5) ? 1 : -1, true];
-    this.put(x + math.sin(yaw) * 0.25, hero.y > 0.5 ? hero.y : 0.05, z + math.cos(yaw) * 0.25, yaw);
+    this.put(x + math.sin(yaw) * 0.25, floorAt(x, z, hero), z + math.cos(yaw) * 0.25, yaw);
     this.begin("rises");
     this.tall3(1);
     this.play("climb", rng.range(1.25, 1.5), 0);
@@ -8941,6 +8964,19 @@ var Hud = class {
     [this.taskText, this.taskLeft] = [text, seconds];
   }
   taskText = "";
+  /** There is a place to go to: then what is to be done can be read all the time, and a mark says where and how far. */
+  goal;
+  goalIn = 0;
+  mark(dt, all) {
+    const g = this.goal;
+    this.goalIn = g ? Math.min(1, this.goalIn + dt * 2.5) : 0;
+    const much = this.goalIn * all;
+    const [p, w] = [this.part("Goal mark")?.transform2D, this.part("Goal far")?.transform2D];
+    if (g && p) [p.x, p.y] = [g.x, g.y - 8];
+    if (g && w) [w.x, w.y] = [g.x, g.y + 20];
+    this.picture("Goal mark", 16767130, much * (g?.out ? 1 : 0.85));
+    this.text("Goal far", g ? `${Math.round(g.far)} m` : "", 16770748, much * 0.95);
+  }
   /** Somebody who cannot be seen raises itself, on this side. */
   beside(side, pale) {
     if (side < 0) this.left = pale ? 0.8 : -0.8;
@@ -8992,7 +9028,8 @@ var Hud = class {
     this.text("Hint", this.hintText, INK2, h);
     this.picture("Hint back", 329228, h * 0.55);
     this.taskLeft -= dt;
-    this.text("Task", this.taskText, 15784104, math.clamp(this.taskLeft * 2, 0, 1) * all);
+    this.text("Task", this.taskText, 15784104, Math.max(math.clamp(this.taskLeft * 2, 0, 1), this.goal ? 0.8 : 0) * all);
+    this.mark(dt, all);
     this.text("Prompt", this.prompt, INK2, this.prompt ? all : 0);
     this.picture("Prompt back", 329228, this.prompt ? all * 0.6 : 0);
     for (const [name, v] of [
@@ -9267,7 +9304,7 @@ var Bot = class {
       if (long(goal.x - hero.x, goal.z - hero.z) < 1.1 && this.press <= 0) this.tap("heavy", 26);
     } else if (this.stage.fighting) this.fights();
     else if (goal ?? offer) {
-      const to = offer ?? goal;
+      const to = offer ?? this.beside(goal);
       this.travels(to.x, to.z, false, dt);
       if (this.stage.hud.prompt && this.press <= 0) this.tap("use", 20);
     }
@@ -9281,6 +9318,27 @@ var Bot = class {
       `${clock.toFixed(1)} s, ${check || "beginning"}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(" ") || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : "nothing")}`
     );
   }
+  /** For `test=wander`: somebody who walks on to the theatre first, and later past every place instead of into it. */
+  beside(g) {
+    const { hero, check } = this.stage;
+    if (String(vars.get("test")) !== "wander" || g.prompt || g.strike) return g;
+    if (check === "begin" && !this.been) {
+      this.been = hero.z > 149;
+      return { x: 14, z: 152 };
+    }
+    if (this.for !== g) {
+      this.for = g;
+      this.lostSince = this.t;
+      const [x, z] = [g.x - hero.x, g.z - hero.z];
+      const far = Math.max(0.1, long(x, z));
+      this.wrong = { x: g.x + (x * 6 - z * 7) / far, z: g.z + (z * 6 + x * 7) / far };
+    }
+    return this.t - this.lostSince > 12 ? g : this.wrong;
+  }
+  lostSince = 0;
+  been = false;
+  for;
+  wrong = { x: 0, z: 0 };
   /** Somebody stands so near that he has to see to them first. */
   threatened() {
     const { hero, foes } = this.stage;
@@ -9549,7 +9607,7 @@ var Stage = class extends Behavior {
     for (; ; ) {
       yield;
       if (this.doing || this.hero.busy) continue;
-      if (goal.prompt ? this.chosen === goal : this.at(goal)) break;
+      if (goal.prompt ? this.chosen === goal : this.at(goal) || goal.passed?.()) break;
     }
     [this.goal, this.chosen] = [void 0, void 0];
   }
@@ -9604,6 +9662,8 @@ var Stage = class extends Behavior {
     const g = this.hud.shown ? this.goal : void 0;
     if (b) b.visible = g !== void 0;
     if (r) r.visible = g !== void 0;
+    const gone = g ? long(this.hero.x - g.x, this.hero.z - g.z) : 0;
+    this.hud.goal = g && gone > (g.prompt ? 1.5 : 3) ? { ...this.eye.picture(g.x, g.y + 1.7, g.z), far: gone } : void 0;
     if (!g || !b || !r) return;
     const [t, q] = [this.beam?.transform3D, this.beamRing?.transform3D];
     const near = smooth((long(this.hero.x - g.x, this.hero.z - g.z) - g.near) / 4);
@@ -9630,6 +9690,7 @@ var Stage = class extends Behavior {
     if (this.dying > 1.9) world.reloadScene();
   }
   /** Where he last stood on firm ground, and for how long he has done so. */
+  lost = /* @__PURE__ */ new Map();
   firm = { x: 0, y: 0, z: 0, since: 0 };
   /** Whoever falls out of the world is put back to where he last stood. It should never be needed. */
   net(dt) {
@@ -9638,6 +9699,15 @@ var Stage = class extends Behavior {
       firm.since += dt;
       if (firm.since > 0.5) this.firm = { x: hero.x, y: hero.y, z: hero.z, since: 0 };
     } else firm.since = 0;
+    for (const f of this.foes) {
+      const lost = f.solid && (f.y > this.firm.y + 5.2 || f.y < this.firm.y - 7);
+      const since = lost ? (this.lost.get(f) ?? 0) + dt : 0;
+      this.lost.set(f, since);
+      if (since < 4) continue;
+      const [x, z] = this.around(3, 5);
+      f.put(x, floorAt(x, z, hero) + 0.05, z, bearing(hero.x - x, hero.z - z));
+      this.lost.set(f, 0);
+    }
     if (hero.y > this.firm.y - 14 || hero.doing === "held") return;
     hero.put(this.firm.x, this.firm.y + 0.1, this.firm.z, hero.yaw);
     hero.life = Math.max(1, hero.life - 10);
@@ -9863,7 +9933,11 @@ var Stage = class extends Behavior {
   around(near, far) {
     const a = this.eye.yaw + rng.range(-1.2, 1.2);
     const r = rng.range(near, far);
-    return this.inside(this.hero.x - math.sin(a) * r, this.hero.z - math.cos(a) * r, 0.8);
+    return this.room(this.hero.x - math.sin(a) * r, this.hero.z - math.cos(a) * r, 0.8);
+  }
+  /** Where somebody may come up: inside the room of the fight, also when the fight has not begun yet. */
+  room(x, z, radius) {
+    return this.inside(x, z, radius);
   }
   number(name) {
     return Number(vars.get(name) ?? 0);
@@ -10249,8 +10323,8 @@ var Wisp = class extends Foe {
   wake(x, z) {
     [this.life, this.row, this.next, this.t] = [this.most, 0, rng.range(1.2, 2.4), rng.range(0, 6)];
     this.high = rng.range(1.35, 2.1);
-    this.floor = this.field.hero.ground ? this.field.hero.y : this.floor;
-    this.put(x, this.field.hero.y + 0.2, z, 0);
+    this.floor = floorAt(x, z, this.field.hero);
+    this.put(x, this.floor + 0.2, z, 0);
     [this.wantX, this.wantZ] = [x, z];
     this.begin("rises");
     this.field.fx.water(x, this.y, z, 22);
@@ -10520,8 +10594,8 @@ var Avenue = class extends Stage {
       yield* this.leaves();
     } else {
       this.take();
-      hero.put(12, 0.06, 131, PI);
-      rania.put(13.4, 0, 130, PI);
+      hero.put(13, 0.06, 137, PI);
+      rania.put(14.4, 0, 136.2, PI);
       hero.carry(true);
       this.eye.settle(hero.yaw);
       this.run(this.dawn(0.8));
@@ -10568,11 +10642,28 @@ var Avenue = class extends Stage {
     hud.hint("Walk:  W A S D,  the arrows,  or the left stick.   Look:  the mouse or the right stick", 8);
     for (const c of CARDS.slice(0, 4)) this.card(c);
     this.run(this.walks());
-    yield* this.reach({ x: 0, y: 0, z: 88, near: 5, prompt: "" });
+    yield* this.reach({ x: 0, y: 0, z: 88, near: 5, prompt: "", passed: () => hero.z > 82 });
+    this.run(this.calls());
     this.metroRuns = true;
     this.metroX = -150;
-    yield* this.reach({ x: -34, y: 0, z: 97.6, near: 5, prompt: "" });
-    yield* this.reach({ x: -108.6, y: HIGH, z: 86.9, near: 1.6, prompt: "" });
+    yield* this.reach({ x: -34, y: 0, z: 95, near: 5, prompt: "", passed: () => hero.x < -30 });
+    yield* this.reach({ x: -108.6, y: HIGH, z: 86.9, near: 1.6, prompt: "", passed: () => hero.x < -103 });
+  }
+  /** He has walked past the metro. She says so, again and again, but not all the time. */
+  *calls() {
+    const { hero, hud } = this;
+    const lines = [
+      ["Rania", "Youssef! Your metro is back there."],
+      ["Rania", "Not that way. The stop is in the side street."]
+    ];
+    for (let i = 0; this.where === "walk" && this.check === "begin"; i += 1) {
+      if (hero.x > -30 && hero.z > 112 && !hud.talking && this.goal) {
+        this.chat(lines[i % 2]);
+        hud.task("Go back to the metro stop, in the side street", 8);
+        yield* wait(9);
+      }
+      yield;
+    }
   }
   /** What they talk about on the way. Each talk belongs to a place. */
   *walks() {
@@ -10698,6 +10789,7 @@ var Avenue = class extends Stage {
       if (e?.light && t && t.x < -34) lamps.push({ e, x: t.x, was: e.light.intensity });
     }
     const mouth = this.mouths[0];
+    hero.put(-108.6, HIGH + 0.04, 86.9, hero.yaw);
     const once = (t, was, at, what) => {
       if (was < at && t >= at) what();
     };
@@ -10847,6 +10939,7 @@ var Avenue = class extends Stage {
     }
     yield* this.knocks();
     const [, b, c] = this.mouths;
+    hud.task("Put out the lamps", 8);
     b?.opens("sssgs", 3, 2);
     yield* wait(1.5);
     hud.hint("Lock on:  Q,  middle mouse button  or  RB.   It keeps one of them in view", 8);
@@ -10892,9 +10985,10 @@ var Avenue = class extends Stage {
     rania.follows(hero);
     this.chat(["Rania", "The pump at the theatre. Three short, one long."], ["Youssef", "Somebody should switch that off."]);
     hud.task("Go to the theatre", 10);
-    yield* this.reach({ x: -60, y: 0, z: 97, near: 6, prompt: "" });
-    yield* this.reach({ x: -16, y: 0, z: 98.4, near: 6, prompt: "" });
-    yield* this.reach({ x: 12, y: 0, z: 130, near: 4, prompt: "" });
+    yield* this.reach({ x: -60, y: 0, z: 97, near: 6, prompt: "", passed: () => hero.x > -64 });
+    yield* this.reach({ x: -16, y: 0, z: 98.4, near: 6, prompt: "", passed: () => hero.x > -24 });
+    const into = () => hero.x > STEPS.west + 0.6 && hero.z > STEPS.north + 0.6 && hero.z < STEPS.south;
+    yield* this.reach({ x: 14, y: 0, z: 139, near: 2.5, prompt: "", passed: into });
   }
   // ---- the theatre ----
   /** The pump beats three times short, once long. With the long one, whoever is in the holes is pushed out. */
@@ -10916,6 +11010,7 @@ var Avenue = class extends Stage {
   *steps(late) {
     const { hero, rania, hud } = this;
     const [a, b, c] = this.mouths.slice(3);
+    hud.task("Keep them away from Rania, and put out their lamps", 9);
     this.keep(late ? "last" : "steps");
     this.where = "steps";
     hero.x = Math.max(hero.x, STEPS.west + 0.5);
@@ -10997,7 +11092,7 @@ var Avenue = class extends Stage {
     rania.follows(hero);
     this.chat(["Youssef", "Ten minutes."], ["Rania", "Ten minutes."]);
     hud.task("Go west, to the cathedral and the old gate", 10);
-    yield* this.reach({ x: 0, y: 0, z: 200, near: 6, prompt: "" });
+    yield* this.reach({ x: 0, y: 0, z: 200, near: 6, prompt: "", passed: () => hero.z > 193 });
     yield* this.leave(String(vars.get("test")) === "old" ? "beneath" : "gate");
   }
   /** Something that lies in the mud. */
