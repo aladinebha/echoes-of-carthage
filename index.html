@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Echoes of Carthage</title>
-<meta name="description" content="A story game set in Tunis, in the browser. The whole story can be played, from chapter 1 to the end.">
+<meta name="description" content="An action game set in Tunis, in the browser. Chapter I is new; the first version of the whole story can be played, too.">
 <link rel="icon" href="avenue/icon.png">
 <style>
 :root { color-scheme: dark; }
@@ -20,6 +20,11 @@ h1 { font: 600 clamp(2.2rem, 6vw, 4rem)/1.05 Georgia, serif; text-wrap: balance;
 .whole p + p { margin-top: .75rem; }
 .all { margin: 0 0 3.5rem; }
 .all span { max-width: 26rem; color: #b9b2a6; }
+.first { margin: 2rem 0; }
+table { width: 100%; max-width: 46rem; margin-bottom: 4rem; border-collapse: collapse; }
+caption { padding-bottom: .5rem; text-align: left; font-weight: 600; }
+th, td { padding: .45rem 1rem .45rem 0; border-top: 1px solid #2c2933; text-align: left; vertical-align: top; }
+th { color: #b9b2a6; font-weight: 500; }
 .part { margin-bottom: 1.25rem; font: 600 1.5rem/1.2 Georgia, serif; }
 .places { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 article { display: flex; flex-direction: column; }
@@ -39,7 +44,33 @@ footer p + p { margin-top: .6rem; }
 <body>
 <main>
 <h1>Echoes of Carthage</h1>
-<p class="lead">A story game set in Tunis, being made in the open. The whole story can be played, from chapter 1 to the end. When a chapter is over, the next one begins by itself. Its words are a first version.</p>
+<p class="lead">An action game set in Tunis, being made in the open. Chapter I is new. Below it is the first version of the whole story, with little fighting and much walking.</p>
+<section class="whole first">
+<img src="chapter-1-night.jpg" alt="Youssef at night on Avenue Habib Bourguiba, an iron bar in his hands, before a crack in the ground that shines blue">
+<div>
+<h2>Chapter I: The Night That Never Ended</h2>
+<p>Ten minutes, his sister said. Then the water on Avenue Habib Bourguiba goes up instead of down, the ground opens, and Youssef has nothing but a loose iron bar. What knocks down there knocks in their mother's rhythm.</p>
+<p>It loads about 50 MB before it starts, so a good connection helps. "Choose a part" on its first page lets you begin anywhere. The scenes between the fights are placeholders.</p>
+<div class="go"><a class="play" href="night/">Play Chapter I</a></div>
+</div>
+</section>
+<table>
+<caption>What the keys do</caption>
+<thead><tr><th scope="col">What</th><th scope="col">Mouse and keys</th><th scope="col">Gamepad</th></tr></thead>
+<tbody>
+<tr><td>Walk, look around</td><td>WASD or arrows, mouse</td><td>both sticks</td></tr>
+<tr><td>Strike</td><td>left button, J</td><td>X</td></tr>
+<tr><td>Heavy blow, hold for more</td><td>right button, K</td><td>Y</td></tr>
+<tr><td>Jump</td><td>Space</td><td>A</td></tr>
+<tr><td>Dodge</td><td>Shift, L</td><td>B</td></tr>
+<tr><td>Guard, or turn a blow aside</td><td>F, I</td><td>LB</td></tr>
+<tr><td>Lock on, next enemy</td><td>Q or middle button, Tab or wheel</td><td>RB, right stick pressed</td></tr>
+<tr><td>Echo Step, from the chamber on</td><td>R, O</td><td>RT</td></tr>
+<tr><td>Interact</td><td>E, Enter</td><td>LT</td></tr>
+</tbody>
+</table>
+<h2 class="part">The first version: the whole story</h2>
+<p class="lead">From chapter 1 to the end. When a chapter is over, the next one begins by itself. Its words are a first version.</p>
 <div class="go all"><a class="play" href="play/">Play the story</a><span>If you come back later, press this again. The title page then offers to go on where you were.</span></div>
 <section class="whole">
 <img src="medina.jpg" alt="A brother and a sister in a vaulted lane of the medina, with shops on both sides">
@@ -126,7 +157,7 @@ footer p + p { margin-top: .6rem; }
 </article>
 </div>
 <footer>
-<p>Walk with the arrow keys or WASD, and hold Shift to go faster. E does what the line on the screen says: in the fight it strikes, and Shift steps aside. In the place called The Reflection, Space looks up. On a phone, use the buttons on the screen.</p>
+<p>In the first version: walk with the arrow keys or WASD, and hold Shift to go faster. E does what the line on the screen says: in the fight it strikes, and Shift steps aside. In the place called The Reflection, Space looks up. On a phone, use the buttons on the screen.</p>
 <p>If it is slow, open the menu Picture on the title page. It names the graphics card that draws, and tells how to change it.</p>
 </footer>
 </main>
