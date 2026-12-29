@@ -6521,6 +6521,8 @@ var Foe = class extends Body {
   shown = -1;
   glinted = false;
   stunned = 0;
+  /** Nobody sees it before it wakes. */
+  waits = true;
   /** Whether it can be struck and looked at. */
   get solid() {
     return this.doing !== "asleep" && this.doing !== "gone" && this.doing !== "dies" && this.doing !== "rises" && this.doing !== "held";
@@ -6555,7 +6557,10 @@ var Foe = class extends Body {
     [this.doing, this.since] = [doing, 0];
   }
   update(dt) {
-    if (this.doing === "asleep" || this.doing === "gone") return;
+    const away = this.doing === "asleep" || this.doing === "gone";
+    const m = this.waits ? this.body?.mesh : void 0;
+    if (m && m.visible === away) m.visible = !away;
+    if (away) return;
     this.read();
     this.since += dt;
     this.calm += dt;

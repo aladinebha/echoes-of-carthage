@@ -5960,6 +5960,8 @@ var Foe = class extends Body {
   shown = -1;
   glinted = false;
   stunned = 0;
+  /** Nobody sees it before it wakes. */
+  waits = true;
   /** Whether it can be struck and looked at. */
   get solid() {
     return this.doing !== "asleep" && this.doing !== "gone" && this.doing !== "dies" && this.doing !== "rises" && this.doing !== "held";
@@ -5994,7 +5996,10 @@ var Foe = class extends Body {
     [this.doing, this.since] = [doing, 0];
   }
   update(dt) {
-    if (this.doing === "asleep" || this.doing === "gone") return;
+    const away = this.doing === "asleep" || this.doing === "gone";
+    const m = this.waits ? this.body?.mesh : void 0;
+    if (m && m.visible === away) m.visible = !away;
+    if (away) return;
     this.read();
     this.since += dt;
     this.calm += dt;
@@ -6612,6 +6617,8 @@ var Herald = class extends Foe {
     this.doing = "asleep";
   }
   hall;
+  /** It stands there in the films, before the fight. */
+  waits = false;
   letter = "h";
   /** 1: Awakening. 2: Displacement. 3: The Pulse, when it is not tied. */
   phase = 1;
