@@ -59,6 +59,11 @@ export class Page {
     this.text('Title below', below, GOLD, much);
   }
 
+  /** Lines to read, one below the other. */
+  body(lines: readonly string[], much: number): void {
+    this.text('Note text', lines.join('\n'), INK, much);
+  }
+
   /** All of it in one word. */
   mark(text: string, much: number): void {
     this.text('Mark', text, GOLD, much);

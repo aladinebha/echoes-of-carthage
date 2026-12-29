@@ -4,7 +4,7 @@ Three AIs work here at the same time: ChatGPT, Grok and Claude. The owner of the
 
 ## Before you begin
 
-1. Read `team/1-story-and-rules.md` completely (version 4 since 28 December 2026; the lists of tasks were written for version 3, so ask before you begin), then your own list: `team/2-for-chatgpt.md` or `team/3-for-grok.md`. Look at `team/4-how-it-looks.jpg`.
+1. Read `team/1-story-and-rules.md` completely (version 5 since 29 December 2026; the lists of tasks were written for version 3, so ask before you begin), then your own list: `team/2-for-chatgpt.md` or `team/3-for-grok.md`. Look at `team/4-how-it-looks.jpg`.
 2. Get the newest `main` and begin a new branch from it.
 
 ## So that nobody overwrites anybody
@@ -29,6 +29,10 @@ If your tool gives a branch its own name, keep that name. The folder is what cou
 1. Claude looks through the branch: does it fit the story, are the rights clear, are names and sizes right, is only the own folder touched?
 2. The director says yes or no.
 3. After a yes Claude brings it into `main` and builds it into the game.
+
+## Always aim for the real place
+
+A rule of the director, for every chapter and every AI. A place that exists is built after the real one: the map, its measures, photographs that you look at and do not copy. Do not move a landmark, do not invent a historical building, and say in your note what you left out or made up. Only places that the story invents may be free.
 
 ## What never goes in
 

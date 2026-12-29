@@ -171,16 +171,15 @@ export class GlassEcho extends Foe {
   protected bleeds(b: Blow, x: number, y: number, z: number): void {
     const { fx } = this.field;
     fx.glass(x, y, z, b.kind === 'light' ? 12 : 22);
-    fx.star(x, y, z, b.kind === 'light' ? 0.9 : 1.5, 0xbff0ffff);
+    fx.hit(x, y, z, b.kind !== 'light', '#c4efff');
     audio.play('hit-glass', { at: this.entity, volume: 0.6, pitch: rng.range(0.9, 1.15) });
   }
 
   protected override ends(): void {
     super.ends();
     const { fx } = this.field;
-    fx.glass(this.x, this.y + 0.9, this.z, 40);
-    fx.glass(this.x, this.y + 0.5, this.z, 30);
-    fx.flash(this.x, this.y + 1, this.z, 0xa8ecffff, 2, 0.25);
+    fx.shatters(this.x, this.y + 1, this.z);
+    this.field.pieces.glass(this, this.kx * 0.5, this.kz * 0.5);
     audio.play('shatter', { at: this.entity, volume: 0.8, pitch: rng.range(0.92, 1.1) });
     this.show(0);
   }

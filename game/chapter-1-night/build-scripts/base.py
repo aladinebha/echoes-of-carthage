@@ -42,12 +42,29 @@ class Stage(Scene):
         r=s.figure(lab,'herald',name,p,turn,clips,{'edge':.7,'glow':'rim-herald','glowStrength':.35,'gloss':.4,'relief':.5},.55,2.6); hand=s.below(r,'RightHand')
         w=s.add(name+' holds',hand,Transform3D={'position':[-2.4,12.5,-1.2],'rotation':[-0.19257,-0.15538,-0.05691,0.96723],'scale':[100,100,100]},Trail={'from':[0,-.1,1.05],'to':[0,.45,2.1],'seconds':.2,'color':'#ff5a40','playing':False}); s.built(name+' sluice','sluice',look={'lamp':{'tint':'#ff4a30','glowStrength':2.2},'iron':{'edge':.4}},parent=w); return r
     def silts(s,lab,n,glass=0):
+        s.pieces()
         clips=['idle','walk','slam','swipe','wild','hit','flinch','thrown','down','up','climb']
         for i in range(n): s.figure(lab,'silt',f'Siltbound {i+1}',(i*2,-60,0),0,clips,{'edge':.75,'glow':'rim-silt','glowStrength':.4,'gloss':.45,'relief':.5,'tint':'#e4ecf4'},.3,1.7)
     def glasses(s,lab,n):
         for i in range(n):
             r=s.figure(lab,'youssef',f'Glass Echo {i+1}',(i*2,-62,4),0,['ready','run','walk','thrust','l1','hurt','fall','down','up','hop'],{},.3,1.7)
             b=next(q for q in s.all if q['id']==s.below(r,'Body')); b['components']['MeshRenderer']={'mesh':'youssef','texture':'white','blend':'glass','tint':'#9fe6ffa8','edge':1,'glow':'rim-pale','glowStrength':1.1}
+    def pieces(s):
+        """what the enemies become: splinters of glass and lumps of mud. They lie below the street until they are needed"""
+        for i in range(36): m=1+i%3; w,h=((.3,.5),(.22,.32),(.15,.56))[m-1]; s.mesh(f'Splinter {i+1}',(i%6,-80,i//6),f'fx-shard-{m}','white',blend='glass',tint='#9fe6ffc8',edge=1,gloss=.9,glow='rim-pale',glowStrength=1.3); s.loose(Body3D={'shape':'box','size':[w*.8,h*.8,.03],'mass':1.2,'friction':.35,'bounce':.32})
+        for i in range(40): m=1+i%3; r=(.15,.11,.18)[m-1]; s.mesh(f'Lump {i+1}',(i%8,-84,i//8),f'fx-lump-{m}','t-rock',tint='#3a3633',relief=1,gloss=.95); s.loose(Body3D={'shape':'sphere','radius':r*.86,'mass':4,'friction':1.1,'bounce':.05})
+    def loose(s,**k): s.all[-1]['components'].update(k)
+    def chairs(s,places,first=1):
+        """(x, z, turn): chairs that anybody can knock over"""
+        for i,(x,z,a) in enumerate(places):
+            r=s.add(f'Chair {first+i}',Transform3D={'position':[x,.01,z],'rotation':yaw(math.radians(a))},Body3D={'shape':'box','size':[.42,.88,.46],'offset':[0,.44,.03],'mass':4,'friction':.5,'bounce':.15}); s.built('Chair','seat',parent=r)
+    def tables(s,places,first=1):
+        for i,(x,z) in enumerate(places): r=s.add(f'Table {first+i}',Transform3D={'position':[x,.01,z]},Body3D={'shape':'cylinder','radius':.3,'height':.74,'offset':[0,.38,0],'mass':12,'friction':.6}); s.built('Table','round-table',parent=r)
+    def cones(s,places,first=1):
+        for i,(x,z) in enumerate(places): r=s.add(f'Cone {first+i}',Transform3D={'position':[x,.01,z],'rotation':yaw(i*1.3)},Body3D={'shape':'cylinder','radius':.15,'height':.56,'offset':[0,.28,0],'mass':2,'bounce':.2}); s.built('Cone','cone',parent=r)
+    def boxes(s,places,first=1):
+        """(x, y, z, size, turn): the goods of the sellers under the arcades"""
+        for i,(x,y,z,w,a) in enumerate(places): s.mesh(f'Box {first+i}',(x,y+w*.39+.01,z),'box','n-cloth',turn=math.radians(a),scale=[w,w*.76,w*.8],tint=['#b08a5c','#a47c50','#c09a6a'][i%3],relief=.25); s.loose(Body3D={'shape':'box','size':[w,w*.76,w*.8],'mass':3,'friction':.6,'bounce':.05})
     def wisps(s,n):
         for i in range(n):
             r=s.mesh(f'Echo Wisp {i+1}',(i*2,-64,8),'fx-tear','white',blend='glass',tint='#9fe6ff90',edge=1,glow='rim-echo',glowStrength=1.2); s.add('Light',r,Transform3D={'position':[0,.1,0]},Light={'kind':'lamp','color':'#8fe4ff','range':6,'intensity':0})
@@ -59,7 +76,7 @@ class Stage(Scene):
     def pools(s):
         P=lambda name,n,**k: [s.add(f'{name} {i+1}',Transform3D={'position':[0,-80,0]},ParticleEmitter={'atlas':'bits','playing':False,**k}) for i in range(n)]
         P('Spark',4,frame=1,life=[.1,.34],speed=[4,12],spread=180,pull=[0,-16,0],size=[.34,.05],color='#ffe9b8',colorEnd='#ff7a2000',spin=[-900,900],blend='additive')
-        P('Silt',5,frame=4,frames=2,life=[.32,.8],speed=[1.6,5.4],spread=80,direction=[0,1,0],pull=[0,-14,0],area=[.35,.35,.35],size=[.5,.14],color='#343c42',colorEnd='#1c222600',spin=[-300,300])
+        P('Silt',5,frame=4,frames=2,life=[.32,.8],speed=[1.6,5.4],spread=80,direction=[0,1,0],pull=[0,-14,0],area=[.35,.35,.35],size=[.3,.09],color='#3a3632',colorEnd='#1c222600',spin=[-300,300])
         P('Glass',4,frame=2,life=[.3,.9],speed=[2,7],spread=180,pull=[0,-9,0],area=[.35,.6,.35],size=[.26,.06],color='#c8f6ffd0',colorEnd='#4ac8ff00',spin=[-700,700],blend='additive')
         P('Dust',4,frame=3,life=[.4,.95],speed=[.6,2.4],spread=85,direction=[0,1,0],pull=[0,-.4,0],area=[.6,.05,.6],size=[.5,1.6],color='#8a92a066',colorEnd='#8a92a000',spin=[-60,60])
         P('Water',3,frame=5,life=[.35,.85],speed=[2,6.5],spread=40,direction=[0,1,0],pull=[0,-15,0],area=[.4,.1,.4],size=[.3,.08],color='#a8d8f0c0',colorEnd='#8fc8ff00',spin=[-300,300])
@@ -90,6 +107,7 @@ class Stage(Scene):
         """the page before the chapter and after it: a name, what was reached, what can be chosen"""
         s.picture2('Night',(0,0),'dot',scale=(82,46),layer=19); s.words2('Mark',(480,384),'serif',.62,'center','middle'); s.words2('Title',(480,146),'serif',.78,'center','middle'); s.words2('Title below',(480,196),'sans',.38,'center','middle')
         s.words2('Rows',(468,234),'sans',.38,'right','top'); s.words2('Values',(492,234),'bold',.38,'left','top'); s.picture2('Chosen',(480,300),'ground',scale=(.9,.32),layer=21)
+        s.words2('Note text',(480,262),'sans',.42,'center','top')
         for i in range(10): s.words2(f'Choice {i+1}',(480,300+27*i),'sans',.36,'center','middle')
     def frame(s):
         """the white edge of a postcard"""

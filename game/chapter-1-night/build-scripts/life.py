@@ -16,7 +16,7 @@ class Life:
             m=q['components']['MeshRenderer']; lite='lite-'+kind
             if q['name']=='Body':
                 if 'joints' not in have[lite]: have[lite].update({k:v for k,v in have[m['mesh']].items() if k in('joints',)})
-                m.update(mesh=lite,range=[0,to],edge=.35,gloss=.25)
+                m.update(mesh=lite,range=[0,to],edge=.35,gloss=.25,tint={'vendor':'#8f8a84','oldman':'#b8b4ae'}.get(kind,'#d4d0ca'))
         e=next(e for e in t.s.all if e['id']==r); [c.update(loop=True) for c in e['components']['AnimationPlayer']['clips'].values()]; e['components']['AnimationPlayer']['blend']=.3; return r
     def crowd(t,n):
         ks=list(KINDS); lanes=(3.1,-3.1,1.4,-1.7,19.2,-19.2,-19.9,20.0)
@@ -36,10 +36,11 @@ class Life:
     def cars(t,places):
         old={k:next(e for e in t.ev.all if e['components'].get('MeshRenderer',{}).get('mesh')==k)['components']['MeshRenderer'] for k in('taxi3','car3')}
         for i,(kind,x,z,turn,moving) in enumerate(places):
-            m=copy.deepcopy(old[kind]); m['range']=[0,26]; n=f'{"Car" if moving else "Parked"} {i+1}'; r=t.s.add(n,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))},MeshRenderer=m)
-            t.s.add('Far',r,Transform3D={'position':[0,0,0]},MeshRenderer={**copy.deepcopy(m),'mesh':'lite-'+kind,'range':[26,240]})
-            for q,(c,zz) in enumerate((('#fff0d0',-2.25),('#ff3020',2.25))):
-                for sx in(-.62,.62): t.s.add('Lit',r,Transform3D={'position':[sx,.66,zz],'scale':[.3,.16,.05]},MeshRenderer={'mesh':'box','tint':c,'unlit':True,'glow':'white','glowStrength':2.6,'range':[0,260]})
+            m=copy.deepcopy(old[kind]); m['range']=[0,26]; n=f'{"Car" if moving else "Parked"} {i+1}'; r=t.s.add(n,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))}); along=yaw(math.pi/2) # the models lie along x, with the front at +x
+            t.s.add('Near',r,Transform3D={'position':[0,0,0],'rotation':along},MeshRenderer=m)
+            t.s.add('Far',r,Transform3D={'position':[0,0,0],'rotation':along},MeshRenderer={**copy.deepcopy(m),'mesh':'lite-'+kind,'range':[26,240]})
+            for q,(c,zz) in enumerate((('#fff0d0',-1.72),('#ff3020',1.72))):
+                for sx in(-.56,.56): t.s.add('Lit',r,Transform3D={'position':[sx,.66,zz],'scale':[.3,.16,.05]},MeshRenderer={'mesh':'box','tint':c,'unlit':True,**({'glow':'white','glowStrength':2.6} if zz<0 else {}),'range':[0,260]})
 def mouths(s,places,first=1):
     """broken ground, an arm of mud, a lamp of Carthage. They wait below the street"""
     for i,(x,z,turn) in enumerate(places):

@@ -2,11 +2,11 @@
 
 29 December 2026.
 
-- **The overhaul:** on 28 December the director rated the game 3 out of 10 and gave two new briefs: a real action game, and chapter 1 made completely new. What was weak, with measurements, is in `notes/audit-2026-12-28.md`. The new chapter 1 is in `game/chapter-1-night/` and on the website. It can be played from the first page to the page with the result: the avenue, the road beneath, the chamber, the Crimson Herald in three phases, the reflection. The six scenes between are placeholders that can be replaced one by one; the README there says where each of them begins and where the game goes on.
-  - *Tried:* a test program plays all of it, from the first page to the last, in one go. In headless Chrome with real keys and a mouse: the first page, the list of parts, walking, striking, jumping, dodging, looking, pausing, skipping a scene, saving, going on after a reload. A picture of it in a browser with the size and the touch of a phone.
-  - *Not tried:* a person who plays it from beginning to end, a real gamepad, a real phone, Safari and Firefox.
-  - *Shorter than the brief asks:* the test program needs about ten minutes of pure play and three minutes of scenes. The brief wants 45 to 55 minutes for a person who does not hurry. Nobody has timed a person yet.
-- **The story:** version 4 in `team/1-story-and-rules.md`, written by Claude after the director's request for a big rework. The director has not judged it yet. Version 3, on which the first version of the game is built, is in `notes/story-version-3.md`.
+- **Chapter 1 after the second judgement:** on 29 December the director gave 4.5 out of 10: the fights are better, the enemies come without a reason, the real Tunis is not there. Chapter 1 was made again on the real map, with a story that has a cause (version 5), and with Jolt, Effekseer and Recast in the engine. It is in `game/chapter-1-night/` and on the website. The director has not judged this version.
+  - *Tried:* a test program plays the way from the first walk to the last page, in three pieces, without getting stuck. After that the opening, the way of the passers-by, the size of some pictures and the notebook were changed; of those the opening was looked at again, not the whole way. The packed game was started in headless Chrome with real keys, from the title into the first scene.
+  - *Not tried:* its speed on a real graphics card (the computer of the director could not be reached), a person who plays it from beginning to end, a real gamepad, a real phone, Safari and Firefox.
+  - *Placeholders:* five of the six scenes. The sixth, the invitation, is played now.
+- **The story:** version 5 in `team/1-story-and-rules.md`. The director has not judged it yet. Versions 3 and 4 are in `notes/`.
 - **The whole story** can be played as one game, chapters 1 to 6 and the end with its three endings, with first words. When a chapter ends, the next one begins by itself on the same page. Every chapter is still a project of its own and has a link of its own. The director said to go on without waiting for the others.
 
 | Who | Task | Where it will be | State |
@@ -18,7 +18,7 @@
 | Claude | Instead of ChatGPT and Grok: criticism, notebook, music and sounds, better places in chapters 1 to 3 | `from-claude/`, `game/chapter-1/` to `game/chapter-3/` | done. Not done: key pictures, references, moving previews, voices of players |
 | Claude | Smaller pictures, so that the avenue loads faster | the engine | done: 41.5 MB instead of 77.9 MB. The pictures in `game/avenue/` stay exact; they are packed when the game is published |
 | Claude | The avenue by day, with people | `game/avenue-by-day/` | done, the director said yes. Not timed on a real device |
-| Claude | Chapter I, new: The Night That Never Ended | `game/chapter-1-night/` | first complete version, see above. The director has not judged it |
+| Claude | Chapter I, new: The Night That Never Ended | `game/chapter-1-night/` | second complete version, see above. The director has not judged it |
 | Claude | The Reflection with the city overhead | `game/reflection/` | done, the director said yes. Not timed on a real device |
 | Claude | Church, vaults and caves as plain rooms with their riddles | `game/under-the-church/` | done; the people, the lamp and the boy are in `game/chapter-1/` |
 | Claude | Chapter 1 as one game, all nine scenes | `game/chapter-1/` | done, playable from the medina to the kitchen. The words are a first version by Claude, because none had come; they can be replaced one by one. The director has not judged them |

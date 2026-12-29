@@ -8,27 +8,27 @@ const SLIDE: Blow = { name: 'The street helps', harm: 30, daze: 20, push: 9, lif
 const FALL: Blow = { name: 'Timber', harm: 80, daze: 60, push: 5, lift: 3, stop: 8, kind: 'heavy', sound: 'hit-heavy' };
 const CURRENT: Blow = { name: 'Live wire', harm: 7, daze: 4, push: 0, lift: 0, stop: 2, kind: 'light', sound: 'sparks' };
 
-/** A barrier on wheels. Struck, it runs over the street and takes everybody with it who stands in its way. */
+/** A barrier of the site. Struck, it flies over the street and takes everybody with it who stands in its way. */
 export class Barrier implements Thing {
-  x: number;
-  z: number;
   readonly radius = 0.75;
-  private vx = 0;
-  private vz = 0;
-  private turn = 0;
-  private yaw: number;
   private readonly met = new Set<object>();
+  private since = 9;
 
   constructor(
     private readonly entity: Entity,
     private readonly field: Field,
-  ) {
-    const t = entity.transform3D;
-    [this.x, this.z, this.yaw] = [t?.x ?? 0, t?.z ?? 0, t?.yaw ?? 0];
+  ) {}
+
+  get x(): number {
+    return this.entity.transform3D?.x ?? 0;
+  }
+
+  get z(): number {
+    return this.entity.transform3D?.z ?? 0;
   }
 
   get ready(): boolean {
-    return long(this.vx, this.vz) < 3;
+    return this.since > 0.6;
   }
 
   struck(blow: Blow, by: Body): void {
@@ -36,55 +36,32 @@ export class Barrier implements Thing {
     const far = Math.max(0.1, long(x, z));
     // Mostly the way in which he looks, a little the way in which it stands.
     const [wx, wz] = [by.aheadX * 0.75 + (x / far) * 0.25, by.aheadZ * 0.75 + (z / far) * 0.25];
-    const speed = blow.kind === 'light' ? 11 : 16;
-    [this.vx, this.vz, this.turn] = [wx * speed, wz * speed, rng.range(-1.4, 1.4)];
+    const speed = blow.kind === 'light' ? 8 : 12.5;
+    this.entity.body3D?.push({ x: wx * speed, y: blow.kind === 'light' ? 1.6 : 3.2, z: wz * speed }, { x: wz * 4, y: rng.range(-3, 3), z: -wx * 4 });
+    this.since = 0;
     this.met.clear();
     const { fx } = this.field;
     fx.sparks(this.x - (x / far) * 0.5, 0.9, this.z - (z / far) * 0.5, 12);
     audio.play('clang', { at: this.entity, volume: 0.7, pitch: 0.8 });
-    audio.play('scrape', { at: this.entity, volume: 0.6 });
+    audio.play('scrape', { at: this.entity, volume: 0.5 });
   }
 
   update(dt: number): void {
-    const { hero, foes, fx } = this.field;
-    const speed = long(this.vx, this.vz);
-    if (speed > 0.05) {
-      this.x += this.vx * dt;
-      this.z += this.vz * dt;
-      const [x, z] = this.field.inside(this.x, this.z, this.radius);
-      if (x !== this.x || z !== this.z) {
-        if (speed > 5) {
-          fx.sparks(x, 0.8, z, 14);
-          fx.shake(0.05, 0.2);
-          audio.play('clang', { at: this.entity, volume: 0.8, pitch: 0.7 });
-        }
-        [this.x, this.z, this.vx, this.vz] = [x, z, -this.vx * 0.2, -this.vz * 0.2];
-      }
-      const less = Math.max(0, 1 - (9 * dt) / speed);
-      this.vx *= less;
-      this.vz *= less;
-      this.yaw += this.turn * dt * Math.min(1, speed / 6);
-      if (speed > 4)
-        for (const f of foes) {
-          if (this.met.has(f) || !f.solid || long(f.x - this.x, f.z - this.z) > this.radius + f.radius + 0.15) continue;
-          this.met.add(f);
-          if (f.take(SLIDE, hero, this.x - this.vx, this.z - this.vz) === 'hit') this.field.style.add('The street helps', 38);
-          this.vx *= 0.82;
-          this.vz *= 0.82;
-        }
-      const t = this.entity.transform3D;
-      if (t) [t.x, t.z, t.yaw] = [this.x, this.z, this.yaw];
-    }
-    // Nobody walks through it.
-    for (const b of [hero, ...foes]) {
-      if (b !== hero && !(b as (typeof foes)[number]).solid) continue;
-      const [x, z] = [b.x - this.x, b.z - this.z];
-      const far = long(x, z);
-      const want = this.radius + b.radius - 0.1;
-      if (far < want && far > 0.01 && b.y < 1.1) {
-        b.asideX += (x / far) * (want - far) * 0.8;
-        b.asideZ += (z / far) * (want - far) * 0.8;
-      }
+    this.since += dt;
+    const b = this.entity.body3D;
+    if (this.since > 3 || !b?.awake) return;
+    const { hero, foes, inside } = { hero: this.field.hero, foes: this.field.foes, inside: this.field.inside.bind(this.field) };
+    const [px, pz, v] = [this.x, this.z, b.velocity];
+    const speed = long(v.x, v.z);
+    const [x, z] = inside(px, pz, 0.5);
+    // The walls of water throw it back.
+    if (this.since < 2 && long(x - px, z - pz) > 0.05) b.push({ x: (x - px) * 6, y: 0, z: (z - pz) * 6 });
+    if (speed < 3.5) return;
+    for (const f of foes) {
+      if (this.met.has(f) || !f.solid || long(f.x - px, f.z - pz) > this.radius + f.radius + 0.15) continue;
+      this.met.add(f);
+      if (f.take(SLIDE, hero, px - v.x, pz - v.z) === 'hit') this.field.style.add('The street helps', 38);
+      b.push({ x: -v.x * 0.25, y: 0, z: -v.z * 0.25 });
     }
   }
 }

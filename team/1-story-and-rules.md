@@ -1,6 +1,6 @@
 # Echoes of Carthage: the story and the rules
 
-Version 4, 28 December 2026. The director asked for a big rework of the story, with Devil May Cry 3, Dante's Inferno and Code Vein as examples of how a story can live inside a game of fights, and wrote chapter I anew. Nothing is taken from those games. Version 3 is kept in `notes/story-version-3.md`.
+Version 5, 29 December 2026. The director said about version 4 that the enemies come without a reason, and asked for a real story in the real Tunis. Chapter I now has a cause that begins with a thing that happened, the fall of Carthage, and every enemy has a reason to be where it is. Section 6 is what is in the game. Where the outlines of the later chapters say something else, section 6 is right. Version 4 is kept in `notes/story-version-4.md`, version 3 in `notes/story-version-3.md`.
 
 What stays from version 3: the five people, the six places, the land with all its faiths, the names, the thirst, and the question at the end. What is new: a night that never stops, guardians who were people, a rival with Youssef's face, and one truth behind everything that is found piece by piece.
 
@@ -14,6 +14,8 @@ A dark action-adventure in the third person that runs in a browser. The player f
 
 **The question under it:** when do you hold on to someone, and when do you let go?
 
+**Always aim for the real place.** This is a rule of the director for the whole game. Every place that exists is built after the real one: from the map, from its measures and from photographs that we look at and do not copy. Streets, distances and the order of the buildings are right, and somebody who lives there recognises it. What is invented lies under the ground or on the other side, and the notebook says so.
+
 **What drives every chapter:** reach Rania. Find out what our parents did. Both are always on the way, and the player can say at any moment which of the two is next.
 
 ## 2. The laws of the world
@@ -26,7 +28,7 @@ Nobody explains them. The player sees them happen.
 4. **A gate turns on somebody who has been on both sides.** Such a one is a Hinge.
 5. **A gate that is open has to be held from inside.** Whoever holds it too long puts on the greatest loss of that place like a coat, and becomes its guardian.
 6. **A guardian is not killed.** A fight with one ends when it lets go.
-7. **The creatures are not the dead.** They are silt and lost things that the water moves. When one breaks, one ordinary thing remains: a key, an earring, a child's shoe.
+7. **The creatures are not the dead.** They are silt, glass and light from the ground of the old lake. They lay beside people who waited at a shut door, and learnt one thing: to knock, and to get out. They pass by everybody and want only a Hinge, because a door opens with one. When one breaks, one ordinary thing remains: a key, a bead.
 8. **A name is the way back.** Somebody outside has to say it. Whoever stays inside too long forgets their own.
 9. **Red salt** stays where the water has taken somebody. The people outside begin to forget them.
 10. **Water does not know before from after.** So somebody can come through it who has not happened yet. And an hour inside is not an hour outside.
@@ -40,7 +42,7 @@ The mother restores old things and has read about the six gates. The father know
 
 At the bed in the hospital the father says: "I'll be home before you wake up."
 
-Youssef wakes up at ten past four in the morning. Five of the six hold their gates until they are closed. The sixth, Nader, hears his dead mother in the water, and runs. So his gate stays open a hand's breadth, and the other five have to stay where they are, to hold what presses through it. In the newspaper it says: accident in a flooded gallery, five dead.
+Youssef wakes up at ten past four in the morning. Five of the six hold their gates until they are closed. The sixth, Nader, hears his dead mother in the water, and runs. So his gate stays open a hand's breadth, and the other five have to stay where they are, to hold what presses through it. The door in Tunis had been walled up by Hatem himself, that same week. In the newspaper it says: accident in a flooded gallery, five dead.
 
 - **Youssef knows** that his parents died at work. He remembers only the sentence, and thinks that it belongs to an ordinary evening.
 - **Rania knows** that he was in the water, and that they went for him. She was thirteen and swore that he would never hear it. For ten years she has watched him feel left behind, and has said nothing.
@@ -82,112 +84,86 @@ The weapons are used against silt and salt, and against guardians, never against
 
 ## 6. Chapter I, The Night That Never Ended
 
-Tunis, the avenue. The director's plan is the base: six parts, one night. The lines marked with **D** are the director's and stay word for word.
+Tunis, one night in October 2026. The director's plan is the base: six parts, one night. The lines marked with **D** are the director's and stay word for word. This is what is in the game; `game/chapter-1-night/project` has every line.
 
-**Three short, one long.** This knock is the signal that Rania follows, the beat under the pavement, the rhythm of the pressure in the pipes, and the rhythm of the Herald. The player learns it by ear, in the fight. In chapter IV somebody knocks at a kitchen door.
+**The reason, in the order in which it happened**
 
-### A. The Invitation (`CIN-CH01-01`)
+1. *True:* in the spring of 146 BC Rome takes Carthage. The city burns for days.
+2. *Invented:* thousands of people hide in old galleries for water. The doors are shut from outside so that nobody finds them. A sign is agreed: three short, one long, open, it is us. Somebody promises to come back, and does not.
+3. *Invented:* what was the ground of the old lake lay beside them all that time: mud, glass, lamps. It is not the dead. It has learnt one thing from them: to knock, and to get out.
+4. Hatem finds the galleries through his work, and takes the rhythm home with him as a joke, for when he has forgotten his key.
+5. October 2016: section 3. The door in Tunis is walled up, with Hatem behind it.
+6. Tonight, ten years later, after three days of rain: NORIA pumps the cellars at the theatre dry. The pump also takes the water that stood before Hatem's wall and held it shut. Its beat is three short, one long.
+7. They come up where water stands: from the rails at the metro stop, at the theatre, in the arcades. **They walk past everybody and want only Youssef,** because he is a Hinge: he was behind that door and came back, so with him it opens. He does not know that.
+8. The Herald does not lead them. It hunts them, and it hunts him away. "He wasn't keeping us out." "He was keeping them in!"
 
-The avenue at night, after rain. Lamps, trams, the clock at the far end.
+**The way, which is the real one:** clock tower, Avenue Habib Bourguiba, metro crossing with the stop Ibn Rachiq, municipal theatre, cathedral and Ibn Khaldun, Avenue de France, Bab el Bhar. Then the same way back underneath.
+
+### A. The Invitation
+
+Before it, white on black: "In the spring of 146 BC, Carthage burned for seventeen days." "Those who could not flee hid under the ground." "Nobody came back to open the door." "Tunis, tonight."
+
+The city lives: people, cafés, cars, the metro. The two of them walk, and the player walks with them. Whoever looks at a famous place finds a postcard with what is true about it.
 
 > **D** Youssef: You said ten minutes.
 > **D** Rania: And?
 > **D** Youssef: It's been forty.
 > **D** Rania: You're getting good at counting.
 > **D** Youssef: I'm getting good at regretting things.
-> (She stops. On her phone a line jumps: three short, one long.)
-> Rania: There. That was on Mum's paper.
-> Youssef: What paper?
-> (The lamps flicker. Water runs up the kerb.)
-> Youssef: Rania. The water is going up.
-> (Three short, one long, under their feet. The ground opens between them.)
+> Rania: He walked this every evening. Clock to cathedral.
+> Youssef: I know. I was always too slow for him.
+> Rania: Ten years tonight.
 
-The player has control.
+At the stop somebody knocks from below.
+
+> Youssef: That's how Dad knocked. When he'd forgotten his key.
+> Rania: Every evening.
+> Youssef: Rania. Dad's been dead for ten years.
+> Rania: I know. So who's knocking?
 
 ### B. First Blood
 
-A piece of the avenue in front of the theatre, closed by water that stands like a wall. Youssef pulls an iron bar out of the fence of a building site.
+**The metro stop.** The lamps go out, the passengers run, and the first ones climb out between the rails. Youssef takes the iron with which the points are moved.
 
-> Youssef: No. No, no. Absolutely not.
-> Rania: Don't let it touch you!
-> Youssef: That was the plan!
+> Youssef: They walked right past you!
+> Rania: They only want you!
+> Youssef: I'm flattered!
 
-The Siltbound teach striking, the Glass Echoes stepping aside, the Wisps moving on. The street helps: a barrier on wheels, a mast with a floodlight, a box full of current.
+One carries a lamp. "That lamp is Punic. More than two thousand years old." "And?" "It's still warm." There are people in the metro who cannot get out, and he lets them out.
 
-> Rania: That box is live! Get them close to it!
-> Youssef: Now you tell me.
+**The steps of the theatre.** The pump beats and drives them up. Rania goes to switch it off, he keeps them away from her. What is left when one falls apart: a glass bead with a face, a key. "They locked up. They thought they'd be back."
 
-What lies in the mud at the end: a shoe, a pair of glasses, a tram ticket.
-
-> Youssef: Is that all?
-> (Three short, one long, from below.)
+> Youssef: It's off. So that was that.
+> (Three short, one long.)
 > Youssef: I take it back.
+> Rania: That wasn't the pump.
+
+**Avenue de France and Bab el Bhar.** The sky stands red over the gate. Nader is on a radio of the building site: "Don't let the boy near it. Whatever you do." In the arcades they all look past the two of them, to the gate. There stands the Herald, and strikes at everything that comes out, also at them. The ground gives way under Youssef.
 
 ### C. The Road Beneath
 
-> Youssef: Tell me you saw that.
-> Rania: I saw that.
-> Youssef: Good. I was hoping it was only me.
-> (She looks down the shaft.)
-> Rania: It comes from down there.
-> Youssef: Then we go the other way.
-> Rania: Youssef. It's Mum's signal.
-> (He is quiet. Then he climbs in first.)
-> Youssef: Ten minutes.
+> Rania: Youssef! Say something!
+> Youssef: Something.
+> Rania: He could have hit you. He hit the ground.
 
-Service tunnels, pipes, red lamps. A radio of the site still talks: "Site four, this is Nader. Nobody starts the pump before I'm there. Nobody." On an old plate stand three letters and a year.
+A wall with three letters and a date: H. B. S., October 2016. "He walled this up. From out here." "And tonight it opened from in there."
 
-> Youssef: H. B. S. That's Dad.
-> Rania: He was wherever there was water.
+> Youssef: You knew about the knocking.
+> Rania: I heard it on Tuesday. I wanted you to hear it, too.
 
-**The emergency valve.** The pressure wanders through three pipes, three short, one long.
+**The three valves.** "Turn the one that's quiet. When it shakes, let go." "And if I don't?" "Then you'll know." Afterwards: "You have Dad's hands." Then Rania tells what happened in 146, and that these are not those people.
 
-> Rania: Turn the one that's quiet. When it shakes, let go.
-> Youssef: And if I don't?
-> Rania: Then you'll know.
-
-When the water has run off:
-
-> Rania: You have Dad's hands.
-> (He looks at them.)
-
-**The First Echo** (`CIN-CH01-02`). She kneels at the water. In it stands the same room, whole, with lamps.
-
-> Rania: It's the same room. Only whole.
-> Youssef: How many people do you see in there?
-> Rania: Two. Why?
-> Youssef: I see three.
-> (He turns round. Nobody.)
+**The First Echo** (`CIN-CH01-02`): the room is whole in the water. "How many people do you see in there?" "Two. Why?" "I see three."
 
 ### D. The Forgotten Chamber
 
-A round hall as high as a church, under the avenue. A broken water wheel. Three channels run to a stone ring in the middle, and the ring beats.
+A round hall as high as a church. "People eat ice cream up there." At the basin the Keeper asks for his name and for that of the one with him, and says: "Good. The last time, nobody wrote them down." Three water wheels set the ring going. In it lies a shard of fired clay. "Wait, don't" "Too late?" "Hinge." "Wrong number."
 
-> Youssef: People eat ice cream up there.
+**Echo Step.** "I was just over there." "You still are."
 
-At the first basin a voice comes out of the water. The game is saved here.
-
-> The Keeper: Name?
-> Youssef: Youssef.
-> The Keeper: And the one with you?
-> Youssef: Rania.
-> (A pencil. Then nothing for a while.)
-> The Keeper: Say it again. I like how it sounds.
-
-In the ring lies a piece of fired clay.
-
-> Rania: Wait, don't
-> (It is in his hand.)
-> Youssef: Too late?
-> Voices: Hinge.
-> Youssef: Wrong number.
-
-**Echo Step.** He moves, and somebody of him stays behind for a moment.
-
-> Youssef: I was just over there.
-> Rania: You still are.
-
-In a side room, for whoever looks: a basin with a rim as high as a man's chest. In the stone floor before it two small hollows, worn by feet that stood on tiptoe. Neither of them finds anything to say about it.
+> Rania: That's in Mum's notes. One who was behind the door, and came back. With them, it opens.
+> Youssef: I've never been behind any door.
+> Rania: That's all it says.
 
 ### E. The Crimson Herald (`CIN-CH01-03`, `04`, `05`)
 
@@ -196,31 +172,24 @@ In a side room, for whoever looks: a basin with a rim as high as a man's chest. 
 > **D** Herald: The Hinge has awakened.
 > **D** Youssef: I really need people to stop calling me that.
 
-- **First phase, Awakening.** Two blows, a blow from above that waits, a wave through the ground, a short charge. It knocks before it strikes.
-- **Second phase, Displacement.** It sinks into the water and comes out somewhere else. The channel turns red there first. Rania: "The water goes red where it comes out!"
-- **The Broken Weapon.** The bar breaks.
-
-> **D** Rania: The chamber! It's reacting to it!
-> **D** Youssef: What does that mean?
-> **D** Rania: I need to reach the controls!
-> **D** Youssef: Of course you do!
-
-- **Third phase, The Pulse.** Rania starts the ring. It beats, three short, one long, and each beat runs through the hall as a wave. The Herald hangs on three channels. The player cuts them, one after the other, and steps through the waves.
-- **The end** is a last combination, and the player strikes it.
-
-The mask cracks. The Herald lifts one hand, slowly, as if to lay it on Youssef's hair. It falls apart before it gets there. Only Rania sees that.
+- **First phase, Awakening.** It moves like the knocking.
+- **Second phase, Displacement.** "The water goes red where it comes out!"
+- **The Broken Weapon.** **D** "The chamber! It's reacting to it!" "What does that mean?" "I need to reach the controls!" "Of course you do!"
+- **Third phase, The Pulse.** It is tied to the water with three bonds, and they are cut one after the other.
 
 > **D** Herald: You came back too early.
 > **D** Youssef: What?
-
-In the salt lie the shard, bright now, and a house key on a blue ribbon.
-
 > Youssef: A key. From him.
-> (Rania looks at it for too long.)
+
+Then they understand it: with the Herald the one is gone who held the door. The big wheel has to stand still, so that the water stays in front of it.
+
+> Youssef: They knocked. And we shut the door again.
+> Rania: Nobody's knocking there any more. Only the mud.
+> Youssef: You keep saying that.
 
 ### F. The Reflection (`CIN-CH01-06`)
 
-The avenue. The crack is still there. The trams run again.
+The avenue. The last tram, as if nothing had happened. In their mother's notebook: six rings with six letters, and the one in Tunis is an H. "That thing had a key. With a blue ribbon." "Lots of keys have a ribbon." "Ours has a blue one."
 
 > **D** Youssef: So... are we done?
 > **D** Rania: No.
@@ -231,7 +200,6 @@ The avenue. The crack is still there. The trams run again.
 > **D** Youssef: Finally, something sensible.
 > (They go. In a puddle somebody stands behind them. He has Youssef's face, and it is older.)
 > **D** The older Youssef: Don't let her open it.
-> (He turns round. Nobody. Black.)
 
 ## 7. Chapters II to VI
 
@@ -285,7 +253,8 @@ At home somebody knocks: three short, one long. It is Youssef, who has forgotten
 | Rania looks for too long, and says nothing (I) | V, where we are inside her head |
 | "Say it again. I like how it sounds." (I) | VI: two heads turn |
 | "I see three." (I) | The older Youssef was there from the start |
-| The basin with the high rim, the two hollows in the floor (I) | The pool in VI |
+| "The last time, nobody wrote them down." (I) | The Thirst: everybody whose name was not written down |
+| They knocked, and we shut the door again (I) | VI: this time somebody opens and asks for a name |
 | "Hinge." "Wrong number." (I) | The end: "My name is Youssef." |
 | Youssef never asks for a name | The last line but one |
 | The Oracle laughs at the wrong moment (II) | He gets that from her |
@@ -295,7 +264,7 @@ At home somebody knocks: three short, one long. It is Youssef, who has forgotten
 ## 10. Who knows what, and when
 
 - In chapter I nobody may guess that the Herald is their father. Whoever plays it a second time should see it everywhere: that he never strikes at Rania, that he drives Youssef away from the water, the hand, her look.
-- Rania knows the knock from the first minute. She says "Mum's paper", and not "Dad's knock". That is her first lie in the game.
+- Rania has heard the knock since Tuesday and brings him there so that he hears it, too. She says so in part C. What she does not say: that a Hinge is somebody who was behind the door, that this is him, and whose key it is.
 - The Oracle is their mother: at the end of II.
 - The Herald was their father: the player in the kitchen in IV, Youssef at the end of IV. Rania has known it since the key.
 - That Youssef was in the water: Nader begins to say it in III, the player sees it in V.
@@ -369,6 +338,21 @@ Dialogue and notebook may use these. If you want to use another fact, put it int
 | A cup of cold water for one of the little ones | fact (the Gospel of Matthew). Only in the notebook, with its source | https://en.wikipedia.org/wiki/Matthew_10:42 |
 | Jasmine is sold in the street in summer, in the afternoon and evening, and men wear it on the ear | fact | https://en.wikipedia.org/wiki/Machmoum |
 | Makloub, a sandwich | fact | https://carthagemagazine.com/tunisian-sandwiches/ |
+
+Facts of chapter I that are on its postcards and in its notebook:
+
+| What | Mark | Source |
+|---|---|---|
+| The avenue was the Promenade de la Marine, then Avenue Jules-Ferry, and has had its present name since after 1956. It is 60 metres wide. Four rows of ficus until about 2000, two since. The statue of Ibn Khaldun has stood there since 1978 | fact | https://en.wikipedia.org/wiki/Avenue_Habib_Bourguiba |
+| Around 1855 the lake still reached into what is Avenue de Carthage today | fact | https://www.webdo.tn/fr/actualite/chroniques/1855-lavenue-bourguiba-se-nommait-promenade-de-marine/187402/ |
+| The municipal theatre opened on 20 November 1902 | fact | https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2tre_municipal_de_Tunis |
+| The first line of the light metro opened on 13 October 1985 | fact | https://en.wikipedia.org/wiki/Tunis_Light_Metro |
+| Bab el Bhar, the gate of the sea, also Porte de France | fact | https://en.wikipedia.org/wiki/Bab_el_Bhar |
+| The last days of Carthage | fact, as Appian tells it | https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-26/ |
+| The fire of seventeen days | as Florus tells it | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Florus/Epitome/1I*.html |
+| Cisterns below the houses of Carthage | fact | https://historyandarchaeologyonline.com/the-houses-of-punic-carthage |
+| Punic lamps of clay with two flames | fact | https://www.getty.edu/publications/ancientlamps/catalogue/1-4/ |
+| The galleries, the shut doors, the sign and the promise | invention | |
 
 ## 13. How we write
 

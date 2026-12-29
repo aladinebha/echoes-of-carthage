@@ -1,6 +1,7 @@
 import { type Entity, math, physics, world } from 'retro32';
 import type { Field } from './field';
 import { bearing, long, PI, soft, turned, wrap } from './kit';
+import { ThinThings } from './thin';
 
 const WALLS = 1;
 /** How far the view may go up and down. */
@@ -38,6 +39,8 @@ export class Eye {
   watch: { x: number; y: number; z: number; much: number } | undefined;
   /** A view that stands still, behind a page: where it is, and which way it looks. */
   still: Still | undefined;
+  /** A street between two rows of houses along x: from this z to that one it stays in it, and does not go under their arches. */
+  street: readonly [number, number] | undefined;
   /** Added to the distance: a boss is big. */
   back = 0;
   /** The opening of the view, in radians. */
@@ -51,6 +54,7 @@ export class Eye {
   private lockSide = 1;
   private round: { x: number; z: number; r: number } | undefined;
   private readonly light = world.find('Light of the eye');
+  private readonly thin = new ThinThings();
 
   constructor(
     private readonly entity: Entity | undefined,
@@ -158,6 +162,8 @@ export class Eye {
     else this.far += (Math.min(free, want) - this.far) * soft(3.2, dt);
     this.wide += (0 - this.wide) * soft(5, dt);
     this.show(this.far);
+    const [bx, , bz] = this.back3();
+    this.thin.update(this.x + bx * this.far, this.z + bz * this.far, hero.x, hero.z, locked ?? foes.find((f) => f.solid && hero.gap(f) < 4));
   }
 
   /** How far it can go back from where it looks at. */
@@ -170,6 +176,11 @@ export class Eye {
       const way = { x: cx * k + cz * s, y: cy, z: cz * k - cx * s };
       const hit = physics.raycast3D(from, way, { maxDistance: want + 0.4, mask: WALLS });
       if (hit) free = Math.min(free, Math.max(0.7, hit.distance - 0.35));
+    }
+    const s = this.street;
+    if (s && this.z > s[0] && this.z < s[1]) {
+      if (cz > 0.01) free = Math.min(free, Math.max(0.9, (s[1] - this.z) / cz));
+      else if (cz < -0.01) free = Math.min(free, Math.max(0.9, (s[0] - this.z) / cz));
     }
     const r = this.round;
     if (r) {

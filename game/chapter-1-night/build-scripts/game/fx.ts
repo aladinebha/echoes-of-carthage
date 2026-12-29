@@ -87,6 +87,44 @@ export class Effects {
     if (t) t.yaw = this.face;
   }
 
+  /** A blow that lands, in the colour of what it meets. */
+  hit(x: number, y: number, z: number, heavy: boolean, color: string): void {
+    world.effect(heavy ? 'fx-hit-heavy' : 'fx-hit-light', { x, y, z }, { color, size: heavy ? 0.85 : 1 });
+    this.flash(x, y, z, 0xffe0b0ff, heavy ? 0.8 : 0.4, heavy ? 0.12 : 0.08);
+  }
+
+  /** Iron that is met by iron in the right moment. */
+  parry(x: number, y: number, z: number): void {
+    world.effect('fx-parry', { x, y, z });
+    this.flash(x, y, z, 0xffe0a0ff, 1.8, 0.18);
+  }
+
+  /** Nothing holds the mud together any more. */
+  apart(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-fall-apart', { x, y, z }, { size });
+  }
+
+  shatters(x: number, y: number, z: number): void {
+    world.effect('fx-shatter', { x, y, z });
+    this.flash(x, y, z, 0xa8ecffff, 2, 0.25);
+  }
+
+  /** What stays where he was when he steps out of a moment, and where he comes back. */
+  steps(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-echo-step', { x, y: y + 0.02, z }, { size });
+  }
+
+  /** The ground breaks open. */
+  opens(x: number, y: number, z: number): void {
+    world.effect('fx-mouth', { x, y, z });
+    this.flash(x, y + 1, z, 0xff5a30ff, 2, 0.7);
+  }
+
+  /** Something very heavy comes down. */
+  quake(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-quake', { x, y, z }, { size });
+  }
+
   /** A ring that runs over the ground. */
   ring(x: number, y: number, z: number, size: number, tint: number, seconds: number): void {
     const e = this.take('Ring');
@@ -125,9 +163,9 @@ export class Effects {
     if (c === this.wasCold) return;
     this.wasCold = c;
     const look = world.look;
-    look.vignette = this.edges + (0.85 - this.edges) * c;
+    look.vignette = this.edges + (0.7 - this.edges) * c;
     look.fadeColor = 0x3f8fd0ff;
-    look.fade = c * 0.16;
+    look.fade = c * 0.07;
   }
 
   shake(strength: number, seconds: number): void {

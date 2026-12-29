@@ -5,6 +5,9 @@ import { bearing, long, turned } from './kit';
 /** How fast their feet go in the movement as it was made. */
 const NATURAL = 1.3;
 const [WEST, EAST] = [205, -236];
+/** Where the story begins, the middle of the avenue belongs to the two of them: the others turn round before it. */
+const FIRST = -206;
+const end = (lane: number): number => (Math.abs(lane) < 5 ? FIRST : EAST);
 
 interface Passer {
   readonly e: Entity;
@@ -30,7 +33,17 @@ export class Crowd {
       const e = world.find(`Passer ${i}`);
       const t = e?.transform3D;
       if (!e || !t) break;
-      const p: Passer = { e, x: t.x, z: t.z, way: i % 2 ? -1 : 1, lane: t.x, speed: rng.range(1.05, 1.5), yaw: t.yaw, aside: 0, gone: false };
+      const p: Passer = {
+        e,
+        x: t.x,
+        z: t.z < end(t.x) ? 2 * end(t.x) - t.z : t.z,
+        way: i % 2 ? -1 : 1,
+        lane: t.x,
+        speed: rng.range(1.05, 1.5),
+        yaw: t.yaw,
+        aside: 0,
+        gone: false,
+      };
       this.all.push(p);
       if (e.animation) e.animation.speed = p.speed / NATURAL;
     }
@@ -67,7 +80,7 @@ export class Crowd {
           continue;
         }
       } else if (p.z > WEST) p.way = -1;
-      else if (p.z < EAST) p.way = 1;
+      else if (p.z < end(p.lane)) p.way = 1;
       // They go round him, and do not walk through him.
       const ahead = (hero.z - p.z) * p.way;
       const want = ahead > -0.4 && ahead < 3 && Math.abs(hero.x - p.lane) < 0.9 ? (p.lane >= hero.x ? 0.95 : -0.95) : 0;

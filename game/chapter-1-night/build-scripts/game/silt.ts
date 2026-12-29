@@ -81,6 +81,10 @@ export class Silt extends Foe {
   private side = 1;
   private readonly path = new Way();
   private under = 0;
+  /** Whether it is in pieces, and which way the last blow went. */
+  private fallen = false;
+  private wayX = 0;
+  private wayZ = 0;
   private toX = 0;
   private toZ = 0;
   private next = 0;
@@ -232,15 +236,16 @@ export class Silt extends Foe {
   protected bleeds(b: Blow, x: number, y: number, z: number): void {
     const { fx } = this.field;
     fx.silt(x, y, z, b.kind === 'light' ? 12 : 24);
-    fx.star(x, y, z, b.kind === 'light' ? 0.9 : 1.5, 0xffe6c0ff);
+    fx.hit(x, y, z, b.kind !== 'light', '#ffe2b8');
   }
 
   protected override ends(): void {
     const flat = this.lies || this.doing === 'flies';
+    [this.wayX, this.wayZ] = [this.kx, this.kz];
     super.ends();
     this.under = 0;
-    if (!flat) this.play('down', 1.7, 0.08, 0.3);
-    else if (this.clip !== 'down') this.play('down', 1.4, 0.1, 1.35);
+    this.fallen = false;
+    if (!flat) this.play('down', 2.2, 0.06, 0.35);
     audio.play('sink', { at: this.entity, volume: 0.7, pitch: rng.range(0.9, 1.1) });
   }
 
@@ -255,9 +260,12 @@ export class Silt extends Foe {
   protected dies(dt: number): void {
     this.stop(dt);
     const { fx } = this.field;
-    if (this.since > 0.45) this.tall3(1 - smooth((this.since - 0.45) / 0.7));
-    if (this.since > 0.5 && this.since - dt <= 0.5) fx.silt(this.x, this.y + 0.3, this.z, 36);
-    if (this.since > 1.2) {
+    // For a moment it stands there as a figure. Then nothing holds the mud together any more.
+    if (this.since > 0.16 && !this.fallen) {
+      this.fallen = true;
+      fx.apart(this.x, this.y, this.z);
+      fx.silt(this.x, this.y + 0.8, this.z, 24);
+      this.field.pieces.mud(this, this.wayX, this.wayZ);
       this.climbing = false;
       this.deep(9);
       this.tall3(1);

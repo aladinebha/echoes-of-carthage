@@ -352,6 +352,9 @@ export class Hero extends Body {
     }
   }
 
+  /** Which stroke of the blow is under way, so that each throws what is loose once. */
+  private swept = -1;
+
   private blow(dt: number): void {
     const m: Move = MOVES[this.name ?? 'one'];
     const { pad, fx, can } = this.field;
@@ -384,7 +387,10 @@ export class Hero extends Body {
     }
     this.gravity = high ? 6 : GRAVITY;
     this.trail(this.at > first - 0.1 && this.at < last + 0.06);
-    if (m.hits.some(([a, b]) => this.at >= a && this.at <= b)) {
+    const now = m.hits.findIndex(([a, b]) => this.at >= a && this.at <= b);
+    if (now >= 0 && now !== this.swept) this.field.pieces.blow(this, m.kind);
+    this.swept = now;
+    if (now >= 0) {
       this.hit(m, this.charge > 0.55 ? 1.9 : 1);
       if (this.name === 'launch' && pad.down('heavy') && this.at > last - 0.05 && this.met.size > 0 && can.launch) {
         // He goes up with them.
@@ -656,6 +662,7 @@ export class Hero extends Body {
     const seen = this.body?.mesh;
     if (seen) seen.visible = false;
     fx.streak(true);
+    fx.steps(this.x, this.y, this.z);
     fx.flash(this.x, this.y + 1.1, this.z, 0x9fe8ffff, 2.4, 0.22);
     eye.push(0.11);
     audio.play('echo-step', { at: this.entity, volume: 0.8 });
@@ -667,6 +674,7 @@ export class Hero extends Body {
     const { fx } = this.field;
     if (this.body?.mesh) this.body.mesh.visible = true;
     fx.streak(false);
+    fx.steps(this.x, this.y, this.z, 0.7);
     this.safe = 0.12;
     this.glow = 1.4;
     [this.vx, this.vz] = [this.vx * 0.12, this.vz * 0.12];
@@ -693,7 +701,8 @@ export class Hero extends Body {
     const face = Math.abs(this.off(by.x, by.z)) < 1.9;
     if (this.doing === 'guard' && face && h.pale) {
       const [x, z] = [this.x + this.aheadX * 0.6, this.z + this.aheadZ * 0.6];
-      fx.sparks(x, this.y + 1.25, z, 16);
+      if (this.since < PARRY) fx.parry(x, this.y + 1.25, z);
+      else fx.sparks(x, this.y + 1.25, z, 16);
       audio.play('clang', { at: this.entity, volume: 0.8, pitch: rng.range(0.95, 1.1) });
       if (this.since < PARRY) {
         this.answer = 0.9;

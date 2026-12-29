@@ -1,4 +1,4 @@
-import { type Entity, math, world } from 'retro32';
+import { type Entity, math, physics, world } from 'retro32';
 import type { Field } from './field';
 import { long, smooth } from './kit';
 
@@ -41,6 +41,7 @@ export class Ripples {
   send(x: number, y: number, z: number, as: Ripple, from = 0.4): void {
     const entity = this.free.pop();
     if (!entity) return;
+    physics.blast({ x, y: y + 0.1, z }, 6, as.red ? 9 : 6, 0.6);
     this.all.push({ entity, as, x, y, z, r: from, met: false });
   }
 

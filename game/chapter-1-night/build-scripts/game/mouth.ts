@@ -71,9 +71,8 @@ export class Mouth implements Thing {
     const t = this.entity.transform3D;
     if (t) t.y = 0;
     fx.shake(0.14, 0.5);
-    fx.dust(this.x, 0.1, this.z, 26);
-    fx.silt(this.x, 0.2, this.z, 30);
-    fx.ring(this.x, 0.06, this.z, 2.6, 0xff8a4ac0, 0.7);
+    fx.opens(this.x, 0.02, this.z);
+    fx.silt(this.x, 0.2, this.z, 24);
     audio.play('crash', { at: { x: this.x, y: 0.5, z: this.z }, volume: 0.8, pitch: 0.85 });
   }
 
@@ -98,9 +97,9 @@ export class Mouth implements Thing {
 
   private burns(much: number): void {
     const l = this.light?.light;
-    if (l) l.intensity = much * 2.6;
+    if (l) l.intensity = much * 0.85;
     const m = this.flame?.mesh;
-    if (m) m.glowStrength = Math.min(4, much * 3);
+    if (m) m.glowStrength = much * 1.8;
     const p = this.smoke?.particles;
     if (p) p.playing = much > 0.3;
   }
@@ -133,7 +132,8 @@ export class Mouth implements Thing {
   breaks(): void {
     if (this.doing === 'broken' || this.doing === 'shut') return;
     [this.doing, this.since, this.who] = ['broken', 0, ''];
-    this.field.fx.sparks(this.x, 1.4, this.z, 34);
+    this.field.fx.hit(this.x, 1.4, this.z, true, '#ffb070');
+    this.field.fx.sparks(this.x, 1.4, this.z, 20);
     audio.play('shatter', { at: this.entity, volume: 0.9, pitch: 0.8 });
     audio.play('sink', { at: this.entity, volume: 0.8, pitch: 0.7 });
     if (this.lamp?.mesh) this.lamp.mesh.visible = false;

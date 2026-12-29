@@ -54,19 +54,27 @@ if on('stop'):
     s.box('granite',-L,L,0,.3,0,3.0,sides='xXYz',fine=1.2); s.box('white',-L,L,.301,.303,.42,.62,sides='Y',fine=4)
     for x in (-L,L): s.quad('granite',(x,.3,0),(x,.3,3),(x+np.sign(x)*2.6,.0,3),(x+np.sign(x)*2.6,.0,0),to=(x,50,1),fine=1.4)
     s.wall(-L,L,0,.3,0,3.0)
-    for c in (-8,8):
-        for x in (-3,-1,1,3): s.tube('steel',[(c+x,.3,2.55),(c+x,2.75,2.55),(c+x,2.86,1.0)],.045,7); 
-        s.box('steel',c-3.3,c+3.3,2.84,2.92,.75,2.75,fine=1.2); s.box('lamp',c-2.9,c+2.9,2.81,2.84,1.5,1.62,sides='y',fine=3,uv=(1,1))
-        for x in (-2,0): s.quad('pane',(c+x-.93,.55,2.56),(c+x+.93,.55,2.56),(c+x+.93,2.55,2.56),(c+x-.93,2.55,2.56),to=(c,1,-20),fine=3,uv=(1,1))
-        for y in (.52,2.58): s.tube('steel',[(c-3,y,2.55),(c+3,y,2.55)],.022,5,caps=False)
-        for z in (2.02,2.18,2.34): s.box('wood',c-2.6,c+.5,.74,.78,z-.06,z+.06,fine=1)
-        for x in (-2.3,.2): s.tube('steel',[(c+x,.3,2.2),(c+x,.74,2.2)],.03,6)
-        s.box('steel',c+1.08,c+2.92,.62,2.5,2.42,2.52,fine=1); s.quad('poster',(c+2.84,.7,2.415),(c+1.16,.7,2.415),(c+1.16,2.42,2.415),(c+2.84,2.42,2.415),to=(c+2,1,-20),fine=4,uv=(1,1))
-        s.wall(c-3.2,c+3.2,0,2.9,2.4,2.75)
-    for x in (-15.5,0,15.5): s.tube('steel',[(x,.3,2.8),(x,4.6,2.8),(x,4.75,1.9)],.05,7); s.box('lamp',x-.32,x+.32,4.68,4.72,1.55,2.0,sides='yzxX',fine=1,uv=(1,1)); s.box('steel',x-.34,x+.34,4.72,4.78,1.5,2.05,fine=1)
-    # the name of the stop, on two posts
-    for c in (-13.2,13.2): s.tube('steel',[(c-.9,.3,2.6),(c-.9,2.7,2.6)],.035,6); s.tube('steel',[(c+.9,.3,2.6),(c+.9,2.7,2.6)],.035,6); s.box('steel',c-1.0,c+1.0,1.95,2.65,2.56,2.62,fine=1); s.quad('sign',(c+.96,1.99,2.555),(c-.96,1.99,2.555),(c-.96,2.61,2.555),(c+.96,2.61,2.555),to=(c,2,-20),fine=4,uv=(1,1))
     s.write()
+# what stands on it is made one by one, so that whatever comes between the camera and him can step aside. The middle of each is the origin; it is made at depth D and moved there
+if on('shelter'):
+    s=Room('shelter',.2,2.2,.6); c=0; x=0; n0=len(s.parts)
+    for x in (-3,-1,1,3): s.tube('steel',[(c+x,.3,2.55),(c+x,2.75,2.55),(c+x,2.86,1.0)],.045,7); 
+    s.box('steel',c-3.3,c+3.3,2.84,2.92,.75,2.75,fine=1.2); s.box('lamp',c-2.9,c+2.9,2.81,2.84,1.5,1.62,sides='y',fine=3,uv=(1,1))
+    for x in (-2,0): s.quad('pane',(c+x-.93,.55,2.56),(c+x+.93,.55,2.56),(c+x+.93,2.55,2.56),(c+x-.93,2.55,2.56),to=(c,1,-20),fine=3,uv=(1,1))
+    for y in (.52,2.58): s.tube('steel',[(c-3,y,2.55),(c+3,y,2.55)],.022,5,caps=False)
+    for z in (2.02,2.18,2.34): s.box('wood',c-2.6,c+.5,.74,.78,z-.06,z+.06,fine=1)
+    for x in (-2.3,.2): s.tube('steel',[(c+x,.3,2.2),(c+x,.74,2.2)],.03,6)
+    s.box('steel',c+1.08,c+2.92,.62,2.5,2.42,2.52,fine=1); s.quad('poster',(c+2.84,.7,2.415),(c+1.16,.7,2.415),(c+1.16,2.42,2.415),(c+2.84,2.42,2.415),to=(c+2,1,-20),fine=4,uv=(1,1))
+    s.wall(c-3.2,c+3.2,0,2.9,.65,1.0)
+    s.move(n0,(0,0,-1.75),0); s.write()
+if on('stoplamp'):
+    s=Room('stoplamp',.2,2.2,.6); c=0; x=0; n0=len(s.parts)
+    s.tube('steel',[(x,.3,2.8),(x,4.6,2.8),(x,4.75,1.9)],.05,7); s.box('lamp',x-.32,x+.32,4.68,4.72,1.55,2.0,sides='yzxX',fine=1,uv=(1,1)); s.box('steel',x-.34,x+.34,4.72,4.78,1.5,2.05,fine=1)
+    s.move(n0,(0,0,-2.8),0); s.write()
+if on('stopname'):
+    s=Room('stopname',.2,2.2,.6); c=0; x=0; n0=len(s.parts)
+    s.tube('steel',[(c-.9,.3,2.6),(c-.9,2.7,2.6)],.035,6); s.tube('steel',[(c+.9,.3,2.6),(c+.9,2.7,2.6)],.035,6); s.box('steel',c-1.0,c+1.0,1.95,2.65,2.56,2.62,fine=1); s.quad('sign',(c+.96,1.99,2.555),(c-.96,1.99,2.555),(c-.96,2.61,2.555),(c+.96,2.61,2.555),to=(c,2,-20),fine=4,uv=(1,1))
+    s.move(n0,(0,0,-2.59),0); s.write()
 def umbrella(s,x,z,fold=False):
     """a square parasol of three metres"""
     n=len(s.parts); r,e,t=1.5,2.28,2.82

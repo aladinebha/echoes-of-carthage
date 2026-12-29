@@ -106,6 +106,7 @@ export default class Avenue extends Stage {
 
   protected override always(dt: number): void {
     for (const s of this.street) s.update(dt);
+    this.eye.street = this.hero.x < -44 ? [STOP.north + 1.4, STOP.south - 1.4] : undefined;
     for (const r of this.runners) r.update(dt);
     this.crowd2.update(dt);
     this.traffic.update(dt);
@@ -297,14 +298,18 @@ export default class Avenue extends Stage {
     // What happened once, white on black. Any button goes on.
     for (const words of lines) {
       for (let t = 0; t < 3.6; t += 1 / 60) {
+        // The sheet lies behind the words, and the fade of the picture would lie on them.
+        page.night(1);
+        world.look.fade = 0;
         page.heading('', words, smooth(t / 0.6) * (1 - smooth((t - 3) / 0.6)));
-        world.look.fade = 1;
         all += 1 / 60;
         yield;
         if (t > 0.4 && (this.pad.want('use', 1) || this.pad.want('light', 1) || this.pad.want('jump', 1))) break;
       }
     }
     page.heading('', '', 0);
+    page.night(0);
+    world.look.fade = 1;
     drift(all * 0);
     this.run(this.dawn(1.4));
   }

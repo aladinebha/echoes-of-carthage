@@ -26,9 +26,10 @@ S['input']={'actions':{
  'look':{'mouse':True,'gamepad':['RightStick']},
  'strike':A(['KeyJ'],['X'],['Left']),'heavyBlow':A(['KeyK'],['Y'],['Right']),'jump':A(['Space'],['A']),'dodge':A(['ShiftLeft','KeyL'],['B']),
  'echoStep':A(['KeyR','KeyO'],['RT']),'guard':A(['KeyF','KeyI'],['LB']),'lockOn':A(['KeyQ','KeyU'],['RB'],['Middle']),'interact':A(['KeyE','Enter'],['LT']),
+ 'notebook':A(['KeyN'],['Back']),
  'nextEnemy':A(['Tab'],['RightStick'],['WheelUp','WheelDown']),'confirm':A(['Enter'],None,['Left']),'pause':A(['Escape'],['Start'])}} # `jump`, `interact` and `confirm` also skip a scene that plays by itself
 V=g.variable
-V('cards','text','','The postcards that he has'); V('notes','text','','What they have found out'); V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
+V('cards','text','','The postcards that he has'); V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
 for n in WANT: importlib.import_module(n).make(g,lab,OUT)
 g.j['scenes']=WANT; g.j['entryScene']=WANT[0]
 for f in sorted(glob.glob(HERE+'/game/*.ts')):
@@ -39,10 +40,14 @@ for f in sorted(glob.glob(HERE+'/game/*.ts')):
 own={os.path.basename(f)[:-3] for f in glob.glob(HERE+'/game/*.ts') if 'export default class' in open(f).read()}
 for n in own-set(WANT):
     if os.path.exists(f'{OUT}/scripts/{n}.ts'): os.remove(f'{OUT}/scripts/{n}.ts')
+for id,side in(('young-image-0',512),('mother-image-0',512),('friend-image-0',512),('clerk-image-0',512),('p-taxi3',768),('t-rust',512),('n-concrete',512),('p-metal',512),('n-stone',768),('n-dark',512),('n-front-glow',512)):
+    if any(q['id']==id for q in g.j['assets']): g.small(id,side) # a scene should not need more than 192 MB of pictures at once
 g.prune()
 for f in glob.glob(HERE+'/game/*.ts'):
     if os.path.basename(f)[:-3] not in own-set(WANT): shutil.copy(f,f'{OUT}/scripts/') # the shared ones are no assets, and the clean-up takes them for leftovers
 json.dump(g.j,open(OUT+'/project.json','w'),ensure_ascii=False,indent=1)
+# the effects of Effekseer that the scripts play, with their pictures
+import efk; E_,T_=efk.assets(' '.join(open(f).read() for f in glob.glob(OUT+'/scripts/*.ts'))); g.j['assets']+=E_+efk.atlases(T_,OUT); g.j['files'].update(efk.files); json.dump(g.j,open(OUT+'/project.json','w'),ensure_ascii=False,indent=1)
 from share import share; share(OUT)
 # where one can walk: Recast reads the walls
 import subprocess

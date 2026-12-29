@@ -6,6 +6,7 @@ import type { Ghost, Hero } from './hero';
 import type { Hud } from './hud';
 import type { Blow } from './moves';
 import type { Pad } from './pad';
+import type { Pieces } from './pieces';
 import type { Style } from './style';
 
 /** Something in the street that can be struck, and may help. */
@@ -33,6 +34,7 @@ export interface Field {
   readonly pad: Pad;
   readonly eye: Eye;
   readonly fx: Effects;
+  readonly pieces: Pieces;
   readonly style: Style;
   readonly hud: Hud;
   readonly turns: Turns;

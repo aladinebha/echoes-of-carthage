@@ -275,6 +275,8 @@ export abstract class Foe extends Body {
     return [this.x + this.aheadX * 0.45, this.y + this.tall * 0.9, this.z + this.aheadZ * 0.45];
   }
 
+  private swept = -1;
+
   protected strikes(): void {
     const h = this.harm;
     if (!h) return;
@@ -285,6 +287,9 @@ export abstract class Foe extends Body {
       [this.vx, this.vz] = [this.aheadX * speed, this.aheadZ * speed];
       if (this.gap(this.field.hero) < 0.25) [this.vx, this.vz] = [this.vx * 0.2, this.vz * 0.2];
     }
+    const now = h.hits.findIndex(([a, b]) => this.at >= a && this.at <= b);
+    if (now >= 0 && now !== this.swept) this.field.pieces.blow(this, h.throws ? 'heavy' : 'light');
+    this.swept = now;
     h.hits.forEach(([a, b], i) => {
       if (this.at >= a && this.at <= b && !this.met.has(i) && this.reaches(h)) {
         const was = this.field.hero.take(h, this);

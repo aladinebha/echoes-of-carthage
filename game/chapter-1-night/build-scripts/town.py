@@ -19,12 +19,13 @@ class Town:
             if i not in have: g.model(i,f)
     def one(t,name,mesh,texture,x,z,turn=0,scale=None,y=0,rng=None,**k):
         t.n+=1; return t.s.mesh(name,(x,y,z),mesh,texture,turn=math.radians(turn),scale=scale,**({'range':list(rng)} if rng else {}),**k)
-    def room(t,name,room,x,z,turn=0,to=None,look={},y=0,frm=0,skip=(),parent=None,scale=None):
+    def room(t,name,room,x,z,turn=0,to=None,look={},y=0,frm=0,skip=(),parent=None,scale=None,thin=False):
         """a thing that a script has modelled, one part for each material; its lamps can be seen from far away"""
         d=json.load(open(f'{G8}/{room}.json')); out=[]
         for m in d['made']:
             if m in skip: continue
             tx,k=LOOKS.get(m,(None,{})); k={**k,**look.get(m,{})}; tx=k.pop('texture',tx); far=k.pop('to',to); out.append(t.s.mesh(f'{name} {m}',(x,y,z),f'{room}-{m}',tx,turn=math.radians(turn),scale=scale,parent=parent,**({'range':[frm,far]} if far else {}),**k))
+            if thin: t.s.all[-1]['components']['Tags']=['thin']
         return out
     def solid(t,name,room,x,z,turn=0,thin=False):
         """its walls, where they lie straight with the streets"""
@@ -43,11 +44,11 @@ class Town:
             w=WIDE[k]; m=p+way*w/2; p+=way*w; turn={('x',1):0,('x',-1):180,('z',1):90,('z',-1):-90}[(along,side)]; off=0
             if k=='house-r': off=3.4*(-1 if {('x',1):1,('x',-1):-1,('z',1):-1,('z',-1):1}[(along,side)]>0 else 1) # its tower stands to one side of its middle
             x,z=(m+off,front) if along=='x' else (front,m+off); t.house(f'{name} {i+1}',k,x,z,turn,(1,1+.02*((i*5)%4),1),near=near,windows=windows)
-    def street_lamps(t,places,near=(0,95)):
+    def street_lamps(t,places,near=(0,95),much=1):
         """(x, z, kind): kind 5 has five lanterns, 1 is a globe. Every one is a light, too"""
         for x,z,kind in places:
-            t.n+=1; room='lamp5' if kind==5 else 'globe'; t.room(f'{"Lantern" if kind==5 else "Globe"} {t.n}',room,x,z,turn=0,to=near[1],look={'lamp':{'to':420,'glowStrength':2.1 if kind==5 else 1.9,'tint':'#ffe2b0','glow':'white'}})
-            t.s.lamp(f'Light {t.n}',(x,3.7 if kind==5 else 3.2,z),'#ffb060' if kind==5 else '#ffc27c',19 if kind==5 else 17,2.1 if kind==5 else 1.9)
+            t.n+=1; room='lamp5' if kind==5 else 'globe'; t.room(f'{"Lantern" if kind==5 else "Globe"} {t.n}',room,x,z,turn=0,to=near[1],thin=True,look={'lamp':{'to':420,'glowStrength':2.1 if kind==5 else 1.9,'tint':'#ffe2b0','glow':'white'}})
+            t.s.lamp(f'Light {t.n}',(x,3.7 if kind==5 else 3.2,z),'#ffb060' if kind==5 else '#ffc27c',19 if kind==5 else 17,(2.1 if kind==5 else 1.9)*much)
     def grounds(t,which):
         for w in which:
             if w in GR:
@@ -128,16 +129,21 @@ class Town:
         s=t.s; t.room('Rails','gr-rails',0,0,look={'iron':{'tint':'#9aa0a8','gloss':.8},'dark':{'tint':'#1a1b20'}})
         t.row('Paris east',['house-a','deco-c','house-d','house-b','house-c'],(-46,-1),83.6,'x',1); t.row('Paris west',['deco-a','house-c','house-b','deco-b','house-d','house-a'],(-49.5,-1),100.4,'x',-1)
         t.room('Stop west','stop',-122,95.95,0,140,scale=[1,.93,1]); t.solid('Stop west','stop',-122,95.95,0); t.room('Stop east','stop',-122,88.55,180,140,scale=[1,.93,1]); t.solid('Stop east','stop',-122,88.55,180)
+        for side,z,q,a in(('west',95.95,1,0),('east',88.55,-1,180)):
+            for i,x in enumerate((-8,8)): t.room(f'Shelter {side} {i+1}','shelter',-122+x*q,z+1.75*q,a,140,scale=[1,.93,1],thin=True); t.solid(f'Shelter {side} {i+1}','shelter',-122+x*q,z+1.75*q,a,thin=True)
+            for i,x in enumerate((-15.5,0,15.5)): t.room(f'Stop lamp {side} {i+1}','stoplamp',-122+x*q,z+2.8*q,a,140,scale=[1,.93,1],thin=True)
+            for i,x in enumerate((-13.2,13.2)): t.room(f'Stop name {side} {i+1}','stopname',-122+x*q,z+2.59*q,a,140,scale=[1,.93,1],thin=True)
+        for i,(x,z) in enumerate(((-114.5,97.6),(-121,97.6),(-127.5,97.6),(-117,87),(-126,87))): s.lamp(f'Light of the stop {i+1}',(x,2.35,z),'#e8ecff',9,.8)
         # the wire over the tracks, and what holds it
         for c in (90.6,93.9): t.one(f'Wire {c}','box',None,55,c,0,[414,.022,.022],y=5.6,tint='#15151a')
         for i,x in enumerate(range(-150,-30,24)): t.one(f'Wire over {i+1}','box',None,x,92.1,0,[.025,.025,17],y=6.1,tint='#15151a',rng=(0,80))
         t.street_lamps([(x,z,5) for x in (-44,-66,-88,-104,-140) for z in ((86.0,) if (x//2)%2 else (98.6,))])
-    def tram(t,name,x,z,turn=0,riders=True,root=None):
+    def tram(t,name,x,z,turn=0,riders=False,root=None):
         """a train of two cars with people in it. It hangs on one thing, so that a script can move it"""
         s=t.s; r=s.add(name,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))})
         for i,o in enumerate((8.05,-8.05)):
-            s.mesh(f'{name} car {i+1}',(o,.06,0),'citadis','p-citadis',turn=0 if i==0 else math.pi,parent=r,glow='n-tram-glow',glowStrength=1.5,gloss=.55,relief=.2)
-            if riders: s.mesh(f'{name} riders {i+1}',(o,.06,0),'riders-black','white',turn=0 if i==0 else math.pi,parent=r,tint='#1a1410',unlit=True,range=[0,70])
+            s.mesh(f'{name} car {i+1}',(o,.06,0),'citadis','p-citadis',turn=0 if i==0 else math.pi,parent=r,glow='n-tram-glow',glowStrength=.8,gloss=.55,relief=.2)
+            if riders: s.mesh(f'{name} riders {i+1}',(o,.06,0),'riders-black','white',turn=0 if i==0 else math.pi,parent=r,tint='#5a4632',unlit=True,range=[0,70])
         return r
     def clock(t):
         """the square of the clock tower: water, fence, flags, light from below"""

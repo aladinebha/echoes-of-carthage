@@ -1,4 +1,4 @@
-import { audio, Behavior, cinematics, type Entity, math, rng, saves, vars, world } from 'retro32';
+import { audio, Behavior, cinematics, type Entity, input, math, rng, saves, vars, world } from 'retro32';
 import { apart, type Body } from './body';
 import { type Card, owned, shows } from './cards';
 import { Eye, view } from './eye';
@@ -8,7 +8,10 @@ import { Effects } from './fx';
 import { Ghost, Hero } from './hero';
 import { Hud } from './hud';
 import { bearing, long, smooth, type Tale, wait } from './kit';
+import { notebook } from './notebook';
 import { Pad } from './pad';
+import { Page } from './page';
+import { Pieces } from './pieces';
 import { Bot } from './pilot';
 import { Style } from './style';
 
@@ -71,6 +74,7 @@ export abstract class Stage extends Behavior implements Field {
   pad!: Pad;
   eye!: Eye;
   fx!: Effects;
+  pieces!: Pieces;
   style!: Style;
   hud!: Hud;
   foes: Foe[] = [];
@@ -131,6 +135,7 @@ export abstract class Stage extends Behavior implements Field {
     if (!at) throw new Error('nobody here is called Youssef');
     this.pad = new Pad();
     this.fx = new Effects();
+    this.pieces = new Pieces();
     this.style = new Style();
     this.hud = new Hud(this);
     this.hero = new Hero(at, this);
@@ -251,6 +256,7 @@ export abstract class Stage extends Behavior implements Field {
         stage.hud.say('', '', 0, 0);
         stage.hud.shown = true;
         stage.eye.settle(stage.hero.yaw);
+        if (owned().length === 1) stage.hud.hint('Your notebook keeps it:  N,  or  Back', 7);
       },
     });
   }
@@ -283,6 +289,12 @@ export abstract class Stage extends Behavior implements Field {
     const { hero, hud, pad } = this;
     hud.prompt = '';
     if (hero.busy || this.doing || !hud.shown) return;
+    if (input.pressed('notebook') && !this.fighting && hero.ground) {
+      this.reading = notebook(new Page(), world.scene);
+      hud.shown = false;
+      hero.hold();
+      return;
+    }
     let [best, what]: [number, Goal | undefined] = [99, undefined];
     for (const g of [this.goal, ...(this.fighting ? [] : this.offers)]) {
       if (!g?.prompt || !this.at(g)) continue;
@@ -480,8 +492,19 @@ export abstract class Stage extends Behavior implements Field {
     else this.hero.answer = 0.7;
   }
 
+  /** The notebook is open: nothing else goes on. */
+  private reading: Tale | undefined;
+
   onUpdate(dt: number): void {
     const { hero, foes, pad } = this;
+    if (this.reading) {
+      this.hud.update(dt);
+      if (!this.reading.next().done) return;
+      this.reading = undefined;
+      this.hud.shown = true;
+      pad.forget();
+      hero.release();
+    }
     this.clock += dt;
     this.bot?.update(dt);
     pad.read();
@@ -509,6 +532,7 @@ export abstract class Stage extends Behavior implements Field {
     this.fx.face = this.eye.yaw;
     this.fx.follow(hero.x, hero.y, hero.z);
     this.fx.update(dt);
+    this.pieces.update(dt);
     this.mark();
     this.guide();
     this.hud.update(dt);

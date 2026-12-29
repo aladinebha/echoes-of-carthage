@@ -467,7 +467,7 @@ export class Herald extends Foe {
     } else if (h.name === 'leap' && this.at >= 0.98) this.hall.ripples.send(this.x, this.y, this.z, { speed: 9, far: 6, high: 0.5, harm: 8, red: false });
     else if (h.name !== 'wait' || this.at < 1.6) return;
     this.sent = true;
-    fx.dust(ax, this.y, az, 16);
+    fx.quake(ax, this.y, az);
     fx.sparks(ax, this.y + 0.2, az, 14);
     fx.shake(0.13, 0.35);
     audio.play('slam', { at: this.entity, volume: 1, near: 6, far: 50 });
@@ -677,7 +677,7 @@ export class Herald extends Foe {
     const { fx } = this.field;
     fx.sparks(x, y, z, b.harm > 14 ? 16 : 8);
     fx.silt(x, y, z, b.harm > 14 ? 14 : 7);
-    fx.star(x, y, z, b.harm > 14 ? 1.6 : 1, 0xffc0a0ff);
+    fx.hit(x, y, z, b.harm > 14, '#ffc8a4');
   }
 
   protected override hand(): readonly [number, number, number] {
