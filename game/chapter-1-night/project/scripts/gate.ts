@@ -65,9 +65,10 @@ export default class Gate extends Stage {
   protected override always(dt: number): void {
     for (const m of this.mouths) m.update(dt);
     for (const s of this.shots) s.update(dt);
-    this.water.update(dt);
+    this.water.update(dt, this.eye.place, this.hero);
+    this.air.rain = 'rises';
     this.ripples.update(dt);
-    this.rania.update(dt);
+    this.rania.update(dt, this.eye);
     const l = world.find('Red light of the gate')?.light;
     if (l) l.intensity = 2.3 + 0.35 * math.sin(this.clock * 1.7) + 0.2 * math.sin(this.clock * 5.1);
   }
@@ -100,7 +101,13 @@ export default class Gate extends Stage {
     const card = CARDS.find((c) => c.id === 'cathedral');
     if (card) this.card(card);
     hud.task('Follow the knocking to the old gate', 8);
-    this.chat(['Rania', 'Look at the sky.'], ['Youssef', "That's not the sun. It set hours ago."], ['Rania', "It's right above Bab el Bhar."]);
+    this.chat(
+      ['Rania', 'Look at the sky.'],
+      ['Youssef', "That's not the sun. It set hours ago."],
+      ['Rania', "It's right above Bab el Bhar."],
+      ['Youssef', "And the rain's falling up."],
+      ['Rania', 'I noticed.'],
+    );
     yield* until(() => hero.z > 276);
     yield* until(() => !hud.talking);
     this.chat(

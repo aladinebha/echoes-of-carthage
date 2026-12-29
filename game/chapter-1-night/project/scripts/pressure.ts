@@ -1,4 +1,4 @@
-import { audio, type Entity, math, rng, world } from 'retro32';
+import { audio, type Effect, type Entity, math, rng, world } from 'retro32';
 import type { Field } from './field';
 import { long, smooth } from './kit';
 
@@ -12,10 +12,11 @@ const ALL = 3 * (SHORT + GAP) + LONG + 1.7;
 export class Jet {
   private t: number;
   private on = false;
-  private readonly x: number;
-  private readonly y: number;
-  private readonly z: number;
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
   private readonly light: Entity | undefined;
+  private blows: Effect | undefined;
 
   constructor(
     private readonly entity: Entity,
@@ -42,8 +43,8 @@ export class Jet {
     const on = long1 || (t < part && t % (SHORT + GAP) < SHORT);
     if (on !== this.on) {
       this.on = on;
-      const p = this.entity.particles;
-      if (p) p.playing = on;
+      this.blows?.end();
+      this.blows = on ? world.effect('fx-jet', this, { yaw: -math.PI / 2 }) : undefined;
       if (on) audio.play('hiss', { at: this.entity, volume: long1 ? 0.9 : 0.6, pitch: long1 ? 0.8 : 1.15, near: 3, far: 26 });
     }
     const m = this.light?.mesh;
@@ -67,18 +68,13 @@ export class Valve {
   private readonly needle: Entity | undefined;
   private readonly lamp: Entity | undefined;
   private readonly bulb: Entity | undefined;
-  private readonly steam: Entity | undefined;
+  private steam: Effect | undefined;
   private click = 0;
 
   constructor(wheel: Entity, n: number) {
     const t = wheel.transform3D;
     [this.wheel, this.x, this.y, this.z] = [wheel, t?.x ?? 0, t?.y ?? 0, t?.z ?? 0];
-    [this.needle, this.lamp, this.bulb, this.steam] = [
-      world.find(`Needle ${n}`),
-      world.find(`Signal ${n}`),
-      world.find(`Signal bulb ${n}`),
-      world.find(`Steam ${n}`),
-    ];
+    [this.needle, this.lamp, this.bulb] = [world.find(`Needle ${n}`), world.find(`Signal ${n}`), world.find(`Signal bulb ${n}`)];
   }
 
   get done(): boolean {
@@ -108,8 +104,12 @@ export class Valve {
     const color = this.done ? 0xcfe0ea : this.loaded ? 0xff4630 : 0x5fffc0;
     if (l) [l.color, l.intensity] = [color, this.done ? 0.5 : this.loaded ? 1.3 : 1.7];
     if (b) b.tint = ((color << 8) | 0xff) >>> 0;
-    const p = this.steam?.particles;
-    if (p) p.playing = this.loaded && !this.done;
+    const much = this.loaded && !this.done;
+    if (much && !this.steam) this.steam = world.effect('fx-leak', { x: this.x, y: 4.9, z: -75.1 }, { yaw: math.PI });
+    if (!much && this.steam) {
+      this.steam.end();
+      this.steam = undefined;
+    }
     const t = this.wheel.transform3D;
     if (t) t.x = this.x + (this.loaded && !this.done ? rng.range(-0.02, 0.02) : 0);
   }

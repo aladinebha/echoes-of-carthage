@@ -49792,24 +49792,20 @@
           ],
           "scale": [
             33,
-            4.6,
+            5.4,
             1
           ]
         },
         "MeshRenderer": {
           "mesh": "fx-curtain",
-          "texture": "white",
+          "texture": "n-watersheet",
           "blend": "glass",
-          "tint": "#16405a96",
+          "tint": "#ffffff00",
           "doubleSided": true,
-          "unlit": false,
           "visible": false,
           "gloss": 0.9,
           "edge": 0.5
-        },
-        "Tags": [
-          "sheet"
-        ]
+        }
       }
     },
     {
@@ -49820,152 +49816,28 @@
           "position": [
             -6,
             -0.05,
-            436.12
-          ],
-          "scale": [
-            33,
-            4.9,
-            1
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-curtain",
-          "texture": "wave",
-          "blend": "light",
-          "tint": "#58b8f080",
-          "doubleSided": true,
-          "unlit": true,
-          "visible": false
-        },
-        "Tags": [
-          "strand"
-        ]
-      }
-    },
-    {
-      "id": 1511,
-      "name": "Water wall 3",
-      "components": {
-        "Transform3D": {
-          "position": [
-            -6,
-            -0.05,
-            435.75
-          ],
-          "scale": [
-            -33,
-            3.4,
-            1
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-curtain",
-          "texture": "wave",
-          "blend": "light",
-          "tint": "#58b8f080",
-          "doubleSided": true,
-          "unlit": true,
-          "visible": false
-        },
-        "Tags": [
-          "strand"
-        ]
-      }
-    },
-    {
-      "id": 1512,
-      "name": "Water wall 4",
-      "components": {
-        "Transform3D": {
-          "position": [
-            -6,
-            -0.05,
             498
           ],
           "scale": [
             33,
-            4.6,
+            5.4,
             1
           ]
         },
         "MeshRenderer": {
           "mesh": "fx-curtain",
-          "texture": "white",
+          "texture": "n-watersheet",
           "blend": "glass",
-          "tint": "#16405a96",
+          "tint": "#ffffff00",
           "doubleSided": true,
-          "unlit": false,
           "visible": false,
           "gloss": 0.9,
           "edge": 0.5
-        },
-        "Tags": [
-          "sheet"
-        ]
+        }
       }
     },
     {
-      "id": 1513,
-      "name": "Water wall 5",
-      "components": {
-        "Transform3D": {
-          "position": [
-            -6,
-            -0.05,
-            498.12
-          ],
-          "scale": [
-            33,
-            4.9,
-            1
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-curtain",
-          "texture": "wave",
-          "blend": "light",
-          "tint": "#58b8f080",
-          "doubleSided": true,
-          "unlit": true,
-          "visible": false
-        },
-        "Tags": [
-          "strand"
-        ]
-      }
-    },
-    {
-      "id": 1514,
-      "name": "Water wall 6",
-      "components": {
-        "Transform3D": {
-          "position": [
-            -6,
-            -0.05,
-            497.75
-          ],
-          "scale": [
-            -33,
-            3.4,
-            1
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-curtain",
-          "texture": "wave",
-          "blend": "light",
-          "tint": "#58b8f080",
-          "doubleSided": true,
-          "unlit": true,
-          "visible": false
-        },
-        "Tags": [
-          "strand"
-        ]
-      }
-    },
-    {
-      "id": 1515,
+      "id": 1511,
       "name": "Broken paving",
       "components": {
         "Transform3D": {
@@ -49990,7 +49862,7 @@
       }
     },
     {
-      "id": 1516,
+      "id": 1512,
       "name": "Youssef",
       "components": {
         "Transform3D": {
@@ -50040,9 +49912,9 @@
       }
     },
     {
-      "id": 1517,
+      "id": 1513,
       "name": "SmartRigArmature",
-      "parent": 1516,
+      "parent": 1512,
       "components": {
         "Transform3D": {
           "position": [
@@ -50065,9 +49937,9 @@
       }
     },
     {
-      "id": 1518,
+      "id": 1514,
       "name": "Hips",
-      "parent": 1517,
+      "parent": 1513,
       "components": {
         "Transform3D": {
           "position": [
@@ -50092,9 +49964,9 @@
       }
     },
     {
-      "id": 1519,
+      "id": 1515,
       "name": "Spine02",
-      "parent": 1518,
+      "parent": 1514,
       "components": {
         "Transform3D": {
           "position": [
@@ -50119,9 +49991,9 @@
       }
     },
     {
-      "id": 1520,
+      "id": 1516,
       "name": "Spine01",
-      "parent": 1519,
+      "parent": 1515,
       "components": {
         "Transform3D": {
           "position": [
@@ -50146,9 +50018,9 @@
       }
     },
     {
-      "id": 1521,
+      "id": 1517,
       "name": "Spine",
-      "parent": 1520,
+      "parent": 1516,
       "components": {
         "Transform3D": {
           "position": [
@@ -50173,9 +50045,9 @@
       }
     },
     {
-      "id": 1522,
+      "id": 1518,
       "name": "neck",
-      "parent": 1521,
+      "parent": 1517,
       "components": {
         "Transform3D": {
           "position": [
@@ -50200,9 +50072,9 @@
       }
     },
     {
-      "id": 1523,
+      "id": 1519,
       "name": "Head",
-      "parent": 1522,
+      "parent": 1518,
       "components": {
         "Transform3D": {
           "position": [
@@ -50227,9 +50099,9 @@
       }
     },
     {
-      "id": 1524,
+      "id": 1520,
       "name": "head_end",
-      "parent": 1523,
+      "parent": 1519,
       "components": {
         "Transform3D": {
           "position": [
@@ -50248,9 +50120,9 @@
       }
     },
     {
-      "id": 1525,
+      "id": 1521,
       "name": "headfront",
-      "parent": 1523,
+      "parent": 1519,
       "components": {
         "Transform3D": {
           "position": [
@@ -50263,9 +50135,9 @@
       }
     },
     {
-      "id": 1526,
+      "id": 1522,
       "name": "LeftShoulder",
-      "parent": 1521,
+      "parent": 1517,
       "components": {
         "Transform3D": {
           "position": [
@@ -50290,9 +50162,9 @@
       }
     },
     {
-      "id": 1527,
+      "id": 1523,
       "name": "LeftArm",
-      "parent": 1526,
+      "parent": 1522,
       "components": {
         "Transform3D": {
           "position": [
@@ -50317,9 +50189,9 @@
       }
     },
     {
-      "id": 1528,
+      "id": 1524,
       "name": "LeftForeArm",
-      "parent": 1527,
+      "parent": 1523,
       "components": {
         "Transform3D": {
           "position": [
@@ -50344,9 +50216,9 @@
       }
     },
     {
-      "id": 1529,
+      "id": 1525,
       "name": "LeftHand",
-      "parent": 1528,
+      "parent": 1524,
       "components": {
         "Transform3D": {
           "position": [
@@ -50371,9 +50243,9 @@
       }
     },
     {
-      "id": 1530,
+      "id": 1526,
       "name": "LeftHandThumb1",
-      "parent": 1529,
+      "parent": 1525,
       "components": {
         "Transform3D": {
           "position": [
@@ -50398,9 +50270,9 @@
       }
     },
     {
-      "id": 1531,
+      "id": 1527,
       "name": "LeftHandThumb2",
-      "parent": 1530,
+      "parent": 1526,
       "components": {
         "Transform3D": {
           "position": [
@@ -50425,9 +50297,9 @@
       }
     },
     {
-      "id": 1532,
+      "id": 1528,
       "name": "LeftHandThumb3",
-      "parent": 1531,
+      "parent": 1527,
       "components": {
         "Transform3D": {
           "position": [
@@ -50452,9 +50324,9 @@
       }
     },
     {
-      "id": 1533,
+      "id": 1529,
       "name": "LeftHandThumb4",
-      "parent": 1532,
+      "parent": 1528,
       "components": {
         "Transform3D": {
           "position": [
@@ -50473,9 +50345,9 @@
       }
     },
     {
-      "id": 1534,
+      "id": 1530,
       "name": "LeftHandPinky1",
-      "parent": 1529,
+      "parent": 1525,
       "components": {
         "Transform3D": {
           "position": [
@@ -50500,9 +50372,9 @@
       }
     },
     {
-      "id": 1535,
+      "id": 1531,
       "name": "LeftHandPinky2",
-      "parent": 1534,
+      "parent": 1530,
       "components": {
         "Transform3D": {
           "position": [
@@ -50527,9 +50399,9 @@
       }
     },
     {
-      "id": 1536,
+      "id": 1532,
       "name": "LeftHandPinky3",
-      "parent": 1535,
+      "parent": 1531,
       "components": {
         "Transform3D": {
           "position": [
@@ -50554,9 +50426,9 @@
       }
     },
     {
-      "id": 1537,
+      "id": 1533,
       "name": "LeftHandPinky4",
-      "parent": 1536,
+      "parent": 1532,
       "components": {
         "Transform3D": {
           "position": [
@@ -50575,9 +50447,9 @@
       }
     },
     {
-      "id": 1538,
+      "id": 1534,
       "name": "LeftHandRing1",
-      "parent": 1529,
+      "parent": 1525,
       "components": {
         "Transform3D": {
           "position": [
@@ -50602,9 +50474,9 @@
       }
     },
     {
-      "id": 1539,
+      "id": 1535,
       "name": "LeftHandRing2",
-      "parent": 1538,
+      "parent": 1534,
       "components": {
         "Transform3D": {
           "position": [
@@ -50629,9 +50501,9 @@
       }
     },
     {
-      "id": 1540,
+      "id": 1536,
       "name": "LeftHandRing3",
-      "parent": 1539,
+      "parent": 1535,
       "components": {
         "Transform3D": {
           "position": [
@@ -50656,9 +50528,9 @@
       }
     },
     {
-      "id": 1541,
+      "id": 1537,
       "name": "LeftHandRing4",
-      "parent": 1540,
+      "parent": 1536,
       "components": {
         "Transform3D": {
           "position": [
@@ -50677,9 +50549,9 @@
       }
     },
     {
-      "id": 1542,
+      "id": 1538,
       "name": "LeftHandMiddle1",
-      "parent": 1529,
+      "parent": 1525,
       "components": {
         "Transform3D": {
           "position": [
@@ -50704,9 +50576,9 @@
       }
     },
     {
-      "id": 1543,
+      "id": 1539,
       "name": "LeftHandMiddle2",
-      "parent": 1542,
+      "parent": 1538,
       "components": {
         "Transform3D": {
           "position": [
@@ -50731,9 +50603,9 @@
       }
     },
     {
-      "id": 1544,
+      "id": 1540,
       "name": "LeftHandMiddle3",
-      "parent": 1543,
+      "parent": 1539,
       "components": {
         "Transform3D": {
           "position": [
@@ -50758,9 +50630,9 @@
       }
     },
     {
-      "id": 1545,
+      "id": 1541,
       "name": "LeftHand_End",
-      "parent": 1544,
+      "parent": 1540,
       "components": {
         "Transform3D": {
           "position": [
@@ -50773,9 +50645,9 @@
       }
     },
     {
-      "id": 1546,
+      "id": 1542,
       "name": "LeftHandIndex1",
-      "parent": 1529,
+      "parent": 1525,
       "components": {
         "Transform3D": {
           "position": [
@@ -50800,9 +50672,9 @@
       }
     },
     {
-      "id": 1547,
+      "id": 1543,
       "name": "LeftHandIndex2",
-      "parent": 1546,
+      "parent": 1542,
       "components": {
         "Transform3D": {
           "position": [
@@ -50827,9 +50699,9 @@
       }
     },
     {
-      "id": 1548,
+      "id": 1544,
       "name": "LeftHandIndex3",
-      "parent": 1547,
+      "parent": 1543,
       "components": {
         "Transform3D": {
           "position": [
@@ -50854,9 +50726,9 @@
       }
     },
     {
-      "id": 1549,
+      "id": 1545,
       "name": "LeftHandIndex4",
-      "parent": 1548,
+      "parent": 1544,
       "components": {
         "Transform3D": {
           "position": [
@@ -50875,9 +50747,9 @@
       }
     },
     {
-      "id": 1550,
+      "id": 1546,
       "name": "RightShoulder",
-      "parent": 1521,
+      "parent": 1517,
       "components": {
         "Transform3D": {
           "position": [
@@ -50902,9 +50774,9 @@
       }
     },
     {
-      "id": 1551,
+      "id": 1547,
       "name": "RightArm",
-      "parent": 1550,
+      "parent": 1546,
       "components": {
         "Transform3D": {
           "position": [
@@ -50929,9 +50801,9 @@
       }
     },
     {
-      "id": 1552,
+      "id": 1548,
       "name": "RightForeArm",
-      "parent": 1551,
+      "parent": 1547,
       "components": {
         "Transform3D": {
           "position": [
@@ -50956,9 +50828,9 @@
       }
     },
     {
-      "id": 1553,
+      "id": 1549,
       "name": "RightHand",
-      "parent": 1552,
+      "parent": 1548,
       "components": {
         "Transform3D": {
           "position": [
@@ -50983,9 +50855,9 @@
       }
     },
     {
-      "id": 1554,
+      "id": 1550,
       "name": "RightHandThumb1",
-      "parent": 1553,
+      "parent": 1549,
       "components": {
         "Transform3D": {
           "position": [
@@ -51010,9 +50882,9 @@
       }
     },
     {
-      "id": 1555,
+      "id": 1551,
       "name": "RightHandThumb2",
-      "parent": 1554,
+      "parent": 1550,
       "components": {
         "Transform3D": {
           "position": [
@@ -51037,9 +50909,9 @@
       }
     },
     {
-      "id": 1556,
+      "id": 1552,
       "name": "RightHandThumb3",
-      "parent": 1555,
+      "parent": 1551,
       "components": {
         "Transform3D": {
           "position": [
@@ -51064,9 +50936,9 @@
       }
     },
     {
-      "id": 1557,
+      "id": 1553,
       "name": "RightHandThumb4",
-      "parent": 1556,
+      "parent": 1552,
       "components": {
         "Transform3D": {
           "position": [
@@ -51085,9 +50957,9 @@
       }
     },
     {
-      "id": 1558,
+      "id": 1554,
       "name": "RightHandPinky1",
-      "parent": 1553,
+      "parent": 1549,
       "components": {
         "Transform3D": {
           "position": [
@@ -51112,9 +50984,9 @@
       }
     },
     {
-      "id": 1559,
+      "id": 1555,
       "name": "RightHandPinky2",
-      "parent": 1558,
+      "parent": 1554,
       "components": {
         "Transform3D": {
           "position": [
@@ -51139,9 +51011,9 @@
       }
     },
     {
-      "id": 1560,
+      "id": 1556,
       "name": "RightHandPinky3",
-      "parent": 1559,
+      "parent": 1555,
       "components": {
         "Transform3D": {
           "position": [
@@ -51166,9 +51038,9 @@
       }
     },
     {
-      "id": 1561,
+      "id": 1557,
       "name": "RightHandPinky4",
-      "parent": 1560,
+      "parent": 1556,
       "components": {
         "Transform3D": {
           "position": [
@@ -51187,9 +51059,9 @@
       }
     },
     {
-      "id": 1562,
+      "id": 1558,
       "name": "RightHandRing1",
-      "parent": 1553,
+      "parent": 1549,
       "components": {
         "Transform3D": {
           "position": [
@@ -51214,9 +51086,9 @@
       }
     },
     {
-      "id": 1563,
+      "id": 1559,
       "name": "RightHandRing2",
-      "parent": 1562,
+      "parent": 1558,
       "components": {
         "Transform3D": {
           "position": [
@@ -51241,9 +51113,9 @@
       }
     },
     {
-      "id": 1564,
+      "id": 1560,
       "name": "RightHandRing3",
-      "parent": 1563,
+      "parent": 1559,
       "components": {
         "Transform3D": {
           "position": [
@@ -51268,9 +51140,9 @@
       }
     },
     {
-      "id": 1565,
+      "id": 1561,
       "name": "RightHandRing4",
-      "parent": 1564,
+      "parent": 1560,
       "components": {
         "Transform3D": {
           "position": [
@@ -51289,9 +51161,9 @@
       }
     },
     {
-      "id": 1566,
+      "id": 1562,
       "name": "RightHandMiddle1",
-      "parent": 1553,
+      "parent": 1549,
       "components": {
         "Transform3D": {
           "position": [
@@ -51316,9 +51188,9 @@
       }
     },
     {
-      "id": 1567,
+      "id": 1563,
       "name": "RightHandMiddle2",
-      "parent": 1566,
+      "parent": 1562,
       "components": {
         "Transform3D": {
           "position": [
@@ -51343,9 +51215,9 @@
       }
     },
     {
-      "id": 1568,
+      "id": 1564,
       "name": "RightHandMiddle3",
-      "parent": 1567,
+      "parent": 1563,
       "components": {
         "Transform3D": {
           "position": [
@@ -51370,9 +51242,9 @@
       }
     },
     {
-      "id": 1569,
+      "id": 1565,
       "name": "RightHand_End",
-      "parent": 1568,
+      "parent": 1564,
       "components": {
         "Transform3D": {
           "position": [
@@ -51391,9 +51263,9 @@
       }
     },
     {
-      "id": 1570,
+      "id": 1566,
       "name": "RightHandIndex1",
-      "parent": 1553,
+      "parent": 1549,
       "components": {
         "Transform3D": {
           "position": [
@@ -51418,9 +51290,9 @@
       }
     },
     {
-      "id": 1571,
+      "id": 1567,
       "name": "RightHandIndex2",
-      "parent": 1570,
+      "parent": 1566,
       "components": {
         "Transform3D": {
           "position": [
@@ -51445,9 +51317,9 @@
       }
     },
     {
-      "id": 1572,
+      "id": 1568,
       "name": "RightHandIndex3",
-      "parent": 1571,
+      "parent": 1567,
       "components": {
         "Transform3D": {
           "position": [
@@ -51472,9 +51344,9 @@
       }
     },
     {
-      "id": 1573,
+      "id": 1569,
       "name": "RightHandIndex4",
-      "parent": 1572,
+      "parent": 1568,
       "components": {
         "Transform3D": {
           "position": [
@@ -51493,9 +51365,9 @@
       }
     },
     {
-      "id": 1574,
+      "id": 1570,
       "name": "LeftUpLeg",
-      "parent": 1518,
+      "parent": 1514,
       "components": {
         "Transform3D": {
           "position": [
@@ -51520,9 +51392,9 @@
       }
     },
     {
-      "id": 1575,
+      "id": 1571,
       "name": "LeftLeg",
-      "parent": 1574,
+      "parent": 1570,
       "components": {
         "Transform3D": {
           "position": [
@@ -51547,9 +51419,9 @@
       }
     },
     {
-      "id": 1576,
+      "id": 1572,
       "name": "LeftFoot",
-      "parent": 1575,
+      "parent": 1571,
       "components": {
         "Transform3D": {
           "position": [
@@ -51574,9 +51446,9 @@
       }
     },
     {
-      "id": 1577,
+      "id": 1573,
       "name": "LeftToeBase",
-      "parent": 1576,
+      "parent": 1572,
       "components": {
         "Transform3D": {
           "position": [
@@ -51595,9 +51467,9 @@
       }
     },
     {
-      "id": 1578,
+      "id": 1574,
       "name": "RightUpLeg",
-      "parent": 1518,
+      "parent": 1514,
       "components": {
         "Transform3D": {
           "position": [
@@ -51622,9 +51494,9 @@
       }
     },
     {
-      "id": 1579,
+      "id": 1575,
       "name": "RightLeg",
-      "parent": 1578,
+      "parent": 1574,
       "components": {
         "Transform3D": {
           "position": [
@@ -51649,9 +51521,9 @@
       }
     },
     {
-      "id": 1580,
+      "id": 1576,
       "name": "RightFoot",
-      "parent": 1579,
+      "parent": 1575,
       "components": {
         "Transform3D": {
           "position": [
@@ -51676,9 +51548,9 @@
       }
     },
     {
-      "id": 1581,
+      "id": 1577,
       "name": "RightToeBase",
-      "parent": 1580,
+      "parent": 1576,
       "components": {
         "Transform3D": {
           "position": [
@@ -51697,9 +51569,9 @@
       }
     },
     {
-      "id": 1582,
+      "id": 1578,
       "name": "Body",
-      "parent": 1516,
+      "parent": 1512,
       "components": {
         "Transform3D": {
           "position": [
@@ -51719,9 +51591,9 @@
       }
     },
     {
-      "id": 1583,
+      "id": 1579,
       "name": "Bar",
-      "parent": 1553,
+      "parent": 1549,
       "components": {
         "Transform3D": {
           "position": [
@@ -51755,14 +51627,14 @@
             0,
             0.88
           ],
-          "seconds": 0.16,
-          "color": "#cfe6ff",
+          "seconds": 0.15,
+          "color": "#cfe6ff70",
           "playing": false
         }
       }
     },
     {
-      "id": 1584,
+      "id": 1580,
       "name": "Echo of Youssef",
       "components": {
         "Transform3D": {
@@ -51786,9 +51658,9 @@
       }
     },
     {
-      "id": 1585,
+      "id": 1581,
       "name": "SmartRigArmature",
-      "parent": 1584,
+      "parent": 1580,
       "components": {
         "Transform3D": {
           "position": [
@@ -51811,9 +51683,9 @@
       }
     },
     {
-      "id": 1586,
+      "id": 1582,
       "name": "Hips",
-      "parent": 1585,
+      "parent": 1581,
       "components": {
         "Transform3D": {
           "position": [
@@ -51838,9 +51710,9 @@
       }
     },
     {
-      "id": 1587,
+      "id": 1583,
       "name": "Spine02",
-      "parent": 1586,
+      "parent": 1582,
       "components": {
         "Transform3D": {
           "position": [
@@ -51865,9 +51737,9 @@
       }
     },
     {
-      "id": 1588,
+      "id": 1584,
       "name": "Spine01",
-      "parent": 1587,
+      "parent": 1583,
       "components": {
         "Transform3D": {
           "position": [
@@ -51892,9 +51764,9 @@
       }
     },
     {
-      "id": 1589,
+      "id": 1585,
       "name": "Spine",
-      "parent": 1588,
+      "parent": 1584,
       "components": {
         "Transform3D": {
           "position": [
@@ -51919,9 +51791,9 @@
       }
     },
     {
-      "id": 1590,
+      "id": 1586,
       "name": "neck",
-      "parent": 1589,
+      "parent": 1585,
       "components": {
         "Transform3D": {
           "position": [
@@ -51946,9 +51818,9 @@
       }
     },
     {
-      "id": 1591,
+      "id": 1587,
       "name": "Head",
-      "parent": 1590,
+      "parent": 1586,
       "components": {
         "Transform3D": {
           "position": [
@@ -51973,9 +51845,9 @@
       }
     },
     {
-      "id": 1592,
+      "id": 1588,
       "name": "head_end",
-      "parent": 1591,
+      "parent": 1587,
       "components": {
         "Transform3D": {
           "position": [
@@ -51994,9 +51866,9 @@
       }
     },
     {
-      "id": 1593,
+      "id": 1589,
       "name": "headfront",
-      "parent": 1591,
+      "parent": 1587,
       "components": {
         "Transform3D": {
           "position": [
@@ -52009,9 +51881,9 @@
       }
     },
     {
-      "id": 1594,
+      "id": 1590,
       "name": "LeftShoulder",
-      "parent": 1589,
+      "parent": 1585,
       "components": {
         "Transform3D": {
           "position": [
@@ -52036,9 +51908,9 @@
       }
     },
     {
-      "id": 1595,
+      "id": 1591,
       "name": "LeftArm",
-      "parent": 1594,
+      "parent": 1590,
       "components": {
         "Transform3D": {
           "position": [
@@ -52063,9 +51935,9 @@
       }
     },
     {
-      "id": 1596,
+      "id": 1592,
       "name": "LeftForeArm",
-      "parent": 1595,
+      "parent": 1591,
       "components": {
         "Transform3D": {
           "position": [
@@ -52090,9 +51962,9 @@
       }
     },
     {
-      "id": 1597,
+      "id": 1593,
       "name": "LeftHand",
-      "parent": 1596,
+      "parent": 1592,
       "components": {
         "Transform3D": {
           "position": [
@@ -52117,9 +51989,9 @@
       }
     },
     {
-      "id": 1598,
+      "id": 1594,
       "name": "LeftHandThumb1",
-      "parent": 1597,
+      "parent": 1593,
       "components": {
         "Transform3D": {
           "position": [
@@ -52144,9 +52016,9 @@
       }
     },
     {
-      "id": 1599,
+      "id": 1595,
       "name": "LeftHandThumb2",
-      "parent": 1598,
+      "parent": 1594,
       "components": {
         "Transform3D": {
           "position": [
@@ -52171,9 +52043,9 @@
       }
     },
     {
-      "id": 1600,
+      "id": 1596,
       "name": "LeftHandThumb3",
-      "parent": 1599,
+      "parent": 1595,
       "components": {
         "Transform3D": {
           "position": [
@@ -52198,9 +52070,9 @@
       }
     },
     {
-      "id": 1601,
+      "id": 1597,
       "name": "LeftHandThumb4",
-      "parent": 1600,
+      "parent": 1596,
       "components": {
         "Transform3D": {
           "position": [
@@ -52219,9 +52091,9 @@
       }
     },
     {
-      "id": 1602,
+      "id": 1598,
       "name": "LeftHandPinky1",
-      "parent": 1597,
+      "parent": 1593,
       "components": {
         "Transform3D": {
           "position": [
@@ -52246,9 +52118,9 @@
       }
     },
     {
-      "id": 1603,
+      "id": 1599,
       "name": "LeftHandPinky2",
-      "parent": 1602,
+      "parent": 1598,
       "components": {
         "Transform3D": {
           "position": [
@@ -52273,9 +52145,9 @@
       }
     },
     {
-      "id": 1604,
+      "id": 1600,
       "name": "LeftHandPinky3",
-      "parent": 1603,
+      "parent": 1599,
       "components": {
         "Transform3D": {
           "position": [
@@ -52300,9 +52172,9 @@
       }
     },
     {
-      "id": 1605,
+      "id": 1601,
       "name": "LeftHandPinky4",
-      "parent": 1604,
+      "parent": 1600,
       "components": {
         "Transform3D": {
           "position": [
@@ -52321,9 +52193,9 @@
       }
     },
     {
-      "id": 1606,
+      "id": 1602,
       "name": "LeftHandRing1",
-      "parent": 1597,
+      "parent": 1593,
       "components": {
         "Transform3D": {
           "position": [
@@ -52348,9 +52220,9 @@
       }
     },
     {
-      "id": 1607,
+      "id": 1603,
       "name": "LeftHandRing2",
-      "parent": 1606,
+      "parent": 1602,
       "components": {
         "Transform3D": {
           "position": [
@@ -52375,9 +52247,9 @@
       }
     },
     {
-      "id": 1608,
+      "id": 1604,
       "name": "LeftHandRing3",
-      "parent": 1607,
+      "parent": 1603,
       "components": {
         "Transform3D": {
           "position": [
@@ -52402,9 +52274,9 @@
       }
     },
     {
-      "id": 1609,
+      "id": 1605,
       "name": "LeftHandRing4",
-      "parent": 1608,
+      "parent": 1604,
       "components": {
         "Transform3D": {
           "position": [
@@ -52423,9 +52295,9 @@
       }
     },
     {
-      "id": 1610,
+      "id": 1606,
       "name": "LeftHandMiddle1",
-      "parent": 1597,
+      "parent": 1593,
       "components": {
         "Transform3D": {
           "position": [
@@ -52450,9 +52322,9 @@
       }
     },
     {
-      "id": 1611,
+      "id": 1607,
       "name": "LeftHandMiddle2",
-      "parent": 1610,
+      "parent": 1606,
       "components": {
         "Transform3D": {
           "position": [
@@ -52477,9 +52349,9 @@
       }
     },
     {
-      "id": 1612,
+      "id": 1608,
       "name": "LeftHandMiddle3",
-      "parent": 1611,
+      "parent": 1607,
       "components": {
         "Transform3D": {
           "position": [
@@ -52504,9 +52376,9 @@
       }
     },
     {
-      "id": 1613,
+      "id": 1609,
       "name": "LeftHand_End",
-      "parent": 1612,
+      "parent": 1608,
       "components": {
         "Transform3D": {
           "position": [
@@ -52519,9 +52391,9 @@
       }
     },
     {
-      "id": 1614,
+      "id": 1610,
       "name": "LeftHandIndex1",
-      "parent": 1597,
+      "parent": 1593,
       "components": {
         "Transform3D": {
           "position": [
@@ -52546,9 +52418,9 @@
       }
     },
     {
-      "id": 1615,
+      "id": 1611,
       "name": "LeftHandIndex2",
-      "parent": 1614,
+      "parent": 1610,
       "components": {
         "Transform3D": {
           "position": [
@@ -52573,9 +52445,9 @@
       }
     },
     {
-      "id": 1616,
+      "id": 1612,
       "name": "LeftHandIndex3",
-      "parent": 1615,
+      "parent": 1611,
       "components": {
         "Transform3D": {
           "position": [
@@ -52600,9 +52472,9 @@
       }
     },
     {
-      "id": 1617,
+      "id": 1613,
       "name": "LeftHandIndex4",
-      "parent": 1616,
+      "parent": 1612,
       "components": {
         "Transform3D": {
           "position": [
@@ -52621,9 +52493,9 @@
       }
     },
     {
-      "id": 1618,
+      "id": 1614,
       "name": "RightShoulder",
-      "parent": 1589,
+      "parent": 1585,
       "components": {
         "Transform3D": {
           "position": [
@@ -52648,9 +52520,9 @@
       }
     },
     {
-      "id": 1619,
+      "id": 1615,
       "name": "RightArm",
-      "parent": 1618,
+      "parent": 1614,
       "components": {
         "Transform3D": {
           "position": [
@@ -52675,9 +52547,9 @@
       }
     },
     {
-      "id": 1620,
+      "id": 1616,
       "name": "RightForeArm",
-      "parent": 1619,
+      "parent": 1615,
       "components": {
         "Transform3D": {
           "position": [
@@ -52702,9 +52574,9 @@
       }
     },
     {
-      "id": 1621,
+      "id": 1617,
       "name": "RightHand",
-      "parent": 1620,
+      "parent": 1616,
       "components": {
         "Transform3D": {
           "position": [
@@ -52729,9 +52601,9 @@
       }
     },
     {
-      "id": 1622,
+      "id": 1618,
       "name": "RightHandThumb1",
-      "parent": 1621,
+      "parent": 1617,
       "components": {
         "Transform3D": {
           "position": [
@@ -52756,9 +52628,9 @@
       }
     },
     {
-      "id": 1623,
+      "id": 1619,
       "name": "RightHandThumb2",
-      "parent": 1622,
+      "parent": 1618,
       "components": {
         "Transform3D": {
           "position": [
@@ -52783,9 +52655,9 @@
       }
     },
     {
-      "id": 1624,
+      "id": 1620,
       "name": "RightHandThumb3",
-      "parent": 1623,
+      "parent": 1619,
       "components": {
         "Transform3D": {
           "position": [
@@ -52810,9 +52682,9 @@
       }
     },
     {
-      "id": 1625,
+      "id": 1621,
       "name": "RightHandThumb4",
-      "parent": 1624,
+      "parent": 1620,
       "components": {
         "Transform3D": {
           "position": [
@@ -52831,9 +52703,9 @@
       }
     },
     {
-      "id": 1626,
+      "id": 1622,
       "name": "RightHandPinky1",
-      "parent": 1621,
+      "parent": 1617,
       "components": {
         "Transform3D": {
           "position": [
@@ -52858,9 +52730,9 @@
       }
     },
     {
-      "id": 1627,
+      "id": 1623,
       "name": "RightHandPinky2",
-      "parent": 1626,
+      "parent": 1622,
       "components": {
         "Transform3D": {
           "position": [
@@ -52885,9 +52757,9 @@
       }
     },
     {
-      "id": 1628,
+      "id": 1624,
       "name": "RightHandPinky3",
-      "parent": 1627,
+      "parent": 1623,
       "components": {
         "Transform3D": {
           "position": [
@@ -52912,9 +52784,9 @@
       }
     },
     {
-      "id": 1629,
+      "id": 1625,
       "name": "RightHandPinky4",
-      "parent": 1628,
+      "parent": 1624,
       "components": {
         "Transform3D": {
           "position": [
@@ -52933,9 +52805,9 @@
       }
     },
     {
-      "id": 1630,
+      "id": 1626,
       "name": "RightHandRing1",
-      "parent": 1621,
+      "parent": 1617,
       "components": {
         "Transform3D": {
           "position": [
@@ -52960,9 +52832,9 @@
       }
     },
     {
-      "id": 1631,
+      "id": 1627,
       "name": "RightHandRing2",
-      "parent": 1630,
+      "parent": 1626,
       "components": {
         "Transform3D": {
           "position": [
@@ -52987,9 +52859,9 @@
       }
     },
     {
-      "id": 1632,
+      "id": 1628,
       "name": "RightHandRing3",
-      "parent": 1631,
+      "parent": 1627,
       "components": {
         "Transform3D": {
           "position": [
@@ -53014,9 +52886,9 @@
       }
     },
     {
-      "id": 1633,
+      "id": 1629,
       "name": "RightHandRing4",
-      "parent": 1632,
+      "parent": 1628,
       "components": {
         "Transform3D": {
           "position": [
@@ -53035,9 +52907,9 @@
       }
     },
     {
-      "id": 1634,
+      "id": 1630,
       "name": "RightHandMiddle1",
-      "parent": 1621,
+      "parent": 1617,
       "components": {
         "Transform3D": {
           "position": [
@@ -53062,9 +52934,9 @@
       }
     },
     {
-      "id": 1635,
+      "id": 1631,
       "name": "RightHandMiddle2",
-      "parent": 1634,
+      "parent": 1630,
       "components": {
         "Transform3D": {
           "position": [
@@ -53089,9 +52961,9 @@
       }
     },
     {
-      "id": 1636,
+      "id": 1632,
       "name": "RightHandMiddle3",
-      "parent": 1635,
+      "parent": 1631,
       "components": {
         "Transform3D": {
           "position": [
@@ -53116,9 +52988,9 @@
       }
     },
     {
-      "id": 1637,
+      "id": 1633,
       "name": "RightHand_End",
-      "parent": 1636,
+      "parent": 1632,
       "components": {
         "Transform3D": {
           "position": [
@@ -53137,9 +53009,9 @@
       }
     },
     {
-      "id": 1638,
+      "id": 1634,
       "name": "RightHandIndex1",
-      "parent": 1621,
+      "parent": 1617,
       "components": {
         "Transform3D": {
           "position": [
@@ -53164,9 +53036,9 @@
       }
     },
     {
-      "id": 1639,
+      "id": 1635,
       "name": "RightHandIndex2",
-      "parent": 1638,
+      "parent": 1634,
       "components": {
         "Transform3D": {
           "position": [
@@ -53191,9 +53063,9 @@
       }
     },
     {
-      "id": 1640,
+      "id": 1636,
       "name": "RightHandIndex3",
-      "parent": 1639,
+      "parent": 1635,
       "components": {
         "Transform3D": {
           "position": [
@@ -53218,9 +53090,9 @@
       }
     },
     {
-      "id": 1641,
+      "id": 1637,
       "name": "RightHandIndex4",
-      "parent": 1640,
+      "parent": 1636,
       "components": {
         "Transform3D": {
           "position": [
@@ -53239,9 +53111,9 @@
       }
     },
     {
-      "id": 1642,
+      "id": 1638,
       "name": "LeftUpLeg",
-      "parent": 1586,
+      "parent": 1582,
       "components": {
         "Transform3D": {
           "position": [
@@ -53266,9 +53138,9 @@
       }
     },
     {
-      "id": 1643,
+      "id": 1639,
       "name": "LeftLeg",
-      "parent": 1642,
+      "parent": 1638,
       "components": {
         "Transform3D": {
           "position": [
@@ -53293,9 +53165,9 @@
       }
     },
     {
-      "id": 1644,
+      "id": 1640,
       "name": "LeftFoot",
-      "parent": 1643,
+      "parent": 1639,
       "components": {
         "Transform3D": {
           "position": [
@@ -53320,9 +53192,9 @@
       }
     },
     {
-      "id": 1645,
+      "id": 1641,
       "name": "LeftToeBase",
-      "parent": 1644,
+      "parent": 1640,
       "components": {
         "Transform3D": {
           "position": [
@@ -53341,9 +53213,9 @@
       }
     },
     {
-      "id": 1646,
+      "id": 1642,
       "name": "RightUpLeg",
-      "parent": 1586,
+      "parent": 1582,
       "components": {
         "Transform3D": {
           "position": [
@@ -53368,9 +53240,9 @@
       }
     },
     {
-      "id": 1647,
+      "id": 1643,
       "name": "RightLeg",
-      "parent": 1646,
+      "parent": 1642,
       "components": {
         "Transform3D": {
           "position": [
@@ -53395,9 +53267,9 @@
       }
     },
     {
-      "id": 1648,
+      "id": 1644,
       "name": "RightFoot",
-      "parent": 1647,
+      "parent": 1643,
       "components": {
         "Transform3D": {
           "position": [
@@ -53422,9 +53294,9 @@
       }
     },
     {
-      "id": 1649,
+      "id": 1645,
       "name": "RightToeBase",
-      "parent": 1648,
+      "parent": 1644,
       "components": {
         "Transform3D": {
           "position": [
@@ -53443,9 +53315,9 @@
       }
     },
     {
-      "id": 1650,
+      "id": 1646,
       "name": "Body",
-      "parent": 1584,
+      "parent": 1580,
       "components": {
         "Transform3D": {
           "position": [
@@ -53467,7 +53339,7 @@
       }
     },
     {
-      "id": 1651,
+      "id": 1647,
       "name": "Rania",
       "components": {
         "Transform3D": {
@@ -53491,9 +53363,9 @@
       }
     },
     {
-      "id": 1652,
+      "id": 1648,
       "name": "Armature",
-      "parent": 1651,
+      "parent": 1647,
       "components": {
         "Transform3D": {
           "position": [
@@ -53516,9 +53388,9 @@
       }
     },
     {
-      "id": 1653,
+      "id": 1649,
       "name": "Hips",
-      "parent": 1652,
+      "parent": 1648,
       "components": {
         "Transform3D": {
           "position": [
@@ -53543,9 +53415,9 @@
       }
     },
     {
-      "id": 1654,
+      "id": 1650,
       "name": "Spine02",
-      "parent": 1653,
+      "parent": 1649,
       "components": {
         "Transform3D": {
           "position": [
@@ -53570,9 +53442,9 @@
       }
     },
     {
-      "id": 1655,
+      "id": 1651,
       "name": "Spine01",
-      "parent": 1654,
+      "parent": 1650,
       "components": {
         "Transform3D": {
           "position": [
@@ -53597,9 +53469,9 @@
       }
     },
     {
-      "id": 1656,
+      "id": 1652,
       "name": "Spine",
-      "parent": 1655,
+      "parent": 1651,
       "components": {
         "Transform3D": {
           "position": [
@@ -53624,9 +53496,9 @@
       }
     },
     {
-      "id": 1657,
+      "id": 1653,
       "name": "neck",
-      "parent": 1656,
+      "parent": 1652,
       "components": {
         "Transform3D": {
           "position": [
@@ -53651,9 +53523,9 @@
       }
     },
     {
-      "id": 1658,
+      "id": 1654,
       "name": "Head",
-      "parent": 1657,
+      "parent": 1653,
       "components": {
         "Transform3D": {
           "position": [
@@ -53678,9 +53550,9 @@
       }
     },
     {
-      "id": 1659,
+      "id": 1655,
       "name": "head_end",
-      "parent": 1658,
+      "parent": 1654,
       "components": {
         "Transform3D": {
           "position": [
@@ -53693,9 +53565,9 @@
       }
     },
     {
-      "id": 1660,
+      "id": 1656,
       "name": "headfront",
-      "parent": 1658,
+      "parent": 1654,
       "components": {
         "Transform3D": {
           "position": [
@@ -53714,9 +53586,9 @@
       }
     },
     {
-      "id": 1661,
+      "id": 1657,
       "name": "LeftShoulder",
-      "parent": 1656,
+      "parent": 1652,
       "components": {
         "Transform3D": {
           "position": [
@@ -53741,9 +53613,9 @@
       }
     },
     {
-      "id": 1662,
+      "id": 1658,
       "name": "LeftArm",
-      "parent": 1661,
+      "parent": 1657,
       "components": {
         "Transform3D": {
           "position": [
@@ -53768,9 +53640,9 @@
       }
     },
     {
-      "id": 1663,
+      "id": 1659,
       "name": "LeftForeArm",
-      "parent": 1662,
+      "parent": 1658,
       "components": {
         "Transform3D": {
           "position": [
@@ -53795,9 +53667,9 @@
       }
     },
     {
-      "id": 1664,
+      "id": 1660,
       "name": "LeftHand",
-      "parent": 1663,
+      "parent": 1659,
       "components": {
         "Transform3D": {
           "position": [
@@ -53816,9 +53688,9 @@
       }
     },
     {
-      "id": 1665,
+      "id": 1661,
       "name": "RightShoulder",
-      "parent": 1656,
+      "parent": 1652,
       "components": {
         "Transform3D": {
           "position": [
@@ -53843,9 +53715,9 @@
       }
     },
     {
-      "id": 1666,
+      "id": 1662,
       "name": "RightArm",
-      "parent": 1665,
+      "parent": 1661,
       "components": {
         "Transform3D": {
           "position": [
@@ -53870,9 +53742,9 @@
       }
     },
     {
-      "id": 1667,
+      "id": 1663,
       "name": "RightForeArm",
-      "parent": 1666,
+      "parent": 1662,
       "components": {
         "Transform3D": {
           "position": [
@@ -53897,9 +53769,9 @@
       }
     },
     {
-      "id": 1668,
+      "id": 1664,
       "name": "RightHand",
-      "parent": 1667,
+      "parent": 1663,
       "components": {
         "Transform3D": {
           "position": [
@@ -53918,9 +53790,9 @@
       }
     },
     {
-      "id": 1669,
+      "id": 1665,
       "name": "LeftUpLeg",
-      "parent": 1653,
+      "parent": 1649,
       "components": {
         "Transform3D": {
           "position": [
@@ -53950,9 +53822,9 @@
       }
     },
     {
-      "id": 1670,
+      "id": 1666,
       "name": "LeftLeg",
-      "parent": 1669,
+      "parent": 1665,
       "components": {
         "Transform3D": {
           "position": [
@@ -53977,9 +53849,9 @@
       }
     },
     {
-      "id": 1671,
+      "id": 1667,
       "name": "LeftFoot",
-      "parent": 1670,
+      "parent": 1666,
       "components": {
         "Transform3D": {
           "position": [
@@ -54004,9 +53876,9 @@
       }
     },
     {
-      "id": 1672,
+      "id": 1668,
       "name": "LeftToeBase",
-      "parent": 1671,
+      "parent": 1667,
       "components": {
         "Transform3D": {
           "position": [
@@ -54025,9 +53897,9 @@
       }
     },
     {
-      "id": 1673,
+      "id": 1669,
       "name": "RightUpLeg",
-      "parent": 1653,
+      "parent": 1649,
       "components": {
         "Transform3D": {
           "position": [
@@ -54057,9 +53929,9 @@
       }
     },
     {
-      "id": 1674,
+      "id": 1670,
       "name": "RightLeg",
-      "parent": 1673,
+      "parent": 1669,
       "components": {
         "Transform3D": {
           "position": [
@@ -54084,9 +53956,9 @@
       }
     },
     {
-      "id": 1675,
+      "id": 1671,
       "name": "RightFoot",
-      "parent": 1674,
+      "parent": 1670,
       "components": {
         "Transform3D": {
           "position": [
@@ -54111,9 +53983,9 @@
       }
     },
     {
-      "id": 1676,
+      "id": 1672,
       "name": "RightToeBase",
-      "parent": 1675,
+      "parent": 1671,
       "components": {
         "Transform3D": {
           "position": [
@@ -54132,9 +54004,9 @@
       }
     },
     {
-      "id": 1677,
+      "id": 1673,
       "name": "Body",
-      "parent": 1651,
+      "parent": 1647,
       "components": {
         "Transform3D": {
           "position": [
@@ -54151,7 +54023,7 @@
       }
     },
     {
-      "id": 1678,
+      "id": 1674,
       "name": "Wave 1 light",
       "components": {
         "Transform3D": {
@@ -54174,7 +54046,7 @@
       }
     },
     {
-      "id": 1679,
+      "id": 1675,
       "name": "Wave 2 light",
       "components": {
         "Transform3D": {
@@ -54197,7 +54069,7 @@
       }
     },
     {
-      "id": 1680,
+      "id": 1676,
       "name": "Wave 3 light",
       "components": {
         "Transform3D": {
@@ -54220,7 +54092,7 @@
       }
     },
     {
-      "id": 1681,
+      "id": 1677,
       "name": "Wave 4 light",
       "components": {
         "Transform3D": {
@@ -54243,7 +54115,7 @@
       }
     },
     {
-      "id": 1682,
+      "id": 1678,
       "name": "Wave 5 light",
       "components": {
         "Transform3D": {
@@ -54266,7 +54138,7 @@
       }
     },
     {
-      "id": 1683,
+      "id": 1679,
       "name": "Wave 6 light",
       "components": {
         "Transform3D": {
@@ -54289,7 +54161,7 @@
       }
     },
     {
-      "id": 1684,
+      "id": 1680,
       "name": "The Crimson Herald",
       "components": {
         "Transform3D": {
@@ -54336,9 +54208,9 @@
       }
     },
     {
-      "id": 1685,
+      "id": 1681,
       "name": "Armature",
-      "parent": 1684,
+      "parent": 1680,
       "components": {
         "Transform3D": {
           "position": [
@@ -54361,9 +54233,9 @@
       }
     },
     {
-      "id": 1686,
+      "id": 1682,
       "name": "Hips",
-      "parent": 1685,
+      "parent": 1681,
       "components": {
         "Transform3D": {
           "position": [
@@ -54388,9 +54260,9 @@
       }
     },
     {
-      "id": 1687,
+      "id": 1683,
       "name": "Spine02",
-      "parent": 1686,
+      "parent": 1682,
       "components": {
         "Transform3D": {
           "position": [
@@ -54415,9 +54287,9 @@
       }
     },
     {
-      "id": 1688,
+      "id": 1684,
       "name": "Spine01",
-      "parent": 1687,
+      "parent": 1683,
       "components": {
         "Transform3D": {
           "position": [
@@ -54442,9 +54314,9 @@
       }
     },
     {
-      "id": 1689,
+      "id": 1685,
       "name": "Spine",
-      "parent": 1688,
+      "parent": 1684,
       "components": {
         "Transform3D": {
           "position": [
@@ -54469,9 +54341,9 @@
       }
     },
     {
-      "id": 1690,
+      "id": 1686,
       "name": "neck",
-      "parent": 1689,
+      "parent": 1685,
       "components": {
         "Transform3D": {
           "position": [
@@ -54496,9 +54368,9 @@
       }
     },
     {
-      "id": 1691,
+      "id": 1687,
       "name": "Head",
-      "parent": 1690,
+      "parent": 1686,
       "components": {
         "Transform3D": {
           "position": [
@@ -54523,9 +54395,9 @@
       }
     },
     {
-      "id": 1692,
+      "id": 1688,
       "name": "head_end",
-      "parent": 1691,
+      "parent": 1687,
       "components": {
         "Transform3D": {
           "position": [
@@ -54538,9 +54410,9 @@
       }
     },
     {
-      "id": 1693,
+      "id": 1689,
       "name": "headfront",
-      "parent": 1691,
+      "parent": 1687,
       "components": {
         "Transform3D": {
           "position": [
@@ -54559,9 +54431,9 @@
       }
     },
     {
-      "id": 1694,
+      "id": 1690,
       "name": "LeftShoulder",
-      "parent": 1689,
+      "parent": 1685,
       "components": {
         "Transform3D": {
           "position": [
@@ -54586,9 +54458,9 @@
       }
     },
     {
-      "id": 1695,
+      "id": 1691,
       "name": "LeftArm",
-      "parent": 1694,
+      "parent": 1690,
       "components": {
         "Transform3D": {
           "position": [
@@ -54613,9 +54485,9 @@
       }
     },
     {
-      "id": 1696,
+      "id": 1692,
       "name": "LeftForeArm",
-      "parent": 1695,
+      "parent": 1691,
       "components": {
         "Transform3D": {
           "position": [
@@ -54640,9 +54512,9 @@
       }
     },
     {
-      "id": 1697,
+      "id": 1693,
       "name": "LeftHand",
-      "parent": 1696,
+      "parent": 1692,
       "components": {
         "Transform3D": {
           "position": [
@@ -54661,9 +54533,9 @@
       }
     },
     {
-      "id": 1698,
+      "id": 1694,
       "name": "RightShoulder",
-      "parent": 1689,
+      "parent": 1685,
       "components": {
         "Transform3D": {
           "position": [
@@ -54688,9 +54560,9 @@
       }
     },
     {
-      "id": 1699,
+      "id": 1695,
       "name": "RightArm",
-      "parent": 1698,
+      "parent": 1694,
       "components": {
         "Transform3D": {
           "position": [
@@ -54715,9 +54587,9 @@
       }
     },
     {
-      "id": 1700,
+      "id": 1696,
       "name": "RightForeArm",
-      "parent": 1699,
+      "parent": 1695,
       "components": {
         "Transform3D": {
           "position": [
@@ -54742,9 +54614,9 @@
       }
     },
     {
-      "id": 1701,
+      "id": 1697,
       "name": "RightHand",
-      "parent": 1700,
+      "parent": 1696,
       "components": {
         "Transform3D": {
           "position": [
@@ -54763,9 +54635,9 @@
       }
     },
     {
-      "id": 1702,
+      "id": 1698,
       "name": "LeftUpLeg",
-      "parent": 1686,
+      "parent": 1682,
       "components": {
         "Transform3D": {
           "position": [
@@ -54795,9 +54667,9 @@
       }
     },
     {
-      "id": 1703,
+      "id": 1699,
       "name": "LeftLeg",
-      "parent": 1702,
+      "parent": 1698,
       "components": {
         "Transform3D": {
           "position": [
@@ -54822,9 +54694,9 @@
       }
     },
     {
-      "id": 1704,
+      "id": 1700,
       "name": "LeftFoot",
-      "parent": 1703,
+      "parent": 1699,
       "components": {
         "Transform3D": {
           "position": [
@@ -54849,9 +54721,9 @@
       }
     },
     {
-      "id": 1705,
+      "id": 1701,
       "name": "LeftToeBase",
-      "parent": 1704,
+      "parent": 1700,
       "components": {
         "Transform3D": {
           "position": [
@@ -54870,9 +54742,9 @@
       }
     },
     {
-      "id": 1706,
+      "id": 1702,
       "name": "RightUpLeg",
-      "parent": 1686,
+      "parent": 1682,
       "components": {
         "Transform3D": {
           "position": [
@@ -54902,9 +54774,9 @@
       }
     },
     {
-      "id": 1707,
+      "id": 1703,
       "name": "RightLeg",
-      "parent": 1706,
+      "parent": 1702,
       "components": {
         "Transform3D": {
           "position": [
@@ -54929,9 +54801,9 @@
       }
     },
     {
-      "id": 1708,
+      "id": 1704,
       "name": "RightFoot",
-      "parent": 1707,
+      "parent": 1703,
       "components": {
         "Transform3D": {
           "position": [
@@ -54956,9 +54828,9 @@
       }
     },
     {
-      "id": 1709,
+      "id": 1705,
       "name": "RightToeBase",
-      "parent": 1708,
+      "parent": 1704,
       "components": {
         "Transform3D": {
           "position": [
@@ -54977,9 +54849,9 @@
       }
     },
     {
-      "id": 1710,
+      "id": 1706,
       "name": "Body",
-      "parent": 1684,
+      "parent": 1680,
       "components": {
         "Transform3D": {
           "position": [
@@ -55001,9 +54873,9 @@
       }
     },
     {
-      "id": 1711,
+      "id": 1707,
       "name": "The Crimson Herald holds",
-      "parent": 1701,
+      "parent": 1697,
       "components": {
         "Transform3D": {
           "position": [
@@ -55041,9 +54913,9 @@
       }
     },
     {
-      "id": 1712,
+      "id": 1708,
       "name": "The Crimson Herald sluice iron",
-      "parent": 1711,
+      "parent": 1707,
       "components": {
         "Transform3D": {
           "position": [
@@ -55063,9 +54935,9 @@
       }
     },
     {
-      "id": 1713,
+      "id": 1709,
       "name": "The Crimson Herald sluice rust",
-      "parent": 1711,
+      "parent": 1707,
       "components": {
         "Transform3D": {
           "position": [
@@ -55085,9 +54957,9 @@
       }
     },
     {
-      "id": 1714,
+      "id": 1710,
       "name": "The Crimson Herald sluice lamp",
-      "parent": 1711,
+      "parent": 1707,
       "components": {
         "Transform3D": {
           "position": [
@@ -55106,7 +54978,7 @@
       }
     },
     {
-      "id": 1715,
+      "id": 1711,
       "name": "Splinter 1",
       "components": {
         "Transform3D": {
@@ -55140,7 +55012,7 @@
       }
     },
     {
-      "id": 1716,
+      "id": 1712,
       "name": "Splinter 2",
       "components": {
         "Transform3D": {
@@ -55174,7 +55046,7 @@
       }
     },
     {
-      "id": 1717,
+      "id": 1713,
       "name": "Splinter 3",
       "components": {
         "Transform3D": {
@@ -55208,7 +55080,7 @@
       }
     },
     {
-      "id": 1718,
+      "id": 1714,
       "name": "Splinter 4",
       "components": {
         "Transform3D": {
@@ -55242,7 +55114,7 @@
       }
     },
     {
-      "id": 1719,
+      "id": 1715,
       "name": "Splinter 5",
       "components": {
         "Transform3D": {
@@ -55276,7 +55148,7 @@
       }
     },
     {
-      "id": 1720,
+      "id": 1716,
       "name": "Splinter 6",
       "components": {
         "Transform3D": {
@@ -55310,7 +55182,7 @@
       }
     },
     {
-      "id": 1721,
+      "id": 1717,
       "name": "Splinter 7",
       "components": {
         "Transform3D": {
@@ -55344,7 +55216,7 @@
       }
     },
     {
-      "id": 1722,
+      "id": 1718,
       "name": "Splinter 8",
       "components": {
         "Transform3D": {
@@ -55378,7 +55250,7 @@
       }
     },
     {
-      "id": 1723,
+      "id": 1719,
       "name": "Splinter 9",
       "components": {
         "Transform3D": {
@@ -55412,7 +55284,7 @@
       }
     },
     {
-      "id": 1724,
+      "id": 1720,
       "name": "Splinter 10",
       "components": {
         "Transform3D": {
@@ -55446,7 +55318,7 @@
       }
     },
     {
-      "id": 1725,
+      "id": 1721,
       "name": "Splinter 11",
       "components": {
         "Transform3D": {
@@ -55480,7 +55352,7 @@
       }
     },
     {
-      "id": 1726,
+      "id": 1722,
       "name": "Splinter 12",
       "components": {
         "Transform3D": {
@@ -55514,7 +55386,7 @@
       }
     },
     {
-      "id": 1727,
+      "id": 1723,
       "name": "Splinter 13",
       "components": {
         "Transform3D": {
@@ -55548,7 +55420,7 @@
       }
     },
     {
-      "id": 1728,
+      "id": 1724,
       "name": "Splinter 14",
       "components": {
         "Transform3D": {
@@ -55582,7 +55454,7 @@
       }
     },
     {
-      "id": 1729,
+      "id": 1725,
       "name": "Splinter 15",
       "components": {
         "Transform3D": {
@@ -55616,7 +55488,7 @@
       }
     },
     {
-      "id": 1730,
+      "id": 1726,
       "name": "Splinter 16",
       "components": {
         "Transform3D": {
@@ -55650,7 +55522,7 @@
       }
     },
     {
-      "id": 1731,
+      "id": 1727,
       "name": "Splinter 17",
       "components": {
         "Transform3D": {
@@ -55684,7 +55556,7 @@
       }
     },
     {
-      "id": 1732,
+      "id": 1728,
       "name": "Splinter 18",
       "components": {
         "Transform3D": {
@@ -55718,7 +55590,7 @@
       }
     },
     {
-      "id": 1733,
+      "id": 1729,
       "name": "Splinter 19",
       "components": {
         "Transform3D": {
@@ -55752,7 +55624,7 @@
       }
     },
     {
-      "id": 1734,
+      "id": 1730,
       "name": "Splinter 20",
       "components": {
         "Transform3D": {
@@ -55786,7 +55658,7 @@
       }
     },
     {
-      "id": 1735,
+      "id": 1731,
       "name": "Splinter 21",
       "components": {
         "Transform3D": {
@@ -55820,7 +55692,7 @@
       }
     },
     {
-      "id": 1736,
+      "id": 1732,
       "name": "Splinter 22",
       "components": {
         "Transform3D": {
@@ -55854,7 +55726,7 @@
       }
     },
     {
-      "id": 1737,
+      "id": 1733,
       "name": "Splinter 23",
       "components": {
         "Transform3D": {
@@ -55888,7 +55760,7 @@
       }
     },
     {
-      "id": 1738,
+      "id": 1734,
       "name": "Splinter 24",
       "components": {
         "Transform3D": {
@@ -55922,7 +55794,7 @@
       }
     },
     {
-      "id": 1739,
+      "id": 1735,
       "name": "Splinter 25",
       "components": {
         "Transform3D": {
@@ -55956,7 +55828,7 @@
       }
     },
     {
-      "id": 1740,
+      "id": 1736,
       "name": "Splinter 26",
       "components": {
         "Transform3D": {
@@ -55990,7 +55862,7 @@
       }
     },
     {
-      "id": 1741,
+      "id": 1737,
       "name": "Splinter 27",
       "components": {
         "Transform3D": {
@@ -56024,7 +55896,7 @@
       }
     },
     {
-      "id": 1742,
+      "id": 1738,
       "name": "Splinter 28",
       "components": {
         "Transform3D": {
@@ -56058,7 +55930,7 @@
       }
     },
     {
-      "id": 1743,
+      "id": 1739,
       "name": "Splinter 29",
       "components": {
         "Transform3D": {
@@ -56092,7 +55964,7 @@
       }
     },
     {
-      "id": 1744,
+      "id": 1740,
       "name": "Splinter 30",
       "components": {
         "Transform3D": {
@@ -56126,7 +55998,7 @@
       }
     },
     {
-      "id": 1745,
+      "id": 1741,
       "name": "Splinter 31",
       "components": {
         "Transform3D": {
@@ -56160,7 +56032,7 @@
       }
     },
     {
-      "id": 1746,
+      "id": 1742,
       "name": "Splinter 32",
       "components": {
         "Transform3D": {
@@ -56194,7 +56066,7 @@
       }
     },
     {
-      "id": 1747,
+      "id": 1743,
       "name": "Splinter 33",
       "components": {
         "Transform3D": {
@@ -56228,7 +56100,7 @@
       }
     },
     {
-      "id": 1748,
+      "id": 1744,
       "name": "Splinter 34",
       "components": {
         "Transform3D": {
@@ -56262,7 +56134,7 @@
       }
     },
     {
-      "id": 1749,
+      "id": 1745,
       "name": "Splinter 35",
       "components": {
         "Transform3D": {
@@ -56296,7 +56168,7 @@
       }
     },
     {
-      "id": 1750,
+      "id": 1746,
       "name": "Splinter 36",
       "components": {
         "Transform3D": {
@@ -56330,7 +56202,7 @@
       }
     },
     {
-      "id": 1751,
+      "id": 1747,
       "name": "Lump 1",
       "components": {
         "Transform3D": {
@@ -56357,7 +56229,7 @@
       }
     },
     {
-      "id": 1752,
+      "id": 1748,
       "name": "Lump 2",
       "components": {
         "Transform3D": {
@@ -56384,7 +56256,7 @@
       }
     },
     {
-      "id": 1753,
+      "id": 1749,
       "name": "Lump 3",
       "components": {
         "Transform3D": {
@@ -56411,7 +56283,7 @@
       }
     },
     {
-      "id": 1754,
+      "id": 1750,
       "name": "Lump 4",
       "components": {
         "Transform3D": {
@@ -56438,7 +56310,7 @@
       }
     },
     {
-      "id": 1755,
+      "id": 1751,
       "name": "Lump 5",
       "components": {
         "Transform3D": {
@@ -56465,7 +56337,7 @@
       }
     },
     {
-      "id": 1756,
+      "id": 1752,
       "name": "Lump 6",
       "components": {
         "Transform3D": {
@@ -56492,7 +56364,7 @@
       }
     },
     {
-      "id": 1757,
+      "id": 1753,
       "name": "Lump 7",
       "components": {
         "Transform3D": {
@@ -56519,7 +56391,7 @@
       }
     },
     {
-      "id": 1758,
+      "id": 1754,
       "name": "Lump 8",
       "components": {
         "Transform3D": {
@@ -56546,7 +56418,7 @@
       }
     },
     {
-      "id": 1759,
+      "id": 1755,
       "name": "Lump 9",
       "components": {
         "Transform3D": {
@@ -56573,7 +56445,7 @@
       }
     },
     {
-      "id": 1760,
+      "id": 1756,
       "name": "Lump 10",
       "components": {
         "Transform3D": {
@@ -56600,7 +56472,7 @@
       }
     },
     {
-      "id": 1761,
+      "id": 1757,
       "name": "Lump 11",
       "components": {
         "Transform3D": {
@@ -56627,7 +56499,7 @@
       }
     },
     {
-      "id": 1762,
+      "id": 1758,
       "name": "Lump 12",
       "components": {
         "Transform3D": {
@@ -56654,7 +56526,7 @@
       }
     },
     {
-      "id": 1763,
+      "id": 1759,
       "name": "Lump 13",
       "components": {
         "Transform3D": {
@@ -56681,7 +56553,7 @@
       }
     },
     {
-      "id": 1764,
+      "id": 1760,
       "name": "Lump 14",
       "components": {
         "Transform3D": {
@@ -56708,7 +56580,7 @@
       }
     },
     {
-      "id": 1765,
+      "id": 1761,
       "name": "Lump 15",
       "components": {
         "Transform3D": {
@@ -56735,7 +56607,7 @@
       }
     },
     {
-      "id": 1766,
+      "id": 1762,
       "name": "Lump 16",
       "components": {
         "Transform3D": {
@@ -56762,7 +56634,7 @@
       }
     },
     {
-      "id": 1767,
+      "id": 1763,
       "name": "Lump 17",
       "components": {
         "Transform3D": {
@@ -56789,7 +56661,7 @@
       }
     },
     {
-      "id": 1768,
+      "id": 1764,
       "name": "Lump 18",
       "components": {
         "Transform3D": {
@@ -56816,7 +56688,7 @@
       }
     },
     {
-      "id": 1769,
+      "id": 1765,
       "name": "Lump 19",
       "components": {
         "Transform3D": {
@@ -56843,7 +56715,7 @@
       }
     },
     {
-      "id": 1770,
+      "id": 1766,
       "name": "Lump 20",
       "components": {
         "Transform3D": {
@@ -56870,7 +56742,7 @@
       }
     },
     {
-      "id": 1771,
+      "id": 1767,
       "name": "Lump 21",
       "components": {
         "Transform3D": {
@@ -56897,7 +56769,7 @@
       }
     },
     {
-      "id": 1772,
+      "id": 1768,
       "name": "Lump 22",
       "components": {
         "Transform3D": {
@@ -56924,7 +56796,7 @@
       }
     },
     {
-      "id": 1773,
+      "id": 1769,
       "name": "Lump 23",
       "components": {
         "Transform3D": {
@@ -56951,7 +56823,7 @@
       }
     },
     {
-      "id": 1774,
+      "id": 1770,
       "name": "Lump 24",
       "components": {
         "Transform3D": {
@@ -56978,7 +56850,7 @@
       }
     },
     {
-      "id": 1775,
+      "id": 1771,
       "name": "Lump 25",
       "components": {
         "Transform3D": {
@@ -57005,7 +56877,7 @@
       }
     },
     {
-      "id": 1776,
+      "id": 1772,
       "name": "Lump 26",
       "components": {
         "Transform3D": {
@@ -57032,7 +56904,7 @@
       }
     },
     {
-      "id": 1777,
+      "id": 1773,
       "name": "Lump 27",
       "components": {
         "Transform3D": {
@@ -57059,7 +56931,7 @@
       }
     },
     {
-      "id": 1778,
+      "id": 1774,
       "name": "Lump 28",
       "components": {
         "Transform3D": {
@@ -57086,7 +56958,7 @@
       }
     },
     {
-      "id": 1779,
+      "id": 1775,
       "name": "Lump 29",
       "components": {
         "Transform3D": {
@@ -57113,7 +56985,7 @@
       }
     },
     {
-      "id": 1780,
+      "id": 1776,
       "name": "Lump 30",
       "components": {
         "Transform3D": {
@@ -57140,7 +57012,7 @@
       }
     },
     {
-      "id": 1781,
+      "id": 1777,
       "name": "Lump 31",
       "components": {
         "Transform3D": {
@@ -57167,7 +57039,7 @@
       }
     },
     {
-      "id": 1782,
+      "id": 1778,
       "name": "Lump 32",
       "components": {
         "Transform3D": {
@@ -57194,7 +57066,7 @@
       }
     },
     {
-      "id": 1783,
+      "id": 1779,
       "name": "Lump 33",
       "components": {
         "Transform3D": {
@@ -57221,7 +57093,7 @@
       }
     },
     {
-      "id": 1784,
+      "id": 1780,
       "name": "Lump 34",
       "components": {
         "Transform3D": {
@@ -57248,7 +57120,7 @@
       }
     },
     {
-      "id": 1785,
+      "id": 1781,
       "name": "Lump 35",
       "components": {
         "Transform3D": {
@@ -57275,7 +57147,7 @@
       }
     },
     {
-      "id": 1786,
+      "id": 1782,
       "name": "Lump 36",
       "components": {
         "Transform3D": {
@@ -57302,7 +57174,7 @@
       }
     },
     {
-      "id": 1787,
+      "id": 1783,
       "name": "Lump 37",
       "components": {
         "Transform3D": {
@@ -57329,7 +57201,7 @@
       }
     },
     {
-      "id": 1788,
+      "id": 1784,
       "name": "Lump 38",
       "components": {
         "Transform3D": {
@@ -57356,7 +57228,7 @@
       }
     },
     {
-      "id": 1789,
+      "id": 1785,
       "name": "Lump 39",
       "components": {
         "Transform3D": {
@@ -57383,7 +57255,7 @@
       }
     },
     {
-      "id": 1790,
+      "id": 1786,
       "name": "Lump 40",
       "components": {
         "Transform3D": {
@@ -57410,7 +57282,7 @@
       }
     },
     {
-      "id": 1791,
+      "id": 1787,
       "name": "Siltbound 1",
       "components": {
         "Transform3D": {
@@ -57457,9 +57329,9 @@
       }
     },
     {
-      "id": 1792,
+      "id": 1788,
       "name": "Armature",
-      "parent": 1791,
+      "parent": 1787,
       "components": {
         "Transform3D": {
           "position": [
@@ -57482,9 +57354,9 @@
       }
     },
     {
-      "id": 1793,
+      "id": 1789,
       "name": "Hips",
-      "parent": 1792,
+      "parent": 1788,
       "components": {
         "Transform3D": {
           "position": [
@@ -57509,9 +57381,9 @@
       }
     },
     {
-      "id": 1794,
+      "id": 1790,
       "name": "Spine02",
-      "parent": 1793,
+      "parent": 1789,
       "components": {
         "Transform3D": {
           "position": [
@@ -57536,9 +57408,9 @@
       }
     },
     {
-      "id": 1795,
+      "id": 1791,
       "name": "Spine01",
-      "parent": 1794,
+      "parent": 1790,
       "components": {
         "Transform3D": {
           "position": [
@@ -57563,9 +57435,9 @@
       }
     },
     {
-      "id": 1796,
+      "id": 1792,
       "name": "Spine",
-      "parent": 1795,
+      "parent": 1791,
       "components": {
         "Transform3D": {
           "position": [
@@ -57590,9 +57462,9 @@
       }
     },
     {
-      "id": 1797,
+      "id": 1793,
       "name": "neck",
-      "parent": 1796,
+      "parent": 1792,
       "components": {
         "Transform3D": {
           "position": [
@@ -57617,9 +57489,9 @@
       }
     },
     {
-      "id": 1798,
+      "id": 1794,
       "name": "Head",
-      "parent": 1797,
+      "parent": 1793,
       "components": {
         "Transform3D": {
           "position": [
@@ -57644,9 +57516,9 @@
       }
     },
     {
-      "id": 1799,
+      "id": 1795,
       "name": "head_end",
-      "parent": 1798,
+      "parent": 1794,
       "components": {
         "Transform3D": {
           "position": [
@@ -57659,9 +57531,9 @@
       }
     },
     {
-      "id": 1800,
+      "id": 1796,
       "name": "headfront",
-      "parent": 1798,
+      "parent": 1794,
       "components": {
         "Transform3D": {
           "position": [
@@ -57680,9 +57552,9 @@
       }
     },
     {
-      "id": 1801,
+      "id": 1797,
       "name": "LeftShoulder",
-      "parent": 1796,
+      "parent": 1792,
       "components": {
         "Transform3D": {
           "position": [
@@ -57707,9 +57579,9 @@
       }
     },
     {
-      "id": 1802,
+      "id": 1798,
       "name": "LeftArm",
-      "parent": 1801,
+      "parent": 1797,
       "components": {
         "Transform3D": {
           "position": [
@@ -57734,9 +57606,9 @@
       }
     },
     {
-      "id": 1803,
+      "id": 1799,
       "name": "LeftForeArm",
-      "parent": 1802,
+      "parent": 1798,
       "components": {
         "Transform3D": {
           "position": [
@@ -57761,9 +57633,9 @@
       }
     },
     {
-      "id": 1804,
+      "id": 1800,
       "name": "LeftHand",
-      "parent": 1803,
+      "parent": 1799,
       "components": {
         "Transform3D": {
           "position": [
@@ -57782,9 +57654,9 @@
       }
     },
     {
-      "id": 1805,
+      "id": 1801,
       "name": "RightShoulder",
-      "parent": 1796,
+      "parent": 1792,
       "components": {
         "Transform3D": {
           "position": [
@@ -57809,9 +57681,9 @@
       }
     },
     {
-      "id": 1806,
+      "id": 1802,
       "name": "RightArm",
-      "parent": 1805,
+      "parent": 1801,
       "components": {
         "Transform3D": {
           "position": [
@@ -57836,9 +57708,9 @@
       }
     },
     {
-      "id": 1807,
+      "id": 1803,
       "name": "RightForeArm",
-      "parent": 1806,
+      "parent": 1802,
       "components": {
         "Transform3D": {
           "position": [
@@ -57863,9 +57735,9 @@
       }
     },
     {
-      "id": 1808,
+      "id": 1804,
       "name": "RightHand",
-      "parent": 1807,
+      "parent": 1803,
       "components": {
         "Transform3D": {
           "position": [
@@ -57884,9 +57756,9 @@
       }
     },
     {
-      "id": 1809,
+      "id": 1805,
       "name": "LeftUpLeg",
-      "parent": 1793,
+      "parent": 1789,
       "components": {
         "Transform3D": {
           "position": [
@@ -57916,9 +57788,9 @@
       }
     },
     {
-      "id": 1810,
+      "id": 1806,
       "name": "LeftLeg",
-      "parent": 1809,
+      "parent": 1805,
       "components": {
         "Transform3D": {
           "position": [
@@ -57943,9 +57815,9 @@
       }
     },
     {
-      "id": 1811,
+      "id": 1807,
       "name": "LeftFoot",
-      "parent": 1810,
+      "parent": 1806,
       "components": {
         "Transform3D": {
           "position": [
@@ -57970,9 +57842,9 @@
       }
     },
     {
-      "id": 1812,
+      "id": 1808,
       "name": "LeftToeBase",
-      "parent": 1811,
+      "parent": 1807,
       "components": {
         "Transform3D": {
           "position": [
@@ -57991,9 +57863,9 @@
       }
     },
     {
-      "id": 1813,
+      "id": 1809,
       "name": "RightUpLeg",
-      "parent": 1793,
+      "parent": 1789,
       "components": {
         "Transform3D": {
           "position": [
@@ -58018,9 +57890,9 @@
       }
     },
     {
-      "id": 1814,
+      "id": 1810,
       "name": "RightLeg",
-      "parent": 1813,
+      "parent": 1809,
       "components": {
         "Transform3D": {
           "position": [
@@ -58045,9 +57917,9 @@
       }
     },
     {
-      "id": 1815,
+      "id": 1811,
       "name": "RightFoot",
-      "parent": 1814,
+      "parent": 1810,
       "components": {
         "Transform3D": {
           "position": [
@@ -58072,9 +57944,9 @@
       }
     },
     {
-      "id": 1816,
+      "id": 1812,
       "name": "RightToeBase",
-      "parent": 1815,
+      "parent": 1811,
       "components": {
         "Transform3D": {
           "position": [
@@ -58093,9 +57965,9 @@
       }
     },
     {
-      "id": 1817,
+      "id": 1813,
       "name": "Body",
-      "parent": 1791,
+      "parent": 1787,
       "components": {
         "Transform3D": {
           "position": [
@@ -58118,7 +57990,7 @@
       }
     },
     {
-      "id": 1818,
+      "id": 1814,
       "name": "Siltbound 2",
       "components": {
         "Transform3D": {
@@ -58165,9 +58037,9 @@
       }
     },
     {
-      "id": 1819,
+      "id": 1815,
       "name": "Armature",
-      "parent": 1818,
+      "parent": 1814,
       "components": {
         "Transform3D": {
           "position": [
@@ -58190,9 +58062,9 @@
       }
     },
     {
-      "id": 1820,
+      "id": 1816,
       "name": "Hips",
-      "parent": 1819,
+      "parent": 1815,
       "components": {
         "Transform3D": {
           "position": [
@@ -58217,9 +58089,9 @@
       }
     },
     {
-      "id": 1821,
+      "id": 1817,
       "name": "Spine02",
-      "parent": 1820,
+      "parent": 1816,
       "components": {
         "Transform3D": {
           "position": [
@@ -58244,9 +58116,9 @@
       }
     },
     {
-      "id": 1822,
+      "id": 1818,
       "name": "Spine01",
-      "parent": 1821,
+      "parent": 1817,
       "components": {
         "Transform3D": {
           "position": [
@@ -58271,9 +58143,9 @@
       }
     },
     {
-      "id": 1823,
+      "id": 1819,
       "name": "Spine",
-      "parent": 1822,
+      "parent": 1818,
       "components": {
         "Transform3D": {
           "position": [
@@ -58298,9 +58170,9 @@
       }
     },
     {
-      "id": 1824,
+      "id": 1820,
       "name": "neck",
-      "parent": 1823,
+      "parent": 1819,
       "components": {
         "Transform3D": {
           "position": [
@@ -58325,9 +58197,9 @@
       }
     },
     {
-      "id": 1825,
+      "id": 1821,
       "name": "Head",
-      "parent": 1824,
+      "parent": 1820,
       "components": {
         "Transform3D": {
           "position": [
@@ -58352,9 +58224,9 @@
       }
     },
     {
-      "id": 1826,
+      "id": 1822,
       "name": "head_end",
-      "parent": 1825,
+      "parent": 1821,
       "components": {
         "Transform3D": {
           "position": [
@@ -58367,9 +58239,9 @@
       }
     },
     {
-      "id": 1827,
+      "id": 1823,
       "name": "headfront",
-      "parent": 1825,
+      "parent": 1821,
       "components": {
         "Transform3D": {
           "position": [
@@ -58388,9 +58260,9 @@
       }
     },
     {
-      "id": 1828,
+      "id": 1824,
       "name": "LeftShoulder",
-      "parent": 1823,
+      "parent": 1819,
       "components": {
         "Transform3D": {
           "position": [
@@ -58415,9 +58287,9 @@
       }
     },
     {
-      "id": 1829,
+      "id": 1825,
       "name": "LeftArm",
-      "parent": 1828,
+      "parent": 1824,
       "components": {
         "Transform3D": {
           "position": [
@@ -58442,9 +58314,9 @@
       }
     },
     {
-      "id": 1830,
+      "id": 1826,
       "name": "LeftForeArm",
-      "parent": 1829,
+      "parent": 1825,
       "components": {
         "Transform3D": {
           "position": [
@@ -58469,9 +58341,9 @@
       }
     },
     {
-      "id": 1831,
+      "id": 1827,
       "name": "LeftHand",
-      "parent": 1830,
+      "parent": 1826,
       "components": {
         "Transform3D": {
           "position": [
@@ -58490,9 +58362,9 @@
       }
     },
     {
-      "id": 1832,
+      "id": 1828,
       "name": "RightShoulder",
-      "parent": 1823,
+      "parent": 1819,
       "components": {
         "Transform3D": {
           "position": [
@@ -58517,9 +58389,9 @@
       }
     },
     {
-      "id": 1833,
+      "id": 1829,
       "name": "RightArm",
-      "parent": 1832,
+      "parent": 1828,
       "components": {
         "Transform3D": {
           "position": [
@@ -58544,9 +58416,9 @@
       }
     },
     {
-      "id": 1834,
+      "id": 1830,
       "name": "RightForeArm",
-      "parent": 1833,
+      "parent": 1829,
       "components": {
         "Transform3D": {
           "position": [
@@ -58571,9 +58443,9 @@
       }
     },
     {
-      "id": 1835,
+      "id": 1831,
       "name": "RightHand",
-      "parent": 1834,
+      "parent": 1830,
       "components": {
         "Transform3D": {
           "position": [
@@ -58592,9 +58464,9 @@
       }
     },
     {
-      "id": 1836,
+      "id": 1832,
       "name": "LeftUpLeg",
-      "parent": 1820,
+      "parent": 1816,
       "components": {
         "Transform3D": {
           "position": [
@@ -58624,9 +58496,9 @@
       }
     },
     {
-      "id": 1837,
+      "id": 1833,
       "name": "LeftLeg",
-      "parent": 1836,
+      "parent": 1832,
       "components": {
         "Transform3D": {
           "position": [
@@ -58651,9 +58523,9 @@
       }
     },
     {
-      "id": 1838,
+      "id": 1834,
       "name": "LeftFoot",
-      "parent": 1837,
+      "parent": 1833,
       "components": {
         "Transform3D": {
           "position": [
@@ -58678,9 +58550,9 @@
       }
     },
     {
-      "id": 1839,
+      "id": 1835,
       "name": "LeftToeBase",
-      "parent": 1838,
+      "parent": 1834,
       "components": {
         "Transform3D": {
           "position": [
@@ -58699,9 +58571,9 @@
       }
     },
     {
-      "id": 1840,
+      "id": 1836,
       "name": "RightUpLeg",
-      "parent": 1820,
+      "parent": 1816,
       "components": {
         "Transform3D": {
           "position": [
@@ -58726,9 +58598,9 @@
       }
     },
     {
-      "id": 1841,
+      "id": 1837,
       "name": "RightLeg",
-      "parent": 1840,
+      "parent": 1836,
       "components": {
         "Transform3D": {
           "position": [
@@ -58753,9 +58625,9 @@
       }
     },
     {
-      "id": 1842,
+      "id": 1838,
       "name": "RightFoot",
-      "parent": 1841,
+      "parent": 1837,
       "components": {
         "Transform3D": {
           "position": [
@@ -58780,9 +58652,9 @@
       }
     },
     {
-      "id": 1843,
+      "id": 1839,
       "name": "RightToeBase",
-      "parent": 1842,
+      "parent": 1838,
       "components": {
         "Transform3D": {
           "position": [
@@ -58801,9 +58673,9 @@
       }
     },
     {
-      "id": 1844,
+      "id": 1840,
       "name": "Body",
-      "parent": 1818,
+      "parent": 1814,
       "components": {
         "Transform3D": {
           "position": [
@@ -58826,7 +58698,7 @@
       }
     },
     {
-      "id": 1845,
+      "id": 1841,
       "name": "Siltbound 3",
       "components": {
         "Transform3D": {
@@ -58873,9 +58745,9 @@
       }
     },
     {
-      "id": 1846,
+      "id": 1842,
       "name": "Armature",
-      "parent": 1845,
+      "parent": 1841,
       "components": {
         "Transform3D": {
           "position": [
@@ -58898,9 +58770,9 @@
       }
     },
     {
-      "id": 1847,
+      "id": 1843,
       "name": "Hips",
-      "parent": 1846,
+      "parent": 1842,
       "components": {
         "Transform3D": {
           "position": [
@@ -58925,9 +58797,9 @@
       }
     },
     {
-      "id": 1848,
+      "id": 1844,
       "name": "Spine02",
-      "parent": 1847,
+      "parent": 1843,
       "components": {
         "Transform3D": {
           "position": [
@@ -58952,9 +58824,9 @@
       }
     },
     {
-      "id": 1849,
+      "id": 1845,
       "name": "Spine01",
-      "parent": 1848,
+      "parent": 1844,
       "components": {
         "Transform3D": {
           "position": [
@@ -58979,9 +58851,9 @@
       }
     },
     {
-      "id": 1850,
+      "id": 1846,
       "name": "Spine",
-      "parent": 1849,
+      "parent": 1845,
       "components": {
         "Transform3D": {
           "position": [
@@ -59006,9 +58878,9 @@
       }
     },
     {
-      "id": 1851,
+      "id": 1847,
       "name": "neck",
-      "parent": 1850,
+      "parent": 1846,
       "components": {
         "Transform3D": {
           "position": [
@@ -59033,9 +58905,9 @@
       }
     },
     {
-      "id": 1852,
+      "id": 1848,
       "name": "Head",
-      "parent": 1851,
+      "parent": 1847,
       "components": {
         "Transform3D": {
           "position": [
@@ -59060,9 +58932,9 @@
       }
     },
     {
-      "id": 1853,
+      "id": 1849,
       "name": "head_end",
-      "parent": 1852,
+      "parent": 1848,
       "components": {
         "Transform3D": {
           "position": [
@@ -59075,9 +58947,9 @@
       }
     },
     {
-      "id": 1854,
+      "id": 1850,
       "name": "headfront",
-      "parent": 1852,
+      "parent": 1848,
       "components": {
         "Transform3D": {
           "position": [
@@ -59096,9 +58968,9 @@
       }
     },
     {
-      "id": 1855,
+      "id": 1851,
       "name": "LeftShoulder",
-      "parent": 1850,
+      "parent": 1846,
       "components": {
         "Transform3D": {
           "position": [
@@ -59123,9 +58995,9 @@
       }
     },
     {
-      "id": 1856,
+      "id": 1852,
       "name": "LeftArm",
-      "parent": 1855,
+      "parent": 1851,
       "components": {
         "Transform3D": {
           "position": [
@@ -59150,9 +59022,9 @@
       }
     },
     {
-      "id": 1857,
+      "id": 1853,
       "name": "LeftForeArm",
-      "parent": 1856,
+      "parent": 1852,
       "components": {
         "Transform3D": {
           "position": [
@@ -59177,9 +59049,9 @@
       }
     },
     {
-      "id": 1858,
+      "id": 1854,
       "name": "LeftHand",
-      "parent": 1857,
+      "parent": 1853,
       "components": {
         "Transform3D": {
           "position": [
@@ -59198,9 +59070,9 @@
       }
     },
     {
-      "id": 1859,
+      "id": 1855,
       "name": "RightShoulder",
-      "parent": 1850,
+      "parent": 1846,
       "components": {
         "Transform3D": {
           "position": [
@@ -59225,9 +59097,9 @@
       }
     },
     {
-      "id": 1860,
+      "id": 1856,
       "name": "RightArm",
-      "parent": 1859,
+      "parent": 1855,
       "components": {
         "Transform3D": {
           "position": [
@@ -59252,9 +59124,9 @@
       }
     },
     {
-      "id": 1861,
+      "id": 1857,
       "name": "RightForeArm",
-      "parent": 1860,
+      "parent": 1856,
       "components": {
         "Transform3D": {
           "position": [
@@ -59279,9 +59151,9 @@
       }
     },
     {
-      "id": 1862,
+      "id": 1858,
       "name": "RightHand",
-      "parent": 1861,
+      "parent": 1857,
       "components": {
         "Transform3D": {
           "position": [
@@ -59300,9 +59172,9 @@
       }
     },
     {
-      "id": 1863,
+      "id": 1859,
       "name": "LeftUpLeg",
-      "parent": 1847,
+      "parent": 1843,
       "components": {
         "Transform3D": {
           "position": [
@@ -59332,9 +59204,9 @@
       }
     },
     {
-      "id": 1864,
+      "id": 1860,
       "name": "LeftLeg",
-      "parent": 1863,
+      "parent": 1859,
       "components": {
         "Transform3D": {
           "position": [
@@ -59359,9 +59231,9 @@
       }
     },
     {
-      "id": 1865,
+      "id": 1861,
       "name": "LeftFoot",
-      "parent": 1864,
+      "parent": 1860,
       "components": {
         "Transform3D": {
           "position": [
@@ -59386,9 +59258,9 @@
       }
     },
     {
-      "id": 1866,
+      "id": 1862,
       "name": "LeftToeBase",
-      "parent": 1865,
+      "parent": 1861,
       "components": {
         "Transform3D": {
           "position": [
@@ -59407,9 +59279,9 @@
       }
     },
     {
-      "id": 1867,
+      "id": 1863,
       "name": "RightUpLeg",
-      "parent": 1847,
+      "parent": 1843,
       "components": {
         "Transform3D": {
           "position": [
@@ -59434,9 +59306,9 @@
       }
     },
     {
-      "id": 1868,
+      "id": 1864,
       "name": "RightLeg",
-      "parent": 1867,
+      "parent": 1863,
       "components": {
         "Transform3D": {
           "position": [
@@ -59461,9 +59333,9 @@
       }
     },
     {
-      "id": 1869,
+      "id": 1865,
       "name": "RightFoot",
-      "parent": 1868,
+      "parent": 1864,
       "components": {
         "Transform3D": {
           "position": [
@@ -59488,9 +59360,9 @@
       }
     },
     {
-      "id": 1870,
+      "id": 1866,
       "name": "RightToeBase",
-      "parent": 1869,
+      "parent": 1865,
       "components": {
         "Transform3D": {
           "position": [
@@ -59509,9 +59381,9 @@
       }
     },
     {
-      "id": 1871,
+      "id": 1867,
       "name": "Body",
-      "parent": 1845,
+      "parent": 1841,
       "components": {
         "Transform3D": {
           "position": [
@@ -59534,7 +59406,7 @@
       }
     },
     {
-      "id": 1872,
+      "id": 1868,
       "name": "Siltbound 4",
       "components": {
         "Transform3D": {
@@ -59581,9 +59453,9 @@
       }
     },
     {
-      "id": 1873,
+      "id": 1869,
       "name": "Armature",
-      "parent": 1872,
+      "parent": 1868,
       "components": {
         "Transform3D": {
           "position": [
@@ -59606,9 +59478,9 @@
       }
     },
     {
-      "id": 1874,
+      "id": 1870,
       "name": "Hips",
-      "parent": 1873,
+      "parent": 1869,
       "components": {
         "Transform3D": {
           "position": [
@@ -59633,9 +59505,9 @@
       }
     },
     {
-      "id": 1875,
+      "id": 1871,
       "name": "Spine02",
-      "parent": 1874,
+      "parent": 1870,
       "components": {
         "Transform3D": {
           "position": [
@@ -59660,9 +59532,9 @@
       }
     },
     {
-      "id": 1876,
+      "id": 1872,
       "name": "Spine01",
-      "parent": 1875,
+      "parent": 1871,
       "components": {
         "Transform3D": {
           "position": [
@@ -59687,9 +59559,9 @@
       }
     },
     {
-      "id": 1877,
+      "id": 1873,
       "name": "Spine",
-      "parent": 1876,
+      "parent": 1872,
       "components": {
         "Transform3D": {
           "position": [
@@ -59714,9 +59586,9 @@
       }
     },
     {
-      "id": 1878,
+      "id": 1874,
       "name": "neck",
-      "parent": 1877,
+      "parent": 1873,
       "components": {
         "Transform3D": {
           "position": [
@@ -59741,9 +59613,9 @@
       }
     },
     {
-      "id": 1879,
+      "id": 1875,
       "name": "Head",
-      "parent": 1878,
+      "parent": 1874,
       "components": {
         "Transform3D": {
           "position": [
@@ -59768,9 +59640,9 @@
       }
     },
     {
-      "id": 1880,
+      "id": 1876,
       "name": "head_end",
-      "parent": 1879,
+      "parent": 1875,
       "components": {
         "Transform3D": {
           "position": [
@@ -59783,9 +59655,9 @@
       }
     },
     {
-      "id": 1881,
+      "id": 1877,
       "name": "headfront",
-      "parent": 1879,
+      "parent": 1875,
       "components": {
         "Transform3D": {
           "position": [
@@ -59804,9 +59676,9 @@
       }
     },
     {
-      "id": 1882,
+      "id": 1878,
       "name": "LeftShoulder",
-      "parent": 1877,
+      "parent": 1873,
       "components": {
         "Transform3D": {
           "position": [
@@ -59831,9 +59703,9 @@
       }
     },
     {
-      "id": 1883,
+      "id": 1879,
       "name": "LeftArm",
-      "parent": 1882,
+      "parent": 1878,
       "components": {
         "Transform3D": {
           "position": [
@@ -59858,9 +59730,9 @@
       }
     },
     {
-      "id": 1884,
+      "id": 1880,
       "name": "LeftForeArm",
-      "parent": 1883,
+      "parent": 1879,
       "components": {
         "Transform3D": {
           "position": [
@@ -59885,9 +59757,9 @@
       }
     },
     {
-      "id": 1885,
+      "id": 1881,
       "name": "LeftHand",
-      "parent": 1884,
+      "parent": 1880,
       "components": {
         "Transform3D": {
           "position": [
@@ -59906,9 +59778,9 @@
       }
     },
     {
-      "id": 1886,
+      "id": 1882,
       "name": "RightShoulder",
-      "parent": 1877,
+      "parent": 1873,
       "components": {
         "Transform3D": {
           "position": [
@@ -59933,9 +59805,9 @@
       }
     },
     {
-      "id": 1887,
+      "id": 1883,
       "name": "RightArm",
-      "parent": 1886,
+      "parent": 1882,
       "components": {
         "Transform3D": {
           "position": [
@@ -59960,9 +59832,9 @@
       }
     },
     {
-      "id": 1888,
+      "id": 1884,
       "name": "RightForeArm",
-      "parent": 1887,
+      "parent": 1883,
       "components": {
         "Transform3D": {
           "position": [
@@ -59987,9 +59859,9 @@
       }
     },
     {
-      "id": 1889,
+      "id": 1885,
       "name": "RightHand",
-      "parent": 1888,
+      "parent": 1884,
       "components": {
         "Transform3D": {
           "position": [
@@ -60008,9 +59880,9 @@
       }
     },
     {
-      "id": 1890,
+      "id": 1886,
       "name": "LeftUpLeg",
-      "parent": 1874,
+      "parent": 1870,
       "components": {
         "Transform3D": {
           "position": [
@@ -60040,9 +59912,9 @@
       }
     },
     {
-      "id": 1891,
+      "id": 1887,
       "name": "LeftLeg",
-      "parent": 1890,
+      "parent": 1886,
       "components": {
         "Transform3D": {
           "position": [
@@ -60067,9 +59939,9 @@
       }
     },
     {
-      "id": 1892,
+      "id": 1888,
       "name": "LeftFoot",
-      "parent": 1891,
+      "parent": 1887,
       "components": {
         "Transform3D": {
           "position": [
@@ -60094,9 +59966,9 @@
       }
     },
     {
-      "id": 1893,
+      "id": 1889,
       "name": "LeftToeBase",
-      "parent": 1892,
+      "parent": 1888,
       "components": {
         "Transform3D": {
           "position": [
@@ -60115,9 +59987,9 @@
       }
     },
     {
-      "id": 1894,
+      "id": 1890,
       "name": "RightUpLeg",
-      "parent": 1874,
+      "parent": 1870,
       "components": {
         "Transform3D": {
           "position": [
@@ -60142,9 +60014,9 @@
       }
     },
     {
-      "id": 1895,
+      "id": 1891,
       "name": "RightLeg",
-      "parent": 1894,
+      "parent": 1890,
       "components": {
         "Transform3D": {
           "position": [
@@ -60169,9 +60041,9 @@
       }
     },
     {
-      "id": 1896,
+      "id": 1892,
       "name": "RightFoot",
-      "parent": 1895,
+      "parent": 1891,
       "components": {
         "Transform3D": {
           "position": [
@@ -60196,9 +60068,9 @@
       }
     },
     {
-      "id": 1897,
+      "id": 1893,
       "name": "RightToeBase",
-      "parent": 1896,
+      "parent": 1892,
       "components": {
         "Transform3D": {
           "position": [
@@ -60217,9 +60089,9 @@
       }
     },
     {
-      "id": 1898,
+      "id": 1894,
       "name": "Body",
-      "parent": 1872,
+      "parent": 1868,
       "components": {
         "Transform3D": {
           "position": [
@@ -60242,7 +60114,7 @@
       }
     },
     {
-      "id": 1899,
+      "id": 1895,
       "name": "Siltbound 5",
       "components": {
         "Transform3D": {
@@ -60289,9 +60161,9 @@
       }
     },
     {
-      "id": 1900,
+      "id": 1896,
       "name": "Armature",
-      "parent": 1899,
+      "parent": 1895,
       "components": {
         "Transform3D": {
           "position": [
@@ -60314,9 +60186,9 @@
       }
     },
     {
-      "id": 1901,
+      "id": 1897,
       "name": "Hips",
-      "parent": 1900,
+      "parent": 1896,
       "components": {
         "Transform3D": {
           "position": [
@@ -60341,9 +60213,9 @@
       }
     },
     {
-      "id": 1902,
+      "id": 1898,
       "name": "Spine02",
-      "parent": 1901,
+      "parent": 1897,
       "components": {
         "Transform3D": {
           "position": [
@@ -60368,9 +60240,9 @@
       }
     },
     {
-      "id": 1903,
+      "id": 1899,
       "name": "Spine01",
-      "parent": 1902,
+      "parent": 1898,
       "components": {
         "Transform3D": {
           "position": [
@@ -60395,9 +60267,9 @@
       }
     },
     {
-      "id": 1904,
+      "id": 1900,
       "name": "Spine",
-      "parent": 1903,
+      "parent": 1899,
       "components": {
         "Transform3D": {
           "position": [
@@ -60422,9 +60294,9 @@
       }
     },
     {
-      "id": 1905,
+      "id": 1901,
       "name": "neck",
-      "parent": 1904,
+      "parent": 1900,
       "components": {
         "Transform3D": {
           "position": [
@@ -60449,9 +60321,9 @@
       }
     },
     {
-      "id": 1906,
+      "id": 1902,
       "name": "Head",
-      "parent": 1905,
+      "parent": 1901,
       "components": {
         "Transform3D": {
           "position": [
@@ -60476,9 +60348,9 @@
       }
     },
     {
-      "id": 1907,
+      "id": 1903,
       "name": "head_end",
-      "parent": 1906,
+      "parent": 1902,
       "components": {
         "Transform3D": {
           "position": [
@@ -60491,9 +60363,9 @@
       }
     },
     {
-      "id": 1908,
+      "id": 1904,
       "name": "headfront",
-      "parent": 1906,
+      "parent": 1902,
       "components": {
         "Transform3D": {
           "position": [
@@ -60512,9 +60384,9 @@
       }
     },
     {
-      "id": 1909,
+      "id": 1905,
       "name": "LeftShoulder",
-      "parent": 1904,
+      "parent": 1900,
       "components": {
         "Transform3D": {
           "position": [
@@ -60539,9 +60411,9 @@
       }
     },
     {
-      "id": 1910,
+      "id": 1906,
       "name": "LeftArm",
-      "parent": 1909,
+      "parent": 1905,
       "components": {
         "Transform3D": {
           "position": [
@@ -60566,9 +60438,9 @@
       }
     },
     {
-      "id": 1911,
+      "id": 1907,
       "name": "LeftForeArm",
-      "parent": 1910,
+      "parent": 1906,
       "components": {
         "Transform3D": {
           "position": [
@@ -60593,9 +60465,9 @@
       }
     },
     {
-      "id": 1912,
+      "id": 1908,
       "name": "LeftHand",
-      "parent": 1911,
+      "parent": 1907,
       "components": {
         "Transform3D": {
           "position": [
@@ -60614,9 +60486,9 @@
       }
     },
     {
-      "id": 1913,
+      "id": 1909,
       "name": "RightShoulder",
-      "parent": 1904,
+      "parent": 1900,
       "components": {
         "Transform3D": {
           "position": [
@@ -60641,9 +60513,9 @@
       }
     },
     {
-      "id": 1914,
+      "id": 1910,
       "name": "RightArm",
-      "parent": 1913,
+      "parent": 1909,
       "components": {
         "Transform3D": {
           "position": [
@@ -60668,9 +60540,9 @@
       }
     },
     {
-      "id": 1915,
+      "id": 1911,
       "name": "RightForeArm",
-      "parent": 1914,
+      "parent": 1910,
       "components": {
         "Transform3D": {
           "position": [
@@ -60695,9 +60567,9 @@
       }
     },
     {
-      "id": 1916,
+      "id": 1912,
       "name": "RightHand",
-      "parent": 1915,
+      "parent": 1911,
       "components": {
         "Transform3D": {
           "position": [
@@ -60716,9 +60588,9 @@
       }
     },
     {
-      "id": 1917,
+      "id": 1913,
       "name": "LeftUpLeg",
-      "parent": 1901,
+      "parent": 1897,
       "components": {
         "Transform3D": {
           "position": [
@@ -60748,9 +60620,9 @@
       }
     },
     {
-      "id": 1918,
+      "id": 1914,
       "name": "LeftLeg",
-      "parent": 1917,
+      "parent": 1913,
       "components": {
         "Transform3D": {
           "position": [
@@ -60775,9 +60647,9 @@
       }
     },
     {
-      "id": 1919,
+      "id": 1915,
       "name": "LeftFoot",
-      "parent": 1918,
+      "parent": 1914,
       "components": {
         "Transform3D": {
           "position": [
@@ -60802,9 +60674,9 @@
       }
     },
     {
-      "id": 1920,
+      "id": 1916,
       "name": "LeftToeBase",
-      "parent": 1919,
+      "parent": 1915,
       "components": {
         "Transform3D": {
           "position": [
@@ -60823,9 +60695,9 @@
       }
     },
     {
-      "id": 1921,
+      "id": 1917,
       "name": "RightUpLeg",
-      "parent": 1901,
+      "parent": 1897,
       "components": {
         "Transform3D": {
           "position": [
@@ -60850,9 +60722,9 @@
       }
     },
     {
-      "id": 1922,
+      "id": 1918,
       "name": "RightLeg",
-      "parent": 1921,
+      "parent": 1917,
       "components": {
         "Transform3D": {
           "position": [
@@ -60877,9 +60749,9 @@
       }
     },
     {
-      "id": 1923,
+      "id": 1919,
       "name": "RightFoot",
-      "parent": 1922,
+      "parent": 1918,
       "components": {
         "Transform3D": {
           "position": [
@@ -60904,9 +60776,9 @@
       }
     },
     {
-      "id": 1924,
+      "id": 1920,
       "name": "RightToeBase",
-      "parent": 1923,
+      "parent": 1919,
       "components": {
         "Transform3D": {
           "position": [
@@ -60925,9 +60797,9 @@
       }
     },
     {
-      "id": 1925,
+      "id": 1921,
       "name": "Body",
-      "parent": 1899,
+      "parent": 1895,
       "components": {
         "Transform3D": {
           "position": [
@@ -60950,7 +60822,7 @@
       }
     },
     {
-      "id": 1926,
+      "id": 1922,
       "name": "Glass Echo 1",
       "components": {
         "Transform3D": {
@@ -92897,9 +92769,9 @@
       }
     },
     {
-      "id": 1927,
+      "id": 1923,
       "name": "SmartRigArmature",
-      "parent": 1926,
+      "parent": 1922,
       "components": {
         "Transform3D": {
           "position": [
@@ -92922,9 +92794,9 @@
       }
     },
     {
-      "id": 1928,
+      "id": 1924,
       "name": "Hips",
-      "parent": 1927,
+      "parent": 1923,
       "components": {
         "Transform3D": {
           "position": [
@@ -92949,9 +92821,9 @@
       }
     },
     {
-      "id": 1929,
+      "id": 1925,
       "name": "Spine02",
-      "parent": 1928,
+      "parent": 1924,
       "components": {
         "Transform3D": {
           "position": [
@@ -92976,9 +92848,9 @@
       }
     },
     {
-      "id": 1930,
+      "id": 1926,
       "name": "Spine01",
-      "parent": 1929,
+      "parent": 1925,
       "components": {
         "Transform3D": {
           "position": [
@@ -93003,9 +92875,9 @@
       }
     },
     {
-      "id": 1931,
+      "id": 1927,
       "name": "Spine",
-      "parent": 1930,
+      "parent": 1926,
       "components": {
         "Transform3D": {
           "position": [
@@ -93030,9 +92902,9 @@
       }
     },
     {
-      "id": 1932,
+      "id": 1928,
       "name": "neck",
-      "parent": 1931,
+      "parent": 1927,
       "components": {
         "Transform3D": {
           "position": [
@@ -93057,9 +92929,9 @@
       }
     },
     {
-      "id": 1933,
+      "id": 1929,
       "name": "Head",
-      "parent": 1932,
+      "parent": 1928,
       "components": {
         "Transform3D": {
           "position": [
@@ -93084,9 +92956,9 @@
       }
     },
     {
-      "id": 1934,
+      "id": 1930,
       "name": "head_end",
-      "parent": 1933,
+      "parent": 1929,
       "components": {
         "Transform3D": {
           "position": [
@@ -93105,9 +92977,9 @@
       }
     },
     {
-      "id": 1935,
+      "id": 1931,
       "name": "headfront",
-      "parent": 1933,
+      "parent": 1929,
       "components": {
         "Transform3D": {
           "position": [
@@ -93120,9 +92992,9 @@
       }
     },
     {
-      "id": 1936,
+      "id": 1932,
       "name": "LeftShoulder",
-      "parent": 1931,
+      "parent": 1927,
       "components": {
         "Transform3D": {
           "position": [
@@ -93147,9 +93019,9 @@
       }
     },
     {
-      "id": 1937,
+      "id": 1933,
       "name": "LeftArm",
-      "parent": 1936,
+      "parent": 1932,
       "components": {
         "Transform3D": {
           "position": [
@@ -93174,9 +93046,9 @@
       }
     },
     {
-      "id": 1938,
+      "id": 1934,
       "name": "LeftForeArm",
-      "parent": 1937,
+      "parent": 1933,
       "components": {
         "Transform3D": {
           "position": [
@@ -93201,9 +93073,9 @@
       }
     },
     {
-      "id": 1939,
+      "id": 1935,
       "name": "LeftHand",
-      "parent": 1938,
+      "parent": 1934,
       "components": {
         "Transform3D": {
           "position": [
@@ -93228,9 +93100,9 @@
       }
     },
     {
-      "id": 1940,
+      "id": 1936,
       "name": "LeftHandThumb1",
-      "parent": 1939,
+      "parent": 1935,
       "components": {
         "Transform3D": {
           "position": [
@@ -93255,9 +93127,9 @@
       }
     },
     {
-      "id": 1941,
+      "id": 1937,
       "name": "LeftHandThumb2",
-      "parent": 1940,
+      "parent": 1936,
       "components": {
         "Transform3D": {
           "position": [
@@ -93282,9 +93154,9 @@
       }
     },
     {
-      "id": 1942,
+      "id": 1938,
       "name": "LeftHandThumb3",
-      "parent": 1941,
+      "parent": 1937,
       "components": {
         "Transform3D": {
           "position": [
@@ -93309,9 +93181,9 @@
       }
     },
     {
-      "id": 1943,
+      "id": 1939,
       "name": "LeftHandThumb4",
-      "parent": 1942,
+      "parent": 1938,
       "components": {
         "Transform3D": {
           "position": [
@@ -93330,9 +93202,9 @@
       }
     },
     {
-      "id": 1944,
+      "id": 1940,
       "name": "LeftHandPinky1",
-      "parent": 1939,
+      "parent": 1935,
       "components": {
         "Transform3D": {
           "position": [
@@ -93357,9 +93229,9 @@
       }
     },
     {
-      "id": 1945,
+      "id": 1941,
       "name": "LeftHandPinky2",
-      "parent": 1944,
+      "parent": 1940,
       "components": {
         "Transform3D": {
           "position": [
@@ -93384,9 +93256,9 @@
       }
     },
     {
-      "id": 1946,
+      "id": 1942,
       "name": "LeftHandPinky3",
-      "parent": 1945,
+      "parent": 1941,
       "components": {
         "Transform3D": {
           "position": [
@@ -93411,9 +93283,9 @@
       }
     },
     {
-      "id": 1947,
+      "id": 1943,
       "name": "LeftHandPinky4",
-      "parent": 1946,
+      "parent": 1942,
       "components": {
         "Transform3D": {
           "position": [
@@ -93432,9 +93304,9 @@
       }
     },
     {
-      "id": 1948,
+      "id": 1944,
       "name": "LeftHandRing1",
-      "parent": 1939,
+      "parent": 1935,
       "components": {
         "Transform3D": {
           "position": [
@@ -93459,9 +93331,9 @@
       }
     },
     {
-      "id": 1949,
+      "id": 1945,
       "name": "LeftHandRing2",
-      "parent": 1948,
+      "parent": 1944,
       "components": {
         "Transform3D": {
           "position": [
@@ -93486,9 +93358,9 @@
       }
     },
     {
-      "id": 1950,
+      "id": 1946,
       "name": "LeftHandRing3",
-      "parent": 1949,
+      "parent": 1945,
       "components": {
         "Transform3D": {
           "position": [
@@ -93513,9 +93385,9 @@
       }
     },
     {
-      "id": 1951,
+      "id": 1947,
       "name": "LeftHandRing4",
-      "parent": 1950,
+      "parent": 1946,
       "components": {
         "Transform3D": {
           "position": [
@@ -93534,9 +93406,9 @@
       }
     },
     {
-      "id": 1952,
+      "id": 1948,
       "name": "LeftHandMiddle1",
-      "parent": 1939,
+      "parent": 1935,
       "components": {
         "Transform3D": {
           "position": [
@@ -93561,9 +93433,9 @@
       }
     },
     {
-      "id": 1953,
+      "id": 1949,
       "name": "LeftHandMiddle2",
-      "parent": 1952,
+      "parent": 1948,
       "components": {
         "Transform3D": {
           "position": [
@@ -93588,9 +93460,9 @@
       }
     },
     {
-      "id": 1954,
+      "id": 1950,
       "name": "LeftHandMiddle3",
-      "parent": 1953,
+      "parent": 1949,
       "components": {
         "Transform3D": {
           "position": [
@@ -93615,9 +93487,9 @@
       }
     },
     {
-      "id": 1955,
+      "id": 1951,
       "name": "LeftHand_End",
-      "parent": 1954,
+      "parent": 1950,
       "components": {
         "Transform3D": {
           "position": [
@@ -93630,9 +93502,9 @@
       }
     },
     {
-      "id": 1956,
+      "id": 1952,
       "name": "LeftHandIndex1",
-      "parent": 1939,
+      "parent": 1935,
       "components": {
         "Transform3D": {
           "position": [
@@ -93657,9 +93529,9 @@
       }
     },
     {
-      "id": 1957,
+      "id": 1953,
       "name": "LeftHandIndex2",
-      "parent": 1956,
+      "parent": 1952,
       "components": {
         "Transform3D": {
           "position": [
@@ -93684,9 +93556,9 @@
       }
     },
     {
-      "id": 1958,
+      "id": 1954,
       "name": "LeftHandIndex3",
-      "parent": 1957,
+      "parent": 1953,
       "components": {
         "Transform3D": {
           "position": [
@@ -93711,9 +93583,9 @@
       }
     },
     {
-      "id": 1959,
+      "id": 1955,
       "name": "LeftHandIndex4",
-      "parent": 1958,
+      "parent": 1954,
       "components": {
         "Transform3D": {
           "position": [
@@ -93732,9 +93604,9 @@
       }
     },
     {
-      "id": 1960,
+      "id": 1956,
       "name": "RightShoulder",
-      "parent": 1931,
+      "parent": 1927,
       "components": {
         "Transform3D": {
           "position": [
@@ -93759,9 +93631,9 @@
       }
     },
     {
-      "id": 1961,
+      "id": 1957,
       "name": "RightArm",
-      "parent": 1960,
+      "parent": 1956,
       "components": {
         "Transform3D": {
           "position": [
@@ -93786,9 +93658,9 @@
       }
     },
     {
-      "id": 1962,
+      "id": 1958,
       "name": "RightForeArm",
-      "parent": 1961,
+      "parent": 1957,
       "components": {
         "Transform3D": {
           "position": [
@@ -93813,9 +93685,9 @@
       }
     },
     {
-      "id": 1963,
+      "id": 1959,
       "name": "RightHand",
-      "parent": 1962,
+      "parent": 1958,
       "components": {
         "Transform3D": {
           "position": [
@@ -93840,9 +93712,9 @@
       }
     },
     {
-      "id": 1964,
+      "id": 1960,
       "name": "RightHandThumb1",
-      "parent": 1963,
+      "parent": 1959,
       "components": {
         "Transform3D": {
           "position": [
@@ -93867,9 +93739,9 @@
       }
     },
     {
-      "id": 1965,
+      "id": 1961,
       "name": "RightHandThumb2",
-      "parent": 1964,
+      "parent": 1960,
       "components": {
         "Transform3D": {
           "position": [
@@ -93894,9 +93766,9 @@
       }
     },
     {
-      "id": 1966,
+      "id": 1962,
       "name": "RightHandThumb3",
-      "parent": 1965,
+      "parent": 1961,
       "components": {
         "Transform3D": {
           "position": [
@@ -93921,9 +93793,9 @@
       }
     },
     {
-      "id": 1967,
+      "id": 1963,
       "name": "RightHandThumb4",
-      "parent": 1966,
+      "parent": 1962,
       "components": {
         "Transform3D": {
           "position": [
@@ -93942,9 +93814,9 @@
       }
     },
     {
-      "id": 1968,
+      "id": 1964,
       "name": "RightHandPinky1",
-      "parent": 1963,
+      "parent": 1959,
       "components": {
         "Transform3D": {
           "position": [
@@ -93969,9 +93841,9 @@
       }
     },
     {
-      "id": 1969,
+      "id": 1965,
       "name": "RightHandPinky2",
-      "parent": 1968,
+      "parent": 1964,
       "components": {
         "Transform3D": {
           "position": [
@@ -93996,9 +93868,9 @@
       }
     },
     {
-      "id": 1970,
+      "id": 1966,
       "name": "RightHandPinky3",
-      "parent": 1969,
+      "parent": 1965,
       "components": {
         "Transform3D": {
           "position": [
@@ -94023,9 +93895,9 @@
       }
     },
     {
-      "id": 1971,
+      "id": 1967,
       "name": "RightHandPinky4",
-      "parent": 1970,
+      "parent": 1966,
       "components": {
         "Transform3D": {
           "position": [
@@ -94044,9 +93916,9 @@
       }
     },
     {
-      "id": 1972,
+      "id": 1968,
       "name": "RightHandRing1",
-      "parent": 1963,
+      "parent": 1959,
       "components": {
         "Transform3D": {
           "position": [
@@ -94071,9 +93943,9 @@
       }
     },
     {
-      "id": 1973,
+      "id": 1969,
       "name": "RightHandRing2",
-      "parent": 1972,
+      "parent": 1968,
       "components": {
         "Transform3D": {
           "position": [
@@ -94098,9 +93970,9 @@
       }
     },
     {
-      "id": 1974,
+      "id": 1970,
       "name": "RightHandRing3",
-      "parent": 1973,
+      "parent": 1969,
       "components": {
         "Transform3D": {
           "position": [
@@ -94125,9 +93997,9 @@
       }
     },
     {
-      "id": 1975,
+      "id": 1971,
       "name": "RightHandRing4",
-      "parent": 1974,
+      "parent": 1970,
       "components": {
         "Transform3D": {
           "position": [
@@ -94146,9 +94018,9 @@
       }
     },
     {
-      "id": 1976,
+      "id": 1972,
       "name": "RightHandMiddle1",
-      "parent": 1963,
+      "parent": 1959,
       "components": {
         "Transform3D": {
           "position": [
@@ -94173,9 +94045,9 @@
       }
     },
     {
-      "id": 1977,
+      "id": 1973,
       "name": "RightHandMiddle2",
-      "parent": 1976,
+      "parent": 1972,
       "components": {
         "Transform3D": {
           "position": [
@@ -94200,9 +94072,9 @@
       }
     },
     {
-      "id": 1978,
+      "id": 1974,
       "name": "RightHandMiddle3",
-      "parent": 1977,
+      "parent": 1973,
       "components": {
         "Transform3D": {
           "position": [
@@ -94227,9 +94099,9 @@
       }
     },
     {
-      "id": 1979,
+      "id": 1975,
       "name": "RightHand_End",
-      "parent": 1978,
+      "parent": 1974,
       "components": {
         "Transform3D": {
           "position": [
@@ -94248,9 +94120,9 @@
       }
     },
     {
-      "id": 1980,
+      "id": 1976,
       "name": "RightHandIndex1",
-      "parent": 1963,
+      "parent": 1959,
       "components": {
         "Transform3D": {
           "position": [
@@ -94275,9 +94147,9 @@
       }
     },
     {
-      "id": 1981,
+      "id": 1977,
       "name": "RightHandIndex2",
-      "parent": 1980,
+      "parent": 1976,
       "components": {
         "Transform3D": {
           "position": [
@@ -94302,9 +94174,9 @@
       }
     },
     {
-      "id": 1982,
+      "id": 1978,
       "name": "RightHandIndex3",
-      "parent": 1981,
+      "parent": 1977,
       "components": {
         "Transform3D": {
           "position": [
@@ -94329,9 +94201,9 @@
       }
     },
     {
-      "id": 1983,
+      "id": 1979,
       "name": "RightHandIndex4",
-      "parent": 1982,
+      "parent": 1978,
       "components": {
         "Transform3D": {
           "position": [
@@ -94350,9 +94222,9 @@
       }
     },
     {
-      "id": 1984,
+      "id": 1980,
       "name": "LeftUpLeg",
-      "parent": 1928,
+      "parent": 1924,
       "components": {
         "Transform3D": {
           "position": [
@@ -94377,9 +94249,9 @@
       }
     },
     {
-      "id": 1985,
+      "id": 1981,
       "name": "LeftLeg",
-      "parent": 1984,
+      "parent": 1980,
       "components": {
         "Transform3D": {
           "position": [
@@ -94404,9 +94276,9 @@
       }
     },
     {
-      "id": 1986,
+      "id": 1982,
       "name": "LeftFoot",
-      "parent": 1985,
+      "parent": 1981,
       "components": {
         "Transform3D": {
           "position": [
@@ -94431,9 +94303,9 @@
       }
     },
     {
-      "id": 1987,
+      "id": 1983,
       "name": "LeftToeBase",
-      "parent": 1986,
+      "parent": 1982,
       "components": {
         "Transform3D": {
           "position": [
@@ -94452,9 +94324,9 @@
       }
     },
     {
-      "id": 1988,
+      "id": 1984,
       "name": "RightUpLeg",
-      "parent": 1928,
+      "parent": 1924,
       "components": {
         "Transform3D": {
           "position": [
@@ -94479,9 +94351,9 @@
       }
     },
     {
-      "id": 1989,
+      "id": 1985,
       "name": "RightLeg",
-      "parent": 1988,
+      "parent": 1984,
       "components": {
         "Transform3D": {
           "position": [
@@ -94506,9 +94378,9 @@
       }
     },
     {
-      "id": 1990,
+      "id": 1986,
       "name": "RightFoot",
-      "parent": 1989,
+      "parent": 1985,
       "components": {
         "Transform3D": {
           "position": [
@@ -94533,9 +94405,9 @@
       }
     },
     {
-      "id": 1991,
+      "id": 1987,
       "name": "RightToeBase",
-      "parent": 1990,
+      "parent": 1986,
       "components": {
         "Transform3D": {
           "position": [
@@ -94554,9 +94426,9 @@
       }
     },
     {
-      "id": 1992,
+      "id": 1988,
       "name": "Body",
-      "parent": 1926,
+      "parent": 1922,
       "components": {
         "Transform3D": {
           "position": [
@@ -94577,7 +94449,7 @@
       }
     },
     {
-      "id": 1993,
+      "id": 1989,
       "name": "Glass Echo 2",
       "components": {
         "Transform3D": {
@@ -126524,9 +126396,9 @@
       }
     },
     {
-      "id": 1994,
+      "id": 1990,
       "name": "SmartRigArmature",
-      "parent": 1993,
+      "parent": 1989,
       "components": {
         "Transform3D": {
           "position": [
@@ -126549,9 +126421,9 @@
       }
     },
     {
-      "id": 1995,
+      "id": 1991,
       "name": "Hips",
-      "parent": 1994,
+      "parent": 1990,
       "components": {
         "Transform3D": {
           "position": [
@@ -126576,9 +126448,9 @@
       }
     },
     {
-      "id": 1996,
+      "id": 1992,
       "name": "Spine02",
-      "parent": 1995,
+      "parent": 1991,
       "components": {
         "Transform3D": {
           "position": [
@@ -126603,9 +126475,9 @@
       }
     },
     {
-      "id": 1997,
+      "id": 1993,
       "name": "Spine01",
-      "parent": 1996,
+      "parent": 1992,
       "components": {
         "Transform3D": {
           "position": [
@@ -126630,9 +126502,9 @@
       }
     },
     {
-      "id": 1998,
+      "id": 1994,
       "name": "Spine",
-      "parent": 1997,
+      "parent": 1993,
       "components": {
         "Transform3D": {
           "position": [
@@ -126657,9 +126529,9 @@
       }
     },
     {
-      "id": 1999,
+      "id": 1995,
       "name": "neck",
-      "parent": 1998,
+      "parent": 1994,
       "components": {
         "Transform3D": {
           "position": [
@@ -126684,9 +126556,9 @@
       }
     },
     {
-      "id": 2000,
+      "id": 1996,
       "name": "Head",
-      "parent": 1999,
+      "parent": 1995,
       "components": {
         "Transform3D": {
           "position": [
@@ -126711,9 +126583,9 @@
       }
     },
     {
-      "id": 2001,
+      "id": 1997,
       "name": "head_end",
-      "parent": 2000,
+      "parent": 1996,
       "components": {
         "Transform3D": {
           "position": [
@@ -126732,9 +126604,9 @@
       }
     },
     {
-      "id": 2002,
+      "id": 1998,
       "name": "headfront",
-      "parent": 2000,
+      "parent": 1996,
       "components": {
         "Transform3D": {
           "position": [
@@ -126747,9 +126619,9 @@
       }
     },
     {
-      "id": 2003,
+      "id": 1999,
       "name": "LeftShoulder",
-      "parent": 1998,
+      "parent": 1994,
       "components": {
         "Transform3D": {
           "position": [
@@ -126774,9 +126646,9 @@
       }
     },
     {
-      "id": 2004,
+      "id": 2000,
       "name": "LeftArm",
-      "parent": 2003,
+      "parent": 1999,
       "components": {
         "Transform3D": {
           "position": [
@@ -126801,9 +126673,9 @@
       }
     },
     {
-      "id": 2005,
+      "id": 2001,
       "name": "LeftForeArm",
-      "parent": 2004,
+      "parent": 2000,
       "components": {
         "Transform3D": {
           "position": [
@@ -126828,9 +126700,9 @@
       }
     },
     {
-      "id": 2006,
+      "id": 2002,
       "name": "LeftHand",
-      "parent": 2005,
+      "parent": 2001,
       "components": {
         "Transform3D": {
           "position": [
@@ -126855,9 +126727,9 @@
       }
     },
     {
-      "id": 2007,
+      "id": 2003,
       "name": "LeftHandThumb1",
-      "parent": 2006,
+      "parent": 2002,
       "components": {
         "Transform3D": {
           "position": [
@@ -126882,9 +126754,9 @@
       }
     },
     {
-      "id": 2008,
+      "id": 2004,
       "name": "LeftHandThumb2",
-      "parent": 2007,
+      "parent": 2003,
       "components": {
         "Transform3D": {
           "position": [
@@ -126909,9 +126781,9 @@
       }
     },
     {
-      "id": 2009,
+      "id": 2005,
       "name": "LeftHandThumb3",
-      "parent": 2008,
+      "parent": 2004,
       "components": {
         "Transform3D": {
           "position": [
@@ -126936,9 +126808,9 @@
       }
     },
     {
-      "id": 2010,
+      "id": 2006,
       "name": "LeftHandThumb4",
-      "parent": 2009,
+      "parent": 2005,
       "components": {
         "Transform3D": {
           "position": [
@@ -126957,9 +126829,9 @@
       }
     },
     {
-      "id": 2011,
+      "id": 2007,
       "name": "LeftHandPinky1",
-      "parent": 2006,
+      "parent": 2002,
       "components": {
         "Transform3D": {
           "position": [
@@ -126984,9 +126856,9 @@
       }
     },
     {
-      "id": 2012,
+      "id": 2008,
       "name": "LeftHandPinky2",
-      "parent": 2011,
+      "parent": 2007,
       "components": {
         "Transform3D": {
           "position": [
@@ -127011,9 +126883,9 @@
       }
     },
     {
-      "id": 2013,
+      "id": 2009,
       "name": "LeftHandPinky3",
-      "parent": 2012,
+      "parent": 2008,
       "components": {
         "Transform3D": {
           "position": [
@@ -127038,9 +126910,9 @@
       }
     },
     {
-      "id": 2014,
+      "id": 2010,
       "name": "LeftHandPinky4",
-      "parent": 2013,
+      "parent": 2009,
       "components": {
         "Transform3D": {
           "position": [
@@ -127059,9 +126931,9 @@
       }
     },
     {
-      "id": 2015,
+      "id": 2011,
       "name": "LeftHandRing1",
-      "parent": 2006,
+      "parent": 2002,
       "components": {
         "Transform3D": {
           "position": [
@@ -127086,9 +126958,9 @@
       }
     },
     {
-      "id": 2016,
+      "id": 2012,
       "name": "LeftHandRing2",
-      "parent": 2015,
+      "parent": 2011,
       "components": {
         "Transform3D": {
           "position": [
@@ -127113,9 +126985,9 @@
       }
     },
     {
-      "id": 2017,
+      "id": 2013,
       "name": "LeftHandRing3",
-      "parent": 2016,
+      "parent": 2012,
       "components": {
         "Transform3D": {
           "position": [
@@ -127140,9 +127012,9 @@
       }
     },
     {
-      "id": 2018,
+      "id": 2014,
       "name": "LeftHandRing4",
-      "parent": 2017,
+      "parent": 2013,
       "components": {
         "Transform3D": {
           "position": [
@@ -127161,9 +127033,9 @@
       }
     },
     {
-      "id": 2019,
+      "id": 2015,
       "name": "LeftHandMiddle1",
-      "parent": 2006,
+      "parent": 2002,
       "components": {
         "Transform3D": {
           "position": [
@@ -127188,9 +127060,9 @@
       }
     },
     {
-      "id": 2020,
+      "id": 2016,
       "name": "LeftHandMiddle2",
-      "parent": 2019,
+      "parent": 2015,
       "components": {
         "Transform3D": {
           "position": [
@@ -127215,9 +127087,9 @@
       }
     },
     {
-      "id": 2021,
+      "id": 2017,
       "name": "LeftHandMiddle3",
-      "parent": 2020,
+      "parent": 2016,
       "components": {
         "Transform3D": {
           "position": [
@@ -127242,9 +127114,9 @@
       }
     },
     {
-      "id": 2022,
+      "id": 2018,
       "name": "LeftHand_End",
-      "parent": 2021,
+      "parent": 2017,
       "components": {
         "Transform3D": {
           "position": [
@@ -127257,9 +127129,9 @@
       }
     },
     {
-      "id": 2023,
+      "id": 2019,
       "name": "LeftHandIndex1",
-      "parent": 2006,
+      "parent": 2002,
       "components": {
         "Transform3D": {
           "position": [
@@ -127284,9 +127156,9 @@
       }
     },
     {
-      "id": 2024,
+      "id": 2020,
       "name": "LeftHandIndex2",
-      "parent": 2023,
+      "parent": 2019,
       "components": {
         "Transform3D": {
           "position": [
@@ -127311,9 +127183,9 @@
       }
     },
     {
-      "id": 2025,
+      "id": 2021,
       "name": "LeftHandIndex3",
-      "parent": 2024,
+      "parent": 2020,
       "components": {
         "Transform3D": {
           "position": [
@@ -127338,9 +127210,9 @@
       }
     },
     {
-      "id": 2026,
+      "id": 2022,
       "name": "LeftHandIndex4",
-      "parent": 2025,
+      "parent": 2021,
       "components": {
         "Transform3D": {
           "position": [
@@ -127359,9 +127231,9 @@
       }
     },
     {
-      "id": 2027,
+      "id": 2023,
       "name": "RightShoulder",
-      "parent": 1998,
+      "parent": 1994,
       "components": {
         "Transform3D": {
           "position": [
@@ -127386,9 +127258,9 @@
       }
     },
     {
-      "id": 2028,
+      "id": 2024,
       "name": "RightArm",
-      "parent": 2027,
+      "parent": 2023,
       "components": {
         "Transform3D": {
           "position": [
@@ -127413,9 +127285,9 @@
       }
     },
     {
-      "id": 2029,
+      "id": 2025,
       "name": "RightForeArm",
-      "parent": 2028,
+      "parent": 2024,
       "components": {
         "Transform3D": {
           "position": [
@@ -127440,9 +127312,9 @@
       }
     },
     {
-      "id": 2030,
+      "id": 2026,
       "name": "RightHand",
-      "parent": 2029,
+      "parent": 2025,
       "components": {
         "Transform3D": {
           "position": [
@@ -127467,9 +127339,9 @@
       }
     },
     {
-      "id": 2031,
+      "id": 2027,
       "name": "RightHandThumb1",
-      "parent": 2030,
+      "parent": 2026,
       "components": {
         "Transform3D": {
           "position": [
@@ -127494,9 +127366,9 @@
       }
     },
     {
-      "id": 2032,
+      "id": 2028,
       "name": "RightHandThumb2",
-      "parent": 2031,
+      "parent": 2027,
       "components": {
         "Transform3D": {
           "position": [
@@ -127521,9 +127393,9 @@
       }
     },
     {
-      "id": 2033,
+      "id": 2029,
       "name": "RightHandThumb3",
-      "parent": 2032,
+      "parent": 2028,
       "components": {
         "Transform3D": {
           "position": [
@@ -127548,9 +127420,9 @@
       }
     },
     {
-      "id": 2034,
+      "id": 2030,
       "name": "RightHandThumb4",
-      "parent": 2033,
+      "parent": 2029,
       "components": {
         "Transform3D": {
           "position": [
@@ -127569,9 +127441,9 @@
       }
     },
     {
-      "id": 2035,
+      "id": 2031,
       "name": "RightHandPinky1",
-      "parent": 2030,
+      "parent": 2026,
       "components": {
         "Transform3D": {
           "position": [
@@ -127596,9 +127468,9 @@
       }
     },
     {
-      "id": 2036,
+      "id": 2032,
       "name": "RightHandPinky2",
-      "parent": 2035,
+      "parent": 2031,
       "components": {
         "Transform3D": {
           "position": [
@@ -127623,9 +127495,9 @@
       }
     },
     {
-      "id": 2037,
+      "id": 2033,
       "name": "RightHandPinky3",
-      "parent": 2036,
+      "parent": 2032,
       "components": {
         "Transform3D": {
           "position": [
@@ -127650,9 +127522,9 @@
       }
     },
     {
-      "id": 2038,
+      "id": 2034,
       "name": "RightHandPinky4",
-      "parent": 2037,
+      "parent": 2033,
       "components": {
         "Transform3D": {
           "position": [
@@ -127671,9 +127543,9 @@
       }
     },
     {
-      "id": 2039,
+      "id": 2035,
       "name": "RightHandRing1",
-      "parent": 2030,
+      "parent": 2026,
       "components": {
         "Transform3D": {
           "position": [
@@ -127698,9 +127570,9 @@
       }
     },
     {
-      "id": 2040,
+      "id": 2036,
       "name": "RightHandRing2",
-      "parent": 2039,
+      "parent": 2035,
       "components": {
         "Transform3D": {
           "position": [
@@ -127725,9 +127597,9 @@
       }
     },
     {
-      "id": 2041,
+      "id": 2037,
       "name": "RightHandRing3",
-      "parent": 2040,
+      "parent": 2036,
       "components": {
         "Transform3D": {
           "position": [
@@ -127752,9 +127624,9 @@
       }
     },
     {
-      "id": 2042,
+      "id": 2038,
       "name": "RightHandRing4",
-      "parent": 2041,
+      "parent": 2037,
       "components": {
         "Transform3D": {
           "position": [
@@ -127773,9 +127645,9 @@
       }
     },
     {
-      "id": 2043,
+      "id": 2039,
       "name": "RightHandMiddle1",
-      "parent": 2030,
+      "parent": 2026,
       "components": {
         "Transform3D": {
           "position": [
@@ -127800,9 +127672,9 @@
       }
     },
     {
-      "id": 2044,
+      "id": 2040,
       "name": "RightHandMiddle2",
-      "parent": 2043,
+      "parent": 2039,
       "components": {
         "Transform3D": {
           "position": [
@@ -127827,9 +127699,9 @@
       }
     },
     {
-      "id": 2045,
+      "id": 2041,
       "name": "RightHandMiddle3",
-      "parent": 2044,
+      "parent": 2040,
       "components": {
         "Transform3D": {
           "position": [
@@ -127854,9 +127726,9 @@
       }
     },
     {
-      "id": 2046,
+      "id": 2042,
       "name": "RightHand_End",
-      "parent": 2045,
+      "parent": 2041,
       "components": {
         "Transform3D": {
           "position": [
@@ -127875,9 +127747,9 @@
       }
     },
     {
-      "id": 2047,
+      "id": 2043,
       "name": "RightHandIndex1",
-      "parent": 2030,
+      "parent": 2026,
       "components": {
         "Transform3D": {
           "position": [
@@ -127902,9 +127774,9 @@
       }
     },
     {
-      "id": 2048,
+      "id": 2044,
       "name": "RightHandIndex2",
-      "parent": 2047,
+      "parent": 2043,
       "components": {
         "Transform3D": {
           "position": [
@@ -127929,9 +127801,9 @@
       }
     },
     {
-      "id": 2049,
+      "id": 2045,
       "name": "RightHandIndex3",
-      "parent": 2048,
+      "parent": 2044,
       "components": {
         "Transform3D": {
           "position": [
@@ -127956,9 +127828,9 @@
       }
     },
     {
-      "id": 2050,
+      "id": 2046,
       "name": "RightHandIndex4",
-      "parent": 2049,
+      "parent": 2045,
       "components": {
         "Transform3D": {
           "position": [
@@ -127977,9 +127849,9 @@
       }
     },
     {
-      "id": 2051,
+      "id": 2047,
       "name": "LeftUpLeg",
-      "parent": 1995,
+      "parent": 1991,
       "components": {
         "Transform3D": {
           "position": [
@@ -128004,9 +127876,9 @@
       }
     },
     {
-      "id": 2052,
+      "id": 2048,
       "name": "LeftLeg",
-      "parent": 2051,
+      "parent": 2047,
       "components": {
         "Transform3D": {
           "position": [
@@ -128031,9 +127903,9 @@
       }
     },
     {
-      "id": 2053,
+      "id": 2049,
       "name": "LeftFoot",
-      "parent": 2052,
+      "parent": 2048,
       "components": {
         "Transform3D": {
           "position": [
@@ -128058,9 +127930,9 @@
       }
     },
     {
-      "id": 2054,
+      "id": 2050,
       "name": "LeftToeBase",
-      "parent": 2053,
+      "parent": 2049,
       "components": {
         "Transform3D": {
           "position": [
@@ -128079,9 +127951,9 @@
       }
     },
     {
-      "id": 2055,
+      "id": 2051,
       "name": "RightUpLeg",
-      "parent": 1995,
+      "parent": 1991,
       "components": {
         "Transform3D": {
           "position": [
@@ -128106,9 +127978,9 @@
       }
     },
     {
-      "id": 2056,
+      "id": 2052,
       "name": "RightLeg",
-      "parent": 2055,
+      "parent": 2051,
       "components": {
         "Transform3D": {
           "position": [
@@ -128133,9 +128005,9 @@
       }
     },
     {
-      "id": 2057,
+      "id": 2053,
       "name": "RightFoot",
-      "parent": 2056,
+      "parent": 2052,
       "components": {
         "Transform3D": {
           "position": [
@@ -128160,9 +128032,9 @@
       }
     },
     {
-      "id": 2058,
+      "id": 2054,
       "name": "RightToeBase",
-      "parent": 2057,
+      "parent": 2053,
       "components": {
         "Transform3D": {
           "position": [
@@ -128181,9 +128053,9 @@
       }
     },
     {
-      "id": 2059,
+      "id": 2055,
       "name": "Body",
-      "parent": 1993,
+      "parent": 1989,
       "components": {
         "Transform3D": {
           "position": [
@@ -128204,12 +128076,110 @@
       }
     },
     {
-      "id": 2060,
+      "id": 2056,
       "name": "Echo Wisp 1",
       "components": {
         "Transform3D": {
           "position": [
             0,
+            -64,
+            8
+          ]
+        },
+        "MeshRenderer": {
+          "mesh": "fx-tear",
+          "texture": "white",
+          "blend": "glass",
+          "tint": "#9fe6ff90",
+          "edge": 1,
+          "glow": "rim-echo",
+          "glowStrength": 1.2
+        }
+      }
+    },
+    {
+      "id": 2057,
+      "name": "Light",
+      "parent": 2056,
+      "components": {
+        "Transform3D": {
+          "position": [
+            0,
+            0.1,
+            0
+          ]
+        },
+        "Light": {
+          "kind": "lamp",
+          "color": "#8fe4ff",
+          "range": 6,
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "id": 2058,
+      "name": "Body",
+      "parent": 2056,
+      "components": {
+        "Transform3D": {
+          "position": [
+            0,
+            -0.02,
+            0.05
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "MeshRenderer": {
+          "mesh": "fx-card",
+          "texture": "soft",
+          "blend": "light",
+          "tint": "#e8fbffff",
+          "unlit": true,
+          "doubleSided": true,
+          "fog": false
+        }
+      }
+    },
+    {
+      "id": 2059,
+      "name": "Halo",
+      "parent": 2056,
+      "components": {
+        "Transform3D": {
+          "position": [
+            0,
+            0.02,
+            -0.1
+          ],
+          "scale": [
+            2.6,
+            2.6,
+            2.6
+          ]
+        },
+        "MeshRenderer": {
+          "mesh": "fx-card",
+          "texture": "soft",
+          "blend": "light",
+          "tint": "#5fc8ff70",
+          "unlit": true,
+          "doubleSided": true,
+          "fog": false
+        }
+      }
+    },
+    {
+      "id": 2060,
+      "name": "Echo Wisp 2",
+      "components": {
+        "Transform3D": {
+          "position": [
+            2,
             -64,
             8
           ]
@@ -128303,68 +128273,68 @@
     },
     {
       "id": 2064,
-      "name": "Echo Wisp 2",
+      "name": "Shot 1",
       "components": {
         "Transform3D": {
           "position": [
-            2,
-            -64,
-            8
+            0,
+            -90,
+            0
+          ],
+          "scale": [
+            0.34,
+            0.34,
+            0.34
           ]
         },
         "MeshRenderer": {
-          "mesh": "fx-tear",
+          "mesh": "fx-drop",
           "texture": "white",
           "blend": "glass",
-          "tint": "#9fe6ff90",
+          "tint": "#c8f4ffc0",
           "edge": 1,
           "glow": "rim-echo",
-          "glowStrength": 1.2
+          "glowStrength": 2
+        },
+        "Trail": {
+          "from": [
+            0,
+            -0.4,
+            0
+          ],
+          "to": [
+            0,
+            0.4,
+            0
+          ],
+          "seconds": 0.22,
+          "color": "#8fe4ff",
+          "playing": false
         }
       }
     },
     {
       "id": 2065,
-      "name": "Light",
+      "name": "Halo",
       "parent": 2064,
       "components": {
         "Transform3D": {
           "position": [
             0,
-            0.1,
+            0,
             0
-          ]
-        },
-        "Light": {
-          "kind": "lamp",
-          "color": "#8fe4ff",
-          "range": 6,
-          "intensity": 0
-        }
-      }
-    },
-    {
-      "id": 2066,
-      "name": "Body",
-      "parent": 2064,
-      "components": {
-        "Transform3D": {
-          "position": [
-            0,
-            -0.02,
-            0.05
           ],
           "scale": [
-            0.8,
-            0.8,
-            0.8
+            3.4,
+            3.4,
+            3.4
           ]
         },
         "MeshRenderer": {
           "mesh": "fx-card",
           "texture": "soft",
           "blend": "light",
-          "tint": "#e8fbffff",
+          "tint": "#aef0ffff",
           "unlit": true,
           "doubleSided": true,
           "fog": false
@@ -128372,27 +128342,69 @@
       }
     },
     {
-      "id": 2067,
-      "name": "Halo",
-      "parent": 2064,
+      "id": 2066,
+      "name": "Shot 2",
       "components": {
         "Transform3D": {
           "position": [
             0,
-            0.02,
-            -0.1
+            -90,
+            0
           ],
           "scale": [
-            2.6,
-            2.6,
-            2.6
+            0.34,
+            0.34,
+            0.34
+          ]
+        },
+        "MeshRenderer": {
+          "mesh": "fx-drop",
+          "texture": "white",
+          "blend": "glass",
+          "tint": "#c8f4ffc0",
+          "edge": 1,
+          "glow": "rim-echo",
+          "glowStrength": 2
+        },
+        "Trail": {
+          "from": [
+            0,
+            -0.4,
+            0
+          ],
+          "to": [
+            0,
+            0.4,
+            0
+          ],
+          "seconds": 0.22,
+          "color": "#8fe4ff",
+          "playing": false
+        }
+      }
+    },
+    {
+      "id": 2067,
+      "name": "Halo",
+      "parent": 2066,
+      "components": {
+        "Transform3D": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            3.4,
+            3.4,
+            3.4
           ]
         },
         "MeshRenderer": {
           "mesh": "fx-card",
           "texture": "soft",
           "blend": "light",
-          "tint": "#5fc8ff70",
+          "tint": "#aef0ffff",
           "unlit": true,
           "doubleSided": true,
           "fog": false
@@ -128401,7 +128413,7 @@
     },
     {
       "id": 2068,
-      "name": "Shot 1",
+      "name": "Shot 3",
       "components": {
         "Transform3D": {
           "position": [
@@ -128471,7 +128483,7 @@
     },
     {
       "id": 2070,
-      "name": "Shot 2",
+      "name": "Shot 4",
       "components": {
         "Transform3D": {
           "position": [
@@ -128541,146 +128553,6 @@
     },
     {
       "id": 2072,
-      "name": "Shot 3",
-      "components": {
-        "Transform3D": {
-          "position": [
-            0,
-            -90,
-            0
-          ],
-          "scale": [
-            0.34,
-            0.34,
-            0.34
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-drop",
-          "texture": "white",
-          "blend": "glass",
-          "tint": "#c8f4ffc0",
-          "edge": 1,
-          "glow": "rim-echo",
-          "glowStrength": 2
-        },
-        "Trail": {
-          "from": [
-            0,
-            -0.4,
-            0
-          ],
-          "to": [
-            0,
-            0.4,
-            0
-          ],
-          "seconds": 0.22,
-          "color": "#8fe4ff",
-          "playing": false
-        }
-      }
-    },
-    {
-      "id": 2073,
-      "name": "Halo",
-      "parent": 2072,
-      "components": {
-        "Transform3D": {
-          "position": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            3.4,
-            3.4,
-            3.4
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-card",
-          "texture": "soft",
-          "blend": "light",
-          "tint": "#aef0ffff",
-          "unlit": true,
-          "doubleSided": true,
-          "fog": false
-        }
-      }
-    },
-    {
-      "id": 2074,
-      "name": "Shot 4",
-      "components": {
-        "Transform3D": {
-          "position": [
-            0,
-            -90,
-            0
-          ],
-          "scale": [
-            0.34,
-            0.34,
-            0.34
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-drop",
-          "texture": "white",
-          "blend": "glass",
-          "tint": "#c8f4ffc0",
-          "edge": 1,
-          "glow": "rim-echo",
-          "glowStrength": 2
-        },
-        "Trail": {
-          "from": [
-            0,
-            -0.4,
-            0
-          ],
-          "to": [
-            0,
-            0.4,
-            0
-          ],
-          "seconds": 0.22,
-          "color": "#8fe4ff",
-          "playing": false
-        }
-      }
-    },
-    {
-      "id": 2075,
-      "name": "Halo",
-      "parent": 2074,
-      "components": {
-        "Transform3D": {
-          "position": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            3.4,
-            3.4,
-            3.4
-          ]
-        },
-        "MeshRenderer": {
-          "mesh": "fx-card",
-          "texture": "soft",
-          "blend": "light",
-          "tint": "#aef0ffff",
-          "unlit": true,
-          "doubleSided": true,
-          "fog": false
-        }
-      }
-    },
-    {
-      "id": 2076,
       "name": "Spark 1",
       "components": {
         "Transform3D": {
@@ -128723,7 +128595,7 @@
       }
     },
     {
-      "id": 2077,
+      "id": 2073,
       "name": "Spark 2",
       "components": {
         "Transform3D": {
@@ -128766,7 +128638,7 @@
       }
     },
     {
-      "id": 2078,
+      "id": 2074,
       "name": "Spark 3",
       "components": {
         "Transform3D": {
@@ -128809,7 +128681,7 @@
       }
     },
     {
-      "id": 2079,
+      "id": 2075,
       "name": "Spark 4",
       "components": {
         "Transform3D": {
@@ -128852,7 +128724,7 @@
       }
     },
     {
-      "id": 2080,
+      "id": 2076,
       "name": "Silt 1",
       "components": {
         "Transform3D": {
@@ -128905,7 +128777,7 @@
       }
     },
     {
-      "id": 2081,
+      "id": 2077,
       "name": "Silt 2",
       "components": {
         "Transform3D": {
@@ -128958,7 +128830,7 @@
       }
     },
     {
-      "id": 2082,
+      "id": 2078,
       "name": "Silt 3",
       "components": {
         "Transform3D": {
@@ -129011,7 +128883,7 @@
       }
     },
     {
-      "id": 2083,
+      "id": 2079,
       "name": "Silt 4",
       "components": {
         "Transform3D": {
@@ -129064,7 +128936,7 @@
       }
     },
     {
-      "id": 2084,
+      "id": 2080,
       "name": "Silt 5",
       "components": {
         "Transform3D": {
@@ -129117,7 +128989,7 @@
       }
     },
     {
-      "id": 2085,
+      "id": 2081,
       "name": "Glass 1",
       "components": {
         "Transform3D": {
@@ -129165,7 +129037,7 @@
       }
     },
     {
-      "id": 2086,
+      "id": 2082,
       "name": "Glass 2",
       "components": {
         "Transform3D": {
@@ -129213,7 +129085,7 @@
       }
     },
     {
-      "id": 2087,
+      "id": 2083,
       "name": "Glass 3",
       "components": {
         "Transform3D": {
@@ -129261,7 +129133,7 @@
       }
     },
     {
-      "id": 2088,
+      "id": 2084,
       "name": "Glass 4",
       "components": {
         "Transform3D": {
@@ -129309,7 +129181,7 @@
       }
     },
     {
-      "id": 2089,
+      "id": 2085,
       "name": "Dust 1",
       "components": {
         "Transform3D": {
@@ -129361,7 +129233,7 @@
       }
     },
     {
-      "id": 2090,
+      "id": 2086,
       "name": "Dust 2",
       "components": {
         "Transform3D": {
@@ -129413,7 +129285,7 @@
       }
     },
     {
-      "id": 2091,
+      "id": 2087,
       "name": "Dust 3",
       "components": {
         "Transform3D": {
@@ -129465,7 +129337,7 @@
       }
     },
     {
-      "id": 2092,
+      "id": 2088,
       "name": "Dust 4",
       "components": {
         "Transform3D": {
@@ -129517,7 +129389,7 @@
       }
     },
     {
-      "id": 2093,
+      "id": 2089,
       "name": "Water 1",
       "components": {
         "Transform3D": {
@@ -129569,7 +129441,7 @@
       }
     },
     {
-      "id": 2094,
+      "id": 2090,
       "name": "Water 2",
       "components": {
         "Transform3D": {
@@ -129621,7 +129493,7 @@
       }
     },
     {
-      "id": 2095,
+      "id": 2091,
       "name": "Water 3",
       "components": {
         "Transform3D": {
@@ -129673,7 +129545,7 @@
       }
     },
     {
-      "id": 2096,
+      "id": 2092,
       "name": "Ring 1",
       "components": {
         "Transform3D": {
@@ -129695,7 +129567,7 @@
       }
     },
     {
-      "id": 2097,
+      "id": 2093,
       "name": "Ring 2",
       "components": {
         "Transform3D": {
@@ -129717,7 +129589,7 @@
       }
     },
     {
-      "id": 2098,
+      "id": 2094,
       "name": "Ring 3",
       "components": {
         "Transform3D": {
@@ -129739,7 +129611,7 @@
       }
     },
     {
-      "id": 2099,
+      "id": 2095,
       "name": "Ring 4",
       "components": {
         "Transform3D": {
@@ -129761,7 +129633,7 @@
       }
     },
     {
-      "id": 2100,
+      "id": 2096,
       "name": "Ring 5",
       "components": {
         "Transform3D": {
@@ -129783,7 +129655,7 @@
       }
     },
     {
-      "id": 2101,
+      "id": 2097,
       "name": "Star 1",
       "components": {
         "Transform3D": {
@@ -129805,7 +129677,7 @@
       }
     },
     {
-      "id": 2102,
+      "id": 2098,
       "name": "Star 2",
       "components": {
         "Transform3D": {
@@ -129827,7 +129699,7 @@
       }
     },
     {
-      "id": 2103,
+      "id": 2099,
       "name": "Star 3",
       "components": {
         "Transform3D": {
@@ -129849,7 +129721,7 @@
       }
     },
     {
-      "id": 2104,
+      "id": 2100,
       "name": "Star 4",
       "components": {
         "Transform3D": {
@@ -129871,7 +129743,7 @@
       }
     },
     {
-      "id": 2105,
+      "id": 2101,
       "name": "Star 5",
       "components": {
         "Transform3D": {
@@ -129893,7 +129765,7 @@
       }
     },
     {
-      "id": 2106,
+      "id": 2102,
       "name": "Flash 1",
       "components": {
         "Transform3D": {
@@ -129912,7 +129784,7 @@
       }
     },
     {
-      "id": 2107,
+      "id": 2103,
       "name": "Flash 2",
       "components": {
         "Transform3D": {
@@ -129931,7 +129803,7 @@
       }
     },
     {
-      "id": 2108,
+      "id": 2104,
       "name": "Streak",
       "components": {
         "Transform3D": {
@@ -129959,7 +129831,7 @@
       }
     },
     {
-      "id": 2109,
+      "id": 2105,
       "name": "Lock mark",
       "components": {
         "Transform3D": {
@@ -129984,7 +129856,7 @@
       }
     },
     {
-      "id": 2110,
+      "id": 2106,
       "name": "Goal light",
       "components": {
         "Transform3D": {
@@ -130012,7 +129884,7 @@
       }
     },
     {
-      "id": 2111,
+      "id": 2107,
       "name": "Goal ring",
       "components": {
         "Transform3D": {
@@ -130040,7 +129912,7 @@
       }
     },
     {
-      "id": 2112,
+      "id": 2108,
       "name": "Eye",
       "components": {
         "Transform3D": {
@@ -130053,7 +129925,7 @@
       }
     },
     {
-      "id": 2113,
+      "id": 2109,
       "name": "Light of the eye",
       "components": {
         "Transform3D": {
@@ -130072,7 +129944,7 @@
       }
     },
     {
-      "id": 2114,
+      "id": 2110,
       "name": "Camera",
       "components": {
         "Transform3D": {
@@ -130083,7 +129955,7 @@
           ]
         },
         "Camera3D": {
-          "follow": 2112,
+          "follow": 2108,
           "offset": [
             0,
             1.2,
@@ -130104,7 +129976,7 @@
       }
     },
     {
-      "id": 2115,
+      "id": 2111,
       "name": "Pain",
       "components": {
         "Transform2D": {
@@ -130128,7 +130000,7 @@
       }
     },
     {
-      "id": 2116,
+      "id": 2112,
       "name": "Life frame",
       "components": {
         "Transform2D": {
@@ -130153,7 +130025,7 @@
       }
     },
     {
-      "id": 2117,
+      "id": 2113,
       "name": "Life loss",
       "components": {
         "Transform2D": {
@@ -130178,7 +130050,7 @@
       }
     },
     {
-      "id": 2118,
+      "id": 2114,
       "name": "Life",
       "components": {
         "Transform2D": {
@@ -130203,7 +130075,7 @@
       }
     },
     {
-      "id": 2119,
+      "id": 2115,
       "name": "Echo 1",
       "components": {
         "Transform2D": {
@@ -130228,7 +130100,7 @@
       }
     },
     {
-      "id": 2120,
+      "id": 2116,
       "name": "Echo 2",
       "components": {
         "Transform2D": {
@@ -130253,7 +130125,7 @@
       }
     },
     {
-      "id": 2121,
+      "id": 2117,
       "name": "Style back",
       "components": {
         "Transform2D": {
@@ -130278,7 +130150,7 @@
       }
     },
     {
-      "id": 2122,
+      "id": 2118,
       "name": "Style",
       "components": {
         "Transform2D": {
@@ -130305,7 +130177,7 @@
       }
     },
     {
-      "id": 2123,
+      "id": 2119,
       "name": "Style bar",
       "components": {
         "Transform2D": {
@@ -130330,7 +130202,7 @@
       }
     },
     {
-      "id": 2124,
+      "id": 2120,
       "name": "Style said",
       "components": {
         "Transform2D": {
@@ -130357,7 +130229,7 @@
       }
     },
     {
-      "id": 2125,
+      "id": 2121,
       "name": "Boss frame",
       "components": {
         "Transform2D": {
@@ -130382,7 +130254,7 @@
       }
     },
     {
-      "id": 2126,
+      "id": 2122,
       "name": "Boss loss",
       "components": {
         "Transform2D": {
@@ -130407,7 +130279,7 @@
       }
     },
     {
-      "id": 2127,
+      "id": 2123,
       "name": "Boss life",
       "components": {
         "Transform2D": {
@@ -130432,7 +130304,7 @@
       }
     },
     {
-      "id": 2128,
+      "id": 2124,
       "name": "Boss daze",
       "components": {
         "Transform2D": {
@@ -130457,7 +130329,7 @@
       }
     },
     {
-      "id": 2129,
+      "id": 2125,
       "name": "Boss name",
       "components": {
         "Transform2D": {
@@ -130484,7 +130356,7 @@
       }
     },
     {
-      "id": 2130,
+      "id": 2126,
       "name": "Words back",
       "components": {
         "Transform2D": {
@@ -130509,7 +130381,7 @@
       }
     },
     {
-      "id": 2131,
+      "id": 2127,
       "name": "Speaker",
       "components": {
         "Transform2D": {
@@ -130536,7 +130408,7 @@
       }
     },
     {
-      "id": 2132,
+      "id": 2128,
       "name": "Words",
       "components": {
         "Transform2D": {
@@ -130563,7 +130435,7 @@
       }
     },
     {
-      "id": 2133,
+      "id": 2129,
       "name": "Hint back",
       "components": {
         "Transform2D": {
@@ -130588,7 +130460,7 @@
       }
     },
     {
-      "id": 2134,
+      "id": 2130,
       "name": "Hint",
       "components": {
         "Transform2D": {
@@ -130615,7 +130487,7 @@
       }
     },
     {
-      "id": 2135,
+      "id": 2131,
       "name": "Task",
       "components": {
         "Transform2D": {
@@ -130642,7 +130514,7 @@
       }
     },
     {
-      "id": 2136,
+      "id": 2132,
       "name": "Goal mark",
       "components": {
         "Transform2D": {
@@ -130668,7 +130540,7 @@
       }
     },
     {
-      "id": 2137,
+      "id": 2133,
       "name": "Goal far",
       "components": {
         "Transform2D": {
@@ -130695,7 +130567,7 @@
       }
     },
     {
-      "id": 2138,
+      "id": 2134,
       "name": "Prompt back",
       "components": {
         "Transform2D": {
@@ -130720,7 +130592,7 @@
       }
     },
     {
-      "id": 2139,
+      "id": 2135,
       "name": "Prompt",
       "components": {
         "Transform2D": {
@@ -130747,7 +130619,7 @@
       }
     },
     {
-      "id": 2140,
+      "id": 2136,
       "name": "Scene label",
       "components": {
         "Transform2D": {
@@ -130774,7 +130646,7 @@
       }
     },
     {
-      "id": 2141,
+      "id": 2137,
       "name": "Skip hint",
       "components": {
         "Transform2D": {
@@ -130801,7 +130673,7 @@
       }
     },
     {
-      "id": 2142,
+      "id": 2138,
       "name": "Aim left",
       "components": {
         "Transform2D": {
@@ -130826,7 +130698,7 @@
       }
     },
     {
-      "id": 2143,
+      "id": 2139,
       "name": "Aim right",
       "components": {
         "Transform2D": {
@@ -130851,7 +130723,7 @@
       }
     },
     {
-      "id": 2144,
+      "id": 2140,
       "name": "Night",
       "components": {
         "Transform2D": {
@@ -130876,7 +130748,7 @@
       }
     },
     {
-      "id": 2145,
+      "id": 2141,
       "name": "Mark",
       "components": {
         "Transform2D": {
@@ -130903,7 +130775,7 @@
       }
     },
     {
-      "id": 2146,
+      "id": 2142,
       "name": "Title",
       "components": {
         "Transform2D": {
@@ -130930,7 +130802,7 @@
       }
     },
     {
-      "id": 2147,
+      "id": 2143,
       "name": "Title below",
       "components": {
         "Transform2D": {
@@ -130957,7 +130829,7 @@
       }
     },
     {
-      "id": 2148,
+      "id": 2144,
       "name": "Rows",
       "components": {
         "Transform2D": {
@@ -130984,7 +130856,7 @@
       }
     },
     {
-      "id": 2149,
+      "id": 2145,
       "name": "Values",
       "components": {
         "Transform2D": {
@@ -131011,7 +130883,7 @@
       }
     },
     {
-      "id": 2150,
+      "id": 2146,
       "name": "Chosen",
       "components": {
         "Transform2D": {
@@ -131036,7 +130908,7 @@
       }
     },
     {
-      "id": 2151,
+      "id": 2147,
       "name": "Note text",
       "components": {
         "Transform2D": {
@@ -131063,7 +130935,7 @@
       }
     },
     {
-      "id": 2152,
+      "id": 2148,
       "name": "Choice 1",
       "components": {
         "Transform2D": {
@@ -131090,7 +130962,7 @@
       }
     },
     {
-      "id": 2153,
+      "id": 2149,
       "name": "Choice 2",
       "components": {
         "Transform2D": {
@@ -131117,7 +130989,7 @@
       }
     },
     {
-      "id": 2154,
+      "id": 2150,
       "name": "Choice 3",
       "components": {
         "Transform2D": {
@@ -131144,7 +131016,7 @@
       }
     },
     {
-      "id": 2155,
+      "id": 2151,
       "name": "Choice 4",
       "components": {
         "Transform2D": {
@@ -131171,7 +131043,7 @@
       }
     },
     {
-      "id": 2156,
+      "id": 2152,
       "name": "Choice 5",
       "components": {
         "Transform2D": {
@@ -131198,7 +131070,7 @@
       }
     },
     {
-      "id": 2157,
+      "id": 2153,
       "name": "Choice 6",
       "components": {
         "Transform2D": {
@@ -131225,7 +131097,7 @@
       }
     },
     {
-      "id": 2158,
+      "id": 2154,
       "name": "Choice 7",
       "components": {
         "Transform2D": {
@@ -131252,7 +131124,7 @@
       }
     },
     {
-      "id": 2159,
+      "id": 2155,
       "name": "Choice 8",
       "components": {
         "Transform2D": {
@@ -131279,7 +131151,7 @@
       }
     },
     {
-      "id": 2160,
+      "id": 2156,
       "name": "Choice 9",
       "components": {
         "Transform2D": {
@@ -131306,7 +131178,7 @@
       }
     },
     {
-      "id": 2161,
+      "id": 2157,
       "name": "Choice 10",
       "components": {
         "Transform2D": {
@@ -131333,7 +131205,7 @@
       }
     },
     {
-      "id": 2162,
+      "id": 2158,
       "name": "Card edge 1",
       "components": {
         "Transform2D": {
@@ -131358,7 +131230,7 @@
       }
     },
     {
-      "id": 2163,
+      "id": 2159,
       "name": "Card edge 2",
       "components": {
         "Transform2D": {
@@ -131383,7 +131255,7 @@
       }
     },
     {
-      "id": 2164,
+      "id": 2160,
       "name": "Card edge 3",
       "components": {
         "Transform2D": {
@@ -131408,7 +131280,7 @@
       }
     },
     {
-      "id": 2165,
+      "id": 2161,
       "name": "Card edge 4",
       "components": {
         "Transform2D": {
@@ -131433,7 +131305,7 @@
       }
     },
     {
-      "id": 2166,
+      "id": 2162,
       "name": "Card name",
       "components": {
         "Transform2D": {
@@ -131460,7 +131332,7 @@
       }
     },
     {
-      "id": 2167,
+      "id": 2163,
       "name": "Card where",
       "components": {
         "Transform2D": {
@@ -131487,7 +131359,7 @@
       }
     },
     {
-      "id": 2168,
+      "id": 2164,
       "name": "Floor",
       "components": {
         "Transform3D": {
@@ -131508,7 +131380,7 @@
       }
     },
     {
-      "id": 2169,
+      "id": 2165,
       "name": "Stage",
       "components": {
         "Transform3D": {

@@ -1,6 +1,6 @@
 """python3 build.py <new folder> <lab> <scene …>: the new chapter 1, put together out of the old one's places, the figures with their new movements, what texs.py, site.py and the others have made, and the
 scripts in game/. The first scene is the one in which it begins."""
-import sys,importlib
+import sys,importlib,subprocess
 sys.path.insert(0,'/root/r32scripts/night')
 from base import *
 OUT,LAB=sys.argv[1:3]; WANT=sys.argv[3:] or ['avenue','gate','beneath','chamber','surface']; TEST='gym' in WANT or 'poses' in WANT
@@ -32,6 +32,9 @@ V=g.variable
 import saying
 has,every=saying.share(); V('speech','text','tn' if has==every else 'en','In which language they speak: tn or en'); V('tunisian','text','' if has==every else f'{has} of {every}','How many lines are there in Tunisian, when it is not all of them'); V('cards','text','','The postcards that he has'); V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('view','text','','Test: the camera, and where he is in the picture (960 by 540)'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
 for n in WANT: importlib.import_module(n).make(g,lab,OUT)
+for f in sorted(glob.glob(HERE+'/sounds/*.mp3')): # airsounds.py makes them
+    n=os.path.basename(f)[:-4]; b=open(f,'rb').read(); h=hashlib.sha256(b).hexdigest()[:32]; open(f'{OUT}/assets/{h}.mp3','wb').write(b); g.j['files'][f'assets/{n}.mp3']=h
+    q=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True,check=True).stdout; g.j['assets'].append({'id':n,'kind':'sound','source':f'assets/{n}.mp3','seconds':round(float(q),2)})
 g.j['scenes']=WANT; g.j['entryScene']=WANT[0]
 saying.lists()
 for f in sorted(glob.glob(HERE+'/game/*.ts')):

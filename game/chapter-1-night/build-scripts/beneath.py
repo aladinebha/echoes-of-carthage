@@ -40,7 +40,7 @@ def make(g,lab,OUT):
     s.mesh('Water on the stairs',((SX+SE)/2+.6,2.34,(D0+D1)/2),'plane','water',scale=[SE-SX+1.4,1,D1-D0],textureScale=2.4,gloss=.95,blend='glass',tint='#2c5468d0',edge=.3); s.mesh('Light on the stairs',((SX+SE)/2+.6,2.37,(D0+D1)/2),'plane','wave',scale=[SE-SX+1.4,1,D1-D0],textureScale=2.5,blend='light',tint='#3f9cc850',unlit=True); s.fence('Too deep',(SX+.35,3.6,(D0+D1)/2),(.3,3,D1-D0))
     # --- the jets
     for i,z in enumerate((-28,-32,-36)):
-        s.add(f'Jet {i+1}',Transform3D={'position':[-1.5,1.05,z]},ParticleEmitter={'atlas':'bits','frame':3,'rate':90,'playing':False,'life':[.28,.5],'speed':[8,11],'spread':7,'direction':[1,.03,0],'pull':[0,1.2,0],'area':[.05,.05,.05],'size':[.22,1.15],'color':'#dfeefaa0','colorEnd':'#a8c4d800','spin':[-160,160]})
+        s.add(f'Jet {i+1}',Transform3D={'position':[-1.5,1.05,z]})
         s.mesh(f'Jet light {i+1}',(.35,1.05,z),'fx-flat','soft',scale=[4.2,1,1.3],blend='light',tint='#bfe0f000',unlit=True,doubleSided=True,visible=False)
     # --- the valves: wheel, needle, lamp and steam of each
     roll=lambda a,b,sec: {'duration':sec,'loop':False,'tracks':[{'property':'rotation.z','keys':[[sec*i/8,a+(b-a)*i/8] for i in range(9)]}]}
@@ -48,7 +48,7 @@ def make(g,lab,OUT):
         r=s.add(f'Valve {i+1}',Transform3D={'position':[x,3.65,-74.98]},AnimationPlayer={'clip':'turns','clips':{'turns':{**roll(0,-math.pi*2,1.6),'loop':True}}}); s.built(f'Wheel {i+1}','turner',parent=r)
         s.mesh(f'Dial {i+1}',(x+.62,4.35,-75.45),'fx-card','dial',scale=[.4,.4,1],gloss=.5); r=s.add(f'Needle {i+1}',Transform3D={'position':[x+.62,4.35,-75.43]},AnimationPlayer={'clip':'shows','clips':{'shows':roll(2.1,-2.1,1)}}); s.built(f'Needle of {i+1}','needle',parent=r)
         s.lamp(f'Signal {i+1}',(x,5.3,-74.9),'#5fffc0',5.5,0); s.mesh(f'Signal bulb {i+1}',(x,5.25,-75.2),'fx-drop','white',scale=[.16,.22,.16],unlit=True,tint='#5fffc0',glow='white',glowStrength=1.4)
-        s.add(f'Steam {i+1}',Transform3D={'position':[x,4.9,-75.1]},ParticleEmitter={'atlas':'bits','frame':3,'rate':34,'playing':False,'life':[.35,.8],'speed':[2.2,5],'spread':26,'direction':[0,.25,1],'pull':[0,1.5,0],'area':[.25,.1,.05],'size':[.18,1.1],'color':'#dfeefa90','colorEnd':'#a8c4d800','spin':[-160,160]})
+        s.add(f'Steam {i+1}',Transform3D={'position':[x,4.9,-75.1]})
     # --- the still water, and what stands in it: the same room when somebody still lit its lamps
     s.mesh('Still water',(CX+.2,.014,-70),'plane','water',scale=[9.6,1,9.6],textureScale=9.6,otherSide='window')
     s.lamp('Light on the water',(CX,2.4,-70),'#7fc8ff',9,1.0); s.lamp('Light of the way on',(X1+2,2.2,-70),'#ffd9a0',7,1.0)

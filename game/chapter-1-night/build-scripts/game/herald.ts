@@ -1,4 +1,4 @@
-import { audio, type Entity, math, rng } from 'retro32';
+import { audio, type Effect, type Entity, math, rng, world } from 'retro32';
 import type { Body } from './body';
 import type { Field } from './field';
 import { Foe, type Harm, type Struck } from './foe';
@@ -179,6 +179,19 @@ const THRUST: Harm = {
   turn: 4.4,
 };
 
+/** The arcs of light that its blows leave, as its weapon goes in the movement: yaw, pitch and roll, how high, and how large. One for every hit. */
+const ARCS: Readonly<Record<string, readonly (readonly [number, number, number, number, number])[]>> = {
+  two: [
+    [-0.39, 0.58, -2.43, 1.6, 1.42],
+    [0.39, -0.4, 0.88, 2.2, 1.5],
+  ],
+  wait: [[-0.19, 0.33, -1.68, 1.4, 1.6]],
+  wave: [[0.41, 0.23, -1.15, 1.2, 1.3]],
+  leap: [[0.26, -0.3, -0.3, 1.7, 1.45]],
+  sweep: [[0.5, 0.06, -0.2, 0.75, 1.55]],
+  slash: [[0.91, 0.04, 0.05, 1.7, 1.45]],
+};
+
 const BLOWS = { two: TWO, wait: WAIT, wave: WAVE, charge: CHARGE, leap: LEAP, sweep: SWEEP, slash: SLASH, thrust: THRUST } as const;
 type BlowName = keyof typeof BLOWS;
 type Choice = BlowName | 'sink';
@@ -219,6 +232,11 @@ export class Herald extends Foe {
   private chain: Harm[] = [];
   private sent = false;
   private knocks = 0;
+  /** How many arcs of light this blow has left. */
+  private arcs = 0;
+  /** What lasts as long as it runs, and as long as the water boils over it. */
+  private rush: Effect | undefined;
+  private boils: Effect | undefined;
   private caught = 0;
   private blocked = 0;
   private wasX = 0;
@@ -257,6 +275,11 @@ export class Herald extends Foe {
     return Math.max(0, (this.gap(this.field.hero) - 0.6) / FAST);
   }
 
+  /** Where the water boils, because it is about to come out of it. */
+  get rises(): { readonly x: number; readonly z: number } | undefined {
+    return this.doing === 'sinks' && this.from ? { x: this.outX, z: this.outZ } : undefined;
+  }
+
   /** It cannot be harmed any more in this part of the fight. */
   get beaten(): boolean {
     return this.life <= this.floor;
@@ -270,6 +293,9 @@ export class Herald extends Foe {
 
   /** Stands at a place and does nothing, until somebody says so. */
   stands(x: number, y: number, z: number): void {
+    this.halts();
+    this.boils?.end();
+    this.boils = undefined;
     const { hero } = this.field;
     this.put(x, y, z, bearing(hero.x - x, hero.z - z));
     this.tall3(1);
@@ -379,7 +405,7 @@ export class Herald extends Foe {
   }
 
   private strike(h: Harm): void {
-    [this.sent, this.knocks, this.caught, this.blocked] = [false, 0, 0, 0];
+    [this.sent, this.knocks, this.caught, this.blocked, this.arcs] = [false, 0, 0, 0, 0];
     // Another blow follows: hardly a pause between the two.
     this.raise(h);
     this.edge(true);
@@ -419,10 +445,12 @@ export class Herald extends Foe {
           this.play('charge', FAST / RUN, 0.12);
           [this.wasX, this.wasZ] = [this.x, this.z];
           audio.play('growl', { at: this.entity, volume: 0.9 });
+          this.rush = world.effect('fx-rush', this, { yaw: this.yaw });
           return;
         }
         break;
       case 'strikes':
+        this.leaves();
         this.sends();
         break;
       case 'rests':
@@ -440,6 +468,19 @@ export class Herald extends Foe {
     if (before === 'rests' && (this.doing as string) === 'comes')
       this.next = this.chain.length > 0 ? 0 : this.phase === 1 ? rng.range(0.5, 1.4) : rng.range(0.35, 1);
     if (before === 'dazed' && (this.doing as string) === 'comes') [this.daze, this.next] = [0, 0.2];
+  }
+
+  /** Every blow leaves light, where the weapon goes. Pale: it could have been turned aside. */
+  private leaves(): void {
+    const h = this.harm;
+    const hit = h?.hits[this.arcs];
+    if (!h || !hit || this.at < hit[0] - 0.02) return;
+    const { fx } = this.field;
+    const color = h.pale ? '#ffcfae' : '#ff6238';
+    const arc = ARCS[h.name]?.[this.arcs];
+    this.arcs += 1;
+    if (arc) fx.slash(this.x, this.y + arc[3], this.z, this.yaw + arc[0], arc[1], arc[2], arc[4], color);
+    else if (h.name === 'thrust') fx.pierce(this.x + this.aheadX * 0.8, this.y + 1.7, this.z + this.aheadZ * 0.8, this.yaw, color);
   }
 
   /** Three short knocks before the long one. */
@@ -478,6 +519,7 @@ export class Herald extends Foe {
   /** Straight ahead, until it has run past him or into something. */
   private runs(dt: number): void {
     const { hero, fx, style } = this.field;
+    this.rush?.move(this, this.yaw);
     const t = this.since;
     const [mx, mz] = [this.x - this.wasX, this.z - this.wasZ];
     [this.wasX, this.wasZ] = [this.x, this.z];
@@ -499,17 +541,24 @@ export class Herald extends Foe {
       audio.play('crash', { at: this.entity, volume: 1 });
       if (this.caught === 0) style.add('Into the wall', 45);
       this.edge(false);
+      this.halts();
       this.staggers(3);
       return;
     }
     const past = (hero.x - this.x) * this.aheadX + (hero.z - this.z) * this.aheadZ < -2.6;
     if ((past && t > 0.35) || t > 1.25) {
       this.edge(false);
+      this.halts();
       this.play('thrust', 1, 0.14, 0.55);
       this.begin('rests');
       this.kx += this.vx * 0.5;
       this.kz += this.vz * 0.5;
     }
+  }
+
+  private halts(): void {
+    this.rush?.end();
+    this.rush = undefined;
   }
 
   // ---- out of the water ----
@@ -555,6 +604,7 @@ export class Herald extends Foe {
       if (!to) return;
       [this.from, this.last, this.outX, this.outZ] = [to.c, to.c, to.x, to.z];
       audio.play('deep', { at: { x: to.x, y: 1, z: to.z }, volume: 1, near: 8, far: 50 });
+      this.boils = world.effect('fx-boils', { x: to.x, y: 0.05, z: to.z });
     }
     const wait = this.phase > 2 ? 0.95 : 1.15;
     this.from.red = smooth((t - 0.42) / 0.3);
@@ -563,10 +613,12 @@ export class Herald extends Foe {
     // Out, and the blow comes with it.
     const [x, z, c] = [this.outX, this.outZ, this.from];
     this.from = undefined;
+    this.boils?.end();
+    this.boils = undefined;
     this.fades.push(c);
     this.put(x, 0.05, z, bearing(hero.x - x, hero.z - z));
     [this.grows, this.ground] = [0, true];
-    fx.water(x, 0.3, z, 30);
+    world.effect('fx-bursts', { x, y: 0.05, z });
     fx.flash(x, 1.4, z, 0xff5a40ff, 4, 0.4);
     fx.shake(0.1, 0.3);
     audio.play('splash', { at: this.entity, volume: 1, pitch: 0.7 });
@@ -621,6 +673,7 @@ export class Herald extends Foe {
 
   /** Its balance is gone: it stands open. */
   staggers(seconds: number): void {
+    this.halts();
     [this.daze, this.chain, this.grows] = [STEADY, [], 1];
     this.tall3(1);
     this.edge(false);
@@ -680,6 +733,7 @@ export class Herald extends Foe {
     fx.sparks(x, y, z, b.harm > 14 ? 16 : 8);
     fx.silt(x, y, z, b.harm > 14 ? 14 : 7);
     fx.hit(x, y, z, b.harm > 14, '#ffc8a4');
+    fx.sprays(x, y, z, this.beyond, b, '#c0987e');
   }
 
   protected override hand(): readonly [number, number, number] {
@@ -690,6 +744,7 @@ export class Herald extends Foe {
 
   /** On its knees. It does not fight any more. */
   kneels(): void {
+    this.halts();
     [this.gravity, this.daze, this.chain] = [22, 0, []];
     this.tall3(1);
     this.edge(false);

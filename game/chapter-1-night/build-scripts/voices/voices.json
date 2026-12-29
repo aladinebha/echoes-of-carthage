@@ -264,6 +264,27 @@
 "seconds": 1.019,
 "talk": 0.901
 },
+"say-1b7bd988": {
+"who": "Rania",
+"text": "The rain. It's falling again.",
+"tn": "المطر... رجعت تصبّ.",
+"seconds": 2.403,
+"talk": 2.278
+},
+"say-b103852f": {
+"who": "Youssef",
+"text": "It never stopped.",
+"tn": "ما وقفتش جملة.",
+"seconds": 1.045,
+"talk": 0.929
+},
+"say-695a2a62": {
+"who": "Rania",
+"text": "It did. It was standing still.",
+"tn": "لا، وقفت. كانت واقفة في الهواء.",
+"seconds": 2.351,
+"talk": 2.234
+},
 "say-9bfdd21c": {
 "who": "Rania",
 "text": "That lamp is Punic. It's over two thousand years old.",
@@ -533,6 +554,20 @@
 "tn": "فوق باب بحر بالضبط.",
 "seconds": 1.907,
 "talk": 1.786
+},
+"say-fb4e429d": {
+"who": "Youssef",
+"text": "And the rain's falling up.",
+"tn": "والمطر تصبّ لفوق.",
+"seconds": 1.228,
+"talk": 1.096
+},
+"say-28e09488": {
+"who": "Rania",
+"text": "I noticed.",
+"tn": "فقت بيها.",
+"seconds": 0.836,
+"talk": 0.73
 },
 "say-f6d15941": {
 "who": "Rania",

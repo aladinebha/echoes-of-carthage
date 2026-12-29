@@ -85,6 +85,10 @@ export default class Chamber extends Stage {
     this.wheel = world.find('Great wheel');
     this.eye.within(0, 0, ROOM);
     this.beat.struck = (long1) => this.beats(long1);
+    this.air.has('fx-motes');
+    this.air.drips = 1.3;
+    // The water in the ring is not quite at rest.
+    world.effect('fx-glimmer', { x: 0, y: 0.5, z: 0 }, { size: 0.42 });
     audio.ambience('air-cave', { fade: 2, volume: 0.7 });
   }
 
@@ -176,13 +180,14 @@ export default class Chamber extends Stage {
     for (const k of this.knots) k.update(dt);
     this.ripples.update(dt);
     this.beat.update(dt);
-    this.round.update(dt);
-    this.side.update(dt);
-    this.rania.update(dt);
+    this.round.update(dt, this.eye.place, this.hero);
+    this.side.update(dt, this.eye.place, this.hero);
+    this.rania.update(dt, this.eye);
     const a = this.wheel?.animation;
     if (a) a.speed = this.spin;
     // Behind the doorway the hall is not round any more.
     eye.within(0, 0, hero.x < -18.4 && hero.z < -9.9 ? 99 : ROOM);
+    eye.glance = herald.rises;
     if (!hud.boss) return;
     [hud.bossLife, hud.bossDaze] = [herald.life / herald.most, Math.min(1, herald.daze / 100)];
     eye.back = herald.doing === 'hangs' ? 1.4 : 0.8;
@@ -195,8 +200,8 @@ export default class Chamber extends Stage {
     const from = Math.max(0, STEPS.indexOf(this.check as (typeof STEPS)[number]));
     if (from >= 3) this.runsAlready();
     if (from === 0) {
-      hero.put(0, 3.46, 21, 0);
-      rania.put(1.3, 3.4, 21.4, 0);
+      hero.put(0, 3.46, 18.9, 0);
+      rania.put(1.5, 3.4, 19.3, 0);
       yield* this.arrive();
       yield* this.first();
       this.keep('basin');
@@ -241,7 +246,8 @@ export default class Chamber extends Stage {
     if (from === 7) yield* this.again(4, 9.5);
     herald.life = Math.min(herald.life, AFTER[1]);
     yield* this.breaks(from === 7);
-    yield* this.pulse();
+    if (test === 'end') herald.stands(0, 0.5, 4.6);
+    else yield* this.pulse();
     yield* this.last();
     yield* this.leave('surface');
   }
@@ -249,12 +255,19 @@ export default class Chamber extends Stage {
   private *arrive(): Tale {
     const { eye, hud, rania } = this;
     eye.settle(0);
+    this.run(this.dawn(1.4));
+    // The hall first, and then the two of them, small on their terrace.
+    yield* this.film(
+      [
+        { from: [4.4, 6.6, 17.6], to: [-1.5, 1.6, -4], fov: 0.95, seconds: 4.4, ends: [[2.4, 5.4, 13.4], [1.5, 1.4, -6], 0.86] },
+        { from: [-3.4, 1.1, 9.2], to: [0.7, 4.6, 18.9], fov: 0.72, seconds: 3.4, ends: [[-2.6, 1.3, 9.6], [0.7, 4.7, 18.9], 0.62] },
+      ],
+      (shot, t, was) => {
+        if (shot === 1 && was < 0.3 && t >= 0.3)
+          this.chat(['Youssef', 'People eat ice cream right above us.'], ['Rania', "It's on Dad's plan. He crossed it out."]);
+      },
+    );
     hud.task('A basin with water: look into it', 6);
-    eye.watch = { x: 0, y: 2, z: -6, much: 0.6 };
-    yield* this.dawn(1.4);
-    this.chat(['Youssef', 'People eat ice cream right above us.'], ['Rania', "It's on Dad's plan. He crossed it out."]);
-    yield* wait(1.6);
-    eye.watch = undefined;
     rania.goes(3.6, 18.6);
   }
 
@@ -274,10 +287,12 @@ export default class Chamber extends Stage {
     hero.hold('calm');
     this.faces(-4.6, 13.4);
     rania.look = { x: 0, z: 0 };
+    const water = world.effect('fx-speaks', { x: -4.6, y: 0.82, z: 13.4 });
     yield* this.talk(['The Keeper', 'Your name?'], ['Youssef', 'Youssef.'], ['The Keeper', 'And who is with you?'], ['Youssef', 'Rania.']);
     audio.play('pencil', { at: { x: -4.6, y: 1, z: 13.4 }, volume: 0.9 });
     yield* wait(1.8);
     yield* this.talk(['The Keeper', 'Good. Last time, nobody wrote the names down.']);
+    water.end();
     hero.release();
     this.mend(100);
     rania.look = hero;
@@ -542,7 +557,7 @@ export default class Chamber extends Stage {
 
   /** What happens in the hall while a scene plays by itself. */
   onCinematicEvent(name: string): void {
-    const { fx, beat, knots, herald } = this;
+    const { fx, beat, knots } = this;
     const [lamp, floor] = [world.find('Light of the ring')?.light, world.find('Hall round')?.mesh];
     if (name === 'red') beat.red = true;
     if (name === 'beat' || name === 'long') {
@@ -568,7 +583,11 @@ export default class Chamber extends Stage {
         k.update(1 / 60);
       }
     }
-    if (name === 'cracks') fx.glass(herald.x, 2.4, herald.z, 8);
+    if (name === 'cracks') {
+      fx.glass(0, 2.4, 3.4, 8);
+      fx.flash(0, 2.3, 3.8, 0xffb080ff, 1.6, 0.3);
+    }
+    if (name === 'dissolves') world.effect('fx-dissolves', { x: 0, y: 0.5, z: 3.4 });
     if (name === 'falls') {
       fx.silt(0, 1.6, 3.4, 40);
       fx.dust(0, 0.6, 3.4, 24);
@@ -715,7 +734,7 @@ export default class Chamber extends Stage {
   /** Through the water back into the ring. */
   private *back(): Tale {
     const { herald, fx } = this;
-    fx.water(herald.x, 0.4, herald.z, 30);
+    world.effect('fx-bursts', { x: herald.x, y: 0.05, z: herald.z });
     fx.flash(herald.x, 1.4, herald.z, 0xff5a40ff, 3, 0.4);
     audio.play('splash', { at: herald.entity, volume: 0.9, pitch: 0.7 });
     herald.stands(0, 0.95, 0);
@@ -750,6 +769,7 @@ export default class Chamber extends Stage {
         world.pace(struck === 3 ? 0.12 : 0.25, struck === 3 ? 1.1 : 0.45);
         this.fx.shake(0.1 + struck * 0.05, 0.5);
         this.fx.flash(herald.x, 1.8, herald.z, 0xfff0d0ff, 3 + struck, 0.5);
+        world.effect('fx-snaps', { x: herald.x, y: herald.y + 1.7, z: herald.z }, { size: 0.6 + struck * 0.25 });
         audio.play('toll', { volume: 0.5 + struck * 0.15, pitch: 0.7 + struck * 0.15 });
       }
     }

@@ -1,4 +1,5 @@
 # bash run.sh <name> '<steps>' [var=value …]: like g.sh, for the avenue and the later places, without a copy left behind
+export PART=${PART:-1} # a test may lack Tunisian lines: they are heard in English
 N=$1; ST=$2; shift 2; D=/tmp/gy/p-$N-$RANDOM; cd /root/r32scripts/night
 python3 build.py $D ${LABP:-$(cat /tmp/lab.dir)} ${SCENES:-avenue} > /tmp/gy/$N.build 2>&1 || { tail -5 /tmp/gy/$N.build; exit 1; }
 python3 - "$D" "${SIZE:-640x360}" "$@" <<'PY'

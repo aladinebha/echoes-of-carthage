@@ -56,6 +56,11 @@ export class Mouth implements Thing {
     return this.doing === 'burns';
   }
 
+  /** Its lamp burns, or is about to: around it the night stands still. */
+  get holds(): boolean {
+    return this.doing !== 'shut' && this.doing !== 'broken';
+  }
+
   /** Nothing comes out of it any more. */
   get over(): boolean {
     return this.doing === 'broken';

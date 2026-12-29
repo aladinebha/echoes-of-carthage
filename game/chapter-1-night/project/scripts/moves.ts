@@ -36,8 +36,11 @@ export interface Move extends Blow {
   readonly high: number;
   /** How far he goes towards somebody for it. */
   readonly step: number;
-  /** The shape of the light that the bar leaves: flat, or from above. */
-  readonly sweep: 'flat' | 'down' | 'up' | 'none';
+  /**
+   * The arc of light that a heavy blow leaves: how it is turned against him (yaw, pitch and roll) and how high its middle is. Measured on the way that the
+   * bar takes in this movement. A light blow has only the trail of the bar.
+   */
+  readonly light?: readonly [number, number, number, number];
 }
 
 const LIGHT = { kind: 'light', harm: 10, daze: 6, push: 2.2, lift: 0, stop: 4, sound: 'hit-light' } as const;
@@ -59,7 +62,6 @@ export const MOVES = {
     arc: 1.5,
     high: 2.2,
     step: 1.6,
-    sweep: 'flat',
   },
   two: {
     ...LIGHT,
@@ -77,7 +79,6 @@ export const MOVES = {
     arc: 1.5,
     high: 2.2,
     step: 1.5,
-    sweep: 'flat',
   },
   three: {
     ...LIGHT,
@@ -101,7 +102,7 @@ export const MOVES = {
     arc: 1.4,
     high: 2.6,
     step: 1.5,
-    sweep: 'up',
+    light: [0.13, 0.18, 0.45, 1.5],
   },
   launch: {
     ...HEAVY,
@@ -123,7 +124,7 @@ export const MOVES = {
     arc: 1.1,
     high: 3,
     step: 1.6,
-    sweep: 'up',
+    light: [0.31, -0.19, 0.93, 1.6],
   },
   sweep: {
     ...HEAVY,
@@ -144,7 +145,7 @@ export const MOVES = {
     arc: 2.5,
     high: 2,
     step: 0.9,
-    sweep: 'flat',
+    light: [0.36, 0.13, 0.02, 1.3],
   },
   chop: {
     ...HEAVY,
@@ -167,7 +168,7 @@ export const MOVES = {
     arc: 0.9,
     high: 2.6,
     step: 1.5,
-    sweep: 'down',
+    light: [0.1, 0.53, -1.84, 0.9],
   },
   leap: {
     ...HEAVY,
@@ -186,7 +187,7 @@ export const MOVES = {
     arc: 1.4,
     high: 2.4,
     step: 1.8,
-    sweep: 'down',
+    light: [0.78, -0.34, -0.58, 1.5],
   },
   thrust: {
     ...HEAVY,
@@ -207,7 +208,6 @@ export const MOVES = {
     arc: 0.7,
     high: 2.2,
     step: 5.2,
-    sweep: 'none',
   },
   counter: {
     ...HEAVY,
@@ -227,7 +227,7 @@ export const MOVES = {
     arc: 2.2,
     high: 2.4,
     step: 2.2,
-    sweep: 'flat',
+    light: [-0.61, -0.45, 3.02, 0.9],
   },
   finish: {
     ...HEAVY,
@@ -250,7 +250,7 @@ export const MOVES = {
     arc: 1.3,
     high: 2.2,
     step: 2.6,
-    sweep: 'down',
+    light: [0.92, -0.16, -0.63, 1.6],
   },
   'air one': {
     ...LIGHT,
@@ -267,7 +267,7 @@ export const MOVES = {
     arc: 1.5,
     high: 2.4,
     step: 1.8,
-    sweep: 'down',
+    light: [0.92, -0.16, -0.63, 1.6],
   },
   'air two': {
     ...LIGHT,
@@ -285,7 +285,7 @@ export const MOVES = {
     arc: 1.5,
     high: 2.4,
     step: 1.8,
-    sweep: 'down',
+    light: [0.92, -0.16, -0.63, 1.6],
   },
   plunge: {
     ...HEAVY,
@@ -307,7 +307,7 @@ export const MOVES = {
     arc: 3.2,
     high: 2,
     step: 0,
-    sweep: 'none',
+    light: [0.48, -0.39, -0.33, 1.6],
   },
 } as const satisfies Readonly<Record<string, Move>>;
 

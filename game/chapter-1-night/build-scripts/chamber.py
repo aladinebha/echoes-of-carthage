@@ -31,9 +31,9 @@ def make(g,lab,OUT):
     # --- walls of water: one before the side room, eight around the platform
     def curtain(name,x,z,w,t,h=3.0,n=0):
         a=math.radians(t)
-        for k,(tex,blend,off,tint) in enumerate((('white','glass',0,'#16405a96'),('wave','light',.1,'#58b8f080'))): s.mesh(f'{name} {n+k+1}',(x+math.sin(a)*off,0,z+math.cos(a)*off),'fx-curtain',tex,turn=a,scale=[w,h,1],blend=blend,tint=tint,doubleSided=True,unlit=k>0,**({'gloss':.9,'edge':.5} if k==0 else {})); s.all[-1]['components']['Tags']=['sheet'] if k==0 else ['strand']
+        s.mesh(f'{name} {n+1}',(x,0,z),'fx-curtain','n-waterdoor',turn=a,scale=[w,h,1],blend='glass',tint='#ffffff',doubleSided=True,gloss=.9,edge=.5)
     curtain('Side water',-19.6,-11.8,2.4,90,2.85);
-    for i in range(8): a=45*i+22.5; r=math.radians(a); curtain('Round water',7.0*math.sin(r),7.0*math.cos(r),5.9,a,4.2,i*2)
+    for i in range(8): a=45*i+22.5; r=math.radians(a); curtain('Round water',7.0*math.sin(r),7.0*math.cos(r),5.9,a,4.4,i)
     # --- the side room: a basin with a high rim, and two small hollows before it
     s.lamp('Light of the side room',(-27.4,3.2,-12.2),'#ffd9a0',8.5,1.15); s.mesh('Water of the high basin',(-28.6,1.2,-12.3),'fx-flat','soft',scale=[2,1,2],blend='light',tint='#7fd8ff60',unlit=True,doubleSided=True)
     for i,z in enumerate((-12.52,-12.12)): s.mesh(f'Hollow {i+1}',(-27.05,.03,z),'fx-flat','soft',scale=[.3,1,.2],tint='#000000c0',blend='glass',unlit=True,doubleSided=True)
@@ -108,4 +108,4 @@ def scenes(s,g,B):
     lines=[(5.6,3.0,'herald','You came back too early.'),(10.2,1.5,'youssef','What?'),(25.2,2.0,'youssef','A key. He gave it to me.')],
     sounds=[(.6,'crack'),(2.8,'crack'),(8.6,'breath'),(15.9,'sink'),(16.2,'hit-glass'),(20,'drop'),(24.2,'take')],
     looks=[(0,{'glow':1.15}),(5,{'glow':1.35}),(16,{'glow':1.5}),(18,{'glow':1.1})],
-    events=[(.6,'cracks'),(2.8,'cracks'),(16.1,'falls'),(16.8,'falls')])
+    events=[(.6,'cracks'),(2.8,'cracks'),(8.6,'cracks'),(15.7,'dissolves'),(16.1,'falls'),(16.8,'falls')])

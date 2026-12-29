@@ -1,4 +1,4 @@
-import { type Entity, math, physics, world } from 'retro32';
+import { type Effect, type Entity, math, physics, world } from 'retro32';
 import type { Field } from './field';
 import { long, smooth } from './kit';
 
@@ -20,6 +20,7 @@ interface Running {
   readonly z: number;
   r: number;
   met: boolean;
+  readonly spray: Effect | undefined;
 }
 
 /** The low wave: whoever jumps is over it. The high one: only a dodge or Echo Step gets through. */
@@ -42,12 +43,18 @@ export class Ripples {
     const entity = this.free.pop();
     if (!entity) return;
     physics.blast({ x, y: y + 0.1, z }, 6, as.red ? 9 : 6, 0.6);
-    this.all.push({ entity, as, x, y, z, r: from, met: false });
+    // What stands up over it: foam, or fire.
+    const spray =
+      as.far > 12 ? world.effect(as.red ? 'fx-wave-high' : 'fx-wave', { x, y, z }, { speed: as.speed / 9, color: as.red ? '#ff6a44' : '#a4dcff' }) : undefined;
+    this.all.push({ entity, as, x, y, z, r: from, met: false, spray });
   }
 
   /** Ends them all at once. */
   clear(): void {
-    for (const w of this.all) this.rests(w.entity);
+    for (const w of this.all) {
+      this.rests(w.entity);
+      w.spray?.stop();
+    }
     this.all = [];
   }
 

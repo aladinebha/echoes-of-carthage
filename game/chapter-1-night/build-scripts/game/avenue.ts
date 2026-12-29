@@ -29,7 +29,7 @@ export default class Avenue extends Stage {
   private rania!: Friend;
   private mouths: Mouth[] = [];
   private shots: Shot[] = [];
-  private street: { update(dt: number): void }[] = [];
+  private street: { update(dt: number, from?: { x: number; z: number }, to?: { x: number; z: number }): void }[] = [];
   private runners: Runner[] = [];
   private crowd2!: Crowd;
   private traffic!: Traffic;
@@ -116,13 +116,18 @@ export default class Avenue extends Stage {
   }
 
   protected override always(dt: number): void {
-    for (const s of this.street) s.update(dt);
+    const { place } = this.eye;
+    for (const s of this.street) s.update(dt, place, this.hero);
     this.eye.street = this.hero.x < -44 ? [STOP.north + 1.4, STOP.south - 1.4] : undefined;
     for (const r of this.runners) r.update(dt);
     this.crowd2.update(dt);
     this.traffic.update(dt);
-    this.rania.update(dt);
+    this.rania.update(dt, this.eye);
     this.pumps(dt);
+    // Where a lamp of Carthage burns, time does not go on: the rain stands in the air. When the last one is out, all of it comes down.
+    const held = this.mouths.some((m) => m.holds);
+    this.air.rain = held ? 'hangs' : 'falls';
+    this.air.has(...(!held && this.hero.x > -22 ? ['fx-leaves'] : []));
     if (this.metroRuns) {
       this.metroX += 9 * dt;
       const t = this.metro?.transform3D;
@@ -538,7 +543,14 @@ export default class Avenue extends Stage {
     this.goal = undefined;
     yield* until(() => this.standing === 0);
     yield* wait(0.6);
-    yield* this.talk(['Rania', "That lamp is Punic. It's over two thousand years old."], ['Youssef', 'So?'], ['Rania', 'So why is it still warm?']);
+    yield* this.talk(
+      ['Rania', "The rain. It's falling again."],
+      ['Youssef', 'It never stopped.'],
+      ['Rania', 'It did. It was standing still.'],
+      ['Rania', "That lamp is Punic. It's over two thousand years old."],
+      ['Youssef', 'So?'],
+      ['Rania', 'So why is it still warm?'],
+    );
     this.keep('door');
     this.mend(25);
   }
@@ -675,6 +687,7 @@ export default class Avenue extends Stage {
     for (const m of [a, b, c]) if (m) m.paced = true;
     if (!late) {
       a?.opens('ssgsss', 3, 2);
+      this.starlings();
       this.stroke = 0;
       this.chat(['Rania', "The pump is waking them! I'll switch it off!"], ['Youssef', 'Take your time!']);
       hud.hint('Heavy blow:  right mouse button,  K  or  Y.   Hold it, and it gets heavier', 8);
@@ -708,6 +721,12 @@ export default class Avenue extends Stage {
     for (const f of this.foes) if (f.solid) f.life = Math.min(f.life, 1);
     yield* until(() => this.standing === 0);
     world.pace(0.3, 0.7);
+  }
+
+  /** Every evening the starlings come to sleep in the trees of the avenue. The street breaks open below them. */
+  private starlings(): void {
+    for (const z of [112, 150, 188]) world.effect('fx-birds', { x: 6, y: 0, z });
+    audio.play('flock', { volume: 0.9 });
   }
 
   /** Three short, one long. */

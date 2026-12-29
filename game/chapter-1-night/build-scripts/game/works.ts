@@ -154,6 +154,7 @@ export class Knot implements Thing {
   cut(): void {
     this.tied = false;
     const { fx, style } = this.field;
+    world.effect('fx-snaps', { x: this.x * 0.95, y: 1.5, z: this.z * 0.95 });
     fx.glass(this.x * 0.95, 1.4, this.z * 0.95, 40);
     fx.flash(this.x * 0.9, 1.6, this.z * 0.9, 0xff6a50ff, 4, 0.5);
     fx.shake(0.14, 0.5);

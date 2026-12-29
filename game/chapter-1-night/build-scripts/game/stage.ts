@@ -1,4 +1,5 @@
 import { audio, Behavior, cinematics, type Entity, input, math, type PlayingSound, physics, rng, saves, vars, world } from 'retro32';
+import { Air } from './air';
 import { apart, type Body } from './body';
 import { type Card, owned, shows } from './cards';
 import { Eye, view } from './eye';
@@ -80,6 +81,9 @@ export abstract class Stage extends Behavior implements Field {
   pad!: Pad;
   eye!: Eye;
   fx!: Effects;
+  /** Rain, leaves, dust: what is in the air here. */
+  readonly air = new Air();
+  private ground = 0;
   pieces!: Pieces;
   style!: Style;
   hud!: Hud;
@@ -177,7 +181,19 @@ export abstract class Stage extends Behavior implements Field {
 
   /** Somebody speaks while the game goes on, one line after the other. */
   *talk(...lines: readonly Line[]): Tale {
+    this.talks += 1;
+    this.chats += 1;
+    yield* this.speaks(lines);
+    this.talks -= 1;
+  }
+
+  /** How many talks are going on, and which chat was the last one. */
+  private talks = 0;
+  private chats = 0;
+
+  private *speaks(lines: readonly Line[], may = (): boolean => true): Tale {
     for (const [who, words, seconds] of lines) {
+      if (!may()) return;
       const spoken = this.voices[`${who}: ${words}`];
       const tunisian = vars.get('speech') !== 'en';
       const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[tunisian ? 3 : 1] + 0.1) : 1.1 + words.length * 0.052);
@@ -202,14 +218,16 @@ export abstract class Stage extends Behavior implements Field {
     audio.volume('ambience', now ? 0.65 : 1, now ? 0.25 : 0.9);
   }
 
-  /** The same beside everything else. A new talk takes the place of the last one. */
+  /** The same beside everything else. It waits for the end of a talk. A new chat, or a talk, takes the place of the last one. */
   chat(...lines: readonly Line[]): void {
-    this.tales = this.tales.filter((t) => t !== this.chatting);
-    this.chatting = this.talk(...lines);
-    this.run(this.chatting);
+    this.chats += 1;
+    this.run(this.beside(this.chats, lines));
   }
 
-  private chatting: Tale | undefined;
+  private *beside(chat: number, lines: readonly Line[]): Tale {
+    while (this.talks > 0) yield;
+    yield* this.speaks(lines, () => chat === this.chats);
+  }
 
   /**
    * One of the scenes that play by themselves. The game waits for it, and goes on where `after` says: the same place whether somebody has watched it or
@@ -220,6 +238,10 @@ export abstract class Stage extends Behavior implements Field {
     this.hud.shown = false;
     this.goal = undefined;
     this.hud.prompt = '';
+    // The mark of whom he means has no place in it.
+    this.locked = undefined;
+    const mark = world.find('Lock mark')?.mesh;
+    if (mark) mark.visible = false;
     this.opens = id;
     yield;
     yield* this.till(() => cinematics.playing === undefined);
@@ -590,6 +612,9 @@ export abstract class Stage extends Behavior implements Field {
     this.softens();
     this.always(dt);
     this.eye.update(dt);
+    if (hero.ground) this.ground = hero.y;
+    const { x, z } = this.eye.middle;
+    this.air.update(dt, x, this.ground, z);
     this.fx.face = this.eye.yaw;
     this.fx.follow(hero.x, hero.y, hero.z);
     this.fx.update(dt);

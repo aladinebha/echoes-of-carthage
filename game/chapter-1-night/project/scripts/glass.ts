@@ -173,6 +173,7 @@ export class GlassEcho extends Foe {
     const { fx } = this.field;
     fx.glass(x, y, z, b.kind === 'light' ? 12 : 22);
     fx.hit(x, y, z, b.kind !== 'light', '#c4efff');
+    fx.sprays(x, y, z, this.beyond, b, '#a8e2ff');
     audio.play('hit-glass', { at: this.entity, volume: 0.6, pitch: rng.range(0.9, 1.15) });
   }
 

@@ -388,7 +388,10 @@ export class Hero extends Body {
     this.gravity = high ? 6 : GRAVITY;
     this.trail(this.at > first - 0.1 && this.at < last + 0.06);
     const now = m.hits.findIndex(([a, b]) => this.at >= a && this.at <= b);
-    if (now >= 0 && now !== this.swept) this.field.pieces.blow(this, m.kind);
+    if (now >= 0 && now !== this.swept) {
+      this.field.pieces.blow(this, m.kind);
+      this.lights(m);
+    }
     this.swept = now;
     if (now >= 0) {
       this.hit(m, this.charge > 0.55 ? 1.9 : 1);
@@ -431,6 +434,18 @@ export class Hero extends Body {
     if (this.at >= m.free && (want > 0.3 || pad.down('guard'))) this.ended();
     else if (over) this.ended();
     if (this.doing === 'free') fx.dust(this.x, this.y, this.z, 2);
+  }
+
+  /** The light that a heavy blow leaves in the air, and what it does to the ground. */
+  private lights(m: Move): void {
+    const { fx } = this.field;
+    const full = this.charge > 0.55;
+    const color = full ? '#a4e6ff' : '#ffe6c8';
+    const [x, z] = [this.x + this.aheadX * 0.25, this.z + this.aheadZ * 0.25];
+    if (m.light) fx.slash(x, this.y + m.light[3], z, this.yaw + m.light[0], m.light[1], m.light[2], full ? 1.2 : 0.95, color);
+    else if (this.name === 'thrust') fx.pierce(x, this.y + 1.05, z, this.yaw, color);
+    if (this.ground && (this.name === 'chop' || this.name === 'finish'))
+      fx.kicks(this.x + this.aheadX * 1.4, this.y, this.z + this.aheadZ * 1.4, full ? 2 : 1.3);
   }
 
   private ended(): void {

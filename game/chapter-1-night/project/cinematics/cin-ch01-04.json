@@ -4,7 +4,7 @@
  "scene": "chamber",
  "seconds": 21,
  "skippable": true,
- "skipHint": 859,
+ "skipHint": 850,
  "bars": 0.11,
  "tracks": [
   {
@@ -286,7 +286,7 @@
    "id": "move-1",
    "name": "Youssef goes",
    "type": "move",
-   "entity": 267,
+   "entity": 258,
    "interpolation": "linear",
    "keys": [
     {
@@ -386,7 +386,7 @@
    "id": "move-2",
    "name": "Rania goes",
    "type": "move",
-   "entity": 402,
+   "entity": 393,
    "interpolation": "linear",
    "keys": [
     {
@@ -473,7 +473,7 @@
    "id": "move-3",
    "name": "The Crimson Herald goes",
    "type": "move",
-   "entity": 429,
+   "entity": 420,
    "interpolation": "linear",
    "keys": [
     {
@@ -547,7 +547,7 @@
    "id": "move-4",
    "name": "Film light goes",
    "type": "move",
-   "entity": 866,
+   "entity": 857,
    "interpolation": "linear",
    "keys": [
     {
@@ -676,7 +676,7 @@
    "id": "move-5",
    "name": "Broken off goes",
    "type": "move",
-   "entity": 864,
+   "entity": 855,
    "interpolation": "linear",
    "keys": [
     {
@@ -789,7 +789,7 @@
    "id": "move-6",
    "name": "Red light goes",
    "type": "move",
-   "entity": 865,
+   "entity": 856,
    "interpolation": "linear",
    "keys": [
     {
@@ -830,7 +830,7 @@
    "id": "clip-1",
    "name": "Youssef acts",
    "type": "clip",
-   "entity": 267,
+   "entity": 258,
    "items": [
     {
      "time": 0,
@@ -868,7 +868,7 @@
    "id": "clip-2",
    "name": "Rania acts",
    "type": "clip",
-   "entity": 402,
+   "entity": 393,
    "items": [
     {
      "time": 0,
@@ -906,7 +906,7 @@
    "id": "clip-3",
    "name": "The Crimson Herald acts",
    "type": "clip",
-   "entity": 429,
+   "entity": 420,
    "items": [
     {
      "time": 0,
@@ -937,8 +937,8 @@
   {
    "id": "words",
    "type": "text",
-   "entity": 850,
-   "speaker": 849,
+   "entity": 841,
+   "speaker": 840,
    "items": [
     {
      "time": 6.8,
@@ -969,7 +969,7 @@
   {
    "id": "label",
    "type": "text",
-   "entity": 858,
+   "entity": 849,
    "items": [
     {
      "time": 0,
@@ -1048,7 +1048,7 @@
   {
    "id": "show-1",
    "type": "show",
-   "entity": 334,
+   "entity": 325,
    "items": [
     {
      "time": 0,
@@ -1063,7 +1063,7 @@
   {
    "id": "show-2",
    "type": "show",
-   "entity": 862,
+   "entity": 853,
    "items": [
     {
      "time": 0,
@@ -1078,7 +1078,7 @@
   {
    "id": "show-3",
    "type": "show",
-   "entity": 863,
+   "entity": 854,
    "items": [
     {
      "time": 0,

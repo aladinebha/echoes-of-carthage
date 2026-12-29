@@ -15,10 +15,13 @@ def rgba(c): return ''.join(x(k,v) for k,v in zip('RGBA',c))
 def rgbar(c): return ''.join(x(k,r(v)) for k,v in zip('RGBA',c))
 def ease(a,b,f,speed=(-20,30)): return x('Start',f(a))+x('End',f(b))+x('StartSpeed',speed[0])+x('EndSpeed',speed[1])
 
-def node(name,life,count=1,every=1,after=0,forever=False,follow=2,ball=None,circle=None,point=None,line=None,turned=True,at=None,go=(0,0,0),pull=(0,0,0),fall=0,drag=0,wind=None,
-         turn=(0,0,0),spin=None,size=1,grow=None,draw='sprite',face=0,tex=None,add=True,color=(255,255,255,255),to=None,fade=None,fadein=0,ring=None,sheet=None,scroll=None,first=0,children=()):
+def node(name,life,count=1,every=1,after=0,forever=False,follow=2,ball=None,cone=None,circle=None,point=None,line=None,turned=True,at=None,go=(0,0,0),pull=(0,0,0),fall=0,drag=0,wind=None,
+         turn=(0,0,0),turnto=None,spin=None,size=1,grow=None,draw='sprite',face=0,tex=None,add=True,color=(255,255,255,255),to=None,fade=None,fadein=0,ring=None,sheet=None,scroll=None,first=0,corners=None,children=()):
     """`ball`: comes out of a ball of this radius, and `go` y is then away from its middle. `circle`: the same with a circle on the ground.
-    `face`: 0 looks at the camera, 1 only turns round its own y (a streak), 2 lies as it is turned, 3 looks at the camera and is turned."""
+    `cone`: (radius, (from, to), (from, to)): a part of the ball; the first pair is -90 for straight ahead and 0 for up, the second goes to the sides.
+    `face`: 0 looks at the camera, 1 only turns round its own y (a streak), 2 lies as it is turned, 3 looks at the camera and is turned.
+    `corners`: how solid it is below and above, 0 to 255. `follow`: 2 it goes along with the effect, 1 it stays where it came out, so that rain stays rain when the effect follows somebody.
+    `turnto`: it is turned from `turn` to this while it lives, quickly at first."""
     c=x('MaxGeneration',x('Value',count),x('Infinite',forever))+x('LocationEffectType',follow)+x('RotationEffectType',follow)+x('ScaleEffectType',follow)
     c+=x('RemoveWhenParentIsRemoved',False)+x('Life',r(life))+x('GenerationTime',r(every))+x('GenerationTimeOffset',r(after))
     o=x('Name',name)+x('IsRendered',True)+x('CommonValues',c)
@@ -30,11 +33,12 @@ def node(name,life,count=1,every=1,after=0,forever=False,follow=2,ball=None,circ
     if fields: o+=x('LocationAbsValues',*(x(f'LocalForceField{i+1}',f) for i,f in enumerate(fields)))
     g=x('EffectsRotation',turned)
     if ball is not None: g+=x('Type',1)+x('Sphere',x('Radius',r(ball[0] if isinstance(ball,dict) else ball)),x('RotationX',r((-180,180))),x('RotationY',r((-180,180))))
+    elif cone is not None: g+=x('Type',1)+x('Sphere',x('Radius',r(cone[0])),x('RotationX',r(cone[1])),x('RotationY',r(cone[2])))
     elif circle is not None: g+=x('Type',3)+x('Circle',x('Division',64),x('Radius',r(circle)),x('AngleStart',r(0)),x('AngleEnd',r(360)),x('AxisDirection',1))
     elif line is not None: g+=x('Type',4)+x('Line',x('Division',32),x('PositionStart',r3(line[0])),x('PositionEnd',r3(line[1])))
     elif point is not None: g+=x('Type',0)+x('Point',x('Location',r3(point)))
     o+=x('GenerationLocationValues',g)
-    o+=x('RotationValues',x('Type',1),x('PVA',x('Rotation',r3(turn)),x('Velocity',r3(spin or (0,0,0)))))
+    o+=x('RotationValues',x('Type',2),x('Easing',ease(turn,turnto,r3,(-20,30)))) if turnto else x('RotationValues',x('Type',1),x('PVA',x('Rotation',r3(turn)),x('Velocity',r3(spin or (0,0,0)))))
     s=size if isinstance(size,(tuple,list)) and len(size)==3 else (size,)*3
     if grow is None: o+=x('ScalingValues',x('Type',1),x('PVA',x('Scale',r3(s))) if len(set(map(str,s)))>1 else '') if len(set(map(str,s)))>1 else x('ScalingValues',x('Type',3),x('SinglePVA',x('Scale',r(s[0]))))
     else:
@@ -52,7 +56,8 @@ def node(name,life,count=1,every=1,after=0,forever=False,follow=2,ball=None,circ
     o+=x('RendererCommonValues',m)
     if draw=='sprite':
         col=x('ColorAll',*((x('Type',2),x('Easing',ease(color,to,rgbar,(0,0)))) if to else (x('Type',1),x('Random',rgbar(color))) if any(isinstance(k,(tuple,list)) for k in color) else (x('Type',0),x('Fixed',rgba(color)))))
-        o+=x('DrawingValues',x('Type',2),x('Sprite',x('Billboard',face)),col)
+        lo,hi=corners or (255,255) # how solid it is below and above
+        o+=x('DrawingValues',x('Type',2),x('Sprite',x('Billboard',face),*((x('Color',1),*(x('Color_Fixed_'+k,rgba((255,255,255,a))) for k,a in (('LL',lo),('LR',lo),('UL',hi),('UR',hi)))) if corners else ())),col)
     elif draw=='ring':
         a,b,w0,w1=ring # from this radius to that one, and how wide it is
         clear=tuple(color[:3])+(0,)
@@ -118,12 +123,37 @@ def pictures():
                 v=b-q; t=np.clip(((X-q[0])*v[0]+(Y-q[1])*v[1])/(v@v),0,1); r_=np.hypot(X-q[0]-t*v[0],Y-q[1]-t*v[1]); a=np.maximum(a,much*(np.clip(1-r_/.022,0,1)**.7+.34*np.exp(-r_/.05)))
         sheet[(k//2)*cell:(k//2+1)*cell,(k%2)*cell:(k%2+1)*cell]=a*np.clip((1-np.maximum(np.abs(X),np.abs(Y)))*9,0,1)
     save('bolt',sheet)
+    X,Y=grid(256); Y=-Y; R=np.hypot(X,Y); A=np.degrees(np.arctan2(Y,X)); t=np.clip((A+5)/165,0,1) # 0 at the right, where the blow is, 1 at the left, where it began
+    wide=.05+.4*np.sin(np.pi*np.clip(t,0,1)**.62)**.9; q=np.clip((.94-R)/wide,0,1); lines=np.interp(R*90,np.arange(100),np.random.default_rng(9).random(100)); here=(A>-5)&(A<160)&(R<.975)
+    body=(1-q)**1.5*(.4+.6*lines)+np.exp(-((R-.915)/.016)**2)*1.1; save('crescent',np.where(here,body*np.clip((.975-R)/.03,0,1)*np.clip(t*22,0,1)*np.clip(1-t,0,1)**.85,0))
+    def lattice(h,w,my,mx,seed):
+        g=np.random.default_rng(seed); v=g.random((my,mx)); a=np.arange(h)*my/h; b=np.arange(w)*mx/w; i,j=a.astype(int),b.astype(int); f,q=a-i,b-j; f=f*f*(3-2*f); q=q*q*(3-2*q); i2,j2=(i+1)%my,(j+1)%mx
+        return (v[np.ix_(i,j)]*(1-q)+v[np.ix_(i,j2)]*q)*(1-f)[:,None]+(v[np.ix_(i2,j)]*(1-q)+v[np.ix_(i2,j2)]*q)*f[:,None]
+    n=.5*lattice(256,256,2,24,1)+.32*lattice(256,256,4,56,2)+.18*lattice(256,256,9,110,3); save('falls',np.clip((n-.5)*4.2,0,1)**1.25)
+    sheet=np.zeros((128,128)); light=np.zeros_like(sheet) # leaves of the ficus: small, oval, with a point, seen from four sides
+    for k,(w,turn) in enumerate(((.46,.3),(.3,-.8),(.16,1.2),(.4,2.2))):
+        X,Y=grid(64); c_,s_=np.cos(turn),np.sin(turn); u,v=X*c_+Y*s_,-X*s_+Y*c_; e=w*np.sqrt(np.clip(1-(u/.86)**2,0,1))*(1-.28*u); a=np.clip((e-np.abs(v))*14,0,1)*(np.abs(u)<.86); a=np.maximum(a,np.clip((.035-np.abs(v))*30,0,1)*((u<-.8)&(u>-.98)))
+        q=np.s_[(k//2)*64:(k//2+1)*64,(k%2)*64:(k%2+1)*64]; sheet[q]=a; light[q]=.62+.38*np.exp(-(v/.045)**2)+.16*np.sign(v)
+    save('leaf',sheet,np.dstack([light]*3))
+    sheet=np.zeros((128,128)) # a starling in four moments of a beat of its wings
+    for k,up in enumerate((.55,.12,-.38,.05)):
+        X,Y=grid(64); Y=-Y; ax=np.abs(X); wing=np.clip((.115*(1-ax/.98)+.02-np.abs(Y-up*ax**1.15))*26,0,1)*(ax<.96); body=np.clip((1-np.hypot(X/.13,(Y+.02)/.17))*6,0,1)
+        sheet[(k//2)*64:(k//2+1)*64,(k%2)*64:(k%2+1)*64]=np.maximum(wing,body)
+    save('bird',sheet)
     n=field(256,7,6); save('mist',np.clip((n-.42)*2.4,0,1))
 
 # -- the effects ----------------------------------------------------------------------------------
 def sparks(count,speed,life,size,color,to,fall=.004,drag=.06,ball=.05,**k):
     return node('sparks',life,count,0,ball=ball,go=(0,speed,0),fall=fall,drag=drag,size=(size[0],size[1],1),grow=(size[0]*.3,size[1]*.35,1),face=1,tex='streak',color=color,to=to,**k)
 W=(255,255,255,255)
+def wall(w,h):
+    q=w/9.2; e=w/2-.1; tall=h/4.6
+    return project(
+        node('sheet',200,1,100,forever=True,at=(0,h*.51,0),size=(w+.1,h*1.02,1),face=2,tex='falls',corners=(255,0),scroll=(300*q,150*tall,0,.8),color=(58,140,190,128),fadein=70,fade=70),
+        node('fast',160,1,80,forever=True,at=(0,h*.37,.1),size=(w+.1,h*.74,1),face=2,tex='falls',corners=(255,0),scroll=(420*q,170*tall,0,1.9),color=(118,190,224,82),fadein=60,fade=60),
+        node('drops',(70,130),1,2.6/q,forever=True,point=((-e,e),(.05,h*.35),(-.22,.22)),go=((-.001,.001),(.018*tall,.05*tall),(-.001,.001)),size=((.016,.03),(.18,.6),1),face=1,tex='streak',color=(176,226,255,190),fadein=14,fade=40),
+        *([node('crest',(60,90),1,13/q,forever=True,point=((-e,e),(h*.74,h*.94),(-.1,.1)),go=((-.002,.002),(.004,.012),(-.003,.003)),size=((1.1,1.8),(.7,1.1),1),grow=((1.7,2.4),(1,1.4),1),tex='smoke',sheet=(128,2,2,0),color=(74,150,196,58),fadein=20,fade=40)] if w>4 else []),
+        node('foot',(80,120),1,16/q,forever=True,point=((-e,e),(.5,.8),(-.3,.3)),go=((-.002,.002),(.0,.002),(-.006,.006)),size=((1.4,2),(.8,1.1),1) if w>4 else ((.8,1.1),(.6,.8),1),grow=((2.2,3),(1,1.4),1) if w>4 else ((1.2,1.6),(.7,1),1),tex='smoke',sheet=(128,2,2,0),color=(110,176,210,54),fadein=30,fade=50))
 EFFECTS={
  # A blow that lands: a flash, sparks, a little of what it hit.
  'hit-light': lambda: project(
@@ -217,12 +247,140 @@ EFFECTS={
  # Steam out of an old pipe, for a second and a half.
  'steam': lambda: project(
     node('jet',(40,66),26,3,ball=.04,go=((-.004,.004),(.024,.044),(-.004,.004)),drag=.025,wind=.0003,size=(.16,.26),grow=(1.1,1.5),turn=(0,0,(0,360)),spin=(0,0,(-1,1)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(206,212,216,84),to=(180,190,198,0),fadein=4),end=150),
+ # A pipe blows across the way, straight ahead, for as long as it is held open.
+ 'jet': lambda: project(
+    node('core',(16,24),1,.24,forever=True,cone=(.06,(-93,-87),(-3,3)),go=(0,(.19,.25),0),drag=.012,size=(.26,.4),grow=(1.3,1.9),turn=(0,0,(0,360)),spin=(0,0,(-3,3)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(232,240,246,205),to=(186,200,210,0),fadein=2),
+    node('needles',(9,14),1,.42,forever=True,cone=(.04,(-94,-86),(-4,4)),go=(0,(.27,.36),0),size=(.022,.85,1),face=1,tex='streak',color=(226,242,255,170),fade=6),
+    node('cloud',(40,64),1,2.4,forever=True,point=((-.35,.35),(-.2,.3),(-4.2,-1.8)),go=((-.008,.008),(.006,.017),(-.016,-.002)),drag=.02,size=(.8,1.2),grow=(1.9,2.8),turn=(0,0,(0,360)),spin=(0,0,(-.7,.7)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(184,198,210,110),to=(130,146,160,0),fadein=8),
+    node('drops',(20,34),1,1.1,forever=True,cone=(.05,(-98,-74),(-9,9)),go=(0,(.1,.2),0),fall=.004,size=(.016,.13,1),face=1,tex='streak',color=(204,224,240,200),fade=6)),
+ # Steam out of a valve that has too much of it.
+ 'leak': lambda: project(
+    node('jet',(18,30),1,.7,forever=True,cone=(.1,(-62,-34),(-26,26)),go=(0,(.055,.11),0),drag=.02,size=(.12,.2),grow=(.8,1.2),turn=(0,0,(0,360)),spin=(0,0,(-2,2)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(222,232,238,120),to=(180,194,206,0),fadein=2),
+    node('needles',(9,15),1,1.2,forever=True,cone=(.06,(-70,-30),(-34,34)),go=(0,(.09,.16),0),size=(.016,.4,1),face=1,tex='streak',color=(226,242,255,150),fade=6)),
+ # Light that comes up out of water that is not quite at rest.
+ 'glimmer': lambda: project(
+    node('motes',(130,230),1,3.4,forever=True,circle=(.2,5.2),turned=False,go=((-.0015,.0015),(.0035,.0105),(-.0015,.0015)),wind=.00006,size=(.02,.046),tex='dot',color=(150,216,255,235),to=(90,150,255,0),fadein=30),
+    node('threads',(90,150),1,13,forever=True,circle=(.4,4.8),turned=False,go=(0,(.002,.006),0),size=(.03,(.7,1.5),1),grow=(.012,(1.6,2.6),1),face=1,tex='streak',color=(120,196,255,88),to=(60,110,255,0),fadein=40)),
+ # Somebody speaks in the water of a basin.
+ 'speaks': lambda: project(
+    node('rings',(44,52),1,11,forever=True,draw='ring',ring=(.04,.62,.05,.012),at=(0,.01,0),turn=(-90,0,0),face=2,color=(190,255,236,190),fadein=4,fade=34),
+    node('motes',(60,110),1,2.4,forever=True,circle=(0,.58),turned=False,go=((-.001,.001),(.004,.012),(-.001,.001)),wind=.00005,size=(.012,.028),tex='dot',color=(176,255,232,255),to=(120,220,255,0),fadein=14),
+    node('light',(50,70),1,17,forever=True,at=(0,.12,0),size=(1.0,1.5),tex='dot',color=(120,255,220,40),fadein=20,fade=30)),
+ # The Herald. It runs: what the floor gives, and what its weapon draws out of the stone. Straight ahead is forward; the game takes it along.
+ 'rush': lambda: project(
+    node('dust',(30,52),1,.55,forever=True,follow=1,point=((-.6,.6),(.05,.35),(-.2,.7)),go=((-.012,.012),(.008,.03),(-.006,.006)),drag=.03,size=(.5,.8),grow=(1.6,2.3),turn=(0,0,(0,360)),spin=(0,0,(-1,1)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(118,104,102,150),to=(76,66,66,0)),
+    node('sparks',(14,30),1,.3,forever=True,follow=1,at=(.9,.05,-.2),cone=(.1,(52,82),(-24,24)),go=(0,(.06,.17),0),fall=.0058,size=(.022,.3,1),face=1,tex='streak',color=(255,190,120,255),to=(255,60,20,0)),
+    node('lines',(8,13),1,.5,forever=True,point=((-1,1),(.3,2.5),(-.6,.6)),turn=(90,0,0),go=(0,0,(.05,.1)),size=(.022,(1.2,2.2),1),face=2,tex='streak',color=(255,140,104,130),fadein=2,fade=5),
+    node('heat',(16,24),1,2.2,forever=True,follow=1,point=((-.4,.4),(.7,1.9),(-.2,.4)),size=(1.5,2.2),grow=.7,tex='dot',color=(255,66,36,62),fadein=4,fade=12)),
+ # A wave that runs over the wet floor in a ring, a hundred and forty steps for twenty-one metres.
+ 'wave': lambda: project(
+    node('crest',(138,142),120,0,follow=1,circle=(.45,.6),go=(.15,(.0004,.0014),0),size=(.6,.95),grow=(1.2,1.8),turn=(0,0,(0,360)),spin=(0,0,(-1,1)),face=3,tex='smoke',sheet=(128,2,2,0),color=(255,255,255,92),fadein=6,fade=56),
+    node('beads',(134,142),130,0,follow=1,circle=(.45,.75),go=((.146,.152),(.0004,.004),0),size=(.03,.075),tex='dot',color=(255,255,255,235),fadein=6,fade=50),
+    node('spray',(138,142),84,0,follow=1,circle=(.5,.66),go=(.15,(.0003,.0012),0),size=(.034,(.45,.95),1),face=1,tex='streak',color=(255,255,255,190),fadein=5,fade=60),
+    node('mist',(138,142),40,0,follow=1,circle=(.3,.5),go=((.13,.142),(.0008,.002),0),size=(.9,1.3),grow=(2.2,3),turn=(0,0,(0,360)),face=3,tex='smoke',sheet=(128,2,2,0),color=(255,255,255,40),fadein=8,fade=70)),
+ # The high one stands like a wall of fire as tall as he is.
+ 'wave-high': lambda: project(
+    node('crest',(138,142),120,0,follow=1,circle=(.45,.6),turned=True,go=(.15,(.002,.0065),0),size=(.9,1.5),grow=(1.5,2.3),turn=(0,0,(0,360)),spin=(0,0,(-1.4,1.4)),face=3,tex='smoke',sheet=(128,2,2,0),color=(255,255,255,96),fadein=6,fade=50),
+    node('tongues',(138,142),150,0,follow=1,circle=(.5,.66),go=(.15,(.0008,.004),0),size=(.06,(1.4,2.7),1),face=1,tex='streak',color=(255,255,255,210),fadein=5,fade=52),
+    node('embers',(80,136),90,0,follow=1,circle=(.5,.7),go=((.138,.15),(.006,.02),0),size=(.03,.075),tex='dot',color=(255,236,200,255),fade=40)),
+ # Where the water boils, it comes out.
+ 'boils': lambda: project(
+    node('rings',(16,24),1,4,forever=True,draw='ring',ring=(.04,.36,.05,.02),point=((-1.2,1.2),(.02,.05),(-1.2,1.2)),turn=(-90,0,0),face=2,color=(255,120,90,190),fade=14),
+    node('hops',(14,24),1,1,forever=True,circle=(0,1.2),turned=False,go=((-.012,.012),(.03,.07),(-.012,.012)),fall=.005,size=(.022,.14,1),face=1,tex='streak',color=(255,140,112,220),fade=6),
+    node('light',(18,26),1,5,forever=True,at=(0,.2,0),size=(1.8,2.6),grow=3.6,tex='dot',color=(255,48,28,84),fadein=6,fade=14),
+    node('threads',(16,28),1,2.2,forever=True,circle=(.1,1.1),turned=False,go=(0,(.02,.05),0),size=(.034,(.6,1.5),1),grow=(.01,(1.4,2.6),1),face=1,tex='streak',color=(255,84,54,190),to=(255,40,20,0),fadein=4)),
+ # And out of it.
+ 'bursts': lambda: project(
+    node('flash',12,size=(3.4,4),grow=5.4,at=(0,1.2,0),turn=(0,0,(0,360)),face=3,tex='flare',color=(255,150,120,235),to=(255,40,20,0)),
+    node('crown',(28,44),30,0,circle=(.4,.95),turned=False,go=((-.05,.05),(.09,.2),(-.05,.05)),fall=.0068,size=(.6,1.5,1),grow=(1.0,1.8,1),face=1,tex='drops',sheet=(128,2,2,0),add=False,color=(104,44,42,225),fade=16),
+    node('drops',(26,52),64,.1,circle=(.2,.8),turned=False,go=((-.09,.09),(.09,.25),(-.09,.09)),fall=.0074,size=(.03,.24,1),face=1,tex='streak',color=(255,150,122,235),fade=10),
+    node('rings',(30,40),3,7,draw='ring',ring=(.5,5.2,.7,.05),at=(0,.06,0),turn=(-90,0,0),face=2,color=(255,96,66,150),fade=30),
+    node('column',(18,28),14,.4,circle=(.1,.7),turned=False,go=(0,(.03,.09),0),size=(.07,(1.6,3.4),1),grow=(.02,(3,4.6),1),face=1,tex='streak',color=(255,110,74,200),to=(255,40,20,0)),
+    node('mist',(40,70),9,1,ball=.7,go=(0,(.006,.016),0),drag=.03,size=(1.2,1.8),grow=3,turn=(0,0,(0,360)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(120,84,82,120),to=(90,70,72,0))),
+ # A tie is cut: the red flies back, and the water under it is clear again.
+ 'snaps': lambda: project(
+    node('flash',10,size=(3,3.6),grow=4.6,turn=(0,0,(0,360)),face=3,tex='flare',color=(255,190,160,255),to=(255,60,30,0)),
+    node('shreds',(26,46),52,0,ball=.2,go=(0,(.05,.24),0),drag=.07,size=(.035,.7,1),grow=(.01,.2,1),face=1,tex='streak',color=(255,120,84,255),to=(255,40,20,0)),
+    node('shards',(34,64),24,0,ball=.35,go=(0,(.04,.15),0),fall=.006,size=(.05,.2),turn=((0,360),(0,360),(0,360)),spin=((-9,9),(-9,9),(-9,9)),face=2,tex='shard',sheet=(64,2,2,0),color=(255,150,120,255),fade=14),
+    node('clear',(40,70),40,.4,ball=.4,go=((-.02,.02),(.03,.1),(-.02,.02)),fall=.0048,size=(.026,.2,1),face=1,tex='streak',color=(150,220,255,235),fade=12),
+    node('ring',24,draw='ring',ring=(.2,3.6,.5,.04),at=(0,-1.3,0),turn=(-90,0,0),face=2,color=(140,216,255,170),fade=18)),
+ # Nothing holds it together any more: light comes out of every crack, and the mud runs off it.
+ 'dissolves': lambda: project(
+    node('motes',(80,150),190,.8,point=((-.55,.55),(.1,2.7),(-.45,.45)),go=((-.007,.007),(.008,.034),(-.007,.007)),drag=.005,wind=.0009,size=(.026,.08),tex='dot',color=(255,150,104,255),to=(150,226,255,0),fadein=6),
+    node('rays',(24,46),26,5,point=((-.4,.4),(.5,2.2),(-.3,.3)),turn=(0,0,(0,360)),spin=(0,0,(-.5,.5)),size=(.07,(2.4,4.8),1),face=3,tex='streak',color=(255,206,176,150),fadein=8,fade=18),
+    node('runs',(30,50),70,1.7,point=((-.5,.5),(.8,2.5),(-.4,.4)),go=((-.008,.008),(-.01,.02),(-.008,.008)),fall=.0042,size=(.05,.3,1),face=1,tex='streak',add=False,color=(74,62,58,255),fade=8),
+    node('steam',(60,100),18,7,point=((-.5,.5),(.3,2),(-.4,.4)),go=(0,(.006,.016),0),size=(.8,1.2),grow=(1.9,2.6),turn=(0,0,(0,360)),spin=(0,0,(-.5,.5)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(132,112,110,80),to=(120,120,130,0),fadein=10),
+    node('rings',(50,64),4,30,draw='ring',ring=(.4,5.5,.6,.05),at=(0,.08,0),turn=(-90,0,0),face=2,color=(255,150,110,130),fade=44),end=230),
  # The Hinge wakes: light goes round, and up.
  'awakens': lambda: project(
     node('ground',(40,48),4,14,draw='ring',ring=(.3,6.5,.7,.05),at=(0,.08,0),turn=(-90,0,0),face=2,color=(120,220,255,170),fade=38),
     node('rise',(46,80),40,1.4,circle=(.7,2.6),turned=False,go=(0,(.03,.08),0),size=(.05,(.6,1.4),1),grow=(.02,2,1),face=1,tex='streak',color=(150,226,255,190),to=(60,120,255,0),fadein=8),
     node('motes',(70,130),60,1,circle=(.4,3.2),turned=False,go=((-.004,.004),(.01,.034),(-.004,.004)),wind=.0012,size=(.024,.07),tex='dot',color=(200,240,255,255),to=(255,196,110,0)),
     node('veil',(60,90),9,6,circle=(.6,1.8),turned=False,go=(0,.012,0),size=(1.4,2.4,1),grow=(2.4,3.6,1),tex='smoke',sheet=(128,2,2,0),color=(60,150,220,70),to=(30,70,170,0),fadein=20),end=170),
+ # A heavy blow leaves an arc of light. As it is made it goes from the left to the right, lying, two metres before him; the game turns it as the bar goes.
+ 'slash': lambda: project(
+    node('arc',(12,12),size=(4.1,4.1,1),turn=(-90,0,64),turnto=(-90,0,-34),face=2,tex='crescent',color=(255,255,255,255),fade=8),
+    node('wind',(17,17),after=1,size=(4.5,4.5,1),turn=(-90,0,40),turnto=(-90,0,-46),face=2,tex='crescent',color=(255,255,255,84),fade=14),
+    node('glitter',(12,26),14,.35,circle=(1.5,2.05),turned=False,go=((.02,.06),(-.01,.02),(-.05,.01)),fall=.003,drag=.05,size=(.016,.045),tex='dot',color=W,fade=10)),
+ # A thrust: a spear of light that leaves the hand, and the air that it pushes.
+ 'pierce': lambda: project(
+    *(node(f'spear{k}',10,size=(.34,.5,1),grow=(.05,4.4,1),at=(0,0,-1.1),go=(0,0,-.12),turn=(-90,0,0) if k==0 else (-90,90,0),face=2,tex='streak',color=W,to=(255,255,255,0)) for k in (0,1)),
+    node('ring',15,3,3,draw='ring',ring=(.05,.8,.22,.02),at=(0,0,-1.1),go=(0,0,-.07),face=2,color=(255,255,255,170),fade=12),
+    node('sparks',(9,20),16,0,cone=((1,1.6),(-102,-76),(-9,9)),go=(0,(.1,.27),0),drag=.05,size=(.035,.42,1),grow=(.01,.12,1),face=1,tex='streak',color=W,to=(255,255,255,0))),
+ # What a blow knocks out of somebody flies on the way the blow went: forward, and down.
+ 'spray': lambda: project(
+    node('sheet',(13,22),9,.5,point=((-.12,.12),(-.2,.2),0),go=((-.04,.04),(.0,.05),(-.13,-.05)),fall=.004,size=(.42,.66),grow=(1.2,1.7),turn=(0,0,(0,360)),face=3,tex='drops',sheet=(128,2,2,0),add=False,color=W,fade=9),
+    node('drops',(20,40),28,.25,cone=((.0,.35),(-112,-38),(-34,34)),go=(0,(.06,.2),0),fall=.0065,drag=.012,size=((.05,.1),(.26,.46),1),grow=(.03,.2,1),face=1,tex='streak',add=False,color=W,fade=8),
+    node('mist',(24,40),4,2,ball=.12,go=((-.01,.01),(.004,.014),(-.05,-.015)),drag=.05,size=(.4,.6),grow=1.6,turn=(0,0,(0,360)),spin=(0,0,(-1,1)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(255,255,255,90),to=(255,255,255,0))),
+ # The moment before somebody strikes: a cold star that cuts the dark.
+ 'warn': lambda: project(
+    node('line',20,size=(.2,.05,1),grow=(5.2,.03,1),face=0,tex='dot',color=W,to=(255,255,255,0)),
+    node('cross',22,size=.4,grow=1.9,turn=(0,0,0),turnto=(0,0,50),face=3,tex='cross',color=W,to=(255,255,255,0)),
+    node('star',12,size=(.8,1),turn=(0,0,(0,360)),face=3,tex='flare',color=W,to=(255,255,255,0)),
+    node('glow',26,size=1.7,grow=.5,tex='dot',color=(255,255,255,140),to=(255,255,255,0)),
+    node('ring',16,after=2,draw='ring',ring=(1.1,.12,.03,.09),face=0,color=(255,255,255,130),fade=8)),
+ # -- what is in the air. These go on until the game ends them, and what has come out of them stays where it is while they follow somebody. --
+ # Rain, not much of it.
+ 'rain': lambda: project(
+    node('first',(12,40),330,0,follow=1,point=((-9,9),(0,8),(-9,9)),go=(.012,-.17,.006),size=((.018,.026),(.45,.8),1),face=1,tex='streak',color=(186,206,240,(110,176)),fade=5),
+    node('streaks',(44,47),1,.135,forever=True,follow=1,point=((-9,9),(7.6,8.2),(-9,9)),go=(.012,-.17,.006),size=((.018,.026),(.45,.8),1),face=1,tex='streak',color=(186,206,240,(110,176)),fadein=5),
+    node('rings',(15,22),1,.6,forever=True,follow=1,draw='ring',ring=(.015,.17,.012,.03),point=((-9,9),(.03,.05),(-9,9)),turn=(-90,0,0),face=2,color=(196,214,238,120),fade=14),
+    node('hops',(9,13),1,1.3,forever=True,follow=1,point=((-8,8),(.02,.05),(-8,8)),go=((-.006,.006),(.022,.036),(-.006,.006)),fall=.005,size=(.016,.05,1),face=1,tex='streak',color=(200,216,240,150),fade=5)),
+ # The rain does not fall any more: every drop stands where it was.
+ 'rain-hangs': lambda: project(
+    node('drops',90000,150,0,point=((-4,4),(.1,5.4),(-4,4)),size=((.03,.05),(.08,.14),1),tex='dot',color=(206,228,255,(150,255))),
+    node('glints',(50,90),1,26,forever=True,point=((-4,4),(.4,3.4),(-4,4)),size=(.09,.2),tex='cross',color=(214,234,255,230),fadein=25,fade=35)),
+ # Time goes on, and all of it comes down at once.
+ 'rain-falls': lambda: project(
+    node('drops',(22,46),420,0,follow=1,point=((-11,11),(.4,6),(-11,11)),go=(0,-.01,0),pull=(0,-.0058,0),size=((.022,.036),(.2,.4),1),face=1,tex='streak',color=(196,220,252,230),fade=6),
+    node('rings',(16,26),70,(.3,.7),after=9,follow=1,draw='ring',ring=(.02,.24,.02,.04),point=((-9,9),(.03,.05),(-9,9)),turn=(-90,0,0),face=2,color=(204,222,244,170),fade=17),
+    node('hops',(12,20),90,(.2,.5),after=9,follow=1,point=((-8,8),(.02,.05),(-8,8)),go=((-.014,.014),(.03,.062),(-.014,.014)),fall=.005,size=(.02,.1,1),face=1,tex='streak',color=(206,224,248,200),fade=6),
+    node('spray',(40,70),12,3,after=10,follow=1,point=((-8,8),(.7,.9),(-8,8)),size=((2,2.8),(1.3,1.7),1),grow=((3,3.8),(1.7,2),1),tex='smoke',sheet=(128,2,2,0),add=False,color=(150,166,190,34),fadein=14,fade=34),end=90),
+ # Where the night is wrong altogether, the rain goes back up out of the street.
+ 'rain-rises': lambda: project(
+    node('first',(40,170),330,0,follow=1,point=((-9,9),(.1,5.2),(-9,9)),go=(0,(.02,.042),0),pull=(0,.00006,0),size=((.02,.03),(.18,.42),1),face=1,tex='streak',color=(255,224,220,(160,245)),fade=30),
+    node('drops',(140,200),1,.5,forever=True,follow=1,point=((-9,9),(.02,.04),(-9,9)),go=(0,(.02,.042),0),pull=(0,.00006,0),size=((.02,.03),(.18,.42),1),face=1,tex='streak',color=(255,224,220,(160,245)),fadein=16,fade=50),
+    node('beads',(200,300),1,2.6,forever=True,follow=1,point=((-7,7),(.03,.05),(-7,7)),go=(0,(.008,.016),0),size=((.02,.034),(.026,.044),1),tex='dot',color=(255,206,196,235),fadein=14,fade=60),
+    node('rings',(20,28),1,2.6,forever=True,follow=1,draw='ring',ring=(.17,.012,.012,.008),point=((-8,8),(.03,.05),(-8,8)),turn=(-90,0,0),face=2,color=(255,214,204,110),fadein=10,fade=5)),
+ # Leaves of the ficus trees.
+ 'leaves': lambda: project(
+    node('leaves',(330,420),1,20,forever=True,follow=1,point=((-9,9),(5,6.4),(-9,9)),go=((-.006,.006),(-.018,-.013),(-.006,.006)),wind=.0004,size=(.11,.17),turn=((0,360),(0,360),(0,360)),spin=((-2.6,2.6),(-2.6,2.6),(-1.5,1.5)),face=2,tex='leaf',sheet=(64,2,2,0),add=False,color=((92,150),(108,140),(52,70),255),fadein=20,fade=20),
+    node('first',(60,330),15,0,follow=1,point=((-9,9),(1,6),(-9,9)),go=((-.006,.006),(-.018,-.013),(-.006,.006)),wind=.0004,size=(.11,.17),turn=((0,360),(0,360),(0,360)),spin=((-2.6,2.6),(-2.6,2.6),(-1.5,1.5)),face=2,tex='leaf',sheet=(64,2,2,0),add=False,color=((92,150),(108,140),(52,70),255),fade=20)),
+ # The starlings that sleep in the trees of the avenue, all of them at once. The trees stand along z.
+ 'birds': lambda: project(
+    node('birds',(420,640),230,(.05,.45),point=((-6,5),(4.6,6.6),(-19,19)),go=((.015,.12),(.022,.075),(-.06,.06)),pull=((-.0007,.0004),(-.00012,.00006),(-.0004,.0004)),wind=.0034,size=(.42,.62),face=0,tex='bird',sheet=(64,2,2,3),add=False,color=((12,26),(13,26),(18,32),255),fadein=4,fade=90),
+    node('leaves',(150,240),60,(.4,1.2),point=((-5,5),(4,6),(-22,22)),go=((-.02,.02),(-.022,-.012),(-.02,.02)),wind=.0006,size=(.1,.16),turn=((0,360),(0,360),(0,360)),spin=((-4,4),(-4,4),(-2,2)),face=2,tex='leaf',sheet=(64,2,2,0),add=False,color=((92,150),(108,140),(52,70),255),fade=20),end=640),
+ # Dust in the light of a place below the ground.
+ 'motes': lambda: project(
+    node('first',(100,400),70,0,follow=1,point=((-7,7),(.2,4),(-7,7)),go=((-.0012,.0012),(-.0008,.0018),(-.0012,.0012)),wind=.00003,size=(.016,.034),tex='dot',color=(255,240,214,190),fade=70),
+    node('motes',(340,460),1,5.4,forever=True,follow=1,point=((-7,7),(.2,4),(-7,7)),go=((-.0012,.0012),(-.0008,.0018),(-.0012,.0012)),wind=.00003,size=(.016,.034),tex='dot',color=(255,240,214,190),fadein=70,fade=80)),
+ # One drop from a ceiling three metres and a half above, and what it does to a puddle.
+ 'drip': lambda: project(
+    node('drop',37,at=(0,3.5,0),pull=(0,-.0051,0),size=(.028,.13,1),face=1,tex='streak',color=(206,226,244,230)),
+    node('rings',(34,46),3,7,after=36,draw='ring',ring=(.02,.34,.02,.018),at=(0,.03,0),turn=(-90,0,0),face=2,color=(204,224,242,92),fade=32),
+    node('hop',(14,22),7,0,after=36,at=(0,.02,0),go=((-.012,.012),(.022,.05),(-.012,.012)),fall=.0052,size=(.018,.06,1),face=1,tex='streak',color=(214,232,250,220),fade=6),end=100),
+ # Water that stands like a wall. What runs in it runs upwards.
+ 'water-wall': lambda: wall(9.2,4.6), 'water-round': lambda: wall(5.9,4.2), 'water-door': lambda: wall(2.4,2.85),
 }
 
 def assets(said=None):

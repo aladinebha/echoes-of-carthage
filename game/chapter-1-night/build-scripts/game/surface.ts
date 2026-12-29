@@ -19,6 +19,7 @@ export default class Surface extends Stage {
   protected override readonly voices = VOICES;
   private rania!: Friend;
   private leads = 0;
+  private ended = false;
   private tram = 0;
 
   protected ready(): void {
@@ -52,6 +53,9 @@ export default class Surface extends Stage {
 
   protected override always(dt: number): void {
     const { rania } = this;
+    // The night goes on, and so does the rain.
+    this.air.rain = this.ended ? 'none' : 'falls';
+    this.air.has(...(this.ended ? [] : ['fx-leaves']));
     const to = WAY[this.leads];
     // She goes ahead, and waits when he does not come.
     if (to && rania.there && (this.leads < 1 || long(this.hero.x - rania.x, this.hero.z - rania.z) < 6.5)) {
@@ -59,7 +63,7 @@ export default class Surface extends Stage {
       this.leads += 1;
       if (this.leads === WAY.length) this.run(this.opens2());
     }
-    rania.update(dt);
+    rania.update(dt, this.eye);
     this.tram += dt;
     const t = world.find('Metro')?.transform3D;
     if (t) t.x = 60 - Math.min(120, this.tram * 5.5);
@@ -130,6 +134,7 @@ export default class Surface extends Stage {
   /** The page at the end. */
   private *end(): Tale {
     const page = new Page();
+    this.ended = true;
     this.hud.shown = false;
     this.hero.hold();
     this.count();

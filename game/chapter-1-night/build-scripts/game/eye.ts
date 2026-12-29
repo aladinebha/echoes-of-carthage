@@ -43,6 +43,8 @@ export class Eye {
   far = 4.4;
   /** Set by a scene: a place that it should look at, and how much. */
   watch: { x: number; y: number; z: number; much: number } | undefined;
+  /** Something that is about to happen: it turns there by itself, unless the player turns it. */
+  glance: { readonly x: number; readonly z: number } | undefined;
   /** A view that stands still, behind a page: where it is, and which way it looks. */
   still: Still | undefined;
   /** A street between two rows of houses along x: from this z to that one it stays in it, and does not go under their arches. */
@@ -165,6 +167,10 @@ export class Eye {
       this.yaw = wrap(this.yaw + math.sin(off) * dt * 1.15 * Math.min(1, speed / 5));
       if (this.idle > 2.5) this.pitch += (0.17 - this.pitch) * soft(0.7, dt);
     }
+    if (this.glance && this.idle > 0.5) {
+      const off = wrap(bearing(this.glance.x - hero.x, this.glance.z - hero.z) - this.yaw);
+      if (Math.abs(off) > 0.3) this.yaw = wrap(this.yaw + (off - Math.sign(off) * 0.3) * soft(4.2, dt));
+    }
     if (this.watch) {
       const w = this.watch;
       const off = wrap(bearing(w.x - hero.x, w.z - hero.z) - this.yaw);
@@ -260,6 +266,18 @@ export class Eye {
     // A light that goes with the view, so that whoever is near can be read against the dark.
     const l = this.light?.transform3D;
     if (l) [l.x, l.y, l.z] = [this.x + x * 1.6, this.y + 1.5, this.z + z * 1.6];
+  }
+
+  /** Where the camera itself is. */
+  get place(): { x: number; z: number } {
+    const [x, , z] = this.back3();
+    return { x: this.x + x * (this.still ? 1 : this.far), z: this.z + z * (this.still ? 1 : this.far) };
+  }
+
+  /** The place at which it looks, for what is in the air there. */
+  get middle(): { x: number; z: number } {
+    const on = this.still ? 4 : 0.5;
+    return { x: this.x - math.sin(this.yaw) * on, z: this.z - math.cos(this.yaw) * on };
   }
 
   /** Where a place of the world is in the picture, which is 960 wide and 540 high. What is not in it is put at the edge where one has to turn to. */

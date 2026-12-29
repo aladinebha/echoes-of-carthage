@@ -199,6 +199,24 @@
 },
 {
 "who": "Rania",
+"en": "The rain. It's falling again.",
+"tn": "المطر... رجعت تصبّ.",
+"was": ""
+},
+{
+"who": "Youssef",
+"en": "It never stopped.",
+"tn": "ما وقفتش جملة.",
+"was": ""
+},
+{
+"who": "Rania",
+"en": "It did. It was standing still.",
+"tn": "لا، وقفت. كانت واقفة في الهواء.",
+"was": ""
+},
+{
+"who": "Rania",
 "en": "That lamp is Punic. It's over two thousand years old.",
 "tn": "القنديل هذا بونيقي. عمرو أكثر من ألفين سنة.",
 "was": "That lamp is Punic. More than two thousand years old."
@@ -424,6 +442,18 @@
 "en": "It's right above Bab el Bhar.",
 "tn": "فوق باب بحر بالضبط.",
 "was": "It stands right over Bab el Bhar."
+},
+{
+"who": "Youssef",
+"en": "And the rain's falling up.",
+"tn": "والمطر تصبّ لفوق.",
+"was": ""
+},
+{
+"who": "Rania",
+"en": "I noticed.",
+"tn": "فقت بيها.",
+"was": ""
 },
 {
 "who": "Rania",

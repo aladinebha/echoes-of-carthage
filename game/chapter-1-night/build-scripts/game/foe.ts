@@ -265,7 +265,7 @@ export abstract class Foe extends Body {
     if (left < 0.36 && !this.glinted) {
       this.glinted = true;
       const at = this.hand();
-      fx.star(at[0], at[1], at[2], h.pale ? 1 : 1.5, h.pale ? 0xe8f4ffff : 0xff3a2aff);
+      fx.warns(at[0], at[1], at[2], h.pale);
       audio.play(h.pale ? 'warn' : 'warn-red', { at: this.entity, volume: this.field.eye.side(this.x, this.z) === 0 ? 0.5 : 0.95, far: 40 });
       if (this.field.eye.side(this.x, this.z) !== 0) this.field.hud.beside(this.field.eye.side(this.x, this.z), h.pale);
     }
@@ -275,6 +275,12 @@ export abstract class Foe extends Body {
       if (h.step === 0) this.rooted = true;
       audio.play('swing', { at: this.entity, volume: 0.6, pitch: 0.7 });
     }
+  }
+
+  /** Which way a blow of his goes on when it has met this one. */
+  protected get beyond(): number {
+    const { hero } = this.field;
+    return bearing(this.x - hero.x, this.z - hero.z);
   }
 
   /** Where the blow comes from, for the glint. */

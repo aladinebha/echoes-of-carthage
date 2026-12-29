@@ -21,11 +21,13 @@ The way follows the map (OpenStreetMap, © OpenStreetMap contributors): the cloc
 
 - **Recast Navigation:** the ways of the enemies and of Rania round walls, cars and tables.
 - **Jolt Physics:** loose things that are knocked over, the lumps of the mud, the shards of the glass.
-- **Effekseer:** hits, parry, falling apart, breaking, Echo Step, the opening ground, the blow of the Herald, the burning lamps and how they go out, the mud when somebody climbs out, electric arcs, splashes, dust under the feet, the waking chamber. The sources are in `build-scripts/effects/*.efkproj` and open in the Effekseer editor; `efk.py` wrote them.
+- **Effekseer:** hits, parry, falling apart, breaking, Echo Step, the opening ground, the blow of the Herald, the burning lamps and how they go out, the mud when somebody climbs out, electric arcs, splashes, dust under the feet, the waking chamber; the arc of light of each blow of the bar, the waves of water and of fire that the Herald sends over the ground, the water of the ring that boils and bursts, the light in his cracks at the end; the walls of moving water that close a fight in; the jets of steam and the leaking valves in the pump room; rain, starlings, falling leaves, dust in the air. The sources are in `build-scripts/effects/*.efkproj` and open in the Effekseer editor; `efk.py` wrote them.
+
+**The rain tells the story:** it falls on the walk, stands still in the air as long as a lamp of Carthage burns, falls all at once when the lamp goes out, and rises at Bab el Bhar. `game/air.ts` does this and everything else that is in the air. `airsounds.py` made its sounds out of noise and tones.
 
 ## The voices
 
-All 229 spoken lines are recorded in English, and the first 19 in Tunisian too, as a test for the director; a line that has no Tunisian recording yet is heard in English. "Voices" on the first page changes the language; the words below the picture stay English. All of it was made by a computer, no person was recorded and no real voice was imitated:
+All 234 spoken lines are recorded in English, and the first 19 in Tunisian too, as a test for the director; a line that has no Tunisian recording yet is heard in English. "Voices" on the first page changes the language; the words below the picture stay English. All of it was made by a computer, no person was recorded and no real voice was imitated:
 
 - **VoxCPM2** (openbmb, Apache-2.0) made one voice for each person of the story out of a description in words.
 - **voxcpm-tn** (Code-Quasar, Apache-2.0), a VoxCPM2 trained for Tunisian, speaks the Tunisian lines in those voices.

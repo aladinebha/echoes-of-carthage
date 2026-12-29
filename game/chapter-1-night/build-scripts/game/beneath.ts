@@ -54,6 +54,8 @@ export default class Beneath extends Stage {
     this.rania = new Friend(r);
     this.rania.look = this.hero;
     this.eye.back = -0.7;
+    this.air.has('fx-motes');
+    this.air.drips = 0.9;
     audio.ambience('air-under', { fade: 2, volume: 0.8 });
   }
 
@@ -69,7 +71,7 @@ export default class Beneath extends Stage {
   protected override always(dt: number): void {
     for (const s of this.shots) s.update(dt);
     for (const j of this.jets) j.update(dt);
-    this.rania.update(dt);
+    this.rania.update(dt, this.eye);
     // The water in the gutter runs, and it runs the wrong way: towards the avenue.
     this.gutter = (this.gutter + dt * 0.5) % 6;
     for (let i = 1; i < 3; i += 1) {

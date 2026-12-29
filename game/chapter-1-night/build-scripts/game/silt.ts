@@ -240,6 +240,7 @@ export class Silt extends Foe {
     const { fx } = this.field;
     fx.silt(x, y, z, b.kind === 'light' ? 12 : 24);
     fx.hit(x, y, z, b.kind !== 'light', '#ffe2b8');
+    fx.sprays(x, y, z, this.beyond, b, '#aea294');
   }
 
   protected override ends(): void {

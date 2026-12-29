@@ -1,4 +1,5 @@
 # [SCENES='avenue'] bash g.sh <name> '<steps>' [var=value …]: builds the gym (or other scenes) anew, plays the steps, makes one sheet of the pictures
+export PART=${PART:-1} # a test may lack Tunisian lines: they are heard in English
 N=$1; ST=$2; shift 2; D=/tmp/gy/$N-$RANDOM$RANDOM; mkdir -p /tmp/gy; cd /root/r32scripts/night
 python3 build.py $D ${LABP:-$(cat /tmp/lab.dir)} ${SCENES:-gym} > /tmp/gy/$N.build 2>&1 || { tail -5 /tmp/gy/$N.build; exit 1; }
 python3 - "$D" "${SIZE:-640x360}" "$@" <<'PY'

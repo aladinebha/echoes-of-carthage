@@ -1,5 +1,6 @@
 import { type Entity, math, world } from 'retro32';
 import { smooth } from './kit';
+import type { Blow } from './moves';
 
 /** All things of a kind that the scene keeps ready: `Spark 1`, `Spark 2` and so on. */
 function some(name: string): Entity[] {
@@ -129,6 +130,28 @@ export class Effects {
   hit(x: number, y: number, z: number, heavy: boolean, color: string): void {
     world.effect(heavy ? 'fx-hit-heavy' : 'fx-hit-light', { x, y, z }, { color, size: heavy ? 0.85 : 1 });
     this.flash(x, y, z, 0xffe0b0ff, heavy ? 0.8 : 0.4, heavy ? 0.12 : 0.08);
+  }
+
+  /** The arc of light of a heavy blow, turned as the bar goes. */
+  slash(x: number, y: number, z: number, yaw: number, pitch: number, roll: number, size: number, color: string): void {
+    world.effect('fx-slash', { x, y, z }, { yaw, pitch, roll, size, color });
+  }
+
+  /** The spear of light of a thrust. */
+  pierce(x: number, y: number, z: number, yaw: number, color: string): void {
+    world.effect('fx-pierce', { x, y, z }, { yaw, color });
+  }
+
+  /** What a blow knocks out of somebody flies on the way that the blow went. */
+  sprays(x: number, y: number, z: number, yaw: number, blow: Blow, color: string): void {
+    const pitch = blow.kind === 'launch' ? 0.95 : blow.kind === 'slam' ? -0.7 : 0;
+    world.effect('fx-spray', { x, y, z }, { yaw, pitch, color, size: blow.kind === 'light' ? 0.8 : 1.25 });
+  }
+
+  /** Somebody is about to strike. Pale: it can be turned aside. Red: it cannot. */
+  warns(x: number, y: number, z: number, pale: boolean): void {
+    world.effect('fx-warn', { x, y, z }, { color: pale ? '#e8f4ff' : '#ff4a34', size: pale ? 0.8 : 1.15 });
+    this.flash(x, y, z, pale ? 0xdcecffff : 0xff4a30ff, pale ? 0.7 : 1.6, 0.3);
   }
 
   /** Iron that is met by iron in the right moment. */

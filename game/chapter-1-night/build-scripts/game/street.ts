@@ -1,4 +1,4 @@
-import { audio, type Entity, math, rng, world } from 'retro32';
+import { audio, type Effect, type Entity, math, rng, world } from 'retro32';
 import type { Body } from './body';
 import type { Field, Thing } from './field';
 import { bearing, long, smooth } from './kit';
@@ -230,10 +230,28 @@ export class Cabinet implements Thing {
   }
 }
 
+/** The effects that move in a wall of water, by how wide a piece of it is. */
+const FALLS = [
+  ['fx-water-wall', 9.2],
+  ['fx-water-round', 5.9],
+  ['fx-water-door', 2.4],
+] as const;
+
+interface Wall {
+  readonly e: Entity;
+  readonly high: number;
+  readonly at: number;
+  /** What moves in it. */
+  runs: Effect[];
+  /** 0 while it is between the camera and him: then one looks past it. */
+  seen: number;
+}
+type Spot = { readonly x: number; readonly z: number };
+
 /** Walls of water that stand where the street should go on. They breathe, and what runs in them runs upwards. */
 export class Waters {
   private t = 0;
-  private readonly all: { e: Entity; high: number; at: number }[] = [];
+  private readonly all: Wall[] = [];
   /** 1: they stand. 0: there are none. */
   much = 1;
 
@@ -241,21 +259,54 @@ export class Waters {
     for (let i = 1; i < 40; i += 1) {
       const e = world.find(`${name} ${i}`);
       if (!e) break;
-      this.all.push({ e, high: e.transform3D?.scaleY ?? 1, at: i * 1.7 });
+      this.all.push({ e, high: e.transform3D?.scaleY ?? 1, at: i * 1.7, runs: [], seen: 1 });
     }
   }
 
-  update(dt: number): void {
+  /** What moves in a wall. A long one has several pieces next to each other. */
+  private flows(w: Wall): void {
+    const t = w.e.transform3D;
+    if (!t) return;
+    const [name, wide] = FALLS.find(([, v]) => t.scaleX >= v * 0.98) ?? FALLS[2];
+    const n = Math.ceil(t.scaleX / (wide * 1.04));
+    for (let i = 0; i < n; i += 1) {
+      const along = (t.scaleX * (i + 0.5)) / n - t.scaleX / 2;
+      w.runs.push(world.effect(name, { x: t.x + math.cos(t.yaw) * along, y: t.y, z: t.z - math.sin(t.yaw) * along }, { yaw: t.yaw }));
+    }
+  }
+
+  /** Whether a wall is between two places, or right before the first of them. */
+  private between(w: Wall, from: Spot, to: Spot): boolean {
+    const t = w.e.transform3D;
+    if (!t) return false;
+    const [s, k] = [math.sin(t.yaw), math.cos(t.yaw)];
+    const off = (p: Spot): number => (p.x - t.x) * s + (p.z - t.z) * k;
+    const along = (p: Spot): number => (p.x - t.x) * k - (p.z - t.z) * s;
+    const [a, b, half] = [off(from), off(to), t.scaleX / 2 + 0.6];
+    if (a * b > 0) return Math.abs(a) < 0.4 && Math.abs(along(from)) < half;
+    const q = Math.abs(a) / Math.max(0.01, Math.abs(a) + Math.abs(b));
+    return Math.abs(math.lerp(along(from), along(to), q)) < half;
+  }
+
+  /** `from`: where the camera is, `to`: at whom it looks. */
+  update(dt: number, from?: Spot, to?: Spot): void {
     this.t += dt;
     for (const w of this.all) {
       const [t, m] = [w.e.transform3D, w.e.mesh];
       if (!t || !m) continue;
+      const past = from !== undefined && to !== undefined && this.between(w, from, to);
+      w.seen = math.clamp(w.seen + (past ? -dt / 0.12 : dt / 0.35), 0, 1);
+      if (this.much > 0.45 && w.seen > 0.6 && w.runs.length === 0) this.flows(w);
+      if ((this.much < 0.4 || w.seen < 0.4) && w.runs.length > 0) {
+        for (const r of w.runs)
+          if (past) r.stop();
+          else r.end();
+        w.runs = [];
+      }
       const a = math.sin(this.t * 0.9 + w.at) * 0.5 + math.sin(this.t * 2.3 + w.at * 2.1) * 0.3;
-      t.scaleY = Math.max(0.01, w.high * this.much * (1 + a * 0.06));
-      const base = w.e.hasTag('sheet') ? 0x16405a00 : 0x58b8f000;
-      const solid = w.e.hasTag('sheet') ? 150 + a * 20 : 120 + a * 55;
-      m.tint = (base + Math.round(math.clamp(solid * this.much, 0, 255))) >>> 0;
-      m.visible = this.much > 0.01;
+      t.scaleY = Math.max(0.01, w.high * this.much * (1 + a * 0.05));
+      m.tint = (0xffffff00 + Math.round(math.clamp((225 + a * 26) * this.much * w.seen, 0, 255))) >>> 0;
+      m.visible = this.much * w.seen > 0.01;
     }
   }
 }

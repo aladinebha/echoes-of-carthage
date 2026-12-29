@@ -5,6 +5,8 @@ export const VOICES: Readonly<Record<string, Spoken>> = {
   "Rania: Look at the sky.": ['say-65149c65', 0.99, 'say-65149c65', 0.99],
   "Youssef: That's not the sun. It set hours ago.": ['say-c5551a45', 2.81, 'say-c5551a45', 2.81],
   "Rania: It's right above Bab el Bhar.": ['say-4efae0e1', 1.79, 'say-4efae0e1', 1.79],
+  "Youssef: And the rain's falling up.": ['say-fb4e429d', 1.10, 'say-fb4e429d', 1.10],
+  "Rania: I noticed.": ['say-28e09488', 0.73, 'say-28e09488', 0.73],
   "Rania: Ibn Khaldun. Born right here in Tunis, in 1332.": ['say-f6d15941', 3.67, 'say-f6d15941', 3.67],
   "Youssef: Did he write anything about nights like this?": ['say-6affce6c', 2.18, 'say-6affce6c', 2.18],
   "Rania: He wrote that past and future are like two drops of water.": ['say-6441228c', 2.87, 'say-6441228c', 2.87],

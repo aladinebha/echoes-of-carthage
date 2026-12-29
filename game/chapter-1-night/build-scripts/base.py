@@ -32,7 +32,7 @@ class Stage(Scene):
         b=next(q for q in s.all if q['id']==s.below(r,'Body')); b['components']['MeshRenderer'].update(body); return r
     def hero(s,lab,old,p,turn):
         r=s.figure(lab,'youssef','Youssef',p,turn,None,{'edge':.8,'glow':'rim-hero','glowStrength':0},.3,1.76,['player'])
-        hand=s.below(r,'RightHand'); s.add('Bar',hand,Transform3D={'position':[-0.0189,0.0905,-0.0142],'rotation':[-0.19257,-0.15538,-0.05691,0.96723]},MeshRenderer={'mesh':'bar','texture':'bar-image-0','doubleSided':True,'edge':.35,'glow':'rim-hero','glowStrength':0},Trail={'from':[0,0,.38],'to':[0,0,.88],'seconds':.16,'color':'#cfe6ff','playing':False})
+        hand=s.below(r,'RightHand'); s.add('Bar',hand,Transform3D={'position':[-0.0189,0.0905,-0.0142],'rotation':[-0.19257,-0.15538,-0.05691,0.96723]},MeshRenderer={'mesh':'bar','texture':'bar-image-0','doubleSided':True,'edge':.35,'glow':'rim-hero','glowStrength':0},Trail={'from':[0,0,.38],'to':[0,0,.88],'seconds':.15,'color':'#cfe6ff70','playing':False})
         g=s.take(lab,'youssef','Echo of Youssef',p=(0,-80,0),turn=0); q=next(e for e in s.all if e['id']==g)
         for k,v in q['components']['AnimationPlayer']['clips'].items(): v['loop']=k in LOOPS
         b=next(q for q in s.all if q['id']==s.below(g,'Body')); b['components']['MeshRenderer']={'mesh':'youssef','texture':'rim-echo','blend':'glass','tint':'#8fe4ff90','edge':1,'glow':'rim-echo','glowStrength':1.6,'visible':False}

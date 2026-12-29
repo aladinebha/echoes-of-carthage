@@ -49,8 +49,5 @@ def mouths(s,places,first=1):
         s.add('Mouth light',r,Transform3D={'position':[.16,1.75,-.1]},Light={'kind':'lamp','color':'#ff5a24','range':10,'intensity':0})
         s.add('Mouth smoke',r,Transform3D={'position':[.16,1.5,-.12]},ParticleEmitter={'atlas':'bits','playing':False,'frame':1,'rate':16,'life':[.4,1.1],'speed':[.4,1.3],'spread':22,'direction':[0,1,0],'pull':[0,.6,0],'area':[.12,.02,.05],'size':[.16,.03],'color':'#ffb060c0','colorEnd':'#ff401000','blend':'additive'})
 def curtains(s,name,walls):
-    """walls of standing water, two sheets each: one is glass, two are light"""
-    n=0
-    for x,z,w,t in walls:
-        for k,(tex,blend,off) in enumerate((('white','glass',0),('wave','light',.12),('wave','light',-.25))):
-            n+=1; a=math.radians(t); s.mesh(f'{name} {n}',(x+math.sin(a)*off,-.05,z+math.cos(a)*off),'fx-curtain',tex,turn=a,scale=[w*(1 if k<2 else -1),(4.6,4.9,3.4)[k],1],blend=blend,tint='#16405a96' if k==0 else '#58b8f080',doubleSided=True,unlit=k>0,visible=False,**({'gloss':.9,'edge':.5} if k==0 else {})); s.all[-1]['components']['Tags']=['sheet'] if k==0 else ['strand']
+    """walls of standing water: a sheet that one sees the street through. What moves in it is an effect (`Waters` in street.ts)"""
+    for n,(x,z,w,t) in enumerate(walls): s.mesh(f'{name} {n+1}',(x,-.05,z),'fx-curtain','n-watersheet',turn=math.radians(t),scale=[w,5.4,1],blend='glass',tint='#ffffff00',doubleSided=True,visible=False,gloss=.9,edge=.5)
