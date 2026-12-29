@@ -252,7 +252,7 @@ export default class Chamber extends Stage {
     hud.task('A basin with water: look into it', 6);
     eye.watch = { x: 0, y: 2, z: -6, much: 0.6 };
     yield* this.dawn(1.4);
-    this.chat(['Youssef', 'People eat ice cream up there.'], ['Rania', "It's on Dad's plan. He crossed it out."]);
+    this.chat(['Youssef', 'People eat ice cream right above us.'], ['Rania', "It's on Dad's plan. He crossed it out."]);
     yield* wait(1.6);
     eye.watch = undefined;
     rania.goes(3.6, 18.6);
@@ -274,14 +274,14 @@ export default class Chamber extends Stage {
     hero.hold('calm');
     this.faces(-4.6, 13.4);
     rania.look = { x: 0, z: 0 };
-    yield* this.talk(['The Keeper', 'Name?'], ['Youssef', 'Youssef.'], ['The Keeper', 'And the one with you?'], ['Youssef', 'Rania.']);
+    yield* this.talk(['The Keeper', 'Your name?'], ['Youssef', 'Youssef.'], ['The Keeper', 'And who is with you?'], ['Youssef', 'Rania.']);
     audio.play('pencil', { at: { x: -4.6, y: 1, z: 13.4 }, volume: 0.9 });
     yield* wait(1.8);
-    yield* this.talk(['The Keeper', 'Good. The last time, nobody wrote them down.']);
+    yield* this.talk(['The Keeper', 'Good. Last time, nobody wrote the names down.']);
     hero.release();
     this.mend(100);
     rania.look = hero;
-    this.chat(['Rania', 'Who are you talking to?'], ['Youssef', 'A basin. It has manners.']);
+    this.chat(['Rania', 'Who are you talking to?'], ['Youssef', "A pool of water. It's very polite."]);
     hud.hint('', 0);
     yield* wait(1.2);
   }
@@ -302,7 +302,7 @@ export default class Chamber extends Stage {
     rania.goes(3.4, 16, true);
     audio.music('battle', { fade: 1.2, volume: 0.55 });
     this.run(this.flood('ss', 2, 3.6, 5.5));
-    this.chat(['Rania', 'They melt into the ground! Get them off it!'], ['Youssef', 'Up. Naturally.']);
+    this.chat(['Rania', "They're healing in the mud! Get them off it!"], ['Youssef', 'Up there. Naturally.']);
     yield* wait(1.4);
     hud.hint('Upwards:   strike, strike, heavy blow.   Hold the heavy one, and you go up with them', 10);
     yield* until(() => this.standing === 0);
@@ -321,7 +321,7 @@ export default class Chamber extends Stage {
     const { hud, eye, hero, rania, sluices } = this;
     rania.goes(1.5, 9.2);
     eye.watch = { x: 9.5, y: 4, z: -14.5, much: 1 };
-    yield* this.talk(['Rania', 'A water wheel. And only one channel is running.'], ['Rania', 'There are two more wheels. Up there, and up there.']);
+    yield* this.talk(['Rania', 'Those channels should be full. Only one still runs.'], ['Rania', 'There are two more wheels. Both of them up there.']);
     eye.watch = undefined;
     this.chat(['Youssef', 'Why is it always up there?']);
     hud.task('Open the two sluices', 7);
@@ -357,7 +357,7 @@ export default class Chamber extends Stage {
     this.water(i - 1);
     this.fx.shake(0.08, 0.8);
     audio.play('rush', { volume: 0.8 });
-    if (i === 1) this.chat(['Rania', 'It runs! That was the first one!'], ['Youssef', 'I hit it. That was the whole trick.']);
+    if (i === 1) this.chat(['Rania', "It's turning! That's the first one!"], ['Youssef', "I hit it. That's all I did."]);
     else this.chat(['Youssef', 'Water!'], ['Rania', "That's engineering!"]);
     const p = i === 1 ? EAST : WEST;
     this.pen = p;
@@ -399,7 +399,7 @@ export default class Chamber extends Stage {
       this.beat.much = smooth(t);
       yield;
     }
-    this.chat(['Youssef', "That's how Dad knocked. When he'd lost his key."], ['Rania', 'Now you know where he had it from.']);
+    this.chat(['Youssef', "That's Dad's knock. Written on a wall."], ['Rania', 'Now you know where he got it from.']);
     yield* wait(1.6);
     eye.watch = undefined;
     if (hero.y > 2) this.rania.goes(1.5, 9.2);
@@ -413,7 +413,7 @@ export default class Chamber extends Stage {
     yield* this.reach({ x: 0, y: 0.44, z: 2.9, near: 1.5, prompt: 'Take it' });
     this.faces(0, 0);
     hero.hold('pick', 0.15);
-    this.chat(['Rania', "Wait, don't"]);
+    this.chat(['Rania', "Wait, don't!"]);
     yield* wait(1.15);
     this.taken();
     fx.flash(0, 1.4, 0, 0xc8f4ffff, 6, 0.7);
@@ -432,7 +432,7 @@ export default class Chamber extends Stage {
     audio.play('echo-step', { at: hero.entity, volume: 0.9 });
     yield* wait(0.25);
     fx.streak(false);
-    yield* this.talk(['Youssef', 'I was just over there.'], ['Rania', 'You still are.']);
+    yield* this.talk(['Youssef', 'I was standing over there a second ago.'], ['Rania', 'You still are.']);
     hero.release();
     // The water around the platform rises.
     audio.play('rush', { volume: 1, pitch: 0.9 });
@@ -484,15 +484,15 @@ export default class Chamber extends Stage {
     this.mend(100);
     yield* wait(1.4);
     yield* this.talk(
-      ['Youssef', 'It called me a hinge.'],
-      ['Rania', "That's in Mum's notes. One who was behind the door, and came back."],
-      ['Rania', 'With them, it opens.'],
+      ['Youssef', 'It called me the Hinge.'],
+      ['Rania', "That's in Mum's notes. Someone who went behind the door and came back."],
+      ['Rania', 'Without him, it stays shut.'],
       ['Youssef', "I've never been behind any door."],
     );
-    yield* this.talk(['Rania', "That's all it says."]);
+    yield* this.talk(['Rania', "That's all she wrote."]);
     // For whoever wants to know what is behind the other water.
     this.offers.push(this.high());
-    this.chat(['Rania', 'There is water in that doorway, too.'], ['Youssef', 'Later. Or now.']);
+    this.chat(['Rania', "There's water in that doorway too."], ['Youssef', 'Later. Or now.']);
     hud.task('Go to the ring', 8);
     yield* this.reach({ x: 0, y: 0.44, z: 3.2, near: 2, prompt: '' });
     this.offers = [];
@@ -549,6 +549,7 @@ export default class Chamber extends Stage {
       if (floor) floor.glowStrength = name === 'long' ? 1.6 : 0.9;
       if (lamp) [lamp.color, lamp.intensity] = [beat.red ? 0xff6a4cff : 0x7fd8ffff, name === 'long' ? 1.7 : 1.1];
     }
+    if (name === 'long') fx.awakens(0, 0.45, 0, beat.red ? 0.8 : 1.2);
     if (name === 'bursts') {
       fx.water(0, 0.5, 0, 34);
       fx.silt(0, 0.6, 0, 26);
@@ -558,7 +559,7 @@ export default class Chamber extends Stage {
       fx.dust(0, 0.5, -1.6, 20);
     }
     if (name === 'breaks') {
-      fx.sparks(0, 2.1, 2.2, 40);
+      fx.arc(0, 2.1, 2.2, 2);
       fx.star(0, 2.1, 2.2, 3, 0xffe8c0ff);
     }
     if (name === 'ties') {
@@ -615,7 +616,7 @@ export default class Chamber extends Stage {
     const { herald, hud } = this;
     yield* wait(4);
     hud.hint('It knocks before the wave comes.   Three short, one long.   Then jump', 9);
-    this.chat(['Rania', 'It moves like the knocking!']);
+    this.chat(['Rania', 'It moves in time with the knocking!']);
     yield* before(40, () => herald.beaten || herald.daze > 45);
     if (herald.beaten) return;
     hud.hint('The thin line under its name:   its balance.   When it is full, it stands open', 9);
@@ -631,7 +632,7 @@ export default class Chamber extends Stage {
     yield* wait(0.3);
     herald.now('sink');
     yield* wait(0.9);
-    this.chat(['Rania', 'The water goes red where it comes out!'], ['Youssef', 'Then tell it to stay in!']);
+    this.chat(['Rania', 'The water turns red where it comes out!'], ['Youssef', 'Then tell it to stay in!']);
     hud.hint('Watch the three channels', 6);
     yield* until(() => herald.beaten);
     if (test) {
@@ -670,7 +671,7 @@ export default class Chamber extends Stage {
     [this.spin, beat.pause] = [3, 2.4];
     for (const c of channels) c.full = 1;
     for (const k of knots) k.ties(56);
-    this.chat(['Rania', 'It is tied to the water! Cut it loose!'], ['Youssef', 'With what? Half a bar?'], ['Rania', 'You are still holding the other half!']);
+    this.chat(['Rania', 'The water is holding it up! Cut it loose!'], ['Youssef', 'With what? Half a bar?'], ['Rania', "You've still got the other half!"]);
     hud.task('Cut the three ties', 8);
     hud.hint('Jump over the low waves.   The high red one:  dodge,  or  Echo Step', 10);
     const share = (AFTER[1] - 0) / 4;
@@ -692,7 +693,7 @@ export default class Chamber extends Stage {
         herald.stands(0, 0.95, 0);
         herald.fights(3, AFTER[1] - share * (cut + 1));
         herald.staggers(2.2);
-        this.chat(cut === 0 ? ['Youssef', 'One.'] : ['Rania', 'One more, Youssef!']);
+        this.chat(cut === 0 ? ['Youssef', "That's one."] : ['Rania', 'One more, Youssef!']);
         yield* before(cut === 0 ? 26 : 30, () => herald.beaten);
         world.pace(0.4, 0.4);
         herald.staggers(0.9);
@@ -775,7 +776,7 @@ export default class Chamber extends Stage {
     const round = this.many();
     this.run(round);
     yield* wait(1.5);
-    this.chat(['Youssef', "He wasn't keeping us out."], ['Rania', 'He was keeping them in!'], ['Rania', 'The wheel! It has to stand still!']);
+    this.chat(['Youssef', "He wasn't keeping us out."], ['Rania', 'He was keeping them in!'], ['Rania', 'The wheel! We have to stop it!']);
     rania.goes(4.2, -11.2, true);
     hud.task('Stop the great wheel', 8);
     yield* this.reach({ x: 5.8, y: 0, z: -12.6, near: 1.8, prompt: 'Throw yourself against the wheel' });
@@ -798,8 +799,8 @@ export default class Chamber extends Stage {
     this.eye.watch = undefined;
     rania.look = hero;
     yield* this.talk(
-      ['Youssef', 'They knocked. And we shut the door again.'],
-      ['Rania', "Nobody's knocking there any more. Only the mud."],
+      ['Youssef', 'They knocked. And we shut the door on them again.'],
+      ['Rania', "There's nobody left in there. Only mud."],
       ['Youssef', 'You keep saying that.'],
     );
     yield* wait(0.6);

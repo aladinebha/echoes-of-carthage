@@ -9,7 +9,7 @@ ents=[('Camera',dict(Transform3D={'position':[0,1.7,5.2],'rotation':[-.05,0,0,.9
  ('Floor',dict(Transform3D={'position':[0,-.5,0],'scale':[40,1,40]},MeshRenderer={'mesh':'box','tint':'#4a4a50'})),
  ('Man',dict(Transform3D={'position':[-1.6,.88,-.6],'scale':[.5,1.76,.35]},MeshRenderer={'mesh':'box','tint':'#7a6a5c'})),
  ('Wall',dict(Transform3D={'position':[0,2,-7],'scale':[30,5,1]},MeshRenderer={'mesh':'box','tint':'#5a5048'})),('Script',dict(Transform3D={},Script={'script':'code'}))]
-at={k:[0,.02,0] for k in ('fall-apart','echo-step','mouth','quake','ember')}
+at={k:[0,.02,0] for k in ('fall-apart','echo-step','mouth','quake','ember','climb','splash','kick-up','awakens')}
 COL={'hit-light':'#ffe0b0','hit-heavy':'#ffd8a8'}
 code="import { Behavior, world } from 'retro32';\nconst W: [string, number, string][] = "+json.dumps([['fx-'+k,at.get(k,[0,1.2,0])[1],COL.get(k,'#ffffff')] for k in want])+";\nexport default class Lab extends Behavior {\n  t = -1;\n  override onUpdate(): void {\n    this.t++;\n    const e = W[this.t / 130];\n    if (e) world.effect(e[0], { x: 0, y: e[1], z: 0 }, { color: e[2] });\n  }\n}\n"
 open(c+'/scripts/code.ts','w').write(code)

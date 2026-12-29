@@ -2,6 +2,7 @@
 from base import *
 from town import *
 from life import *
+TRAM_X=-93.65 # where the metro comes to a stop (game/avenue.ts, TRAM)
 BARRIER=(1.8,1.35,.3,0,.7,0)
 TERRACES=((-23,-212,-90,'a',0),(-23,-201,-90,'b',0),(23,-186,90,'a',3),(23,-174,90,'b',3),(-23,-128,-90,'b',2),(-23,-118,-90,'a',2),(23,-96,90,'a',1),(-23,-40,-90,'a',4),(-23,-29,-90,'a',4),(23,4,90,'b',5),(23,14,90,'a',5),(-23,36,-90,'a',3),(-23,47,-90,'a',3),(-23,58,-90,'b',3),(23,52,90,'a',1),(23,63,90,'a',1),(23,74,90,'b',1),(-22,118,-90,'a',0),(-22,129,-90,'b',0))
 def make(g,lab,OUT):
@@ -16,7 +17,7 @@ def make(g,lab,OUT):
     L.crowd(42); L.waiting(); L.guests(TERRACES,24)
     L.cars([('taxi3',-11.4,-200,180,1),('car3',-13.8,-140,180,1),('car3',-11.4,-70,180,1),('taxi3',-13.8,20,180,1),('car3',11.4,140,0,1),('taxi3',13.8,60,0,1),('car3',11.4,-10,0,1),('taxi3',11.4,-120,0,1)]+[('car3' if i%3 else 'taxi3',sx*15.3,z,180 if sx<0 else 0,0) for i,(sx,z) in enumerate(((-1,-168),(-1,-161),(1,-140),(1,-133.5),(-1,-90),(1,-44),(1,-37),(-1,0),(-1,7),(1,30),(-1,144.8),(-1,157.6),(-1,170.4),(1,186),(1,192.4),(1,122)))])
     # --- the stop: a metro that passes, and the one that does not get any further; the iron that moves the points; what stands there afterwards
-    t.tram('Metro',-460,93.9,0); t.tram('Tram',70,90.6,0)
+    t.tram('Metro',-460,93.9,0); t.tram('Tram',TRAM_X,90.6,0,opens=True); s.wall('Tram wall',(TRAM_X,1.55,90.6),(41.9,3.1,2.42)); s.lamp('Tram light',(TRAM_X-14.55,1.9,92.3),'#ffdca0',5,0)
     s.mesh('Points iron',(-113.2,.42,96.05),'bar','bar-image-0',scale=1.0,glow='rim-hero',glowStrength=.35,edge=.6,doubleSided=True); s.place(s.n)['rotation']=[.68,.06,.05,.73]
     mouths(s,((-124,92.2,20),(-134.5,95.6,-40),(-138,88.6,80)),1)
     curtains(s,'Metro water',((-99.6,92.1,17,90),(-146.4,92.1,17,90)))

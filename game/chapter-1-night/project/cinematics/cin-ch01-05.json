@@ -1008,9 +1008,9 @@
     },
     {
      "time": 25.2,
-     "seconds": 2.0,
+     "seconds": 2.25,
      "who": "youssef",
-     "text": "A key. From him."
+     "text": "A key. He gave it to me."
     }
    ]
   },
@@ -1068,7 +1068,7 @@
     },
     {
      "time": 25.2,
-     "sound": "say-80ef9b00"
+     "sound": "say-70e18e56"
     }
    ]
   },

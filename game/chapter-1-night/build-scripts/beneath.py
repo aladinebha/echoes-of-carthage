@@ -75,6 +75,6 @@ def echo(s,g,CX):
         (22,[(0,(CX+.4,1.6,-73.4),(CX+2.8,1.2,-70.6),42),(4,(CX+.2,1.65,-73.8),(CX+2.9,1.2,-70.6),46)]),
     ],moves={Y:[(0,(CX+2.6,0,-71.2),1.15),(22.2,(CX+2.6,0,-71.2),1.15),(22.8,(CX+2.6,0,-71.2),-1.9),(26,(CX+2.6,0,-71.2),-1.9)],R:[(0,(CX+1.9,0,-69.2),1.6),(26,(CX+1.9,0,-69.2),1.6)]},
     clips={Y:[(0,'calm',1),(22.2,'ready',1,.2)],R:[(0,'bend',1),(12.4,'look',1)]},
-    lines=[(3.2,2.4,'rania',"It's the same room. Only whole."),(8.4,3.0,'youssef','How many people do you see in there?'),(13.4,1.8,'rania','Two. Why?'),(18.6,2.4,'youssef','I see three.')],
+    lines=[(3.2,2.4,'rania',"It's the same room. Before it was ruined."),(8.4,3.0,'youssef','How many people do you see in there?'),(13.4,1.8,'rania','Two. Why?'),(18.6,2.4,'youssef','I see three.')],
     sounds=[(.4,'drop'),(6.2,'spring',{'volume':.5}),(18.4,'deep',{'volume':.6}),(22.3,'swing')],
     looks=[(0,{'fade':.0}),(6,{'glow':1.1}),(9,{'glow':1.35}),(22,{'glow':1.1})])

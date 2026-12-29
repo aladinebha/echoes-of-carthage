@@ -102,6 +102,22 @@ def pictures():
         for t in ang: a=np.minimum(a,np.clip((.42-(X*np.cos(t)+Y*np.sin(t)))*22,0,1))
         e=np.minimum.reduce([.42-(X*np.cos(t)+Y*np.sin(t)) for t in ang]); s=np.s_[(k//2)*64:(k//2+1)*64,(k%2)*64:(k%2+1)*64]; sheet[s]=a*(.35+.65*np.exp(-np.clip(e,0,1)*14)); light[s]=.7+.5*np.exp(-np.clip(e,0,1)*18)
     save('shard',sheet,np.dstack([light]*3))
+    sheet=np.zeros((256,256))
+    for k in range(4):
+        X,Y=grid(cell); n=field(cell,120+k,5); n2=field(cell,140+k,6); up=(1-Y)/2; w=.62*np.clip(1-up,0,1)**.7*np.clip(up*5+.35,0,1); a=np.clip((w-np.abs(X+.55*(n-.5)*up)-.35*(n2-.5)*up)*3.4,0,1)*np.clip((1-np.abs(Y))*6,0,1)
+        sheet[(k//2)*cell:(k//2+1)*cell,(k%2)*cell:(k%2+1)*cell]=a
+    save('flame',sheet)
+    sheet=np.zeros((256,256))
+    for k in range(4):
+        X,Y=grid(cell); g=np.random.default_rng(160+k); a=np.zeros_like(X)
+        def run(q,b,n,amp):
+            pts=np.linspace(q,b,n+1); d=np.array([-(b-q)[1],(b-q)[0]]); pts[1:-1]+=d*g.normal(0,amp,(n-1,1)); return pts
+        path=run(np.array([-.92,0.]),np.array([.92,0.]),13,.075); lines=[(path,1.)]+[(run(path[i],path[i]+np.array([g.uniform(.1,.4),g.uniform(.25,.55)*g.choice([-1,1])]),6,.12),.55) for i in g.choice(np.arange(2,11),3,False)]
+        for pts,much in lines:
+            for q,b in zip(pts,pts[1:]):
+                v=b-q; t=np.clip(((X-q[0])*v[0]+(Y-q[1])*v[1])/(v@v),0,1); r_=np.hypot(X-q[0]-t*v[0],Y-q[1]-t*v[1]); a=np.maximum(a,much*(np.clip(1-r_/.022,0,1)**.7+.34*np.exp(-r_/.05)))
+        sheet[(k//2)*cell:(k//2+1)*cell,(k%2)*cell:(k%2+1)*cell]=a*np.clip((1-np.maximum(np.abs(X),np.abs(Y)))*9,0,1)
+    save('bolt',sheet)
     n=field(256,7,6); save('mist',np.clip((n-.42)*2.4,0,1))
 
 # -- the effects ----------------------------------------------------------------------------------
@@ -160,6 +176,53 @@ EFFECTS={
     node('ring',18,draw='ring',ring=(.4,3,.8,.1),at=(0,.08,0),turn=(-90,0,0),face=2,color=(255,150,110,150),fade=15),
     node('dust',(36,60),40,0,circle=(.6,1),go=((.05,.09),.008,0),drag=.02,size=(.8,1.2),grow=3.2,turn=(0,0,(0,360)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(120,106,104,150),to=(90,80,82,0)),
     node('stones',(26,44),36,0,circle=(.4,1.6),turned=False,go=((-.05,.05),(.07,.2),(-.05,.05)),fall=.009,size=(.05,.14),turn=(0,0,(0,360)),spin=(0,0,(-14,14)),face=3,tex='shard',sheet=(64,2,2,0),add=False,color=(120,112,106,255),fade=8)),
+ # The burning lamp in the hand of mud, for a second and a half: it is played again as long as it burns.
+ 'lamp': lambda: project(
+    node('fire',(20,32),9,9,point=((-.04,.04),0,(-.04,.04)),go=((-.002,.002),(.007,.013),(-.002,.002)),size=((.34,.46),(.62,.8),1),grow=(.12,(.8,1.05),1),face=1,tex='flame',sheet=(128,2,2,0),color=(255,176,84,235),to=(255,58,18,0),fadein=5),
+    node('heart',(16,24),9,9,go=(0,(.003,.006),0),size=(.2,(.34,.42),1),grow=(.07,.5,1),face=1,tex='flame',sheet=(128,2,2,0),color=(255,236,186,255),to=(255,150,60,0),fadein=4),
+    node('smoke',(70,110),4,22,at=(0,.35,0),go=((-.002,.002),(.011,.017),(-.002,.002)),wind=.0004,size=(.24,.34),grow=1.25,turn=(0,0,(0,360)),spin=(0,0,(-.7,.7)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(38,34,36,120),to=(30,28,32,0),fadein=18),
+    node('embers',(40,90),8,11,ball=.08,go=((-.004,.004),(.012,.03),(-.004,.004)),wind=.0011,size=(.014,.034),tex='dot',color=(255,184,100,255),to=(255,54,18,0)),end=160),
+ # The flame goes out for good.
+ 'lights-out': lambda: project(
+    node('flash',9,2,2,size=(1.8,2.3),turn=(0,0,(0,360)),face=3,tex='flare',color=(255,226,170,255),to=(255,120,40,0)),
+    node('fire',(16,34),13,0,ball=.2,go=(0,(.02,.075),0),drag=.06,size=(.55,.9),grow=1.5,turn=(0,0,(0,360)),spin=(0,0,(-3,3)),face=3,tex='smoke',sheet=(128,2,2,0),color=(255,150,62,255),to=(190,30,10,0)),
+    node('ring',24,draw='ring',ring=(.2,3.6,.5,.04),at=(0,-1.3,0),turn=(-90,0,0),face=2,color=(255,150,80,190),fade=20),
+    sparks(46,(.08,.27),(24,58),(.04,.42),(255,220,150,255),(255,60,16,0),fall=.0055,drag=.035),
+    node('smoke',(80,140),11,2.4,after=6,ball=.3,go=(0,(.008,.024),0),drag=.02,wind=.0004,size=(.6,1),grow=3,turn=(0,0,(0,360)),spin=(0,0,(-.6,.6)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(48,42,44,120),to=(64,60,66,0),fadein=22),
+    node('embers',(60,140),34,1,ball=.35,go=(0,(.008,.03),0),wind=.001,drag=.02,size=(.018,.045),tex='dot',color=(255,176,90,255),to=(255,44,14,0)),end=150),
+ # Someone pulls himself out over the edge: the mud swells, spills and drips.
+ 'climb': lambda: project(
+    node('body',(26,38),9,2.4,circle=(.05,.4),turned=False,go=((-.006,.006),(.018,.04),(-.006,.006)),fall=.0022,size=(.42,.62),grow=.95,turn=(0,0,(0,360)),spin=(0,0,(-1.4,1.4)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(92,82,74,255),to=(74,66,60,0)),
+    node('swell',(20,32),14,1.6,circle=(.1,.5),turned=False,go=((-.016,.016),(.045,.095),(-.016,.016)),fall=.0052,size=(.6,.95),grow=1.7,turn=(0,0,(0,360)),face=3,tex='drops',sheet=(128,2,2,0),add=False,color=(112,100,90,255),fade=9),
+    node('drops',(24,44),28,.7,circle=(.1,.5),turned=False,go=((-.028,.028),(.05,.12),(-.028,.028)),fall=.007,size=(.06,.26,1),face=1,tex='streak',add=False,color=(132,120,108,255),fade=8),
+    node('ring',34,2,9,draw='ring',ring=(.2,1.9,.3,.05),at=(0,.05,0),turn=(-90,0,0),face=2,color=(150,160,160,110),fade=28),
+    node('steam',(50,80),6,4,circle=(.2,.6),turned=False,go=(0,(.005,.014),0),drag=.02,size=(.5,.8),grow=1.9,turn=(0,0,(0,360)),spin=(0,0,(-.5,.5)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(122,118,120,90),to=(110,110,116,0))),
+ # Electricity that jumps: the line over the metro, a door that is forced.
+ 'volt': lambda: project(
+    node('bolt',(2,4),7,(2,5),ball=.05,size=(1,1.9),turn=(0,0,(0,360)),face=3,tex='bolt',sheet=(128,2,2,0),color=(196,228,255,255)),
+    node('flash',5,3,(4,8),size=(.7,1.1),turn=(0,0,(0,360)),face=3,tex='flare',color=(210,234,255,255),to=(120,180,255,0)),
+    node('glow',22,size=2.6,grow=1.4,tex='dot',color=(120,176,255,90),to=(60,110,255,0)),
+    node('sparks',(24,54),40,.6,ball=.05,go=(0,(.03,.13),0),fall=.0055,drag=.02,size=(.022,.2,1),grow=(.01,.06,1),face=1,tex='streak',color=(255,240,210,255),to=(255,120,30,0)),
+    node('smoke',(40,70),4,5,go=(0,(.006,.014),0),size=(.25,.4),grow=1.1,turn=(0,0,(0,360)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(120,122,130,90),to=(110,112,120,0))),
+ # Water that something falls into.
+ 'splash': lambda: project(
+    node('crown',(20,30),16,0,circle=(.18,.4),turned=False,go=((-.028,.028),(.05,.095),(-.028,.028)),fall=.0062,size=(.3,.75,1),grow=(.55,.9,1),face=1,tex='drops',sheet=(128,2,2,0),color=(150,190,204,120),fade=12),
+    node('drops',(24,46),30,.2,circle=(.1,.4),turned=False,go=((-.045,.045),(.06,.15),(-.045,.045)),fall=.0072,size=(.028,.17,1),face=1,tex='streak',color=(204,230,240,210),fade=8),
+    node('rings',(34,46),3,8,draw='ring',ring=(.15,2.1,.22,.04),at=(0,.04,0),turn=(-90,0,0),face=2,color=(190,222,232,130),fade=34),
+    node('spray',(30,52),6,1,ball=.25,go=(0,(.008,.02),0),drag=.03,size=(.5,.8),grow=1.9,turn=(0,0,(0,360)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(176,194,202,80),to=(160,180,190,0))),
+ # Feet that push off hard or land.
+ 'kick-up': lambda: project(
+    node('dust',(22,40),11,0,circle=(.1,.2),go=((.016,.034),(.003,.008),0),drag=.06,size=(.34,.52),grow=1.25,turn=(0,0,(0,360)),spin=(0,0,(-1,1)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(184,174,162,150),to=(150,144,138,0)),
+    node('grit',(12,24),10,0,circle=(.05,.25),turned=False,go=((-.03,.03),(.02,.055),(-.03,.03)),fall=.005,size=(.022,.05),turn=(0,0,(0,360)),face=3,tex='shard',sheet=(64,2,2,0),add=False,color=(168,158,146,255),fade=5)),
+ # Steam out of an old pipe, for a second and a half.
+ 'steam': lambda: project(
+    node('jet',(40,66),26,3,ball=.04,go=((-.004,.004),(.024,.044),(-.004,.004)),drag=.025,wind=.0003,size=(.16,.26),grow=(1.1,1.5),turn=(0,0,(0,360)),spin=(0,0,(-1,1)),face=3,tex='smoke',sheet=(128,2,2,0),add=False,color=(206,212,216,84),to=(180,190,198,0),fadein=4),end=150),
+ # The Hinge wakes: light goes round, and up.
+ 'awakens': lambda: project(
+    node('ground',(40,48),4,14,draw='ring',ring=(.3,6.5,.7,.05),at=(0,.08,0),turn=(-90,0,0),face=2,color=(120,220,255,170),fade=38),
+    node('rise',(46,80),40,1.4,circle=(.7,2.6),turned=False,go=(0,(.03,.08),0),size=(.05,(.6,1.4),1),grow=(.02,2,1),face=1,tex='streak',color=(150,226,255,190),to=(60,120,255,0),fadein=8),
+    node('motes',(70,130),60,1,circle=(.4,3.2),turned=False,go=((-.004,.004),(.01,.034),(-.004,.004)),wind=.0012,size=(.024,.07),tex='dot',color=(200,240,255,255),to=(255,196,110,0)),
+    node('veil',(60,90),9,6,circle=(.6,1.8),turned=False,go=(0,.012,0),size=(1.4,2.4,1),grow=(2.4,3.6,1),tex='smoke',sheet=(128,2,2,0),color=(60,150,220,70),to=(30,70,170,0),fadein=20),end=170),
 }
 
 def assets(said=None):

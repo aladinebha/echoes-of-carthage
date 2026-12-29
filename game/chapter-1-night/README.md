@@ -21,13 +21,20 @@ The way follows the map (OpenStreetMap, © OpenStreetMap contributors): the cloc
 
 - **Recast Navigation:** the ways of the enemies and of Rania round walls, cars and tables.
 - **Jolt Physics:** loose things that are knocked over, the lumps of the mud, the shards of the glass.
-- **Effekseer:** hits, parry, falling apart, breaking, Echo Step, the opening ground, the blow of the Herald. The sources are in `build-scripts/effects/*.efkproj` and open in the Effekseer editor; `efk.py` wrote them.
+- **Effekseer:** hits, parry, falling apart, breaking, Echo Step, the opening ground, the blow of the Herald, the burning lamps and how they go out, the mud when somebody climbs out, electric arcs, splashes, dust under the feet, the waking chamber. The sources are in `build-scripts/effects/*.efkproj` and open in the Effekseer editor; `efk.py` wrote them.
 
 ## The voices
 
-All 229 spoken lines are recordings made by a computer, no person was recorded: with the free speech model **Kokoro-82M** (Apache-2.0) and the pronunciation of **misaki** (MIT). `build-scripts/voices/` holds them, `voices.json` says who
-says what. `tools/lines.py` gathers the lines from the scripts and scenes, `tools/voices.py` speaks those that are new or changed (it needs the model, which is not in this repository), and `saying.py` puts them into the project. To replace a
-voice by an actor's, put a recording with the same name in the folder, write its length in seconds in `voices.json`, and build again.
+All 229 spoken lines are recorded in English, and the first 19 in Tunisian too, as a test for the director; a line that has no Tunisian recording yet is heard in English. "Voices" on the first page changes the language; the words below the picture stay English. All of it was made by a computer, no person was recorded and no real voice was imitated:
+
+- **VoxCPM2** (openbmb, Apache-2.0) made one voice for each person of the story out of a description in words.
+- **voxcpm-tn** (Code-Quasar, Apache-2.0), a VoxCPM2 trained for Tunisian, speaks the Tunisian lines in those voices.
+- **Chatterbox Turbo** (Resemble AI, MIT) speaks the English lines in them.
+
+`build-scripts/tools/lines.json` holds every line: who says it, the English and the Tunisian text. **The Tunisian text was written by an AI and wants the eye of somebody from Tunis**: change a line there, and it can be spoken again.
+`build-scripts/voices/` holds the recordings (`say-…` English, `tn-…` Tunisian), `voices.json` their lengths. `tools/cast.py` made the voices, `tools/cast/` holds them (whoever records more lines takes these, so that everybody keeps the same voice), `tools/record.py` and `tools/chatter.py` speak, `tools/voices.py` cleans the recordings and gives the
+radio, the Herald and the Keeper their sound, and `saying.py` puts them into the project. The models are not in this repository. To replace a voice by an actor's, put a recording with the same name in the folder, write its length in seconds
+in `voices.json`, and build again.
 
 ## The picture
 

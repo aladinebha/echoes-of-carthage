@@ -7,6 +7,10 @@ d,size,*v=sys.argv[1:]; p=d+'/project.json'; j=json.load(open(p)); w,h=map(int,s
 for q in v:
     k,x=q.split('=',1); a=next(a for a in j['variables'] if a['id']==k); a['start']=float(x) if not isinstance(a['start'],(str,bool)) else x
 json.dump(j,open(p,'w'))
+import os
+if os.environ.get('LINES'):
+    for n in j['scenes']:
+        f=f'{d}/scenes/{n}.json'; s=json.load(open(f)); s.setdefault('look',{}).update(output='pixels',lines=int(os.environ['LINES'])); json.dump(s,open(f,'w'))
 PY
 if [ -n "$BARE" ]; then python3 bare.py $D; fi
 O=/tmp/gy/out-$N; mkdir -p $O; rm -f $O/*.png; timeout ${T:-280} node fight.ts $D "$ST" $O 2>&1 | tail -${L:-60}

@@ -2,1375 +2,1642 @@
 "say-c6cb4349": {
 "who": "Youssef",
 "text": "You said ten minutes.",
-"seconds": 1.055,
-"talk": 1.055
+"tn": "قلتلي عشرة دقايق.",
+"seconds": 1.306,
+"talk": 1.189
 },
 "say-66a11b95": {
 "who": "Rania",
 "text": "And?",
-"seconds": 0.637,
-"talk": 0.637
+"tn": "إي؟",
+"seconds": 0.549,
+"talk": 0.42,
+"tnseconds": 1.75,
+"tntalk": 1.619
 },
 "say-b86fbb5a": {
 "who": "Youssef",
 "text": "It's been forty.",
-"seconds": 1.003,
-"talk": 1.003
+"tn": "عدّاو أربعين.",
+"seconds": 1.045,
+"talk": 0.925
 },
 "say-f6ccbdea": {
 "who": "Rania",
 "text": "You're getting good at counting.",
-"seconds": 1.276,
-"talk": 1.276
+"tn": "تحسّنت في الحساب.",
+"seconds": 1.463,
+"talk": 1.335,
+"tnseconds": 1.384,
+"tntalk": 1.254
 },
 "say-79ed1fdc": {
 "who": "Youssef",
 "text": "I'm getting good at regretting things.",
-"seconds": 1.58,
-"talk": 1.58
+"tn": "تحسّنت في الندامة.",
+"seconds": 1.881,
+"talk": 1.756
 },
-"say-4239e737": {
+"say-7fb6f787": {
 "who": "Rania",
-"text": "Youssef! Your metro is back there.",
-"seconds": 1.714,
-"talk": 1.714
+"text": "Youssef! Your metro's back there!",
+"tn": "يوسف! الميترو متاعك مالتالي!",
+"seconds": 2.482,
+"talk": 2.364,
+"tnseconds": 2.403,
+"tntalk": 2.292
 },
-"say-1d446292": {
+"say-e0e51b0c": {
 "who": "Rania",
-"text": "Not that way. The stop is in the side street.",
-"seconds": 2.461,
-"talk": 2.461
+"text": "Not that way. The stop's down the side street.",
+"tn": "موش من غادي. المحطّة في النهج اللي على جنب.",
+"seconds": 3.135,
+"talk": 3.028,
+"tnseconds": 3.474,
+"tntalk": 3.354
 },
-"say-3e429e15": {
+"say-8ed32535": {
 "who": "Rania",
-"text": "He walked this every evening. Clock to cathedral.",
-"seconds": 2.592,
-"talk": 2.592
+"text": "Dad walked this way every evening. Clock tower to cathedral.",
+"tn": "بابا كان يمشي الثنية هاذي كل عشيّة. من المنڨالة للكاتدرائية.",
+"seconds": 3.474,
+"talk": 3.351,
+"tnseconds": 4.963,
+"tntalk": 4.843
 },
-"say-82520468": {
+"say-5c3a41bf": {
 "who": "Youssef",
-"text": "I know. I was always too slow for him.",
-"seconds": 1.762,
-"talk": 1.762
+"text": "I know. I could never keep up with him.",
+"tn": "نعرف. عمري ما لحقت عليه.",
+"seconds": 2.456,
+"talk": 2.338
 },
-"say-8ac7c45d": {
+"say-2fdefc69": {
 "who": "Rania",
-"text": "Ten years tonight.",
-"seconds": 1.09,
-"talk": 1.09
+"text": "Ten years ago tonight.",
+"tn": "الليلة عشرة سنين.",
+"seconds": 1.176,
+"talk": 1.063,
+"tnseconds": 1.672,
+"tntalk": 1.547
 },
-"say-d62ee973": {
+"say-c7ce60ea": {
 "who": "Youssef",
-"text": "Three days of rain. Where does it all go?",
-"seconds": 1.785,
-"talk": 1.785
+"text": "Three days of rain. Where does all that water go?",
+"tn": "ثلاثة أيام مطر. وين يمشي الماء هذا الكل؟",
+"seconds": 2.508,
+"talk": 2.391
 },
-"say-d4054d49": {
+"say-4982062b": {
 "who": "Rania",
-"text": "Into the cellars. They've been pumping at the theatre since morning.",
-"seconds": 3.252,
-"talk": 3.252
+"text": "Into the cellars. They've been pumping out the theatre since this morning.",
+"tn": "للدواميس. ملّي صبح وهوما يضخّوا في الماء من المسرح.",
+"seconds": 3.709,
+"talk": 3.597,
+"tnseconds": 4.31,
+"tntalk": 4.2
 },
-"say-f32aaaab": {
+"say-3c429966": {
 "who": "Rania",
-"text": "Look around. You live here and never look.",
-"seconds": 2.119,
-"talk": 2.119
+"text": "You live here, and you never look up.",
+"tn": "تعيش هنا، وعمرك ما هزّيت راسك.",
+"seconds": 2.508,
+"talk": 2.389,
+"tnseconds": 2.612,
+"tntalk": 2.497
 },
-"say-50586aea": {
+"say-db29d03b": {
 "who": "Youssef",
-"text": "I look. Mostly for the metro.",
-"seconds": 1.401,
-"talk": 1.401
+"text": "I look. Mostly for my metro.",
+"tn": "نهزّ راسي. باش نشوف الميترو.",
+"seconds": 2.273,
+"talk": 2.142
 },
-"say-6aa211d4": {
+"say-312430d0": {
 "who": "Rania",
-"text": "In old times the lake came up to here.",
-"seconds": 1.89,
-"talk": 1.89
+"text": "You know the lake used to reach all the way here?",
+"tn": "تعرف اللي البحيرة كانت توصل لهنا؟",
+"seconds": 2.299,
+"talk": 2.18,
+"tnseconds": 2.612,
+"tntalk": 2.498
 },
 "say-a95ea4e6": {
 "who": "Youssef",
 "text": "And now?",
-"seconds": 0.726,
-"talk": 0.726
+"tn": "وتوّا؟",
+"seconds": 0.627,
+"talk": 0.499
 },
-"say-ee360a43": {
+"say-3ba8e32f": {
 "who": "Rania",
-"text": "Now there's a metro on top.",
-"seconds": 1.446,
-"talk": 1.446
+"text": "Now it's a metro stop.",
+"tn": "توّا ولّات محطّة ميترو.",
+"seconds": 1.332,
+"talk": 1.214,
+"tnseconds": 2.194,
+"tntalk": 2.082
 },
-"say-c1d908cf": {
+"say-51d3e84c": {
 "who": "Youssef",
-"text": "There's my metro. Goodnight.",
-"seconds": 1.277,
-"talk": 1.277
+"text": "That's my metro. Goodnight, Rania.",
+"tn": "هاو الميترو متاعي. تصبح على خير رانيا.",
+"seconds": 2.377,
+"talk": 2.253
 },
-"say-0c6ffb10": {
+"say-94f4b036": {
 "who": "Rania",
-"text": "Be quiet. Listen.",
-"seconds": 1.147,
-"talk": 1.147
+"text": "Wait. Listen.",
+"tn": "استنّى. اسمع.",
+"seconds": 1.149,
+"talk": 1.019,
+"tnseconds": 1.62,
+"tntalk": 1.512
 },
-"say-0f0e199f": {
+"say-51d35950": {
 "who": "Youssef",
-"text": "That's how Dad knocked. When he'd forgotten his key.",
-"seconds": 2.231,
-"talk": 2.231
+"text": "Dad knocked like that. When he forgot his keys.",
+"tn": "بابا كان يدقّ هكّا. وقت اللي ينسى مفاتحو.",
+"seconds": 2.56,
+"talk": 2.446
 },
-"say-2c6ea834": {
+"say-e1f13d05": {
 "who": "Rania",
-"text": "Every evening.",
-"seconds": 0.985,
-"talk": 0.985
+"text": "Every single evening.",
+"tn": "كل ليلة.",
+"seconds": 1.411,
+"talk": 1.302,
+"tnseconds": 1.149,
+"tntalk": 1.021
 },
 "say-50ece742": {
 "who": "Youssef",
 "text": "Rania. Dad's been dead for ten years.",
-"seconds": 1.959,
-"talk": 1.959
+"tn": "رانيا. بابا مات عندو عشرة سنين.",
+"seconds": 2.299,
+"talk": 2.191
 },
 "say-260caa6b": {
 "who": "Rania",
 "text": "I know. So who's knocking?",
-"seconds": 1.343,
-"talk": 1.343
+"tn": "نعرف. مالا شكون يدقّ؟",
+"seconds": 1.959,
+"talk": 1.833,
+"tnseconds": 2.534,
+"tntalk": 2.423
 },
 "say-4d2a1693": {
 "who": "Youssef",
 "text": "No. No, no. Absolutely not.",
-"seconds": 1.416,
-"talk": 1.416
+"tn": "لا. لا، لا. مستحيل.",
+"seconds": 2.403,
+"talk": 2.277
 },
 "say-629d5cf9": {
 "who": "Youssef",
 "text": "They walked right past you!",
-"seconds": 1.118,
-"talk": 1.118
+"tn": "تعدّاو من حذاك وما شافوكش!",
+"seconds": 1.463,
+"talk": 1.342
 },
-"say-2c107296": {
+"say-b7dd6795": {
 "who": "Rania",
-"text": "They only want you!",
-"seconds": 0.977,
-"talk": 0.977
+"text": "It's you they want!",
+"tn": "حاجتهم بيك إنت!",
+"seconds": 1.202,
+"talk": 1.08,
+"tnseconds": 1.411,
+"tntalk": 1.283
 },
 "say-83b13e12": {
 "who": "Youssef",
 "text": "I'm flattered!",
-"seconds": 0.82,
-"talk": 0.82
+"tn": "يا فرحتي!",
+"seconds": 0.836,
+"talk": 0.72
 },
-"say-9dd679f1": {
+"say-a0292296": {
 "who": "Rania",
-"text": "The points iron! On the other platform!",
-"seconds": 1.904,
-"talk": 1.904
+"text": "There! An iron bar, on the other platform!",
+"tn": "غادي! بارّة حديد، على الرصيف الآخر!",
+"seconds": 2.638,
+"talk": 2.531,
+"tnseconds": 3.109,
+"tntalk": 3.001
 },
-"say-cd6db464": {
+"say-c13d047e": {
 "who": "Youssef",
-"text": "What's this for?",
-"seconds": 0.963,
-"talk": 0.963
+"text": "What's this thing for?",
+"tn": "هاذي لشنوّة تصلح؟",
+"seconds": 1.202,
+"talk": 1.077
 },
-"say-c35c3692": {
+"say-48095ee9": {
 "who": "Rania",
-"text": "Moving the points.",
-"seconds": 1.075,
-"talk": 1.075
+"text": "Switching the tracks.",
+"tn": "باش يبدّلوا بيها السكّة.",
+"seconds": 1.149,
+"talk": 1.022,
+"tnseconds": 1.646,
+"tntalk": 1.517
 },
 "say-a691e7ee": {
 "who": "Youssef",
 "text": "Not tonight.",
-"seconds": 0.879,
-"talk": 0.879
+"tn": "موش الليلة.",
+"seconds": 0.888,
+"talk": 0.759
 },
-"say-9625f38a": {
+"say-177bd7eb": {
 "who": "Rania",
-"text": "The light in its hand! They come where it burns!",
-"seconds": 2.125,
-"talk": 2.125
+"text": "That lamp! They keep coming as long as it burns!",
+"tn": "القنديل! ماداموا يضوي، هوما جايين!",
+"seconds": 2.873,
+"talk": 2.761,
+"tnseconds": 3.213,
+"tntalk": 3.102
 },
-"say-b9ec65c1": {
+"say-f2cf394b": {
 "who": "Youssef",
-"text": "Then I put it out.",
-"seconds": 0.917,
-"talk": 0.917
+"text": "Then I'll put it out.",
+"tn": "مالا توّا نطفّيه.",
+"seconds": 1.019,
+"talk": 0.901
 },
-"say-c67ee38c": {
+"say-9bfdd21c": {
 "who": "Rania",
-"text": "That lamp is Punic. More than two thousand years old.",
-"seconds": 2.91,
-"talk": 2.91
+"text": "That lamp is Punic. It's over two thousand years old.",
+"tn": "القنديل هذا بونيقي. عمرو أكثر من ألفين سنة.",
+"seconds": 2.873,
+"talk": 2.744
 },
-"say-5bf0e238": {
+"say-8f98c149": {
 "who": "Youssef",
-"text": "And?",
-"seconds": 0.582,
-"talk": 0.582
+"text": "So?",
+"tn": "إي وبعد؟",
+"seconds": 0.575,
+"talk": 0.457
 },
-"say-4a10b907": {
+"say-20ada1bb": {
 "who": "Rania",
-"text": "It's still warm.",
-"seconds": 1.004,
-"talk": 1.004
+"text": "So why is it still warm?",
+"tn": "مالا علاش مازال سخون؟",
+"seconds": 1.437,
+"talk": 1.326
 },
-"say-971164ab": {
+"say-349d7401": {
 "who": "A passenger",
-"text": "The door! Please, the door!",
-"seconds": 1.293,
-"talk": 1.293
+"text": "The door! Please, open the door!",
+"tn": "الباب! يعيّشكم، حلّوا الباب!",
+"seconds": 2.586,
+"talk": 2.462,
+"tnseconds": 3.082,
+"tntalk": 2.96
 },
-"say-3b964f19": {
+"say-8cb7fd15": {
 "who": "A passenger",
-"text": "Your sister! She's still in there!",
-"seconds": 1.526,
-"talk": 1.526
+"text": "Your sister! She's still out there!",
+"tn": "أختك! مازالت غادي!",
+"seconds": 2.168,
+"talk": 2.053,
+"tnseconds": 2.743,
+"tntalk": 2.62
 },
 "say-d4662747": {
 "who": "Youssef",
 "text": "I know. She won't leave.",
-"seconds": 0.946,
-"talk": 0.946
+"tn": "نعرف. ما تحبّش تمشي.",
+"seconds": 1.698,
+"talk": 1.568
 },
 "say-69ded2ac": {
 "who": "Youssef",
 "text": "That one looks like me.",
-"seconds": 1.031,
-"talk": 1.031
+"tn": "هذاكا يشبهلي.",
+"seconds": 1.149,
+"talk": 1.024
 },
-"say-9c490318": {
+"say-a886ea60": {
 "who": "Rania",
-"text": "It runs better.",
-"seconds": 1.055,
-"talk": 1.055
+"text": "It's faster than you.",
+"tn": "أسرع منّك.",
+"seconds": 1.176,
+"talk": 1.051
 },
-"say-a781d384": {
+"say-39cd5248": {
 "who": "Youssef",
-"text": "It comes where I am.",
-"seconds": 0.99,
-"talk": 0.99
+"text": "They follow me. Wherever I go.",
+"tn": "يتبّعوا فيّا. وين ما نمشي.",
+"seconds": 2.403,
+"talk": 2.293
 },
 "say-f4bed32d": {
 "who": "Rania",
 "text": "Yes.",
-"seconds": 0.643,
-"talk": 0.643
+"tn": "إي.",
+"seconds": 0.601,
+"talk": 0.482
 },
-"say-6d2ad860": {
+"say-90566145": {
 "who": "Youssef",
-"text": "There's a whole city here.",
-"seconds": 1.167,
-"talk": 1.167
+"text": "There are people everywhere here.",
+"tn": "العباد في كل بلاصة هنا.",
+"seconds": 1.802,
+"talk": 1.672
 },
-"say-76e454ae": {
+"say-fb9de3c7": {
 "who": "Rania",
-"text": "Then let's go where nobody is.",
-"seconds": 1.557,
-"talk": 1.557
+"text": "Then we go where there's nobody.",
+"tn": "مالا نمشيوا وين ما فمّا حدّ.",
+"seconds": 1.62,
+"talk": 1.499
 },
 "say-9abb4311": {
 "who": "Rania",
 "text": "The pump at the theatre. Three short, one long.",
-"seconds": 2.41,
-"talk": 2.41
+"tn": "المضخّة متاع المسرح. ثلاثة قصار، وواحدة طويلة.",
+"seconds": 3.213,
+"talk": 3.097
 },
 "say-ed3aef54": {
 "who": "Youssef",
 "text": "Somebody should switch that off.",
-"seconds": 1.159,
-"talk": 1.159
+"tn": "لازم واحد يطفّيها هاذي.",
+"seconds": 1.62,
+"talk": 1.502
 },
-"say-baefebdf": {
+"say-df87ebfd": {
 "who": "Rania",
-"text": "The pump drives them up! I'll switch it off!",
-"seconds": 1.887,
-"talk": 1.887
+"text": "The pump is waking them! I'll switch it off!",
+"tn": "المضخّة هي اللي تفيّق فيهم! توّا نطفّيها!",
+"seconds": 2.508,
+"talk": 2.384
 },
 "say-8b436fa7": {
 "who": "Youssef",
 "text": "Take your time!",
-"seconds": 0.796,
-"talk": 0.796
+"tn": "خوذ وقتك!",
+"seconds": 0.888,
+"talk": 0.771
 },
-"say-5cbe6e2f": {
+"say-40d6fb87": {
 "who": "Rania",
-"text": "The switch is stuck! Keep them off me!",
-"seconds": 1.698,
-"talk": 1.698
+"text": "It's stuck! Keep them away from me!",
+"tn": "لصقت! بعّدهم عليّا!",
+"seconds": 2.299,
+"talk": 2.192
 },
-"say-cfa1a009": {
+"say-8f38febb": {
 "who": "Youssef",
-"text": "They're not ON you!",
-"seconds": 0.878,
-"talk": 0.878
+"text": "I'm the one they're after!",
+"tn": "تي ما هوما حاجتهم بيّا أنا!",
+"seconds": 1.176,
+"talk": 1.048
 },
-"say-c2636233": {
+"say-5781bff8": {
 "who": "Rania",
-"text": "The barriers have wheels! Push one into them!",
-"seconds": 2.104,
-"talk": 2.104
+"text": "Those barriers have wheels! Push one into them!",
+"tn": "الحواجز عندهم عجالي! دزّ واحد عليهم!",
+"seconds": 2.821,
+"talk": 2.69
 },
-"say-52b777d6": {
+"say-4c2c1caf": {
 "who": "Youssef",
-"text": "You could have said that earlier.",
-"seconds": 1.206,
-"talk": 1.206
+"text": "You could've told me that sooner!",
+"tn": "كان قلتهالي قبل!",
+"seconds": 1.672,
+"talk": 1.563
 },
-"say-d56ca767": {
+"say-271b0c74": {
 "who": "Rania",
-"text": "The mast! It won't stand much longer!",
-"seconds": 1.776,
-"talk": 1.776
+"text": "The mast! It's about to fall!",
+"tn": "الصاري! ماشي يطيح!",
+"seconds": 2.429,
+"talk": 2.311
 },
-"say-46080c3d": {
+"say-26e8b80d": {
 "who": "Youssef",
-"text": "Neither will I!",
-"seconds": 0.833,
-"talk": 0.833
+"text": "So am I!",
+"tn": "وأنا زادا!",
+"seconds": 0.784,
+"talk": 0.652
 },
 "say-ae53fd39": {
 "who": "Rania",
 "text": "Got it!",
-"seconds": 0.663,
-"talk": 0.663
+"tn": "طفات!",
+"seconds": 0.784,
+"talk": 0.664
 },
 "say-1bcc3164": {
 "who": "Youssef",
 "text": "A bead. With a face on it.",
-"seconds": 1.255,
-"talk": 1.255
+"tn": "عڨيقة. وفيها وجه.",
+"seconds": 1.855,
+"talk": 1.747
 },
-"say-4ade1976": {
+"say-23632e65": {
 "who": "Rania",
-"text": "Glass, from Carthage. People wore them against bad luck.",
-"seconds": 2.939,
-"talk": 2.939
+"text": "Glass, from Carthage. People wore them for luck.",
+"tn": "بلّار، من قرطاج. كانوا يلبسوهم على العين.",
+"seconds": 3.291,
+"talk": 3.169
 },
-"say-aeb44783": {
+"say-97fc10a0": {
 "who": "Youssef",
-"text": "It didn't work.",
-"seconds": 0.83,
-"talk": 0.83
+"text": "Didn't work.",
+"tn": "ما نفعتش.",
+"seconds": 0.836,
+"talk": 0.704
 },
 "say-4802bf6f": {
 "who": "Youssef",
 "text": "A key.",
-"seconds": 0.671,
-"talk": 0.671
+"tn": "مفتاح.",
+"seconds": 0.653,
+"talk": 0.527
 },
-"say-2175d3b7": {
+"say-44583ebc": {
 "who": "Rania",
-"text": "They locked up. They thought they'd be back.",
-"seconds": 1.847,
-"talk": 1.847
+"text": "They locked their doors. They thought they'd come back.",
+"tn": "سكّروا ديارهم. حسبوا رواحهم باش يرجعوا.",
+"seconds": 3.03,
+"talk": 2.908
 },
-"say-3e7d5be0": {
+"say-490e8ae1": {
 "who": "Youssef",
-"text": "It's off. So that was that.",
-"seconds": 1.171,
-"talk": 1.171
+"text": "It's off. So it's over.",
+"tn": "طفات. مالا وفات الحكاية.",
+"seconds": 1.672,
+"talk": 1.563
 },
-"say-c536dbcc": {
+"say-a16068e4": {
 "who": "Youssef",
-"text": "I take it back.",
-"seconds": 0.826,
-"talk": 0.826
+"text": "I take that back.",
+"tn": "ما قلت شي.",
+"seconds": 1.071,
+"talk": 0.956
 },
 "say-a9a4ae7d": {
 "who": "Rania",
 "text": "That wasn't the pump.",
-"seconds": 1.111,
-"talk": 1.111
+"tn": "هاذيكا موش المضخّة.",
+"seconds": 1.202,
+"talk": 1.075
 },
-"say-6122e4b0": {
+"say-a48ca521": {
 "who": "Youssef",
-"text": "Where?",
-"seconds": 0.626,
-"talk": 0.626
+"text": "Where's it coming from?",
+"tn": "منين جاية؟",
+"seconds": 1.149,
+"talk": 1.037
 },
-"say-2e4821f0": {
+"say-56caef9d": {
 "who": "Rania",
-"text": "Further west. By the old gate.",
-"seconds": 1.705,
-"talk": 1.705
+"text": "Further up. By the old gate.",
+"tn": "من لڨدّام. من جيهة الباب القديم.",
+"seconds": 2.534,
+"talk": 2.427
 },
-"say-a1cc3b92": {
+"say-28429711": {
 "who": "Youssef",
-"text": "Ten minutes.",
-"seconds": 0.819,
-"talk": 0.819
+"text": "Ten minutes?",
+"tn": "عشرة دقايق؟",
+"seconds": 0.784,
+"talk": 0.656
 },
 "say-9a7d3c1c": {
 "who": "Rania",
 "text": "Ten minutes.",
-"seconds": 0.829,
-"talk": 0.829
+"tn": "عشرة دقايق.",
+"seconds": 0.914,
+"talk": 0.803
 },
 "say-65149c65": {
 "who": "Rania",
 "text": "Look at the sky.",
-"seconds": 0.953,
-"talk": 0.953
+"tn": "شوف السماء.",
+"seconds": 1.097,
+"talk": 0.988
 },
-"say-4a262168": {
+"say-c5551a45": {
 "who": "Youssef",
-"text": "That's not the sun. That was hours ago.",
-"seconds": 1.843,
-"talk": 1.843
+"text": "That's not the sun. It set hours ago.",
+"tn": "هاذي موش الشمس. غابت عندها سوايع.",
+"seconds": 2.926,
+"talk": 2.811
 },
-"say-c7e8433b": {
+"say-4efae0e1": {
 "who": "Rania",
-"text": "It stands right over Bab el Bhar.",
-"seconds": 1.835,
-"talk": 1.835
+"text": "It's right above Bab el Bhar.",
+"tn": "فوق باب بحر بالضبط.",
+"seconds": 1.907,
+"talk": 1.786
 },
-"say-de23a3e4": {
+"say-f6d15941": {
 "who": "Rania",
-"text": "Ibn Khaldun. He was born here, in 1332.",
-"seconds": 3.045,
-"talk": 3.045
+"text": "Ibn Khaldun. Born right here in Tunis, in 1332.",
+"tn": "ابن خلدون. مولود هنا في تونس.",
+"seconds": 3.788,
+"talk": 3.671
 },
-"say-7460e5ef": {
+"say-6affce6c": {
 "who": "Youssef",
-"text": "Did he say anything about nights like this?",
-"seconds": 2.0,
-"talk": 2.0
+"text": "Did he write anything about nights like this?",
+"tn": "كتبشي حاجة على ليلة كيف هاذي؟",
+"seconds": 2.299,
+"talk": 2.178
 },
-"say-4035647e": {
+"say-6441228c": {
 "who": "Rania",
-"text": "That the past is like the future. As one drop is like the next.",
-"seconds": 3.427,
-"talk": 3.427
+"text": "He wrote that past and future are like two drops of water.",
+"tn": "كتب اللي الماضي والآتي يتشابهوا كيف الماء بالماء.",
+"seconds": 3.004,
+"talk": 2.873
 },
-"say-03f3112a": {
+"say-68d8bb0f": {
 "who": "Youssef",
-"text": "Cheerful.",
-"seconds": 0.74,
-"talk": 0.74
+"text": "That's comforting.",
+"tn": "طمّنتني.",
+"seconds": 0.862,
+"talk": 0.731
 },
 "say-4f6e0df5": {
 "who": "The radio",
 "text": "Site four! Who switched off the pump?",
-"seconds": 2.088,
-"talk": 2.088
+"tn": "الموقع أربعة! شكون طفّى المضخّة؟",
+"seconds": 2.429,
+"talk": 2.307
 },
-"say-738f8a19": {
+"say-9093882b": {
 "who": "Youssef",
-"text": "You should have seen what it pumped.",
-"seconds": 1.218,
-"talk": 1.218
+"text": "You should've seen what it was pumping!",
+"tn": "كان ريت شنوّة قاعدة تطلّع!",
+"seconds": 1.75,
+"talk": 1.636
 },
-"say-06febb6f": {
+"say-ea54aae8": {
 "who": "The radio",
-"text": "…Who is this?",
-"seconds": 1.135,
-"talk": 1.135
+"text": "Who is this?",
+"tn": "شكون معايا؟",
+"seconds": 0.784,
+"talk": 0.677
 },
-"say-1c01926d": {
+"say-2ee7876c": {
 "who": "Rania",
-"text": "Nader? It's Rania. Hatem's Rania.",
-"seconds": 2.159,
-"talk": 2.159
+"text": "Nader? It's Rania. Hatem's daughter.",
+"tn": "نادر؟ أنا رانيا. بنت حاتم.",
+"seconds": 2.952,
+"talk": 2.833
 },
 "say-bbda17fe": {
 "who": "The radio",
 "text": "Rania. Go home. Is your brother with you?",
-"seconds": 2.456,
-"talk": 2.456
+"tn": "رانيا. روّح للدار. خوك معاك؟",
+"seconds": 2.952,
+"talk": 2.845
 },
 "say-3f51a573": {
 "who": "Rania",
 "text": "Why?",
-"seconds": 0.564,
-"talk": 0.564
+"tn": "علاش؟",
+"seconds": 0.549,
+"talk": 0.422
 },
-"say-0a22be7d": {
+"say-0f2d3fec": {
 "who": "The radio",
-"text": "Don't let the boy near it. Whatever you do.",
-"seconds": 2.576,
-"talk": 2.576
+"text": "Keep the boy away from it. Whatever happens.",
+"tn": "بعّد الولد عليه. اللي يصير يصير.",
+"seconds": 2.351,
+"talk": 2.235
 },
-"say-d1c1be68": {
+"say-a08f2739": {
 "who": "Youssef",
-"text": "The boy is eighteen. And he heard that.",
-"seconds": 1.607,
-"talk": 1.607
+"text": "The boy is eighteen. And he can hear you.",
+"tn": "الولد عندو ثمنطاش سنة. وقاعد يسمع فيك.",
+"seconds": 2.847,
+"talk": 2.73
 },
-"say-768f3279": {
+"say-cf9a80d2": {
 "who": "Rania",
-"text": "He was with Dad that night. He ran.",
-"seconds": 1.786,
-"talk": 1.786
+"text": "He was with Dad that night. He ran away.",
+"tn": "كان مع بابا ليلتها. وهرب.",
+"seconds": 2.769,
+"talk": 2.64
 },
 "say-cf7b023d": {
 "who": "Youssef",
 "text": "From what?",
-"seconds": 0.707,
-"talk": 0.707
+"tn": "من شنوّة؟",
+"seconds": 0.627,
+"talk": 0.495
 },
-"say-e61e31cc": {
+"say-9c12ef4d": {
 "who": "Rania",
-"text": "From where we're going.",
-"seconds": 0.969,
-"talk": 0.969
+"text": "From the place we're going to.",
+"tn": "من البلاصة اللي ماشينلها.",
+"seconds": 1.907,
+"talk": 1.791
 },
-"say-6fa5be67": {
+"say-e53c5113": {
 "who": "Rania",
-"text": "Avenue de France. After this comes the gate.",
-"seconds": 2.419,
-"talk": 2.419
+"text": "Avenue de France. The gate is right after this.",
+"tn": "نهج فرنسا. ومن بعدو طول الباب.",
+"seconds": 2.952,
+"talk": 2.835
 },
-"say-d96874d4": {
+"say-114a279a": {
 "who": "Youssef",
-"text": "And the shops are open. Of course.",
-"seconds": 1.746,
-"talk": 1.746
+"text": "And the shops are still open. Of course they are.",
+"tn": "والحوانت مازالت محلولة. طبعا.",
+"seconds": 2.664,
+"talk": 2.537
 },
-"say-20ff6d10": {
+"say-c901284a": {
 "who": "Youssef",
-"text": "No pump this time!",
-"seconds": 1.075,
-"talk": 1.075
+"text": "There's no pump this time!",
+"tn": "المرّة هاذي ما فمّاش مضخّة!",
+"seconds": 1.384,
+"talk": 1.275
 },
-"say-4f763fd0": {
+"say-a7b94af4": {
 "who": "Rania",
-"text": "It doesn't need one! It's near!",
-"seconds": 1.472,
-"talk": 1.472
+"text": "It doesn't need one! It's close!",
+"tn": "ما عادش حاجتو بيها! هاو قريب!",
+"seconds": 2.638,
+"talk": 2.529
 },
 "say-d84c2f7b": {
 "who": "Youssef",
 "text": "They all looked at me. Every single one.",
-"seconds": 2.002,
-"talk": 2.002
+"tn": "الكلهم غزرولي. واحد واحد.",
+"seconds": 2.612,
+"talk": 2.489
 },
-"say-1461557f": {
+"say-759ffb74": {
 "who": "Rania",
-"text": "Not at you. Past you. To the gate.",
-"seconds": 1.844,
-"talk": 1.844
+"text": "Not at you. Past you. At the gate.",
+"tn": "موش ليك. وراك. للباب.",
+"seconds": 3.109,
+"talk": 2.983
 },
-"say-97f1e5df": {
+"say-e7561cb6": {
 "who": "Rania",
-"text": "Bab el Bhar. The gate of the sea.",
-"seconds": 1.886,
-"talk": 1.886
+"text": "Bab el Bhar. The Sea Gate.",
+"tn": "باب بحر.",
+"seconds": 2.116,
+"talk": 2.009
 },
 "say-6b32968c": {
 "who": "Youssef",
 "text": "There's no sea here.",
-"seconds": 1.026,
-"talk": 1.026
+"tn": "وينو البحر؟",
+"seconds": 1.254,
+"talk": 1.126
 },
-"say-afdcf5d8": {
+"say-b92774cc": {
 "who": "Rania",
-"text": "There was.",
-"seconds": 0.754,
-"talk": 0.754
+"text": "There used to be.",
+"tn": "كان هنا.",
+"seconds": 0.993,
+"talk": 0.868
 },
-"say-15b5a9e2": {
+"say-df880f3d": {
 "who": "Rania",
-"text": "He's hitting them, too!",
-"seconds": 1.009,
-"talk": 1.009
+"text": "It's hitting the others too!",
+"tn": "قاعد يضرب فيهم هوما زادا!",
+"seconds": 1.384,
+"talk": 1.273
 },
-"say-d4206839": {
+"say-7cdc3b4f": {
 "who": "Youssef",
-"text": "Then we have something in common.",
-"seconds": 1.286,
-"talk": 1.286
+"text": "At least we agree on something!",
+"tn": "تي هاو تفاهمنا على حاجة!",
+"seconds": 1.672,
+"talk": 1.554
 },
-"say-2c1ab7f3": {
+"say-a167e701": {
 "who": "Youssef",
-"text": "Big one!",
-"seconds": 0.691,
-"talk": 0.691
+"text": "That's a big one!",
+"tn": "كبير هذا!",
+"seconds": 0.993,
+"talk": 0.885
 },
-"say-9b3cbb2e": {
+"say-c91a6468": {
 "who": "Rania",
-"text": "It doesn't let anybody near the gate!",
-"seconds": 1.694,
-"talk": 1.694
+"text": "It won't let anyone near the gate!",
+"tn": "ما يحبّ يخلّي حدّ يقرب للباب!",
+"seconds": 1.724,
+"talk": 1.616
 },
 "say-c570025d": {
 "who": "Rania",
 "text": "Youssef!",
-"seconds": 0.597,
-"talk": 0.597
+"tn": "يوسف!",
+"seconds": 0.731,
+"talk": 0.616
 },
 "say-a9f89a98": {
 "who": "Rania",
 "text": "Youssef! Say something!",
-"seconds": 1.253,
-"talk": 1.253
+"tn": "يوسف! قول حاجة!",
+"seconds": 2.168,
+"talk": 2.041
 },
 "say-8cfe0ec0": {
 "who": "Youssef",
 "text": "Something.",
-"seconds": 0.728,
-"talk": 0.728
+"tn": "حاجة.",
+"seconds": 0.705,
+"talk": 0.575
 },
-"say-6f92338a": {
+"say-ef2b13dd": {
 "who": "Rania",
-"text": "He could have hit you. He hit the ground.",
-"seconds": 1.885,
-"talk": 1.885
+"text": "It could have hit you. It hit the ground instead.",
+"tn": "كان ينجّم يضربك. ضرب القاعة.",
+"seconds": 2.9,
+"talk": 2.771
 },
-"say-477b3fa8": {
+"say-e530e0e8": {
 "who": "Youssef",
-"text": "I'll thank him later.",
-"seconds": 1.002,
-"talk": 1.002
+"text": "I'll thank it later.",
+"tn": "توّا نشكرو من بعد.",
+"seconds": 1.176,
+"talk": 1.055
 },
-"say-904abc62": {
+"say-68c91a07": {
 "who": "The radio",
-"text": "Rania. If you're below: there's a wall that isn't on the plan.",
-"seconds": 3.43,
-"talk": 3.43
+"text": "Rania. There's a wall down there that isn't on the plans.",
+"tn": "رانيا. اللوطة فمّا حيط ما هوش في البلان.",
+"seconds": 3.422,
+"talk": 3.31
 },
-"say-48730f2e": {
+"say-dd8e3e80": {
 "who": "The radio",
-"text": "Whatever knocks behind it, don't knock back.",
-"seconds": 2.437,
+"text": "If something knocks behind it, don't knock back.",
+"tn": "كان حاجة تدقّ من وراه، ما تردّوش عليها.",
+"seconds": 2.56,
 "talk": 2.437
 },
 "say-87a0b9af": {
 "who": "Youssef",
 "text": "He sounds relaxed.",
-"seconds": 0.974,
-"talk": 0.974
+"tn": "مرتاح برشة السيّد.",
+"seconds": 1.28,
+"talk": 1.168
 },
 "say-8f2a96db": {
 "who": "Youssef",
 "text": "H. B. S. That's Dad.",
-"seconds": 1.308,
-"talk": 1.308
+"tn": "حاء، باء، سين. هذا بابا.",
+"seconds": 2.194,
+"talk": 2.066
 },
 "say-c24bd363": {
 "who": "Rania",
 "text": "October 2016.",
-"seconds": 1.504,
-"talk": 1.504
+"tn": "أكتوبر ألفين وستّاش.",
+"seconds": 1.463,
+"talk": 1.354
 },
 "say-328f4102": {
 "who": "Youssef",
 "text": "That's the week he died.",
-"seconds": 1.071,
-"talk": 1.071
+"tn": "الجمعة اللي مات فيها.",
+"seconds": 1.332,
+"talk": 1.211
 },
-"say-127363d3": {
+"say-c73348e6": {
 "who": "Rania",
-"text": "He walled this up. From out here.",
-"seconds": 1.618,
-"talk": 1.618
+"text": "He built this wall. From our side.",
+"tn": "هو اللي بنى الحيط هذا. من جيهتنا.",
+"seconds": 2.403,
+"talk": 2.28
 },
-"say-08920d36": {
+"say-bd7cb312": {
 "who": "Youssef",
-"text": "And tonight it opened from in there.",
-"seconds": 1.524,
-"talk": 1.524
+"text": "And tonight someone broke it. From the other side.",
+"tn": "والليلة واحد كسّرو. من الجيهة الأخرى.",
+"seconds": 2.508,
+"talk": 2.393
 },
 "say-e8070d17": {
 "who": "Youssef",
 "text": "You knew about the knocking.",
-"seconds": 1.058,
-"talk": 1.058
+"tn": "كنت تعرف على الدڨان.",
+"seconds": 1.463,
+"talk": 1.348
 },
-"say-f057297c": {
+"say-9065d8e6": {
 "who": "Rania",
-"text": "I heard it on Tuesday. I wanted you to hear it, too.",
-"seconds": 2.595,
-"talk": 2.595
+"text": "I heard it on Tuesday. I wanted you to hear it too.",
+"tn": "سمعتو نهار الثلاث. حبّيتك تسمعو إنت زادا.",
+"seconds": 3.239,
+"talk": 3.13
 },
-"say-f6e74030": {
+"say-e357d823": {
 "who": "Youssef",
-"text": "You could have called.",
-"seconds": 0.92,
-"talk": 0.92
+"text": "You could have called me.",
+"tn": "كان طلبتني في التليفون.",
+"seconds": 1.097,
+"talk": 0.975
 },
-"say-f76942c2": {
+"say-e2c8e882": {
 "who": "Rania",
-"text": "You'd have said it's the pipes.",
-"seconds": 1.23,
-"talk": 1.23
+"text": "You'd have told me it was the pipes.",
+"tn": "تو تقولّي جعب الماء.",
+"seconds": 2.325,
+"talk": 2.212
 },
 "say-50662819": {
 "who": "Rania",
 "text": "Listen. Three short, one long.",
-"seconds": 1.661,
-"talk": 1.661
+"tn": "اسمع. ثلاثة قصار، وواحدة طويلة.",
+"seconds": 2.638,
+"talk": 2.521
 },
 "say-c434d38e": {
 "who": "Youssef",
 "text": "And then it breathes in.",
-"seconds": 1.018,
-"talk": 1.018
+"tn": "ومن بعد ياخذ نفس.",
+"seconds": 1.254,
+"talk": 1.142
 },
-"say-69dbb79e": {
+"say-cd6b8bba": {
 "who": "Rania",
-"text": "Then you go.",
-"seconds": 0.887,
-"talk": 0.887
+"text": "That's when you go.",
+"tn": "وقتها تتعدّى.",
+"seconds": 0.914,
+"talk": 0.804
 },
-"say-4dce87fb": {
+"say-4a3f7a26": {
 "who": "Youssef",
-"text": "There was a floor on your plan.",
-"seconds": 1.243,
-"talk": 1.243
+"text": "Your plan said there was a floor here.",
+"tn": "في البلان متاعك فمّا قاعة هنا.",
+"seconds": 2.09,
+"talk": 1.97
 },
-"say-f7f21765": {
+"say-1f62f5da": {
 "who": "Rania",
-"text": "There's a crawlway. I fit. You don't.",
-"seconds": 1.773,
-"talk": 1.773
+"text": "There's a crawlspace. I can fit. You can't.",
+"tn": "فمّا ثقبة. أنا نتعدّى منها. إنت لا.",
+"seconds": 2.9,
+"talk": 2.772
 },
 "say-d13f8556": {
 "who": "Youssef",
 "text": "Lucky me.",
-"seconds": 0.79,
-"talk": 0.79
+"tn": "يا زهري.",
+"seconds": 0.784,
+"talk": 0.672
 },
 "say-02f0d623": {
 "who": "Youssef",
 "text": "You again.",
-"seconds": 0.789,
-"talk": 0.789
+"tn": "إنت من جديد.",
+"seconds": 0.731,
+"talk": 0.602
 },
 "say-b96a9c11": {
 "who": "Rania",
 "text": "What was that noise?",
-"seconds": 1.063,
-"talk": 1.063
+"tn": "شنوّة الحسّ هذاكا؟",
+"seconds": 1.202,
+"talk": 1.079
 },
 "say-8b7f903e": {
 "who": "Youssef",
 "text": "Plumbing.",
-"seconds": 0.608,
-"talk": 0.608
+"tn": "جعب الماء.",
+"seconds": 0.575,
+"talk": 0.464
 },
-"say-1acca415": {
+"say-67a1da15": {
 "who": "Rania",
-"text": "The way on is under water. These three hold it.",
-"seconds": 2.417,
-"talk": 2.417
+"text": "The way out is flooded. These three valves drain it.",
+"tn": "الثنية غارقة. الفانات الثلاثة هاذم يفرّغوها.",
+"seconds": 3.161,
+"talk": 3.039
 },
-"say-c59d9291": {
+"say-7780184f": {
 "who": "Rania",
-"text": "Turn the one that's quiet. When it shakes, let go.",
-"seconds": 2.407,
-"talk": 2.407
+"text": "Turn the quiet one. When it shakes, let go.",
+"tn": "دوّر اللي ساكتة. كي ترعش، سيّبها.",
+"seconds": 2.743,
+"talk": 2.625
 },
 "say-ba767941": {
 "who": "Youssef",
 "text": "And if I don't?",
-"seconds": 0.93,
-"talk": 0.93
+"tn": "وكان ما سيّبتهاش؟",
+"seconds": 0.862,
+"talk": 0.755
 },
-"say-d2951905": {
+"say-5b03748f": {
 "who": "Rania",
-"text": "Then you'll know.",
-"seconds": 0.934,
-"talk": 0.934
+"text": "Then you'll find out why.",
+"tn": "توّا تعرف علاش.",
+"seconds": 1.28,
+"talk": 1.152
 },
-"say-189093e0": {
+"say-84441e31": {
 "who": "Youssef",
-"text": "It shakes!",
-"seconds": 0.679,
-"talk": 0.679
+"text": "It's shaking!",
+"tn": "قاعدة ترعش!",
+"seconds": 0.94,
+"talk": 0.825
 },
 "say-698a3e52": {
 "who": "Rania",
 "text": "I said let go!",
-"seconds": 0.954,
-"talk": 0.954
+"tn": "قتلك سيّبها!",
+"seconds": 1.28,
+"talk": 1.148
 },
-"say-8b8f22f6": {
+"say-8d83c12e": {
 "who": "Rania",
-"text": "One. Two to go.",
-"seconds": 1.129,
-"talk": 1.129
+"text": "That's one. Two to go.",
+"tn": "هاذي واحدة. مازالوا زوز.",
+"seconds": 2.351,
+"talk": 2.233
 },
-"say-be180cd0": {
+"say-aca941a6": {
 "who": "Youssef",
-"text": "It knocks harder now.",
-"seconds": 1.119,
-"talk": 1.119
+"text": "It's knocking harder now.",
+"tn": "ولّى يدقّ أقوى.",
+"seconds": 1.358,
+"talk": 1.227
 },
-"say-af4dd9dc": {
+"say-d7c01b55": {
 "who": "Rania",
-"text": "It doesn't like you.",
-"seconds": 1.035,
-"talk": 1.035
+"text": "I don't think it likes you.",
+"tn": "ما نحسّوش يحبّك.",
+"seconds": 1.384,
+"talk": 1.268
 },
-"say-9f263361": {
+"say-31811c4d": {
 "who": "Rania",
-"text": "You have Dad's hands.",
-"seconds": 1.178,
-"talk": 1.178
+"text": "You've got Dad's hands.",
+"tn": "يديك يدين بابا.",
+"seconds": 1.489,
+"talk": 1.371
 },
-"say-19cda88e": {
+"say-e9adf38a": {
 "who": "Youssef",
-"text": "Did he close these, too?",
-"seconds": 1.147,
-"talk": 1.147
+"text": "Did he close these too?",
+"tn": "هو اللي سكّر هاذم زادا؟",
+"seconds": 1.332,
+"talk": 1.202
 },
 "say-7fbf1459": {
 "who": "Rania",
 "text": "Every one of them.",
-"seconds": 1.028,
-"talk": 1.028
+"tn": "واحدة واحدة.",
+"seconds": 1.045,
+"talk": 0.924
 },
-"say-f9bbac71": {
+"say-77e38a80": {
 "who": "Rania",
-"text": "When Carthage burned, thousands hid down here.",
-"seconds": 2.336,
-"talk": 2.336
+"text": "When Carthage burned, thousands of people hid down here.",
+"tn": "كي تحرقت قرطاج، آلاف العباد تخبّاو هنا.",
+"seconds": 3.004,
+"talk": 2.893
 },
-"say-8ea1205b": {
+"say-3160784e": {
 "who": "Rania",
-"text": "They had a sign. Three short, one long: open, it is us.",
-"seconds": 3.023,
-"talk": 3.023
+"text": "They had a knock. Three short, one long. Open, it's us.",
+"tn": "كانت عندهم دڨّة. ثلاثة قصار، وواحدة طويلة. حلّوا، أحنا.",
+"seconds": 4.049,
+"talk": 3.932
 },
-"say-9ed36ea6": {
+"say-5591f237": {
 "who": "Rania",
-"text": "Somebody had shut the door behind them. And did not come back.",
-"seconds": 3.096,
-"talk": 3.096
+"text": "Someone locked the door behind them. And never came back.",
+"tn": "واحد سكّر عليهم الباب. وما رجعش.",
+"seconds": 2.978,
+"talk": 2.864
 },
-"say-b9ffa7c9": {
+"say-e6160c2a": {
 "who": "Youssef",
-"text": "So those things are…",
-"seconds": 1.097,
-"talk": 1.097
+"text": "So those things are them?",
+"tn": "مالا الحاجات هاذيكا هوما؟",
+"seconds": 1.437,
+"talk": 1.329
 },
-"say-7c7ee6c2": {
+"say-41330a06": {
 "who": "Rania",
-"text": "No. Those people are gone. That's mud.",
-"seconds": 1.953,
-"talk": 1.953
+"text": "No. Those people are gone. This is only mud.",
+"tn": "لا. هاكا العباد مشاو. هذا كان طين.",
+"seconds": 3.082,
+"talk": 2.961
 },
-"say-87050d28": {
+"say-0a4d3c37": {
 "who": "Rania",
-"text": "It lay beside them, and it learnt one thing: knock, and get out.",
-"seconds": 3.278,
-"talk": 3.278
+"text": "It lay beside them and learned one thing. Knock until someone opens.",
+"tn": "قعد بحذاهم وتعلّم حاجة وحدة. يدقّ حتّى يحلّولو.",
+"seconds": 3.709,
+"talk": 3.582
 },
 "say-794aa0e8": {
 "who": "Rania",
 "text": "Youssef?",
-"seconds": 0.674,
-"talk": 0.674
+"tn": "يوسف؟",
+"seconds": 0.705,
+"talk": 0.585
 },
-"say-7e6a87c1": {
+"say-07037a18": {
 "who": "Youssef",
-"text": "Nothing. Come.",
-"seconds": 0.91,
-"talk": 0.91
+"text": "It's nothing. Come on.",
+"tn": "لا شي. هيّا.",
+"seconds": 1.567,
+"talk": 1.448
 },
-"say-d539cb06": {
+"say-76abf58f": {
 "who": "Youssef",
-"text": "People eat ice cream up there.",
-"seconds": 1.423,
-"talk": 1.423
+"text": "People eat ice cream right above us.",
+"tn": "والعباد فوقنا تاكل في الڨلاص.",
+"seconds": 2.011,
+"talk": 1.885
 },
 "say-f3e19a83": {
 "who": "Rania",
 "text": "It's on Dad's plan. He crossed it out.",
-"seconds": 2.191,
-"talk": 2.191
+"tn": "موجودة في بلان بابا. شطّب عليها.",
+"seconds": 2.534,
+"talk": 2.404
 },
-"say-a9d02555": {
+"say-c761c843": {
 "who": "The Keeper",
-"text": "Name?",
-"seconds": 2.24,
-"talk": 0.855
+"text": "Your name?",
+"tn": "اسمك؟",
+"seconds": 2.403,
+"talk": 0.913
 },
 "say-edabfc7f": {
 "who": "Youssef",
 "text": "Youssef.",
-"seconds": 0.72,
-"talk": 0.72
+"tn": "يوسف.",
+"seconds": 0.705,
+"talk": 0.589
 },
-"say-963f738d": {
+"say-e1db5f54": {
 "who": "The Keeper",
-"text": "And the one with you?",
-"seconds": 2.768,
-"talk": 1.384
+"text": "And who is with you?",
+"tn": "وشكون معاك؟",
+"seconds": 2.847,
+"talk": 1.351
 },
 "say-1f11e4fd": {
 "who": "Youssef",
 "text": "Rania.",
-"seconds": 0.705,
-"talk": 0.705
+"tn": "رانيا.",
+"seconds": 0.679,
+"talk": 0.556
 },
-"say-effd2466": {
+"say-9590b0be": {
 "who": "The Keeper",
-"text": "Good. The last time, nobody wrote them down.",
-"seconds": 4.023,
-"talk": 2.639
+"text": "Good. Last time, nobody wrote the names down.",
+"tn": "باهي. المرّة اللي فاتت، حدّ ما كتب الأسامي.",
+"seconds": 4.362,
+"talk": 2.869
 },
 "say-24b71a00": {
 "who": "Rania",
 "text": "Who are you talking to?",
-"seconds": 1.171,
-"talk": 1.171
+"tn": "مع شكون تحكي؟",
+"seconds": 1.306,
+"talk": 1.197
 },
-"say-c30caa85": {
+"say-d72298fd": {
 "who": "Youssef",
-"text": "A basin. It has manners.",
-"seconds": 1.37,
-"talk": 1.37
+"text": "A pool of water. It's very polite.",
+"tn": "مع الماء. مربّي برشة.",
+"seconds": 2.508,
+"talk": 2.382
 },
-"say-75afc2ce": {
+"say-5636309b": {
 "who": "Rania",
-"text": "They melt into the ground! Get them off it!",
-"seconds": 2.012,
-"talk": 2.012
+"text": "They're healing in the mud! Get them off it!",
+"tn": "قاعدين يبراو في الطين! بعّدهم عليه!",
+"seconds": 2.873,
+"talk": 2.742
 },
-"say-740d00a2": {
+"say-fe5ba4dd": {
 "who": "Youssef",
-"text": "Up. Naturally.",
-"seconds": 0.928,
-"talk": 0.928
+"text": "Up there. Naturally.",
+"tn": "الفوق. طبعا.",
+"seconds": 1.776,
+"talk": 1.668
 },
-"say-027c48aa": {
+"say-d3e759b4": {
 "who": "Rania",
-"text": "A water wheel. And only one channel is running.",
-"seconds": 2.64,
-"talk": 2.64
+"text": "Those channels should be full. Only one still runs.",
+"tn": "السواقي هاذم لازمهم يكونوا معبّين. كان وحدة تجري.",
+"seconds": 2.769,
+"talk": 2.642
 },
-"say-c769fa15": {
+"say-9e623012": {
 "who": "Rania",
-"text": "There are two more wheels. Up there, and up there.",
-"seconds": 2.28,
-"talk": 2.28
+"text": "There are two more wheels. Both of them up there.",
+"tn": "مازالوا زوز نواعر. الزوز الفوق.",
+"seconds": 2.873,
+"talk": 2.757
 },
 "say-aa357687": {
 "who": "Youssef",
 "text": "Why is it always up there?",
-"seconds": 1.183,
-"talk": 1.183
+"tn": "علاش ديما الفوق؟",
+"seconds": 1.437,
+"talk": 1.328
 },
-"say-610f3006": {
+"say-8885cdaa": {
 "who": "Rania",
-"text": "It runs! That was the first one!",
-"seconds": 1.596,
-"talk": 1.596
+"text": "It's turning! That's the first one!",
+"tn": "دارت! هاذي الأولى!",
+"seconds": 2.612,
+"talk": 2.494
 },
-"say-d8779f79": {
+"say-72440657": {
 "who": "Youssef",
-"text": "I hit it. That was the whole trick.",
-"seconds": 1.347,
-"talk": 1.347
+"text": "I hit it. That's all I did.",
+"tn": "ضربتها. هذاكا اللي عملت.",
+"seconds": 2.456,
+"talk": 2.324
 },
 "say-f63ff843": {
 "who": "Youssef",
 "text": "Water!",
-"seconds": 0.627,
-"talk": 0.627
+"tn": "الماء!",
+"seconds": 0.549,
+"talk": 0.44
 },
 "say-c5cd6c9f": {
 "who": "Rania",
 "text": "That's engineering!",
-"seconds": 0.978,
-"talk": 0.978
+"tn": "هاذي هندسة!",
+"seconds": 1.045,
+"talk": 0.933
 },
-"say-893eaa69": {
+"say-5da351ce": {
 "who": "Youssef",
-"text": "That's how Dad knocked. When he'd lost his key.",
-"seconds": 2.077,
-"talk": 2.077
+"text": "That's Dad's knock. Written on a wall.",
+"tn": "هاذي دڨّة بابا. منقوشة في الحيط.",
+"seconds": 2.377,
+"talk": 2.25
 },
-"say-e5945cdd": {
+"say-29485f8f": {
 "who": "Rania",
-"text": "Now you know where he had it from.",
-"seconds": 1.515,
-"talk": 1.515
+"text": "Now you know where he got it from.",
+"tn": "توّا عرفت منين جابها.",
+"seconds": 1.593,
+"talk": 1.481
 },
-"say-0e7af152": {
+"say-7747048c": {
 "who": "Rania",
-"text": "Wait, don't",
-"seconds": 0.874,
-"talk": 0.874
+"text": "Wait, don't!",
+"tn": "استنّى، لا!",
+"seconds": 1.202,
+"talk": 1.073
 },
 "say-6e6da6c6": {
 "who": "Youssef",
 "text": "Too late?",
-"seconds": 0.742,
-"talk": 0.742
+"tn": "فات الفوت؟",
+"seconds": 0.679,
+"talk": 0.554
 },
 "say-4ced3fba": {
 "who": "Voices",
 "text": "Hinge.",
-"seconds": 2.213,
-"talk": 0.964
+"tn": "المفصل.",
+"seconds": 1.959,
+"talk": 0.591
 },
 "say-51de6dab": {
 "who": "Youssef",
 "text": "Wrong number.",
-"seconds": 0.869,
-"talk": 0.869
+"tn": "غالط في النومرو.",
+"seconds": 0.81,
+"talk": 0.694
 },
-"say-8a230079": {
+"say-0ffcec1d": {
 "who": "Youssef",
-"text": "I was just over there.",
-"seconds": 1.077,
-"talk": 1.077
+"text": "I was standing over there a second ago.",
+"tn": "توّا كنت واقف غادي.",
+"seconds": 2.116,
+"talk": 1.991
 },
 "say-1985f984": {
 "who": "Rania",
 "text": "You still are.",
-"seconds": 0.883,
-"talk": 0.883
+"tn": "مازلت غادي.",
+"seconds": 0.862,
+"talk": 0.744
 },
 "say-557701cb": {
 "who": "Rania",
 "text": "Youssef! It's closing!",
-"seconds": 1.225,
-"talk": 1.225
+"tn": "يوسف! ماشي يتسكّر!",
+"seconds": 2.403,
+"talk": 2.281
 },
 "say-c26ee9ff": {
 "who": "Youssef",
 "text": "I noticed!",
-"seconds": 0.762,
-"talk": 0.762
+"tn": "هاني نرى!",
+"seconds": 0.731,
+"talk": 0.61
 },
-"say-e27c8f8a": {
+"say-59933033": {
 "who": "Youssef",
-"text": "It called me a hinge.",
-"seconds": 1.009,
-"talk": 1.009
+"text": "It called me the Hinge.",
+"tn": "سمّاني المفصل.",
+"seconds": 1.306,
+"talk": 1.196
 },
-"say-93dfb758": {
+"say-770379df": {
 "who": "Rania",
-"text": "That's in Mum's notes. One who was behind the door, and came back.",
-"seconds": 3.342,
-"talk": 3.342
+"text": "That's in Mum's notes. Someone who went behind the door and came back.",
+"tn": "موجودة في كنّش أمّي. واحد مشى وراء الباب، ورجع.",
+"seconds": 3.631,
+"talk": 3.513
 },
-"say-f073b9b1": {
+"say-9eccc7f8": {
 "who": "Rania",
-"text": "With them, it opens.",
-"seconds": 1.248,
-"talk": 1.248
+"text": "Without him, it stays shut.",
+"tn": "من غيرو، يقعد مسكّر.",
+"seconds": 1.985,
+"talk": 1.854
 },
 "say-99c11e87": {
 "who": "Youssef",
 "text": "I've never been behind any door.",
-"seconds": 1.482,
-"talk": 1.482
+"tn": "أنا عمري ما مشيت وراء حتّى باب.",
+"seconds": 1.829,
+"talk": 1.714
 },
-"say-1b41dc16": {
+"say-0f0fa2bb": {
 "who": "Rania",
-"text": "That's all it says.",
-"seconds": 1.046,
-"talk": 1.046
+"text": "That's all she wrote.",
+"tn": "هذاكا اللي كتبت.",
+"seconds": 1.254,
+"talk": 1.126
 },
-"say-60f50c36": {
+"say-87035674": {
 "who": "Rania",
-"text": "There is water in that doorway, too.",
-"seconds": 1.607,
-"talk": 1.607
+"text": "There's water in that doorway too.",
+"tn": "فمّا ماء في الباب هذاكا زادا.",
+"seconds": 1.802,
+"talk": 1.678
 },
 "say-6b056e45": {
 "who": "Youssef",
 "text": "Later. Or now.",
-"seconds": 0.888,
-"talk": 0.888
+"tn": "من بعد. وإلّا توّا.",
+"seconds": 1.332,
+"talk": 1.213
 },
-"say-2b3cf714": {
+"say-a0dff72d": {
 "who": "Rania",
-"text": "It moves like the knocking!",
-"seconds": 1.229,
-"talk": 1.229
+"text": "It moves in time with the knocking!",
+"tn": "يتحرّك مع الدڨان!",
+"seconds": 1.75,
+"talk": 1.631
 },
-"say-c55505d3": {
+"say-f48064c0": {
 "who": "Rania",
-"text": "The water goes red where it comes out!",
-"seconds": 1.731,
-"talk": 1.731
+"text": "The water turns red where it comes out!",
+"tn": "الماء يحمار وين باش يخرج!",
+"seconds": 2.377,
+"talk": 2.262
 },
 "say-e3f6bd71": {
 "who": "Youssef",
 "text": "Then tell it to stay in!",
-"seconds": 1.076,
-"talk": 1.076
+"tn": "مالا قوللو يقعد الداخل!",
+"seconds": 1.384,
+"talk": 1.252
 },
-"say-a4cafde6": {
+"say-327eed4a": {
 "who": "Rania",
-"text": "It is tied to the water! Cut it loose!",
-"seconds": 1.916,
-"talk": 1.916
+"text": "The water is holding it up! Cut it loose!",
+"tn": "الماء هو اللي شادّو! ڨصّو عليه!",
+"seconds": 2.638,
+"talk": 2.53
 },
 "say-db101afe": {
 "who": "Youssef",
 "text": "With what? Half a bar?",
-"seconds": 1.125,
-"talk": 1.125
+"tn": "باش؟ بنصف بارّة؟",
+"seconds": 1.411,
+"talk": 1.29
 },
-"say-7d40b091": {
+"say-b6270f87": {
 "who": "Rania",
-"text": "You are still holding the other half!",
-"seconds": 1.414,
-"talk": 1.414
+"text": "You've still got the other half!",
+"tn": "النصف الآخر مازال عندك!",
+"seconds": 1.698,
+"talk": 1.578
 },
-"say-b6e72225": {
+"say-552a1d41": {
 "who": "Youssef",
-"text": "One.",
-"seconds": 0.533,
-"talk": 0.533
+"text": "That's one.",
+"tn": "هاذي واحدة.",
+"seconds": 0.731,
+"talk": 0.623
 },
 "say-86a81a32": {
 "who": "Rania",
 "text": "One more, Youssef!",
-"seconds": 1.022,
-"talk": 1.022
+"tn": "مازالت وحدة، يوسف!",
+"seconds": 1.437,
+"talk": 1.318
 },
 "say-814e26cc": {
 "who": "Rania",
 "text": "Now!",
-"seconds": 0.576,
-"talk": 0.576
+"tn": "توّا!",
+"seconds": 0.601,
+"talk": 0.494
 },
 "say-b308dd0c": {
 "who": "Youssef",
 "text": "He wasn't keeping us out.",
-"seconds": 1.076,
-"talk": 1.076
+"tn": "ما كانش يمنع فينا باش ندخلوا.",
+"seconds": 1.384,
+"talk": 1.266
 },
 "say-f50c086a": {
 "who": "Rania",
 "text": "He was keeping them in!",
-"seconds": 1.051,
-"talk": 1.051
+"tn": "كان يمنع فيهم باش يخرجوا!",
+"seconds": 1.28,
+"talk": 1.17
 },
-"say-8e8c049d": {
+"say-cb8b75cc": {
 "who": "Rania",
-"text": "The wheel! It has to stand still!",
-"seconds": 1.612,
-"talk": 1.612
+"text": "The wheel! We have to stop it!",
+"tn": "الناعورة! لازمنا نوقّفوها!",
+"seconds": 2.273,
+"talk": 2.148
 },
-"say-74b24cec": {
+"say-33c4b4b5": {
 "who": "Youssef",
-"text": "They knocked. And we shut the door again.",
-"seconds": 1.638,
-"talk": 1.638
+"text": "They knocked. And we shut the door on them again.",
+"tn": "دڨّوا. وعاودنا سكّرنا عليهم الباب.",
+"seconds": 2.482,
+"talk": 2.361
 },
-"say-605431db": {
+"say-c4874067": {
 "who": "Rania",
-"text": "Nobody's knocking there any more. Only the mud.",
-"seconds": 2.458,
-"talk": 2.458
+"text": "There's nobody left in there. Only mud.",
+"tn": "ما عاد فمّا حدّ الداخل. كان الطين.",
+"seconds": 2.508,
+"talk": 2.398
 },
 "say-fef01109": {
 "who": "Youssef",
 "text": "You keep saying that.",
-"seconds": 0.952,
-"talk": 0.952
+"tn": "ديما تعاود فيها.",
+"seconds": 1.097,
+"talk": 0.977
 },
-"say-897ee6f3": {
+"say-0a505032": {
 "who": "Youssef",
-"text": "The last tram. As if nothing had happened.",
-"seconds": 1.991,
-"talk": 1.991
+"text": "The last metro. As if nothing happened.",
+"tn": "آخر ميترو. كاينّو ما صار شي.",
+"seconds": 2.351,
+"talk": 2.222
 },
-"say-741e1fc0": {
+"say-a7b63af8": {
 "who": "Rania",
-"text": "Come. I want to see something.",
-"seconds": 1.509,
-"talk": 1.509
+"text": "Come on. I want to check something.",
+"tn": "هيّا. نحبّ نثبّت في حاجة.",
+"seconds": 2.456,
+"talk": 2.327
 },
-"say-baac2c75": {
+"say-bbd1bb52": {
 "who": "Youssef",
-"text": "We went the whole avenue back. Underneath it.",
-"seconds": 2.106,
-"talk": 2.106
+"text": "We walked the whole avenue. Underneath it.",
+"tn": "مشينا الشارع الكل. من تحتو.",
+"seconds": 2.247,
+"talk": 2.116
 },
 "say-4efb39c5": {
 "who": "Youssef",
 "text": "That's Mum's notebook.",
-"seconds": 1.11,
-"talk": 1.11
+"tn": "هذا كنّش أمّي.",
+"seconds": 1.149,
+"talk": 1.032
 },
-"say-f8dd1286": {
+"say-26da57f5": {
 "who": "Rania",
-"text": "The last thing she drew.",
-"seconds": 1.09,
-"talk": 1.09
+"text": "This is the last thing she drew.",
+"tn": "هاذي آخر حاجة رسمتها.",
+"seconds": 1.62,
+"talk": 1.511
 },
-"say-24fed7c2": {
+"say-110e605f": {
 "who": "Youssef",
-"text": "Six rings, six letters. The one in Tunis is an H.",
-"seconds": 2.842,
-"talk": 2.842
+"text": "Six rings. Six letters. Tunis is the H.",
+"tn": "ستّة دواير. ستّة حروف. وتونس هي الهاء.",
+"seconds": 3.683,
+"talk": 3.552
 },
 "say-7a1fc5a9": {
 "who": "Rania",
 "text": "It's late, Youssef.",
-"seconds": 1.033,
-"talk": 1.033
+"tn": "مشى الحال، يوسف.",
+"seconds": 1.541,
+"talk": 1.424
 },
 "say-54555116": {
 "who": "Youssef",
 "text": "That thing had a key. With a blue ribbon.",
-"seconds": 1.888,
-"talk": 1.888
+"tn": "الحاجة هاذيكا عندها مفتاح. فيه شريطة زرقا.",
+"seconds": 2.403,
+"talk": 2.286
 },
 "say-acd7829e": {
 "who": "Rania",
 "text": "Lots of keys have a ribbon.",
-"seconds": 1.437,
-"talk": 1.437
+"tn": "برشة مفاتح عندهم شريطة.",
+"seconds": 1.672,
+"talk": 1.566
 },
-"say-abd281f7": {
+"say-b59633d2": {
 "who": "Youssef",
-"text": "Ours has a blue one.",
-"seconds": 1.11,
-"talk": 1.11
+"text": "Ours is blue.",
+"tn": "متاعنا زرقا.",
+"seconds": 1.071,
+"talk": 0.96
 },
-"say-915145f2": {
+"say-94d5be04": {
 "who": "Youssef",
-"text": "It's still knocking. Only further away.",
-"seconds": 1.845,
-"talk": 1.845
+"text": "It's still knocking. Just further away.",
+"tn": "مازال يدقّ. أما بعيد.",
+"seconds": 2.247,
+"talk": 2.121
 },
-"say-eaed06af": {
+"say-e33436fb": {
 "who": "Rania",
-"text": "It's the same room. Only whole.",
-"seconds": 1.655,
-"talk": 1.655
+"text": "It's the same room. Before it was ruined.",
+"tn": "هي نفس البيت. قبل ما تتهدّم.",
+"seconds": 2.534,
+"talk": 2.402
 },
 "say-f44fb215": {
 "who": "Youssef",
 "text": "How many people do you see in there?",
-"seconds": 1.529,
-"talk": 1.529
+"tn": "قدّاش من واحد ترى غادي؟",
+"seconds": 1.724,
+"talk": 1.606
 },
 "say-de237ce1": {
 "who": "Rania",
 "text": "Two. Why?",
-"seconds": 0.815,
-"talk": 0.815
+"tn": "زوز. علاش؟",
+"seconds": 1.045,
+"talk": 0.929
 },
 "say-c6b7d315": {
 "who": "Youssef",
 "text": "I see three.",
-"seconds": 0.929,
-"talk": 0.929
+"tn": "أنا نرى ثلاثة.",
+"seconds": 0.94,
+"talk": 0.812
 },
 "say-19818208": {
 "who": "Rania",
 "text": "Youssef... don't.",
-"seconds": 1.13,
-"talk": 1.13
+"tn": "يوسف... لا.",
+"seconds": 1.384,
+"talk": 1.271
 },
 "say-daf64a9c": {
 "who": "Youssef",
 "text": "I wasn't planning to.",
-"seconds": 1.119,
-"talk": 1.119
+"tn": "تي ما كنتش ناوي.",
+"seconds": 1.306,
+"talk": 1.186
 },
 "say-2de8154a": {
 "who": "The Herald",
 "text": "The Hinge has awakened.",
-"seconds": 3.033,
-"talk": 1.943
+"tn": "لقد استيقظ المفصل.",
+"seconds": 2.952,
+"talk": 1.751
 },
 "say-052f9932": {
 "who": "Youssef",
 "text": "I really need people to stop calling me that.",
-"seconds": 2.132,
-"talk": 2.132
+"tn": "يعيّشكم، يزّيوا ما تسمّيوني هكّاكا.",
+"seconds": 2.299,
+"talk": 2.192
 },
 "say-9d884003": {
 "who": "Rania",
 "text": "The chamber! It's reacting to it!",
-"seconds": 1.517,
-"talk": 1.517
+"tn": "القاعة! قاعدة تتجاوب معاه!",
+"seconds": 2.273,
+"talk": 2.145
 },
 "say-cb64d034": {
 "who": "Youssef",
 "text": "What does that mean?",
-"seconds": 0.81,
-"talk": 0.81
+"tn": "شنوّة معناها؟",
+"seconds": 1.045,
+"talk": 0.914
 },
 "say-c180a13b": {
 "who": "Rania",
 "text": "I need to reach the controls!",
-"seconds": 1.49,
-"talk": 1.49
+"tn": "لازمني نوصل للناعورة!",
+"seconds": 1.698,
+"talk": 1.583
 },
 "say-092d0646": {
 "who": "Youssef",
 "text": "Of course you do!",
-"seconds": 0.977,
-"talk": 0.977
+"tn": "طبعا لازمك!",
+"seconds": 1.097,
+"talk": 0.968
 },
 "say-9f7b0a7d": {
 "who": "The Herald",
 "text": "You came back too early.",
-"seconds": 3.031,
-"talk": 1.941
+"tn": "لقد عدت قبل الأوان.",
+"seconds": 2.847,
+"talk": 1.634
 },
 "say-09ff2255": {
 "who": "Youssef",
 "text": "What?",
-"seconds": 0.562,
-"talk": 0.562
+"tn": "شنوّة؟",
+"seconds": 0.47,
+"talk": 0.359
 },
-"say-80ef9b00": {
+"say-70e18e56": {
 "who": "Youssef",
-"text": "A key. From him.",
-"seconds": 0.988,
-"talk": 0.988
+"text": "A key. He gave it to me.",
+"tn": "مفتاح. عطاهولي هو.",
+"seconds": 2.22,
+"talk": 2.095
 },
 "say-afd77f44": {
 "who": "Youssef",
 "text": "So... are we done?",
-"seconds": 0.947,
-"talk": 0.947
+"tn": "مالا... كمّلنا؟",
+"seconds": 1.593,
+"talk": 1.475
 },
 "say-00a53c6d": {
 "who": "Rania",
 "text": "No.",
-"seconds": 0.587,
-"talk": 0.587
+"tn": "لا.",
+"seconds": 0.549,
+"talk": 0.438
 },
 "say-3e74722f": {
 "who": "Youssef",
 "text": "I had a feeling.",
-"seconds": 0.839,
-"talk": 0.839
+"tn": "كنت حاسس بيها.",
+"seconds": 1.045,
+"talk": 0.936
 },
 "say-827c4210": {
 "who": "Rania",
 "text": "We need to go to Carthage.",
-"seconds": 1.35,
-"talk": 1.35
+"tn": "لازمنا نمشيوا لقرطاج.",
+"seconds": 1.515,
+"talk": 1.393
 },
 "say-1dd27bde": {
 "who": "Youssef",
 "text": "Tomorrow?",
-"seconds": 0.72,
-"talk": 0.72
+"tn": "غدوة؟",
+"seconds": 0.627,
+"talk": 0.517
 },
 "say-c57bce92": {
 "who": "Rania",
 "text": "Yes. You need sleep.",
-"seconds": 1.146,
-"talk": 1.146
+"tn": "إي. لازمك ترقد.",
+"seconds": 1.907,
+"talk": 1.798
 },
 "say-664a10b8": {
 "who": "Youssef",
 "text": "Finally, something sensible.",
-"seconds": 1.376,
-"talk": 1.376
+"tn": "أخيرا، كلام معقول.",
+"seconds": 2.299,
+"talk": 2.179
 },
 "say-a5bdc89e": {
 "who": "The older Youssef",
 "text": "Don't let her open it.",
-"seconds": 2.462,
-"talk": 1.239
+"tn": "ما تخلّيهاش تحلّو.",
+"seconds": 2.612,
+"talk": 1.259
 }
 }

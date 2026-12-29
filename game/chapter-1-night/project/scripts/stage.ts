@@ -3,7 +3,7 @@ import { apart, type Body } from './body';
 import { type Card, owned, shows } from './cards';
 import { Eye, view } from './eye';
 import type { Field, Thing } from './field';
-import { floorAt } from './floor';
+import { clearPlace, floorAt } from './floor';
 import type { Foe } from './foe';
 import { Effects } from './fx';
 import { Ghost, Hero } from './hero';
@@ -30,6 +30,9 @@ const VOICE: Readonly<Record<Who, number>> = {
   'The radio': 0xb8b8b0,
   'The older Youssef': 0xc9b8ff,
 };
+
+/** The recording of a line and its seconds: in English, and in Tunisian. */
+export type Spoken = readonly [en: string, seconds: number, tn: string, seconds: number];
 
 /** A place where something is to be done: the light there shows the player, and the test player, where to go. */
 export interface Goal {
@@ -176,16 +179,17 @@ export abstract class Stage extends Behavior implements Field {
   *talk(...lines: readonly Line[]): Tale {
     for (const [who, words, seconds] of lines) {
       const spoken = this.voices[`${who}: ${words}`];
-      const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[1] + 0.1) : 1.1 + words.length * 0.052);
+      const tunisian = vars.get('speech') !== 'en';
+      const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[tunisian ? 3 : 1] + 0.1) : 1.1 + words.length * 0.052);
       this.voice?.stop(0.08);
-      this.voice = spoken && audio.play(spoken[0]);
+      this.voice = spoken && audio.play(spoken[tunisian ? 2 : 0]);
       this.hud.say(who, words, VOICE[who], s);
       yield* wait(s + 0.12);
     }
   }
 
-  /** What is said in this place: the recording of every line, and how long it takes. */
-  protected readonly voices: Readonly<Record<string, readonly [sound: string, seconds: number]>> = {};
+  /** What is said in this place: the recording of every line and how long it takes, in English and in Tunisian. */
+  protected readonly voices: Readonly<Record<string, Spoken>> = {};
   private voice: PlayingSound | undefined;
   private hushed = false;
 
@@ -595,7 +599,8 @@ export abstract class Stage extends Behavior implements Field {
     this.hud.update(dt);
     this.bot?.report();
     if (!this.opens) return;
-    if (!cinematics.play(this.opens)) throw new Error(`there is no scene ${this.opens} here`);
+    // The same scene is there twice: with English voices, and with Tunisian ones.
+    if (!cinematics.play(vars.get('speech') === 'en' ? this.opens : `${this.opens}-tn`)) throw new Error(`there is no scene ${this.opens} here`);
     this.opens = '';
   }
 
@@ -679,7 +684,7 @@ export abstract class Stage extends Behavior implements Field {
   around(near: number, far: number): readonly [number, number] {
     const a = this.eye.yaw + rng.range(-1.2, 1.2);
     const r = rng.range(near, far);
-    return this.room(this.hero.x - math.sin(a) * r, this.hero.z - math.cos(a) * r, 0.8);
+    return clearPlace(this.hero, a, r, 0.6, (x, z) => this.room(x, z, 0.8));
   }
 
   /** Where somebody may come up: inside the room of the fight, also when the fight has not begun yet. */

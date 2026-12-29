@@ -10,6 +10,7 @@ LOOKS.update({'slabs':('n-slabs',{'relief':.6,'gloss':.62}),'granite':('n-concre
 HOUSE={'texture':'p-houses','glow':'p-houses-glow','glowStrength':1.5}; FRONT={'texture':'n-fronts','glow':'n-fronts-glow','glowStrength':1.5}
 WIDE={'house-a':24.8,'house-b':18.7,'house-c':21.8,'house-d':15.6,'house-r':22.2,'deco-a':26.2,'deco-b':20.2,'deco-c':30.2}
 CLOTH=['#2f5a3c','#345a86','#d8c8a4','#8a3a2a','#d07a34','#2f5a3c','#e6dcc4']
+TRAM=1.3 # the model is made too small: a car of the light metro is 2.4 m wide
 class Town:
     def __init__(t,s,g):
         t.s,t.g=s,g; t.ev=Scene.read(BASE+'/scenes/evening.json'); t.av=Scene.read(BASE+'/scenes/avenue.json'); t.n=0; t.lamps=[]
@@ -138,12 +139,15 @@ class Town:
         for c in (90.6,93.9): t.one(f'Wire {c}','box',None,55,c,0,[414,.022,.022],y=5.6,tint='#15151a')
         for i,x in enumerate(range(-150,-30,24)): t.one(f'Wire over {i+1}','box',None,x,92.1,0,[.025,.025,17],y=6.1,tint='#15151a',rng=(0,80))
         t.street_lamps([(x,z,5) for x in (-44,-66,-88,-104,-140) for z in ((86.0,) if (x//2)%2 else (98.6,))])
-    def tram(t,name,x,z,turn=0,riders=False,root=None):
+    def tram(t,name,x,z,turn=0,riders=False,opens=False):
         """a train of two cars with people in it. It hangs on one thing, so that a script can move it"""
-        s=t.s; r=s.add(name,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn))})
+        s=t.s; r=s.add(name,Transform3D={'position':[x,0,z],'rotation':yaw(math.radians(turn)),'scale':[TRAM]*3})
         for i,o in enumerate((8.05,-8.05)):
-            s.mesh(f'{name} car {i+1}',(o,.06,0),'citadis','p-citadis',turn=0 if i==0 else math.pi,parent=r,glow='n-tram-glow',glowStrength=.8,gloss=.55,relief=.2)
+            s.mesh(f'{name} car {i+1}',(o,.06,0),'citadis-open' if opens and i==1 else 'citadis','p-citadis',turn=0 if i==0 else math.pi,parent=r,glow='n-tram-glow',glowStrength=.8,gloss=.55,relief=.2)
             if riders: s.mesh(f'{name} riders {i+1}',(o,.06,0),'riders-black','white',turn=0 if i==0 else math.pi,parent=r,tint='#5a4632',unlit=True,range=[0,70])
+        if opens: # one door of the second car is real: behind the two leaves one sees the inside
+            k=dict(turn=math.pi,parent=r); s.mesh(f'{name} room',(-8.05,.06,0),'tram-room','white',unlit=True,**k)
+            for q in 'ab': s.mesh(f'{name} leaf {q}',(-8.05,.06,0),'tram-leaf-'+q,'n-tramdoor',glow='n-tramdoor-glow',glowStrength=.8,gloss=.6,**k)
         return r
     def clock(t):
         """the square of the clock tower: water, fence, flags, light from below"""

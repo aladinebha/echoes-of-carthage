@@ -134,6 +134,17 @@ export class Page {
     yield* wait(9);
   }
 
+  /** In which language they speak; the words below the picture stay English. */
+  static speech(): string {
+    const so = String(vars.get('tunisian') ?? '');
+    if (vars.get('speech') === 'en') return 'Voices:  English   (change)';
+    return so ? `Voices:  Tunisian,  ${so} lines so far   (change)` : 'Voices:  Tunisian   (change)';
+  }
+
+  static speaks(): void {
+    vars.set('speech', vars.get('speech') === 'en' ? 'tn' : 'en');
+  }
+
   /** Nothing has been reached yet. */
   fresh(): void {
     for (const name of ['time', 'best', 'style', 'struck', 'found', 'tries', 'falls']) vars.set(name, 0);

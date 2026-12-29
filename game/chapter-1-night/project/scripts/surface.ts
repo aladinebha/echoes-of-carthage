@@ -87,9 +87,9 @@ export default class Surface extends Stage {
     audio.play('tram', { volume: 0.35 });
     yield* wait(1.7);
     this.chat(
-      ['Youssef', 'The last tram. As if nothing had happened.'],
-      ['Rania', 'Come. I want to see something.'],
-      ['Youssef', 'We went the whole avenue back. Underneath it.'],
+      ['Youssef', 'The last metro. As if nothing happened.'],
+      ['Rania', 'Come on. I want to check something.'],
+      ['Youssef', 'We walked the whole avenue. Underneath it.'],
     );
     yield* wait(1.4);
     this.leads = 0;
@@ -107,11 +107,11 @@ export default class Surface extends Stage {
     yield* until(() => rania.there);
     yield* this.talk(
       ['Youssef', "That's Mum's notebook."],
-      ['Rania', 'The last thing she drew.'],
-      ['Youssef', 'Six rings, six letters. The one in Tunis is an H.'],
+      ['Rania', 'This is the last thing she drew.'],
+      ['Youssef', 'Six rings. Six letters. Tunis is the H.'],
       ['Rania', "It's late, Youssef."],
     );
-    yield* this.talk(['Youssef', 'That thing had a key. With a blue ribbon.'], ['Rania', 'Lots of keys have a ribbon.'], ['Youssef', 'Ours has a blue one.']);
+    yield* this.talk(['Youssef', 'That thing had a key. With a blue ribbon.'], ['Rania', 'Lots of keys have a ribbon.'], ['Youssef', 'Ours is blue.']);
     yield* this.scene('cin-ch01-06');
     yield* this.end();
   }
@@ -124,7 +124,7 @@ export default class Surface extends Stage {
       audio.play('drum', { volume: after > 0.8 ? 0.3 : 0.18, pitch: after > 0.8 ? 0.6 : 0.8 });
       yield* wait(after);
     }
-    yield* this.talk(['Youssef', "It's still knocking. Only further away."]);
+    yield* this.talk(['Youssef', "It's still knocking. Just further away."]);
   }
 
   /** The page at the end. */

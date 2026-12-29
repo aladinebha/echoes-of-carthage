@@ -100,14 +100,14 @@ export default class Gate extends Stage {
     const card = CARDS.find((c) => c.id === 'cathedral');
     if (card) this.card(card);
     hud.task('Follow the knocking to the old gate', 8);
-    this.chat(['Rania', 'Look at the sky.'], ['Youssef', "That's not the sun. That was hours ago."], ['Rania', 'It stands right over Bab el Bhar.']);
+    this.chat(['Rania', 'Look at the sky.'], ['Youssef', "That's not the sun. It set hours ago."], ['Rania', "It's right above Bab el Bhar."]);
     yield* until(() => hero.z > 276);
     yield* until(() => !hud.talking);
     this.chat(
-      ['Rania', 'Ibn Khaldun. He was born here, in 1332.'],
-      ['Youssef', 'Did he say anything about nights like this?'],
-      ['Rania', 'That the past is like the future. As one drop is like the next.'],
-      ['Youssef', 'Cheerful.'],
+      ['Rania', 'Ibn Khaldun. Born right here in Tunis, in 1332.'],
+      ['Youssef', 'Did he write anything about nights like this?'],
+      ['Rania', 'He wrote that past and future are like two drops of water.'],
+      ['Youssef', "That's comforting."],
     );
     hud.task('A radio on the building site: answer it', 8);
     yield* this.reach({ x: -28.9, y: 0, z: 296.2, near: 1.7, prompt: 'Answer the radio' });
@@ -118,21 +118,21 @@ export default class Gate extends Stage {
     audio.play('spark', { volume: 0.4, pitch: 1.4 });
     yield* this.talk(
       ['The radio', 'Site four! Who switched off the pump?'],
-      ['Youssef', 'You should have seen what it pumped.'],
-      ['The radio', '…Who is this?'],
-      ['Rania', "Nader? It's Rania. Hatem's Rania."],
+      ['Youssef', "You should've seen what it was pumping!"],
+      ['The radio', 'Who is this?'],
+      ['Rania', "Nader? It's Rania. Hatem's daughter."],
     );
     yield* this.talk(
       ['The radio', 'Rania. Go home. Is your brother with you?'],
       ['Rania', 'Why?'],
-      ['The radio', "Don't let the boy near it. Whatever you do."],
+      ['The radio', 'Keep the boy away from it. Whatever happens.'],
     );
     audio.play('lock', { volume: 0.5 });
     yield* this.talk(
-      ['Youssef', 'The boy is eighteen. And he heard that.'],
-      ['Rania', 'He was with Dad that night. He ran.'],
+      ['Youssef', 'The boy is eighteen. And he can hear you.'],
+      ['Rania', 'He was with Dad that night. He ran away.'],
       ['Youssef', 'From what?'],
-      ['Rania', "From where we're going."],
+      ['Rania', "From the place we're going to."],
     );
     rania.look = hero;
     hero.release();
@@ -147,7 +147,7 @@ export default class Gate extends Stage {
   private *france(): Tale {
     const { hero, rania, hud } = this;
     const [a, b, c] = this.mouths;
-    this.chat(['Rania', 'Avenue de France. After this comes the gate.'], ['Youssef', 'And the shops are open. Of course.']);
+    this.chat(['Rania', 'Avenue de France. The gate is right after this.'], ['Youssef', 'And the shops are still open. Of course they are.']);
     yield* this.reach({ x: -6, y: 0, z: 446, near: 6, prompt: '', passed: () => hero.z > 441 });
     this.where = 'street';
     rania.goes(-19.6, 449, true);
@@ -155,7 +155,7 @@ export default class Gate extends Stage {
     audio.music('battle', { fade: 1.2, volume: 0.6 });
     a?.opens('ssgsw', 3, 2);
     yield* wait(1.4);
-    this.chat(['Youssef', 'No pump this time!'], ['Rania', "It doesn't need one! It's near!"]);
+    this.chat(['Youssef', "There's no pump this time!"], ['Rania', "It doesn't need one! It's close!"]);
     yield* before(24, () => (a?.over ?? true) || (a?.left ?? 0) < 2);
     b?.opens('gsgss', 3, 2);
     yield* before(24, () => (b?.over ?? true) || (b?.left ?? 0) < 2);
@@ -168,7 +168,7 @@ export default class Gate extends Stage {
     this.where = 'open';
     this.mend(60);
     yield* wait(1.2);
-    this.chat(['Youssef', 'They all looked at me. Every single one.'], ['Rania', 'Not at you. Past you. To the gate.']);
+    this.chat(['Youssef', 'They all looked at me. Every single one.'], ['Rania', 'Not at you. Past you. At the gate.']);
     rania.follows(hero);
     yield* this.reach({ x: -7, y: 0, z: 540, near: 7, prompt: '', passed: () => hero.z > 534 });
     this.keep('gate');
@@ -213,7 +213,7 @@ export default class Gate extends Stage {
     if (card) this.card(card);
     herald.stands(BAB.x, 0.05, BAB.z - 2.2);
     herald.yaw = 0;
-    this.chat(['Rania', 'Bab el Bhar. The gate of the sea.'], ['Youssef', "There's no sea here."], ['Rania', 'There was.']);
+    this.chat(['Rania', 'Bab el Bhar. The Sea Gate.'], ['Youssef', "There's no sea here."], ['Rania', 'There used to be.']);
     yield* this.reach({ x: -8, y: 0, z: 588, near: 4.5, prompt: '', passed: () => hero.z > 584 });
     this.offers = [];
     rania.goes(-14.5, 582);
@@ -239,7 +239,7 @@ export default class Gate extends Stage {
           herald.play('sweep', 1.2, 0.1, 0.3);
           this.sweeps();
         }
-        if (was < 3.2 && t >= 3.2) this.chat(['Rania', "He's hitting them, too!"], ['Youssef', 'Then we have something in common.']);
+        if (was < 3.2 && t >= 3.2) this.chat(['Rania', "It's hitting the others too!"], ['Youssef', 'At least we agree on something!']);
       },
     );
     if (!done) this.sweeps();
@@ -252,7 +252,7 @@ export default class Gate extends Stage {
     herald.fights(1, LIFE * 0.78);
     this.locked = herald;
     this.eye.back = 1;
-    this.chat(['Youssef', 'Big one!'], ['Rania', "It doesn't let anybody near the gate!"]);
+    this.chat(['Youssef', "That's a big one!"], ['Rania', "It won't let anyone near the gate!"]);
     for (let t = 0; t < 150 && !herald.beaten; t += 1 / 60) {
       hud.bossLife = math.clamp((herald.life / LIFE - 0.78) / 0.22, 0, 1);
       hud.bossDaze = Math.min(1, herald.daze / 100);

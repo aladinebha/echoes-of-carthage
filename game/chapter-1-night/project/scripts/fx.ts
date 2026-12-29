@@ -71,6 +71,7 @@ export class Effects {
 
   water(x: number, y: number, z: number, count: number): void {
     this.burst('Water', x, y, z, count);
+    if (count > 20) this.splash(x, y, z, count > 28 ? 1.5 : 1);
   }
 
   hurt(x: number, y: number, z: number): void {
@@ -85,6 +86,43 @@ export class Effects {
     this.last(this.rings, e, x, y, z, 0.17, size, 1, tint);
     const t = e.transform3D;
     if (t) t.yaw = this.face;
+  }
+
+  /** The lamp in the hand of mud burns for the next second and a half. */
+  lamp(x: number, y: number, z: number): void {
+    world.effect('fx-lamp', { x, y, z });
+  }
+
+  /** It goes out for good. */
+  outs(x: number, y: number, z: number): void {
+    world.effect('fx-lights-out', { x, y, z });
+    this.flash(x, y, z, 0xff9a50ff, 2.4, 0.35);
+  }
+
+  /** Somebody pulls himself out over the edge of a hole. */
+  climbs(x: number, y: number, z: number): void {
+    world.effect('fx-climb', { x, y, z });
+  }
+
+  /** Electricity that jumps. */
+  arc(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-volt', { x, y, z }, { size });
+    this.flash(x, y, z, 0x9cc8ffff, 2.6, 0.16);
+  }
+
+  /** Water that something falls into. */
+  splash(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-splash', { x, y, z }, { size });
+  }
+
+  /** Feet that push off hard, or land. */
+  kicks(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-kick-up', { x, y: y + 0.05, z }, { size });
+  }
+
+  /** The chamber wakes round him. */
+  awakens(x: number, y: number, z: number, size = 1): void {
+    world.effect('fx-awakens', { x, y, z }, { size });
   }
 
   /** A blow that lands, in the colour of what it meets. */

@@ -1,7 +1,7 @@
 import { audio, type Entity, math, rng } from 'retro32';
 import type { Body } from './body';
 import type { Field } from './field';
-import { floorAt } from './floor';
+import { clearPlace, floorAt } from './floor';
 import { Foe, type Harm, type Struck } from './foe';
 import { bearing, long, smooth, wrap } from './kit';
 import type { Blow } from './moves';
@@ -115,16 +115,18 @@ export class Silt extends Foe {
   private readonly shape: Entity | undefined;
 
   /** Climbs out of a hole in the ground, hands first. */
-  climbs(x: number, z: number, yaw: number): void {
+  climbs(x: number, z: number, yaw: number, out = 0): void {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side, this.climbing] = [this.most, 0, rng.chance(0.5) ? 1 : -1, true];
-    this.put(x + math.sin(yaw) * 0.25, floorAt(x, z, hero), z + math.cos(yaw) * 0.25, yaw);
+    // `yaw` is the way it looks: it comes up at the rim of the hole, and never where the arm with the lamp stands.
+    this.put(x - math.sin(yaw) * out, floorAt(x, z, hero), z - math.cos(yaw) * out, yaw);
     this.begin('rises');
     this.tall3(1);
     this.play('climb', rng.range(1.25, 1.5), 0);
     this.rooted = true;
     this.deep(0);
-    fx.silt(x, this.y + 0.15, z, 18);
+    fx.silt(x, this.y + 0.15, z, 10);
+    fx.climbs(this.x, this.y + 0.05, this.z);
     audio.play('rise', { at: this.entity, volume: 0.7, pitch: rng.range(0.8, 1) });
     this.next = rng.range(0.3, 1.2);
   }
@@ -222,10 +224,10 @@ export class Silt extends Foe {
     if (this.under < 0.55) this.tall3(1 - smooth(this.under / 0.5));
     else if (was < 0.55) {
       const to = wrap(this.field.eye.yaw + rng.range(-0.9, 0.9));
-      [this.toX, this.toZ] = inside(hero.x - math.sin(to) * 3.6, hero.z - math.cos(to) * 3.6, 0.8);
+      [this.toX, this.toZ] = clearPlace(hero, to, 3.6, 0.6, (x, z) => inside(x, z, 0.8));
       fx.silt(this.toX, hero.y + 0.1, this.toZ, 16);
       audio.play('rise', { at: { x: this.toX, y: 1, z: this.toZ }, volume: 0.6 });
-    } else if (this.under > 0.95 && was <= 0.95) this.put(this.toX, this.y, this.toZ, bearing(hero.x - this.toX, hero.z - this.toZ));
+    } else if (this.under > 0.95 && was <= 0.95) this.put(this.toX, floorAt(this.toX, this.toZ, hero), this.toZ, bearing(hero.x - this.toX, hero.z - this.toZ));
     else if (this.under > 0.95) this.tall3(smooth((this.under - 0.95) / 0.5));
     if (this.under > 1.5) {
       this.under = 0;

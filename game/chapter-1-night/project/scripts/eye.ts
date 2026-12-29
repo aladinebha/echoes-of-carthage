@@ -7,6 +7,12 @@ const WALLS = 1;
 /** How far the view may go up and down. */
 const LOWEST = -0.5;
 const HIGHEST = 1.05;
+/** With a wall behind, it may look down as steeply as this. */
+const STEEP = 1.1;
+/** Nearer than this he fills the picture, and nothing else is seen. */
+const TIGHT = 2.8;
+/** How far it goes to the side of him in a fight, to have room. */
+const LEANS = [0.2, 0.5, 0.8, 1.1, 1.4] as const;
 
 export interface Still {
   readonly x: number;
@@ -46,6 +52,11 @@ export class Eye {
   /** The opening of the view, in radians. */
   fov = 0.9;
   private wide = 0;
+  /** With a wall at his back it goes up and looks down on him, instead of into his neck. */
+  private lift = 0;
+  /** Beside which of his shoulders it stands in a fight, in radians, so that no wall is behind it. */
+  private lean = 0.2;
+  private asked = 0;
   private x = 0;
   private y = 0;
   private z = 0;
@@ -92,6 +103,7 @@ export class Eye {
     if (this.still) {
       const s = this.still;
       [this.yaw, this.pitch, this.fov, this.wide] = [s.yaw, s.pitch, s.fov, 0];
+      this.lift = 0;
       const k = math.cos(s.pitch);
       [this.x, this.y, this.z] = [s.x - math.sin(s.yaw) * k, s.y - math.sin(s.pitch), s.z - math.cos(s.yaw) * k];
       this.show(1);
@@ -109,7 +121,8 @@ export class Eye {
     if (locked) {
       const [x, z] = [locked.x - hero.x, locked.z - hero.z];
       const gap = Math.max(0.1, long(x, z));
-      const on = Math.min(gap * 0.42, 2.6);
+      // The nearer it has to come, the more it looks at him alone: otherwise he falls out of the picture.
+      const on = Math.min(gap * 0.42, 2.6) * math.clamp((this.far - 1.5) / 2.7, 0, 1);
       tx += (x / gap) * on;
       tz += (z / gap) * on;
       ty = math.lerp(ty, (hero.y + locked.y) / 2 + locked.tall * 0.62, 0.5);
@@ -118,7 +131,9 @@ export class Eye {
       const off = wrap(this.yaw - to);
       if (Math.abs(off) > 0.12) this.lockSide = off > 0 ? 1 : -1;
       const pull = this.idle > 0.5 ? soft(gap < 1.6 ? 2 : 4.6, dt) : 0;
-      this.yaw = wrap(this.yaw + wrap(to + this.lockSide * 0.2 - this.yaw) * pull);
+      this.asked -= 1;
+      if (this.asked <= 0) [this.asked, this.lean] = [8, this.open(to, want)];
+      this.yaw = wrap(this.yaw + wrap(to + this.lean - this.yaw) * pull);
       const down = math.clamp(0.24 - (locked.y - hero.y) * 0.09, -0.1, 0.4);
       if (this.idle > 0.9) this.pitch += (down - this.pitch) * soft(2.2, dt);
     } else if (fighting) {
@@ -140,6 +155,11 @@ export class Eye {
         if (Math.abs(off) > 0.5) this.yaw = wrap(this.yaw + (off - Math.sign(off) * 0.5) * soft(1.5, dt));
       }
       if (this.idle > 2) this.pitch += (0.26 - this.pitch) * soft(0.8, dt);
+      // A wall is at its back: it goes to the side on which there is room.
+      if (this.idle > 1.2 && this.far < TIGHT + 0.6) {
+        const [one, other] = [this.room(want, this.pitch, this.yaw + 0.5), this.room(want, this.pitch, this.yaw - 0.5)];
+        if (Math.abs(one - other) > 0.2) this.yaw = wrap(this.yaw + Math.sign(one - other) * soft(1.3, dt) * 0.8);
+      }
     } else if (this.idle > 1 && speed > 1) {
       const off = wrap(bearing(hero.vx, hero.vz) - this.yaw);
       this.yaw = wrap(this.yaw + math.sin(off) * dt * 1.15 * Math.min(1, speed / 5));
@@ -152,12 +172,29 @@ export class Eye {
       ty += (w.y - ty) * 0.3 * w.much;
     }
     want += this.back;
+    // Between two rows of houses it never stands under their arches, also when he does.
+    if (this.street) tz = math.clamp(tz, this.street[0], this.street[1]);
     const near = hero.doing === 'step' ? 24 : 15;
     this.x += (tx - this.x) * soft(near, dt);
     this.z += (tz - this.z) * soft(near, dt);
     this.y += (ty - this.y) * soft(hero.ground ? 9 : 5, dt);
     // Nothing may stand between it and him.
-    const free = this.room(want);
+    let free = this.room(want, this.pitch + this.lift);
+    let most = 0;
+    if (this.room(want, this.pitch) < TIGHT) {
+      // The lowest place above from which he can be seen whole; if there is none, the best of them.
+      let best = 0;
+      for (const up of [0.25, 0.5, 0.75, 1]) {
+        if (this.pitch + up > STEEP) break;
+        const is = this.room(want, this.pitch + up);
+        if (is > best + 0.15) [best, most] = [is, up];
+        if (is >= TIGHT) break;
+      }
+    }
+    this.lift += (most - this.lift) * soft(most > this.lift ? 7 : 2.5, dt);
+    free = Math.min(free, this.room(want, this.pitch + this.lift));
+    // What the distance lacks, the opening of the view gives.
+    this.wide = Math.max(this.wide, math.clamp((TIGHT - this.far) * 0.16, 0, 0.26));
     if (free < this.far) this.far += (free - this.far) * soft(26, dt);
     else this.far += (Math.min(free, want) - this.far) * soft(3.2, dt);
     this.wide += (0 - this.wide) * soft(5, dt);
@@ -166,9 +203,24 @@ export class Eye {
     this.thin.update(this.x + bx * this.far, this.z + bz * this.far, hero.x, hero.z, locked ?? foes.find((f) => f.solid && hero.gap(f) < 4));
   }
 
+  /** Beside the line to whom he means: as near to it as there is room for a whole picture. Stays where it is as long as that is good. */
+  private open(to: number, want: number): number {
+    const enough = Math.min(want, 4);
+    if (this.room(want, this.pitch, to + this.lean) >= enough && Math.sign(this.lean) === this.lockSide) return this.lean;
+    let [best, most] = [this.lockSide * 0.2, 0];
+    for (const off of LEANS) {
+      for (const side of [this.lockSide, -this.lockSide]) {
+        const is = this.room(want, this.pitch, to + side * off);
+        if (is >= enough) return side * off;
+        if (is > most + 0.4) [best, most] = [side * off, is];
+      }
+    }
+    return best;
+  }
+
   /** How far it can go back from where it looks at. */
-  private room(want: number): number {
-    const [cx, cy, cz] = this.back3();
+  private room(want: number, pitch: number, yaw = this.yaw): number {
+    const [cx, cy, cz] = this.back3(pitch, yaw);
     let free = want;
     const from = { x: this.x, y: this.y, z: this.z };
     for (const lean of [0, 0.09, -0.09]) {
@@ -178,9 +230,9 @@ export class Eye {
       if (hit) free = Math.min(free, Math.max(0.7, hit.distance - 0.35));
     }
     const s = this.street;
-    if (s && this.z > s[0] && this.z < s[1]) {
-      if (cz > 0.01) free = Math.min(free, Math.max(0.9, (s[1] - this.z) / cz));
-      else if (cz < -0.01) free = Math.min(free, Math.max(0.9, (s[0] - this.z) / cz));
+    if (s) {
+      if (cz > 0.01) free = Math.min(free, Math.max(0.9, (s[1] + 0.15 - this.z) / cz));
+      else if (cz < -0.01) free = Math.min(free, Math.max(0.9, (s[0] - 0.15 - this.z) / cz));
     }
     const r = this.round;
     if (r) {
@@ -193,9 +245,9 @@ export class Eye {
     return free;
   }
 
-  private back3(): readonly [number, number, number] {
-    const k = math.cos(this.pitch);
-    return [math.sin(this.yaw) * k, math.sin(this.pitch), math.cos(this.yaw) * k];
+  private back3(pitch = this.pitch + this.lift, yaw = this.yaw): readonly [number, number, number] {
+    const k = math.cos(pitch);
+    return [math.sin(yaw) * k, math.sin(pitch), math.cos(yaw) * k];
   }
 
   private show(far: number): void {
@@ -212,18 +264,23 @@ export class Eye {
 
   /** Where a place of the world is in the picture, which is 960 wide and 540 high. What is not in it is put at the edge where one has to turn to. */
   picture(x: number, y: number, z: number): { x: number; y: number; out: boolean } {
+    const [px, py, deep] = this.spot(x, y, z);
+    if (deep < 0.3) return { x: px < 480 ? 40 : 920, y: 300, out: true };
+    const at = { x: math.clamp(px, 40, 920), y: math.clamp(py, 124, 380) };
+    return { ...at, out: at.x !== px };
+  }
+
+  /** The same without the edge, and how far before the camera it is. */
+  spot(x: number, y: number, z: number): readonly [number, number, number] {
     const [bx, by, bz] = this.back3();
     const [dx, dy, dz] = [x - this.x - bx * this.far, y - this.y - by * this.far, z - this.z - bz * this.far];
     const [s, k] = [math.sin(this.yaw), math.cos(this.yaw)];
     const deep = -(dx * bx + dy * by + dz * bz);
     const right = dx * k - dz * s;
-    const up = -(dx * s + dz * k) * math.sin(this.pitch) + dy * math.cos(this.pitch);
+    const up = -(dx * s + dz * k) * math.sin(this.pitch + this.lift) + dy * math.cos(this.pitch + this.lift);
     const half = math.clamp(this.fov + this.wide, 0.3, 1.8) / 2;
     const size = (270 * math.cos(half)) / math.sin(half) / Math.max(0.3, Math.abs(deep));
-    const [px, py] = [480 + right * size, 270 - up * size];
-    if (deep < 0.3) return { x: right < 0 ? 40 : 920, y: 300, out: true };
-    const at = { x: math.clamp(px, 40, 920), y: math.clamp(py, 124, 380) };
-    return { ...at, out: at.x !== px };
+    return [480 + right * size, 270 - up * size, deep];
   }
 
   /** Turns by itself towards somebody who has just been locked on. */

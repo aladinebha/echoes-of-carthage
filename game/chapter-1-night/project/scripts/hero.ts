@@ -550,7 +550,7 @@ export class Hero extends Body {
       const { fx } = this.field;
       const [x, z] = [this.x + this.aheadX * 0.9, this.z + this.aheadZ * 0.9];
       fx.ring(x, this.y + 0.06, z, 3.2, 0xffe2b8ff, 0.32);
-      fx.dust(x, this.y, z, 14);
+      fx.kicks(x, this.y, z, 1.9);
       fx.shake(0.12, 0.3);
       audio.play('slam', { at: this.entity, volume: 0.8 });
     }
@@ -564,7 +564,7 @@ export class Hero extends Body {
 
   private lands(want: number): void {
     this.begin('free');
-    this.field.fx.dust(this.x, this.y, this.z, 5);
+    this.field.fx.kicks(this.x, this.y, this.z, 1.1);
     audio.play('step', { at: this.entity, volume: 0.7, pitch: 0.7 });
     if (want < 0.3) {
       this.play('land', 2, 0.06, 0.05);
@@ -596,7 +596,7 @@ export class Hero extends Body {
       this.play('roll', 2.5, 0.05, 0.12);
     }
     audio.play('dodge', { at: this.entity, volume: 0.6, pitch: rng.range(0.95, 1.05) });
-    this.field.fx.dust(this.x, this.y, this.z, 6);
+    this.field.fx.kicks(this.x, this.y, this.z);
   }
 
   private dodging(): void {

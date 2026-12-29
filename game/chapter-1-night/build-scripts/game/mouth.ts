@@ -26,6 +26,8 @@ export class Mouth implements Thing {
   /** How often the lamp has to be struck down until it breaks. Before that the arm pulls it back into the hole for a while. */
   private stages = 1;
   private shaken = 0;
+  /** Until the flame is lit anew: one of its effects is a second and a half long. */
+  private flares = 0;
   /** They come only when somebody lets them: with a stroke of the pump, say. */
   paced = false;
   private readonly arm: Entity | undefined;
@@ -101,7 +103,7 @@ export class Mouth implements Thing {
     const m = this.flame?.mesh;
     if (m) m.glowStrength = much * 1.8;
     const p = this.smoke?.particles;
-    if (p) p.playing = much > 0.3;
+    if (p) p.playing = false;
   }
 
   struck(blow: Blow, by: Body): void {
@@ -132,8 +134,7 @@ export class Mouth implements Thing {
   breaks(): void {
     if (this.doing === 'broken' || this.doing === 'shut') return;
     [this.doing, this.since, this.who] = ['broken', 0, ''];
-    this.field.fx.hit(this.x, 1.4, this.z, true, '#ffb070');
-    this.field.fx.sparks(this.x, 1.4, this.z, 20);
+    this.field.fx.outs(this.x, 1.4, this.z);
     audio.play('shatter', { at: this.entity, volume: 0.9, pitch: 0.8 });
     audio.play('sink', { at: this.entity, volume: 0.8, pitch: 0.7 });
     if (this.lamp?.mesh) this.lamp.mesh.visible = false;
@@ -148,6 +149,22 @@ export class Mouth implements Thing {
     this.doing = was;
   }
 
+  /** The side of the hole on which nobody stands, as near as can be to the way to him. */
+  private free(yaw: number): number {
+    let best = yaw;
+    let most = -9;
+    for (const turn of [0, 0.7, -0.7, 1.4, -1.4]) {
+      const to = yaw + turn + rng.range(-0.2, 0.2);
+      const [x, z] = [this.x - math.sin(to) * 1.3, this.z - math.cos(to) * 1.3];
+      let room = 1.6;
+      for (const b of [this.field.hero, ...this.field.foes])
+        if (b === this.field.hero || ('solid' in b && b.solid)) room = Math.min(room, long(b.x - x, b.z - z));
+      const worth = room - Math.abs(turn) * 0.3;
+      if (worth > most) [best, most] = [to, worth];
+    }
+    return best;
+  }
+
   /** The next one comes out now, if there is room. */
   lets(): boolean {
     const { foes, hero, fx } = this.field;
@@ -157,10 +174,10 @@ export class Mouth implements Thing {
     if (!f) return false;
     this.who = this.who.slice(1);
     const yaw = bearing(hero.x - this.x, hero.z - this.z);
-    if (kind === 's') (f as Silt).climbs(this.x, this.z, yaw + rng.range(-0.5, 0.5));
+    if (kind === 's') (f as Silt).climbs(this.x, this.z, this.free(yaw), 0.95);
     else if (kind === 'w') {
       // A flame of the lamp that flies off by itself.
-      f.wake(this.x, this.z);
+      f.wake(this.x - math.sin(yaw) * 0.9, this.z - math.cos(yaw) * 0.9);
       fx.sparks(this.x, 1.5, this.z, 20);
     } else {
       const p = [...this.pools].sort((a, b) => long(a[0] - this.x, a[1] - this.z) - long(b[0] - this.x, b[1] - this.z));
@@ -197,6 +214,12 @@ export class Mouth implements Thing {
       const t = this.arm?.transform3D;
       if (t) t.scaleY = Math.max(0.02, 1 - smooth(this.since / 0.9));
     }
+    this.flares -= dt;
+    if (this.flares <= 0 && this.doing === 'burns' && long(this.field.hero.x - this.x, this.field.hero.z - this.z) < 38) {
+      this.flares = 1.35;
+      const yaw = this.entity.transform3D?.yaw ?? 0;
+      this.field.fx.lamp(this.x + 0.16 * math.cos(yaw), 1.44, this.z - 0.16 * math.sin(yaw));
+    }
     const a = this.arm?.transform3D;
     if (a) a.x = this.shaken > 0 ? math.sin(this.since * 60) * 0.05 * (this.shaken / 0.3) : 0;
     if (this.doing === 'broken') return;
@@ -204,7 +227,7 @@ export class Mouth implements Thing {
     for (const b of [this.field.hero, ...this.field.foes]) {
       if ('solid' in b && !b.solid) continue;
       const [x, z] = [b.x - this.x, b.z - this.z];
-      const [far, want] = [long(x, z), this.radius + b.radius - 0.25];
+      const [far, want] = [long(x, z), this.radius + b.radius - (b === this.field.hero ? 0.2 : 0)];
       if (far < want && far > 0.01 && b.y < 1.2) {
         b.asideX += (x / far) * (want - far) * 0.8;
         b.asideZ += (z / far) * (want - far) * 0.8;

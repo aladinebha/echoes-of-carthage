@@ -72,6 +72,9 @@ export class Bot implements Pilot {
     const there = foes
       .filter((f) => f.doing !== 'asleep' && f.doing !== 'gone')
       .map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing} ${Math.round(f.x)} ${f.y.toFixed(1)} ${Math.round(f.z)}`);
+    const { eye } = this.stage;
+    const [head, feet] = [eye.spot(hero.x, hero.y + 1.6, hero.z), eye.spot(hero.x, hero.y + 0.1, hero.z)];
+    vars.set('view', `${eye.far.toFixed(1)} m, head ${head.map((v) => Math.round(v)).join(' ')}, feet ${feet.map((v) => Math.round(v)).join(' ')}`);
     vars.set(
       'state',
       `${clock.toFixed(1)} s, ${check || 'beginning'}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(' ') || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : 'nothing')}`.slice(

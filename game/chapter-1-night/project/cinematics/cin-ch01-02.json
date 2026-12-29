@@ -323,9 +323,9 @@
    "items": [
     {
      "time": 3.2,
-     "seconds": 2.4,
+     "seconds": 2.55,
      "who": "rania",
-     "text": "It's the same room. Only whole."
+     "text": "It's the same room. Before it was ruined."
     },
     {
      "time": 8.4,
@@ -369,7 +369,7 @@
     },
     {
      "time": 3.2,
-     "sound": "say-eaed06af"
+     "sound": "say-e33436fb"
     },
     {
      "time": 6.2,
