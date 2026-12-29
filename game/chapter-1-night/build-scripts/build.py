@@ -3,7 +3,7 @@ scripts in game/. The first scene is the one in which it begins."""
 import sys,importlib
 sys.path.insert(0,'/root/r32scripts/night')
 from base import *
-OUT,LAB=sys.argv[1:3]; WANT=sys.argv[3:] or ['avenue','beneath','chamber','surface']; TEST='gym' in WANT or 'poses' in WANT
+OUT,LAB=sys.argv[1:3]; WANT=sys.argv[3:] or ['avenue','gate','beneath','chamber','surface']; TEST='gym' in WANT or 'poses' in WANT
 _j=json.load(open(LAB+'/project.json'))
 if 'story' not in _j or 'variables' not in _j: _j.setdefault('variables',[]); _j.setdefault('story',{'characters':[],'dialogues':[]}); json.dump(_j,open(LAB+'/project.json','w')); os.makedirs(LAB+'/dialogues',exist_ok=True)
 hj=json.load(open(G8+'/hud.json')); HUD=hj['names']
@@ -13,6 +13,7 @@ for d in('scenes','scripts','dialogues','cinematics'):
 g.j['assets']=[a for a in g.j['assets'] if a['kind']!='script']; g.j['cinematics']=[]; g.j['story']={'characters':[c for c in g.j['story']['characters'] if c['id'] in('youssef','rania','herald','older-youssef')],'dialogues':[]}; g.j['texts']={}; g.j['variables']=[]
 for id in('ring','star','soft','wave','beam','arc','rim-hero','rim-pale','rim-red','rim-echo','rim-silt','rim-herald','white'): g.picture(id,f'{G8}/{id}.png')
 for f in sorted(glob.glob(G8+'/n-*.png')): g.picture(os.path.basename(f)[:-4],f)
+for f in sorted(glob.glob(G8+'/ficus-*.glb')): g.model(os.path.basename(f)[:-4],f)
 g.picture('hud',G8+'/hud.png','atlas',rects=hj['rects'],frameData=[{'frame':i,'pivot':p} for i,p in enumerate(hj['pivots'])]); g.picture('bits',G8+'/bits.png','atlas',grid={'cell':[128,128],'columns':8,'frames':8},pivot=[64,64]); g.picture('pain',G8+'/pain.png','atlas',grid={'cell':[320,180],'columns':1,'frames':1},pivot=[160,90])
 g.j['assets'].append({'id':'gem','kind':'mesh','source':'builtin:gem'})
 for id,side in(('p-cathedral',1024),('p-citadis',640),('p-houses-glow',512),('p-bands',768),('p-car3',768),('t-plaster',512)): g.small(id,side)
@@ -27,7 +28,7 @@ S['input']={'actions':{
  'echoStep':A(['KeyR','KeyO'],['RT']),'guard':A(['KeyF','KeyI'],['LB']),'lockOn':A(['KeyQ','KeyU'],['RB'],['Middle']),'interact':A(['KeyE','Enter'],['LT']),
  'nextEnemy':A(['Tab'],['RightStick'],['WheelUp','WheelDown']),'confirm':A(['Enter'],None,['Left']),'pause':A(['Escape'],['Start'])}} # `jump`, `interact` and `confirm` also skip a scene that plays by itself
 V=g.variable
-V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
+V('cards','text','','The postcards that he has'); V('notes','text','','What they have found out'); V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
 for n in WANT: importlib.import_module(n).make(g,lab,OUT)
 g.j['scenes']=WANT; g.j['entryScene']=WANT[0]
 for f in sorted(glob.glob(HERE+'/game/*.ts')):
@@ -42,3 +43,10 @@ g.prune()
 for f in glob.glob(HERE+'/game/*.ts'):
     if os.path.basename(f)[:-3] not in own-set(WANT): shutil.copy(f,f'{OUT}/scripts/') # the shared ones are no assets, and the clean-up takes them for leftovers
 json.dump(g.j,open(OUT+'/project.json','w'),ensure_ascii=False,indent=1)
+from share import share; share(OUT)
+# where one can walk: Recast reads the walls
+import subprocess
+AREA={'avenue':'-160,-345,34,212','gate':'-34,204,26,606','surface':'8,130,36,172'}
+for n in WANT:
+    if n not in('avenue','gate','beneath','chamber','surface'): continue
+    r=subprocess.run(['node','/root/retro32/tools/src/retro32.ts','navigation',OUT,'--scene',n,*(['--area='+AREA[n]] if n in AREA else [])],capture_output=True,text=True); print((r.stdout+r.stderr).strip()[-200:])

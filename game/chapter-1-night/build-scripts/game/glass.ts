@@ -3,6 +3,7 @@ import type { Field } from './field';
 import { Foe, type Harm } from './foe';
 import { bearing, long, smooth } from './kit';
 import type { Blow } from './moves';
+import { Way } from './way';
 
 /** It runs straight through him. No bar stops glass: only a step to the side helps, and then it stands there and has to catch its breath. */
 const DASH: Harm = {
@@ -59,6 +60,7 @@ export class GlassEcho extends Foe {
   private side = 1;
   private next = 1;
   private slipped = 9;
+  private readonly path = new Way();
   private wayX = 0;
   private wayZ = 0;
   private tint = 0;
@@ -141,7 +143,10 @@ export class GlassEcho extends Foe {
     // It runs around him, nearer and farther, and never stands still for long.
     const want = this.next < 0.4 ? 3.6 : 5.2;
     const on = math.clamp((gap - want) * 0.8, -1, 1);
-    const [sx, sz] = [(-z / far) * this.side + (x / far) * on, (x / far) * this.side + (z / far) * on];
+    let [sx, sz] = [(-z / far) * this.side + (x / far) * on, (x / far) * this.side + (z / far) * on];
+    const [wx, wz, bent] = this.path.toward(this.x, this.y, this.z, hero.x, hero.y, hero.z, dt);
+    // Something stands between them: first round it.
+    if (bent && gap > want) [sx, sz] = [wx, wz];
     this.goes(sx, sz, gap > 9 ? 7 : 4.6, dt, 'run', NATURAL, 9);
     if (this.since > 1.9) [this.since, this.side] = [0, rng.chance(0.65) ? -this.side : this.side];
   }

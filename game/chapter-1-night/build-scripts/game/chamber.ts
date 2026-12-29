@@ -1,4 +1,4 @@
-import { audio, type Entity, math, vars, world } from 'retro32';
+import { audio, type Entity, math, rng, vars, world } from 'retro32';
 import type { Body } from './body';
 import { Friend } from './friend';
 import { GlassEcho } from './glass';
@@ -243,7 +243,7 @@ export default class Chamber extends Stage {
     hud.task('The forgotten chamber', 6);
     eye.watch = { x: 0, y: 2, z: -6, much: 0.6 };
     yield* this.dawn(1.4);
-    this.chat(['Youssef', 'People eat ice cream up there.'], ['Rania', 'This was never on any plan.']);
+    this.chat(['Youssef', 'People eat ice cream up there.'], ['Rania', "It's on Dad's plan. He crossed it out."]);
     yield* wait(1.6);
     eye.watch = undefined;
     rania.goes(3.6, 18.6);
@@ -268,7 +268,7 @@ export default class Chamber extends Stage {
     yield* this.talk(['The Keeper', 'Name?'], ['Youssef', 'Youssef.'], ['The Keeper', 'And the one with you?'], ['Youssef', 'Rania.']);
     audio.play('pencil', { at: { x: -4.6, y: 1, z: 13.4 }, volume: 0.9 });
     yield* wait(1.8);
-    yield* this.talk(['The Keeper', 'Say it again. I like how it sounds.']);
+    yield* this.talk(['The Keeper', 'Good. The last time, nobody wrote them down.']);
     hero.release();
     this.mend(100);
     rania.look = hero;
@@ -390,7 +390,7 @@ export default class Chamber extends Stage {
       this.beat.much = smooth(t);
       yield;
     }
-    this.chat(['Rania', 'Three short, one long.'], ['Youssef', "It's been knocking for us."]);
+    this.chat(['Youssef', "That's how Dad knocked. When he'd lost his key."], ['Rania', 'Now you know where he had it from.']);
     yield* wait(1.6);
     eye.watch = undefined;
     if (hero.y > 2) this.rania.goes(1.5, 9.2);
@@ -474,6 +474,13 @@ export default class Chamber extends Stage {
     audio.music(undefined, { fade: 2.5 });
     this.mend(100);
     yield* wait(1.4);
+    yield* this.talk(
+      ['Youssef', 'It called me a hinge.'],
+      ['Rania', "That's in Mum's notes. One who was behind the door, and came back."],
+      ['Rania', 'With them, it opens.'],
+      ['Youssef', "I've never been behind any door."],
+    );
+    yield* this.talk(['Rania', "That's all it says."]);
     // For whoever wants to know what is behind the other water.
     this.offers.push(this.high());
     this.chat(['Rania', 'There is water in that doorway, too.'], ['Youssef', 'Later. Or now.']);
@@ -743,5 +750,67 @@ export default class Chamber extends Stage {
       herald.stands(0, -60, 0);
       hero.put(0, 0.5, 3.4, 0);
     });
+    yield* this.shuts();
+  }
+
+  /** He is gone, and now one hears whom he has kept from coming up. They shut the door again. */
+  private *shuts(): Tale {
+    const { hero, rania, hud, fx, beat } = this;
+    hero.safe = 0;
+    this.locked = undefined;
+    this.eye.back = 0;
+    hero.release();
+    rania.put(1.6, 0.5, 5, bearing(-1.6, -2));
+    rania.look = hero;
+    [beat.much, beat.red, beat.pause, this.spin] = [1, true, 0.9, 1.6];
+    const round = this.many();
+    this.run(round);
+    yield* wait(1.5);
+    this.chat(['Youssef', "He wasn't keeping us out."], ['Rania', 'He was keeping them in!'], ['Rania', 'The wheel! It has to stand still!']);
+    rania.goes(4.2, -11.2, true);
+    hud.task('Stop the great wheel', 8);
+    yield* this.reach({ x: 5.8, y: 0, z: -12.6, near: 1.8, prompt: 'Throw yourself against the wheel' });
+    this.faces(9.5, -14.5);
+    hero.hold('guard', 0.12);
+    this.eye.watch = { x: 9.5, y: 4, z: -14.5, much: 0.8 };
+    audio.play('creak', { at: { x: 9.5, y: 4, z: -14.5 }, volume: 1, near: 8, far: 60 });
+    const from = this.spin;
+    for (let t = 0; t < 1; t += 1 / 170) {
+      this.spin = from * (1 - smooth(t));
+      beat.much = 1 - smooth(t);
+      if (t > 0.3) this.calm = true;
+      yield;
+    }
+    [this.spin, beat.much, this.calm] = [0, 0, true];
+    audio.play('thud', { volume: 1, pitch: 0.6 });
+    fx.shake(0.14, 0.6);
+    yield* wait(1.4);
+    hero.release();
+    this.eye.watch = undefined;
+    rania.look = hero;
+    yield* this.talk(
+      ['Youssef', 'They knocked. And we shut the door again.'],
+      ['Rania', "Nobody's knocking there any more. Only the mud."],
+      ['Youssef', 'You keep saying that.'],
+    );
+    yield* wait(0.6);
+  }
+
+  private calm = false;
+
+  /** The knock, and hundreds that answer it, nearer every time. */
+  private *many(): Tale {
+    let n = 0;
+    while (!this.calm) {
+      for (const after of [0.3, 0.3, 0.5, 0.6]) {
+        if (this.calm) return;
+        const long1 = after === 0.6;
+        audio.play('drum', { volume: Math.min(1, 0.4 + n * 0.14), pitch: long1 ? 0.7 : 0.95 });
+        if (n > 0) audio.play('knock', { volume: Math.min(0.9, n * 0.2), pitch: rng.range(0.7, 1.3) });
+        this.fx.shake(Math.min(0.1, 0.02 + n * 0.015), 0.25);
+        yield* wait(after);
+      }
+      n += 1;
+    }
   }
 }

@@ -7,6 +7,24 @@ const WALLS = 1;
 const LOWEST = -0.5;
 const HIGHEST = 1.05;
 
+export interface Still {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly yaw: number;
+  readonly pitch: number;
+  readonly fov: number;
+}
+type Place = readonly [number, number, number];
+
+/** A view from one place to another; between two of them when `much` says so. */
+export function view(from: Place, to: Place, fov: number, then?: readonly [Place, Place, number], much = 0): Still {
+  const mix = (a: number, b: number | undefined): number => a + ((b ?? a) - a) * much;
+  const [x, y, z] = [mix(from[0], then?.[0][0]), mix(from[1], then?.[0][1]), mix(from[2], then?.[0][2])];
+  const [tx, ty, tz] = [mix(to[0], then?.[1][0]), mix(to[1], then?.[1][1]), mix(to[2], then?.[1][2])];
+  return { x, y, z, yaw: bearing(tx - x, tz - z), pitch: math.atan2(y - ty, long(tx - x, tz - z)), fov: mix(fov, then?.[2]) };
+}
+
 /**
  * The camera behind him. The player turns it; when they do not, it helps: it looks along the way that he goes, and in a fight it keeps in view who
  * wants something from him. It never goes through a wall.
@@ -19,7 +37,7 @@ export class Eye {
   /** Set by a scene: a place that it should look at, and how much. */
   watch: { x: number; y: number; z: number; much: number } | undefined;
   /** A view that stands still, behind a page: where it is, and which way it looks. */
-  still: { readonly x: number; readonly y: number; readonly z: number; readonly yaw: number; readonly pitch: number; readonly fov: number } | undefined;
+  still: Still | undefined;
   /** Added to the distance: a boss is big. */
   back = 0;
   /** The opening of the view, in radians. */

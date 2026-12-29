@@ -38,5 +38,14 @@ for i in range(26): # hatching along the lower right edge
 for a,b in(((.05,.965),(.95,.965)),((.975,.08),(.975,.92))): # how wide, how high
     pencil([a,b],1.4,170,1); dx,dy=b[0]-a[0],b[1]-a[1]
     for s in(a,b): pencil([(s[0]-.012*(dy>0),s[1]-.012*(dx>0)),(s[0]+.012*(dy>0),s[1]+.012*(dx>0))],1.4,170,1)
+# the left page: a coast, and along it six times the ring, each with a letter; the last one is struck out
+Q=lambda x,y:(x-1.0,y); G={'H':[[(0,0),(0,1)],[(.7,0),(.7,1)],[(0,.5),(.7,.5)]],'L':[[(0,0),(0,1),(.6,1)]],'M':[[(0,1),(0,0),(.4,.55),(.8,0),(.8,1)]],'S':[[(.65,.12),(.35,0),(.05,.16),(.12,.4),(.55,.58),(.65,.82),(.35,1),(0,.88)]],'A':[[(0,1),(.35,0),(.7,1)],[(.14,.62),(.56,.62)]],'N':[[(0,1),(0,0),(.65,1),(.65,0)]]}
+coast=[(.60,.05),(.55,.12),(.60,.2),(.70,.25),(.79,.22),(.76,.31),(.67,.36),(.63,.45),(.70,.54),(.78,.60),(.76,.69),(.67,.75),(.60,.84),(.64,.95)]; pencil([Q(*q) for q in coast],2.4,170)
+for (cx,cy),l in(((.58,.30),'H'),((.82,.40),'L'),((.30,.44),'M'),((.86,.76),'S'),((.42,.68),'A'),((.24,.18),'N')):
+    r=.052; pencil([Q(cx+r*np.cos(t),cy+r*np.sin(t)) for t in np.linspace(-.9,4.7,30)],2.6,225)
+    for z in(-.022,-.004,.014): pencil([Q(cx-.016,cy+z),Q(cx+.016,cy+z)],1.6,190,1)
+    pencil([Q(cx-.03,cy+.031),Q(cx+.03,cy+.031)],1.8,200,1)
+    for part in G[l]: pencil([Q(cx+.075+a*.062,cy-.045+b*.085) for a,b in part],3.0,240,3)
+    if l=='N': pencil([Q(cx-.075,cy+.065),Q(cx+.14,cy-.06)],3.2,240,3); pencil([Q(cx-.07,cy-.06),Q(cx+.13,cy+.06)],3.0,230,2)
 ink=np.asarray(im.resize((w,h),Image.LANCZOS))/255.; p=mix(p,(62,60,66),ink*(.7+.3*fine)); save(p,'n-page')
 Image.fromarray(np.concatenate([np.asarray(Image.open(O+'/n-clay.png')),np.asarray(Image.open(O+'/n-clay-glow.png')),np.asarray(Image.open(O+'/n-page.png'))],1)).save('/tmp/gy/sign.jpg')

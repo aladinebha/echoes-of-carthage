@@ -15,8 +15,11 @@ interface Part {
 }
 
 export const PARTS: readonly Part[] = [
-  { name: 'The invitation', scene: 'avenue', check: 'begin' },
-  { name: 'First blood', scene: 'avenue', check: 'bar' },
+  { name: 'The evening walk', scene: 'avenue', check: 'begin' },
+  { name: 'The metro stop', scene: 'avenue', check: 'stop' },
+  { name: 'The steps of the theatre', scene: 'avenue', check: 'steps' },
+  { name: 'The cathedral, and Avenue de France', scene: 'gate', check: '' },
+  { name: 'The gate of the sea', scene: 'gate', check: 'gate' },
   { name: 'The road beneath', scene: 'beneath', check: '' },
   { name: 'The forgotten chamber', scene: 'chamber', check: '' },
   { name: 'Echo Step', scene: 'chamber', check: 'echo' },

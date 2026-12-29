@@ -1,6 +1,7 @@
 """F: the avenue again, a few hours later. The reflection"""
 from base import *
-from avenue import town
+from town import *
+from life import *
 def turned(yaw_,pitch=0,roll=0):
     """a turn out of three, in degrees: first over the side, then up, then round"""
     a,b,c=(math.radians(v)/2 for v in(yaw_,pitch,roll)); mul=lambda p,q:[p[3]*q[0]+p[0]*q[3]+p[1]*q[2]-p[2]*q[1],p[3]*q[1]-p[0]*q[2]+p[1]*q[3]+p[2]*q[0],p[3]*q[2]+p[0]*q[1]-p[1]*q[0]+p[2]*q[3],p[3]*q[3]-p[0]*q[0]-p[1]*q[1]-p[2]*q[2]]
@@ -9,8 +10,8 @@ BOOK=(12.843,.921,132.14); PUD=(.2,177.6)
 def make(g,lab,OUT):
     ev=Scene.read(BASE+'/scenes/evening.json'); av=Scene.read(BASE+'/scenes/avenue.json'); kit=Scene.read(BASE+'/scenes/kitchen.json')
     s=Stage('surface','The avenue, after it',{'clearColor':'#0e1428','fogColor':'#161e38','fogNear':26,'fogFar':620,'haze':.6,'wet':{'height':0,'strength':.85,'puddles':.62,'streaks':.4,'ripples':.05}},{**NIGHT,'glow':1.1},1.2)
-    s.add('Moon',Light={'kind':'sun','direction':[.42,-.78,.34],'color':'#7c98dc','ambient':'#2b3552','ground':'#1c1e2e'},Tags=['light'])
-    keep=town(s,ev)
+    s.add('Moon',Light={'kind':'sun','direction':[.36,-.46,.81],'color':'#5f74ac','ambient':'#2b3552','ground':'#1c1e2e'},Tags=['light'])
+    t=Town(s,g); t.avenue(70,345,lamps=(70,262)); t.paris(); t.tram('Metro',60,93.9,0,riders=False); keep=len(s.all); L=Life(s,g,t); L.cars([('taxi3',13.4,131.0,64,0),('car3',29.6,130.6,-72,0),('car3',-11.6,144.8,180,0),('taxi3',-11.8,170.4,184,0),('car3',11.6,186,0,0),('taxi3',11.8,212.4,-4,0)])
     # --- the site as they have left it: the gate open, the plate beside the shaft, the mast on the ground, the current off
     s.built('Site',room='site',look={'lamp':{'tint':'#ffd9a0','glowStrength':1.5}}); s.built('Crack',room='crack')
     r=s.add('Lid',Transform3D={'position':[25.9,.32,165.5]}); s.built('Lid','lid',parent=r)
@@ -34,8 +35,8 @@ def make(g,lab,OUT):
     n=0
     for e in list(s.all):
         m=e['components'].get('MeshRenderer'); p=e['components'].get('Transform3D',{}).get('position')
-        if not m or e.get('parent') or m['mesh'] not in('lantern','tree-a','tree-b','tree-far','cathedral','dome') or (m['mesh'] not in('cathedral','dome') and not (abs(p[0])<9 and 176<p[2]<250)): continue
-        q=copy.deepcopy(e); q['components']['MeshRenderer'].update(otherSide='part',**({'mesh':'tree-far'} if m['mesh'].startswith('tree') else {})); s.n+=1; n+=1; q['id']=s.n; q['name']=f'In the puddle {n}'; s.all.append(q)
+        if not m or e.get('parent') or m['mesh'] not in('lamp-one','ficus-a','ficus-b','ficus-far','cathedral','night-dome') or (m['mesh'] not in('cathedral','night-dome') and not (abs(p[0])<9 and 176<p[2]<250)): continue
+        q=copy.deepcopy(e); q['components']['MeshRenderer'].update(otherSide='part',**({'mesh':'ficus-far'} if m['mesh'].startswith('ficus') else {})); s.n+=1; n+=1; q['id']=s.n; q['name']=f'In the puddle {n}'; s.all.append(q)
     for src,name,new,p,clips in((lab,'youssef','Youssef in the puddle',(-1.3,0,183.4),['walk','calm']),(av,'Rania','Rania in the puddle',(-.15,0,183.7),['idle','walk']),(kit,'Older Youssef','Older Youssef in the puddle',(.55,0,178.7),['idle'])):
         r=s.take(src,name,new,p=p,turn=0 if 'Older' in new else math.pi,clips=clips,free=True); b=next(q for q in s.all if q['id']==s.below(r,'Body'))['components']['MeshRenderer']; b['otherSide']='part'; b['visible']=False
         for k,c in next(e for e in s.all if e['id']==r)['components']['AnimationPlayer']['clips'].items(): c['loop']=True
@@ -44,7 +45,7 @@ def make(g,lab,OUT):
     s.hero(lab,None,(28,.06,163.2),0); s.take(av,'Rania','Rania',p=(29.0,0,161.4),turn=.6,clips=['idle','walk','run','look','talk','phone','bend'],free=True)
     for e in s.all:
         if e['name']=='Rania': a=e['components']['AnimationPlayer']; a['blend']=.25; [c.update(loop=k not in('bend',)) for k,c in a['clips'].items()]
-    s.pools(); s.camera(); s.over(); s.page(); reflection(s,g); s.script('Stage','surface'); s.save(OUT); print('surface things',len(s.all),'of the town',keep,'in the puddle',n)
+    s.pools(); s.camera(far=1300); s.over(); s.page(); reflection(s,g); s.script('Stage','surface'); s.save(OUT); print('surface things',len(s.all),'of the town',keep,'in the puddle',n)
 def reflection(s,g):
     """CIN-CH01-06. The shard and the page show the same sign; and in a puddle stands somebody who is not there"""
     Y,R,O='Youssef','Rania','Older Youssef in the puddle'; a=-.45; X,Z=PUD; inside=lambda n:next(e['id'] for e in s.all if e['id']==s.below(next(q['id'] for q in s.all if q['name']==n),'Body')); on=lambda x,y,z:(BOOK[0]+x*math.cos(math.radians(26))-z*math.sin(math.radians(26)),BOOK[1]+y-z*.28,BOOK[2]+x*math.sin(math.radians(26))*1+z*math.cos(math.radians(26)))
@@ -59,7 +60,7 @@ def reflection(s,g):
         (30.4,[(0,(-.95,1.62,189.2),(-1.3,1.52,191.9),36),(3.8,(-1.0,1.62,189.5),(-1.3,1.55,191.9),32)]),
         (34.2,[(0,(-.9,1.8,192.7),(X+.2,.3,Z+.5),44),(5.8,(-.8,1.65,191.6),(X+.2,.3,Z+.5),36)]),
     ],moves={Y:yy,R:rr,'Youssef in the puddle':yy,'Rania in the puddle':rr,
-             'Metro':[(0,(38,0,94),0),(5.2,(30,0,94),0),(15,(-40,0,94),0),(40,(-70,0,94),0)],
+             'Metro':[(0,(38,0,93.9),0),(5.2,(30,0,93.9),0),(15,(-40,0,93.9),0),(40,(-70,0,93.9),0)],
              **{f'Notebook {m}':[(0,BOOK),(21.3,BOOK),(21.4,(0,-70,0))] for m in('page','dark')},
              **{f'Shard {m}':[(0,up),(.5,up),(1.35,lie),(21.3,lie),(21.4,(0,-70,0))] for m in('clay','brick')},
              'Film light':[(0,(9.6,4.6,135.4)),(5.18,(9.6,4.6,135.4)),(5.2,(13.6,2.9,135.0)),(11.58,(13.6,2.9,135.0)),(11.6,(13.7,2.6,131.6)),(21.38,(13.7,2.6,131.6)),(21.4,(0,-60,0)),(24.69,(0,-60,0)),(24.7,(.2,2.2,176.6)),(30.38,(.2,2.2,176.6)),(30.4,(.4,2.8,189.8)),(34.18,(.4,2.8,189.8)),(34.2,(0,-60,0)),(40,(0,-60,0))]},

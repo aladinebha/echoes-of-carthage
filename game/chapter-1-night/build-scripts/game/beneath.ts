@@ -95,7 +95,8 @@ export default class Beneath extends Stage {
     if (from === 0) {
       hero.put(0, 0.05, -0.2, 0);
       rania.put(0.6, 0, 0.95, 0);
-      yield* this.arrive('The road beneath');
+      this.run(this.arrive('The road beneath'));
+      yield* this.landed();
       yield* this.tunnel();
       this.keep('well');
     }
@@ -142,31 +143,55 @@ export default class Beneath extends Stage {
     yield* this.dawn(1);
   }
 
+  /** He has come through the paving, and she comes after him. */
+  private *landed(): Tale {
+    const { hero, rania } = this;
+    hero.hold('kneel', 0);
+    rania.put(0, -40, 0, 0);
+    audio.play('thud', { volume: 0.8 });
+    this.fx.dust(0, 0.3, -0.4, 24);
+    yield* wait(1.2);
+    yield* this.talk(['Rania', 'Youssef! Say something!'], ['Youssef', 'Something.']);
+    hero.release();
+    rania.put(0.6, 0, 0.95, 0);
+    this.fx.dust(0.6, 0.2, 0.95, 10);
+    audio.play('step', { at: rania.entity, volume: 0.7 });
+    this.chat(['Rania', 'He could have hit you. He hit the ground.'], ['Youssef', "I'll thank him later."]);
+  }
+
   private *tunnel(): Tale {
     const { hero, rania, hud } = this;
     rania.follows(hero);
     const talk = this.talk.bind(this);
-    this.offers.push(
-      {
-        ...{ x: -1.0, y: 0, z: -7.8, near: 1.3, prompt: 'Listen' },
-        *does(): Tale {
-          audio.play('ticks', { at: { x: -1.6, y: 1, z: -7.8 }, volume: 0.6 });
-          yield* talk(
-            ['The radio', "Site four, this is Nader. Nobody starts the pump before I'm there."],
-            ['The radio', 'Nobody.'],
-            ['Youssef', 'He sounds relaxed.'],
-          );
-        },
+    this.offers.push({
+      ...{ x: -1.0, y: 0, z: -7.8, near: 1.3, prompt: 'Listen' },
+      *does(): Tale {
+        audio.play('ticks', { at: { x: -1.6, y: 1, z: -7.8 }, volume: 0.6 });
+        yield* talk(
+          ['The radio', "Rania. If you're below: there's a wall that isn't on the plan."],
+          ['The radio', "Whatever knocks behind it, don't knock back."],
+          ['Youssef', 'He sounds relaxed.'],
+        );
       },
-      {
-        ...{ x: -4.2, y: 0, z: -13.7, near: 1.3, prompt: 'Look', found: true },
-        *does(): Tale {
-          yield* talk(['Youssef', "H. B. S. That's Dad."], ['Rania', 'He was wherever there was water.']);
-        },
-      },
+    });
+    yield* this.reach({ x: -4.2, y: 0, z: -13.7, near: 1.4, prompt: 'Look' });
+    hero.hold('calm', 0.3);
+    this.faces(-4.95, -13.7);
+    rania.goes(-3.1, -12.6);
+    rania.look = { x: -4.9, z: -13.7 };
+    this.eye.watch = { x: -4.95, y: 1.7, z: -13.7, much: 0.9 };
+    yield* this.talk(['Youssef', "H. B. S. That's Dad."], ['Rania', 'October 2016.'], ['Youssef', "That's the week he died."]);
+    yield* this.talk(['Rania', 'He walled this up. From out here.'], ['Youssef', 'And tonight it opened from in there.']);
+    yield* this.talk(
+      ['Youssef', 'You knew about the knocking.'],
+      ['Rania', 'I heard it on Tuesday. I wanted you to hear it, too.'],
+      ['Youssef', 'You could have called.'],
+      ['Rania', "You'd have said it's the pipes."],
     );
-    this.chat(['Rania', 'Somebody has left the lights on.'], ['Youssef', 'Red ones. How friendly.']);
-    yield* this.reach({ x: 0, y: 0, z: -11, near: 2.4, prompt: '' });
+    this.eye.watch = undefined;
+    hero.release();
+    rania.look = hero;
+    rania.follows(hero);
     hud.hint('Climb:  jump at something that is not higher than you can reach', 7);
     yield* this.reach({ x: 0, y: 0, z: -24.6, near: 2.2, prompt: '' });
     this.chat(['Rania', 'Listen. Three short, one long.'], ['Youssef', 'And then it breathes in.'], ['Rania', 'Then you go.']);
@@ -274,7 +299,7 @@ export default class Beneath extends Stage {
     for (const v of valves) v.update(1 / 60, false, 0);
     rania.look = hero;
     yield* this.drains(false);
-    yield* this.talk(['Rania', "You have Dad's hands."]);
+    yield* this.talk(['Rania', "You have Dad's hands."], ['Youssef', 'Did he close these, too?'], ['Rania', 'Every one of them.']);
     hero.hold('calm', 0.3);
     yield* wait(1.4);
     hero.release();
@@ -310,7 +335,17 @@ export default class Beneath extends Stage {
     rania.follows(hero);
     eye.back = -0.5;
     yield* this.reach({ x: 17.4, y: 0, z: -70, near: 1.9, prompt: '' });
-    this.chat(['Rania', "This isn't a tunnel any more."]);
+    yield* this.talk(
+      ['Rania', 'When Carthage burned, thousands hid down here.'],
+      ['Rania', 'They had a sign. Three short, one long: open, it is us.'],
+      ['Youssef', 'And?'],
+      ['Rania', 'Somebody had shut the door behind them. And did not come back.'],
+    );
+    yield* this.talk(
+      ['Youssef', 'So those things are…'],
+      ['Rania', "No. Those people are gone. That's mud."],
+      ['Rania', 'It lay beside them, and it learnt one thing: knock, and get out.'],
+    );
     yield* this.reach({ x: 23.6, y: 0, z: -71.4, near: 1.9, prompt: '' });
     rania.follows(undefined);
     yield* this.scene('cin-ch01-02', () => {

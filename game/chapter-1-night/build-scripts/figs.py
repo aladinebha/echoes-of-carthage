@@ -43,7 +43,7 @@ def build(fig,base,clips,out,grip=None):
         q={'bufferView':len(j['bufferViews'])-1,'componentType':5126,'count':len(a),'type':typ}
         if typ=='SCALAR': q['min']=[float(a.min())]; q['max']=[float(a.max())]
         j['accessors'].append(q); return len(j['accessors'])-1
-    anims=[]; roots={}
+    anims=[]; roots={}; rises={}
     for name,(src,t0,t1,how) in clips.items():
         s,move=(own,src[4:]) if src.startswith('old:') else (Source(f'{W}/act/{src}.anim.glb'),None)
         _,end=s.take(move,np.array([0.0])); t1=min(end,t1 or end); n=max(1,round((t1-t0)*FPS)); times=np.linspace(t0,t1,n+1)
@@ -59,7 +59,9 @@ def build(fig,base,clips,out,grip=None):
             k=np.linspace(0,1,len(times)); roots[name]=[[0,0],[round(float((hips[-1,0]-hips[0,0])*unit),3),round(float((hips[-1,2]-hips[0,2])*unit),3)]]
             hips[:,0]-=k*(hips[-1,0]-hips[0,0]); hips[:,2]-=k*(hips[-1,2]-hips[0,2]); hips[:,0]+=rest[0]-hips[:,0].mean(); hips[:,2]+=rest[2]-hips[:,2].mean()
         else: hips[:,0]+=rest[0]-x.mean(); hips[:,2]+=rest[2]-z.mean()
-        if 'air' in how: # the game says how high it is
+        if 'lift' in how: # it climbs out of something: how high it already is, for the game
+            y=smooth(hips[:,1],4); up=np.maximum.accumulate(np.clip(y-rest[1],0,None)); rises[name]=[round(float(a*unit),3) for a in up-up[-1]]; hips[:,1]-=up
+        elif 'air' in how: # the game says how high it is
             y=smooth(hips[:,1],3); hips[:,1]+=rest[1]*.97-y
         elif 'level' in how: hips[:,1]=np.minimum(hips[:,1],rest[1]*1.02)
         v[('Hips','translation')]=hips; ti=put(times-times[0],'SCALAR'); S=[];C=[]
@@ -96,8 +98,8 @@ def build(fig,base,clips,out,grip=None):
         if 'bufferView' in im: im['bufferView']=vm[im['bufferView']]
     while len(nd)%4: nd.append(0)
     j['accessors']=na; j['bufferViews']=nv; j['buffers'][0]['byteLength']=len(nd); t=json.dumps(j,separators=(',',':')).encode(); t+=b' '*(-len(t)%4)
-    open(out,'wb').write(struct.pack('<4sII',b'glTF',2,28+len(t)+len(nd))+struct.pack('<II',len(t),0x4E4F534A)+t+struct.pack('<II',len(nd),0x004E4942)+bytes(nd)); print(out,len(anims),os.path.getsize(out)); return roots
-H='root'
+    open(out,'wb').write(struct.pack('<4sII',b'glTF',2,28+len(t)+len(nd))+struct.pack('<II',len(t),0x4E4F534A)+t+struct.pack('<II',len(nd),0x004E4942)+bytes(nd)); print(out,len(anims),os.path.getsize(out)); RISES[fig]=rises; return roots
+H='root'; RISES={}
 HERO={
  'calm':('old:calm',0,None,''),'walk':('old:walk',0,None,''),'run':('old:run',0,None,''),
  'ready':('hero-89',0,None,''),'sprint':('hero-509',0,None,'drift'),
@@ -115,6 +117,7 @@ SILT={
  'idle':('old:idle',0,None,''),'walk':('old:walk',0,None,''),'drag':('silt-113',0,None,''),'run':('silt-16',0,None,''),
  'slam':('old:slam',0,None,H),'chop':('old:chop',0,None,H),'swipe':('silt-97',.3,2.0,H),'wild':('silt-99',.3,3.2,H),
  'hit':('old:hit',0,None,H),'flinch':('silt-156',0,None,H),'fall':('old:fall',0,None,H),'thrown':('silt-7',0,None,H+' air'),'down':('silt-187',0,None,H),'up':('silt-100',3.6,6.6,H),
+ 'climb':('silt-435',.55,3.3,H+' lift'),
  'scream':('silt-386',0,None,''),'shock':('silt-172',0,2.4,''),'hop':('silt-162',0,.95,H),
 }
 HERALD={
@@ -128,3 +131,19 @@ if __name__=='__main__':
     R['silt']=build('silt',f'{W}/silt-moves.glb',SILT,f'{o}/silt-moves.glb')
     R['herald']=build('herald',f'{W}/stand/herald-moves.glb',HERALD,f'{o}/herald-moves.glb')
     json.dump(R,open(f'{o}/roots.json','w'))
+    flat=lambda v:'[ '+', '.join(str(x) for p in v for x in (p if isinstance(p,list) else [p])).replace('-0.0,','0,')+' ]'
+    t='''/**
+ * The way of each movement over the ground, 30 times a second: to the side and ahead, in metres of the figure's own size. Written by figs.py out of
+ * the movements themselves; the figures play them on the spot, and the game moves them by this.
+ */
+export const WAY: Readonly<Record<string, Readonly<Record<string, readonly number[]>>>> = {
+'''
+    for f,m in R.items(): t+=f'  {f}: {{\n'+''.join(f"    '{k}': {flat(v)},\n" for k,v in m.items())+'  },\n'
+    t+='''};
+
+/** How far below the ground somebody still is who climbs out of something, 30 times a second. */
+export const RISE: Readonly<Record<string, Readonly<Record<string, readonly number[]>>>> = {
+'''
+    for f,m in RISES.items():
+        if m: t+=f'  {f}: {{\n'+''.join(f"    '{k}': {flat(v)},\n" for k,v in m.items())+'  },\n'
+    open('/root/r32scripts/night/roots.new.ts','w').write(t+'};\n')

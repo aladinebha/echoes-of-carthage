@@ -1,6 +1,7 @@
 import { audio, Behavior, cinematics, type Entity, math, rng, saves, vars, world } from 'retro32';
 import { apart, type Body } from './body';
-import { Eye } from './eye';
+import { type Card, owned, shows } from './cards';
+import { Eye, view } from './eye';
 import type { Field, Thing } from './field';
 import type { Foe } from './foe';
 import { Effects } from './fx';
@@ -13,8 +14,10 @@ import { Style } from './style';
 
 /** Somebody says something: who, in which colour, what, and for how many seconds. */
 export type Line = readonly [who: Who, words: string, seconds?: number];
-export type Who = 'Youssef' | 'Rania' | 'The Herald' | 'The Keeper' | 'Voices' | 'The radio' | 'The older Youssef';
+export type Who = '' | 'Youssef' | 'Rania' | 'A passenger' | 'The Herald' | 'The Keeper' | 'Voices' | 'The radio' | 'The older Youssef';
 const VOICE: Readonly<Record<Who, number>> = {
+  '': 0xf2efe8,
+  'A passenger': 0xd8d0c0,
   Youssef: 0x9fcbff,
   Rania: 0xffc68a,
   'The Herald': 0xff7a66,
@@ -44,6 +47,15 @@ export interface Offer extends Goal {
   readonly found?: boolean;
   /** Stays there afterwards, and can be done again. */
   readonly again?: boolean;
+}
+
+/** A view of a piece of film: from where, at what, for how long; `ends` is where it has gone at its end. */
+export interface Shot3 {
+  readonly from: readonly [number, number, number];
+  readonly to: readonly [number, number, number];
+  readonly fov?: number;
+  readonly seconds: number;
+  readonly ends?: readonly [readonly [number, number, number], readonly [number, number, number], number];
 }
 
 /** How far away somebody can be and still be locked on. */
@@ -189,6 +201,58 @@ export abstract class Stage extends Behavior implements Field {
     this.hud.shown = true;
     this.hero.release();
     this.eye.settle(this.hero.yaw);
+  }
+
+  /**
+   * A piece of film made of views, played here and now: each says from where, at what, how wide, and for how long, and where the camera is then. `beat`
+   * is asked in every step, with the number of the view and its seconds. Two presses skip it; what it changes in the world has to be done by `beat` or after it.
+   */
+  *film(shots: readonly Shot3[], beat?: (shot: number, t: number, before: number) => void): Tale {
+    const { hud, hero, eye, pad } = this;
+    hero.hold(hero.clip === 'ready' ? 'ready' : 'calm');
+    [hud.shown, this.goal, hud.prompt] = [false, undefined, ''];
+    let asked = 0;
+    const bot = this.number('bot') > 0;
+    film: for (const [i, s] of shots.entries()) {
+      for (let t = 0; t < s.seconds; t += 1 / 60) {
+        eye.still = view(s.from, s.to, s.fov ?? 0.85, s.ends, smooth(t / s.seconds));
+        beat?.(i, t, t - 1 / 60);
+        asked -= 1 / 60;
+        if (pad.want('use', 1) || pad.want('jump', 1) || (bot && t > 1)) {
+          if (asked > 0 || bot) break film;
+          asked = 3;
+        }
+        this.asks(asked);
+        yield;
+      }
+    }
+    this.asks(0);
+    eye.still = undefined;
+    hud.shown = true;
+    pad.forget();
+    hero.release();
+    eye.settle(hero.yaw);
+  }
+
+  private asks(much: number): void {
+    const t = world.find('Skip hint')?.text2D;
+    if (t) t.visible = much > 0;
+  }
+
+  /** A real place that can be looked at like a postcard. */
+  card(c: Card): void {
+    if (owned().includes(c)) return;
+    const stage = this;
+    this.offers.push({
+      ...{ x: c.x, y: 0, z: c.z, near: 2.2, prompt: 'Look around', found: false },
+      *does(): Tale {
+        stage.hud.shown = false;
+        yield* shows(c, stage.eye, (words) => stage.hud.say('', words, 0xf2efe8, 5));
+        stage.hud.say('', '', 0, 0);
+        stage.hud.shown = true;
+        stage.eye.settle(stage.hero.yaw);
+      },
+    });
   }
 
   /** A scene that begins when everything else of this step is done: what somebody does in the same step would otherwise lie over it. */

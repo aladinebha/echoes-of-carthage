@@ -5,7 +5,7 @@ sys.path.insert(0,'/root/r32scripts/echo7')
 import shape
 from shape import Room as Base,METRES
 G8='/home/user/meshy-work/g8/'; shape.O=G8
-METRES.update({'black':3,'clay':1,'page':1,'concrete':3,'pipe':1.2,'iron':1,'red':1,'yellow':1,'plate':1.2,'hut':2.2,'board':1,'stone':3,'dark':3,'paved':2.4,'round':1,'asphalt':5,'lamp':1,'cable':1,'brick':2,'rust':1,'white':1,'salt':3})
+METRES.update({'black':3,'clay':1,'page':1,'concrete':3,'pipe':1.2,'iron':1,'red':1,'yellow':1,'plate':1.2,'hut':2.2,'board':1,'stone':3,'dark':3,'paved':2.4,'round':1,'asphalt':5,'lamp':1,'cable':1,'brick':2,'rust':1,'white':1,'salt':3,'cloth':1,'leaf':1.4,'granite':1.2,'cast':1,'cane':.5,'pane':1,'poster':1,'steel':1,'sand':3,'green':1,'sign':1,'facade':3,'front':12,'shop':3,'grille':2.2,'slabs':4.8,'inside':3,'flag':1,'soil':1.5})
 class Room(Base):
     def __init__(s,name,cell=.2,far=2.6,depth=.8): super().__init__(name); s.cell,s.reach,s.deep=cell,far,depth
     def shade(s,**k): super().shade(cell=s.cell,far=s.reach,depth=s.deep)

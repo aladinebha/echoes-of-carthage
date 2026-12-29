@@ -14,6 +14,10 @@ class Game(Old):
     def picture(g,id,path,kind='texture',**more):
         b=open(path,'rb').read(); h=hashlib.sha256(b).hexdigest()[:32]; shutil.copy(path,f'{g.out}/assets/{h}.png'); g.j['files'][f'assets/{id}.png']=h
         g.j['assets']=[a for a in g.j['assets'] if a['id']!=id]+[{'id':id,'kind':kind,'source':f'assets/{id}.png',**more}]
+    def model(g,id,path):
+        "a mesh that a script has made"
+        b=open(path,'rb').read(); h=hashlib.sha256(b).hexdigest()[:32]; shutil.copy(path,f'{g.out}/assets/{h}.glb'); g.j['files'][f'assets/{id}/mesh.glb']=h
+        g.j['assets']=[a for a in g.j['assets'] if a['id']!=id]+[{'id':id,'kind':'mesh','source':f'assets/{id}/mesh.glb'}]
     def small(g,id,side,new=None):
         """the same picture with fewer points: for what stands far away, or shines softly"""
         from PIL import Image; a=next(a for a in g.j['assets'] if a['id']==id); I=Image.open(f"{g.out}/assets/{g.j['files'][a['source']]}.png"); w,h=I.size; t=g.out+'/small.png'; I.resize((side,round(h*side/w)),Image.LANCZOS).save(t,optimize=True); g.picture(new or id,t); os.remove(t)
@@ -38,7 +42,7 @@ class Stage(Scene):
         r=s.figure(lab,'herald',name,p,turn,clips,{'edge':.7,'glow':'rim-herald','glowStrength':.35,'gloss':.4,'relief':.5},.55,2.6); hand=s.below(r,'RightHand')
         w=s.add(name+' holds',hand,Transform3D={'position':[-2.4,12.5,-1.2],'rotation':[-0.19257,-0.15538,-0.05691,0.96723],'scale':[100,100,100]},Trail={'from':[0,-.1,1.05],'to':[0,.45,2.1],'seconds':.2,'color':'#ff5a40','playing':False}); s.built(name+' sluice','sluice',look={'lamp':{'tint':'#ff4a30','glowStrength':2.2},'iron':{'edge':.4}},parent=w); return r
     def silts(s,lab,n,glass=0):
-        clips=['idle','walk','slam','swipe','wild','hit','flinch','thrown','down','up']
+        clips=['idle','walk','slam','swipe','wild','hit','flinch','thrown','down','up','climb']
         for i in range(n): s.figure(lab,'silt',f'Siltbound {i+1}',(i*2,-60,0),0,clips,{'edge':.75,'glow':'rim-silt','glowStrength':.4,'gloss':.45,'relief':.5,'tint':'#e4ecf4'},.3,1.7)
     def glasses(s,lab,n):
         for i in range(n):
@@ -87,6 +91,10 @@ class Stage(Scene):
         s.picture2('Night',(0,0),'dot',scale=(82,46),layer=19); s.words2('Mark',(480,384),'serif',.62,'center','middle'); s.words2('Title',(480,146),'serif',.78,'center','middle'); s.words2('Title below',(480,196),'sans',.38,'center','middle')
         s.words2('Rows',(468,234),'sans',.38,'right','top'); s.words2('Values',(492,234),'bold',.38,'left','top'); s.picture2('Chosen',(480,300),'ground',scale=(.9,.32),layer=21)
         for i in range(10): s.words2(f'Choice {i+1}',(480,300+27*i),'sans',.36,'center','middle')
+    def frame(s):
+        """the white edge of a postcard"""
+        for i,(x,y,w,h) in enumerate(((0,0,960,26),(0,478,960,62),(0,0,26,540),(934,0,26,540))): s.picture2(f'Card edge {i+1}',(x,y),'dot',scale=(w/12,h/12),layer=19,tint='#f6f1e6')
+        s.words2('Card name',(40,508),'serif',.4,'left','middle'); s.words2('Card where',(920,508),'sans',.24,'right','middle')
     def place(s,id): return next(e for e in s.all if e['id']==id)['components']['Transform3D']
     def built(s,name,room,look={},at=None,turn=0,parent=None,thin=False):
         """everything that a script has modelled, one thing for each material; its walls too"""

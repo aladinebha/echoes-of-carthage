@@ -1,8 +1,11 @@
 import { audio, type Entity, math, rng } from 'retro32';
+import type { Body } from './body';
 import type { Field } from './field';
-import { Foe, type Harm } from './foe';
+import { Foe, type Harm, type Struck } from './foe';
 import { bearing, long, smooth, wrap } from './kit';
 import type { Blow } from './moves';
+import { RISE } from './roots';
+import { Way } from './way';
 
 /** Its three blows: from above, twice with the hands, and a throw of the whole body. */
 const SLAM: Harm = {
@@ -76,6 +79,7 @@ const NATURAL = 0.37;
 export class Silt extends Foe {
   readonly letter = 's';
   private side = 1;
+  private readonly path = new Way();
   private under = 0;
   private toX = 0;
   private toZ = 0;
@@ -84,6 +88,7 @@ export class Silt extends Foe {
   constructor(entity: Entity, field: Field, life = 58) {
     super(entity, field, 'silt', 0.9918, 0.42, 1.85, life);
     this.quietGlow = 0.4;
+    this.shape = entity.find('Body');
     this.away();
     this.doing = 'asleep';
   }
@@ -101,6 +106,52 @@ export class Silt extends Foe {
     this.next = rng.range(0.4, 1.4);
   }
 
+  private climbing = false;
+  private readonly shape: Entity | undefined;
+
+  /** Climbs out of a hole in the ground, hands first. */
+  climbs(x: number, z: number, yaw: number): void {
+    const { hero, fx } = this.field;
+    [this.life, this.row, this.side, this.climbing] = [this.most, 0, rng.chance(0.5) ? 1 : -1, true];
+    this.put(x + math.sin(yaw) * 0.25, hero.y > 0.5 ? hero.y : 0.05, z + math.cos(yaw) * 0.25, yaw);
+    this.begin('rises');
+    this.tall3(1);
+    this.play('climb', rng.range(1.25, 1.5), 0);
+    this.rooted = true;
+    this.deep(0);
+    fx.silt(x, this.y + 0.15, z, 18);
+    audio.play('rise', { at: this.entity, volume: 0.7, pitch: rng.range(0.8, 1) });
+    this.next = rng.range(0.3, 1.2);
+  }
+
+  /** How far below the ground its body still is at this moment of the climb. */
+  private deep(at: number): void {
+    const [way, t] = [RISE.silt?.climb, this.shape?.transform3D];
+    if (!way || !t) return;
+    const f = math.clamp(at * 30, 0, way.length - 1.001);
+    const i = Math.floor(f);
+    t.y = math.lerp(way[i] ?? 0, way[i + 1] ?? 0, f - i);
+  }
+
+  /** It can be struck as soon as its chest is out. Then it falls back to where it came from. */
+  override get solid(): boolean {
+    return super.solid || (this.climbing && this.doing === 'rises' && this.at > 1);
+  }
+
+  override take(b: Blow, by: Body, fromX = by.x, fromZ = by.z): Struck {
+    if (this.climbing && this.doing === 'rises') {
+      if (this.at <= 1) return 'missed';
+      this.life = 0;
+      this.bleeds(b, this.x, this.y + 0.8, this.z);
+      this.field.style.add('Back down', 30);
+      audio.play(b.sound, { at: this.entity, volume: 0.85 });
+      this.still = b.stop + 1;
+      this.ends();
+      return 'hit';
+    }
+    return super.take(b, by, fromX, fromZ);
+  }
+
   /** It grows out of the wet ground, and sinks back into it. */
   private tall3(much: number): void {
     const t = this.entity.transform3D;
@@ -108,6 +159,16 @@ export class Silt extends Foe {
   }
 
   protected override act(dt: number): void {
+    if (this.climbing && this.doing === 'rises') {
+      this.stop(dt);
+      this.deep(this.at);
+      if (this.at > 2.5) {
+        [this.climbing, this.rooted] = [false, false];
+        this.deep(9);
+        this.begin('comes');
+      }
+      return;
+    }
     if (this.doing === 'rises') {
       this.tall3(smooth(this.since / 0.75));
       if (this.since > 0.75) this.begin('comes');
@@ -133,8 +194,10 @@ export class Silt extends Foe {
     const ready = this.next <= 0 && Math.abs(this.off(hero.x, hero.z)) < 0.5;
     if (ready && gap < 3.1 && gap > 1.7 && turns.ask(this)) this.raise(LURCH);
     else if (ready && gap < 1.15 && turns.ask(this)) this.raise(rng.chance(0.5) ? SLAM : SWIPE);
-    else if (ready || gap > 2.6) this.goes(x, z, gap > 0.8 ? 1.15 : 0, dt, 'walk', NATURAL);
-    else {
+    else if (ready || gap > 2.6) {
+      const [wx, wz] = this.path.toward(this.x, this.y, this.z, hero.x, hero.y, hero.z, dt);
+      this.goes(wx, wz, gap > 0.8 ? 1.15 : 0, dt, 'walk', NATURAL);
+    } else {
       // It waits for its turn, and goes round him slowly.
       const [sx, sz] = [(-z / far) * this.side, (x / far) * this.side];
       const away = gap < 1.7 ? -0.9 : 0;
@@ -181,12 +244,22 @@ export class Silt extends Foe {
     audio.play('sink', { at: this.entity, volume: 0.7, pitch: rng.range(0.9, 1.1) });
   }
 
+  /** Somebody else has struck it down. */
+  breaks(): void {
+    this.life = 0;
+    this.climbing = false;
+    this.deep(9);
+    this.ends();
+  }
+
   protected dies(dt: number): void {
     this.stop(dt);
     const { fx } = this.field;
     if (this.since > 0.45) this.tall3(1 - smooth((this.since - 0.45) / 0.7));
     if (this.since > 0.5 && this.since - dt <= 0.5) fx.silt(this.x, this.y + 0.3, this.z, 36);
     if (this.since > 1.2) {
+      this.climbing = false;
+      this.deep(9);
       this.tall3(1);
       this.away();
     }

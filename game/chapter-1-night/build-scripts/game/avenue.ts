@@ -1,35 +1,50 @@
-import { audio, world } from 'retro32';
+import { audio, type Entity, math, vars, world } from 'retro32';
+import { CARDS } from './cards';
+import { Crowd, Runner, Traffic } from './crowd';
+import { view } from './eye';
 import { Friend } from './friend';
 import { GlassEcho } from './glass';
-import { bearing, before, PI, smooth, type Tale, until, wait } from './kit';
+import { bearing, before, long, PI, smooth, type Tale, until, wait } from './kit';
+import { Mouth } from './mouth';
 import { Page } from './page';
 import { Silt } from './silt';
 import { type Line, Stage } from './stage';
 import { Barrier, Cabinet, Mast, Waters } from './street';
 import { type Shot, shotsOf, Wisp } from './wisp';
 
-/** The piece of the avenue that the water has closed, and the corner of it where the building site is. */
-const AREA = { west: 10.2, east: 33.6, north: 135, south: 170.6, siteX: 23.5, siteZ: 159.5 } as const;
-/** The gate in the fence, and the shaft behind it. */
-const GATE = { x: 28, z: 160.2 } as const;
-const STEPS = ['', 'bar', 'three', 'echoes', 'wisps', 'last', 'after'] as const;
+/** The piece of Avenue de Paris with the stop Ibn Rachiq, and the piece in front of the theatre with the corner where the building site is. */
+const STOP = { west: -146, east: -100, north: 84.2, south: 100 } as const;
+const STEPS = { west: 10.2, east: 33.6, north: 135, south: 170.6, siteX: 23.5, siteZ: 159.5 } as const;
+/** How high the platforms are. */
+const HIGH = 0.28;
+/** Where the metro does not get any further. */
+const TRAM = { x: -97, z: 90.6, from: 70 } as const;
+const CHECKS = ['', 'begin', 'stop', 'bar', 'door', 'steps', 'last', 'after'] as const;
+type Where = 'walk' | 'stop' | 'steps' | 'open';
 
-/** A and B: the avenue at night. The invitation, and the first blood. */
+/** A and B: the avenue at night. An evening walk, the knock under the rails, and the first blood. */
 export default class Avenue extends Stage {
   private rania!: Friend;
-  private silts: Silt[] = [];
-  private echoes: GlassEcho[] = [];
-  private wisps: Wisp[] = [];
+  private mouths: Mouth[] = [];
   private shots: Shot[] = [];
   private street: { update(dt: number): void }[] = [];
-  private waters!: Waters;
-  private open = false;
-  /** The page with the name comes first: nothing to save before it. */
+  private runners: Runner[] = [];
+  private crowd2!: Crowd;
+  private traffic!: Traffic;
+  private stopWater!: Waters;
+  private stepWater!: Waters;
+  private where: Where = 'walk';
+  private tram: Entity | undefined;
+  private metro: Entity | undefined;
+  private metroX = -460;
+  private metroRuns = false;
+  /** Seconds until the pump strikes again; none when it stands still. */
+  private stroke = -1;
   protected override saves = false;
 
   protected ready(): void {
     this.can = { launch: false, echo: false, climb: false };
-    const every = <T>(name: string, make: (e: NonNullable<ReturnType<typeof world.find>>) => T): T[] => {
+    const every = <T>(name: string, make: (e: Entity) => T): T[] => {
       const all: T[] = [];
       for (let i = 1; i < 12; i += 1) {
         const e = world.find(`${name} ${i}`);
@@ -38,99 +53,228 @@ export default class Avenue extends Stage {
       return all;
     };
     this.shots = shotsOf(this);
-    this.silts = every('Siltbound', (e) => new Silt(e, this));
-    this.echoes = every('Glass Echo', (e) => new GlassEcho(e, this));
-    this.wisps = every('Echo Wisp', (e) => new Wisp(e, this, this.shots));
-    this.foes = [...this.silts, ...this.echoes, ...this.wisps];
-    const barriers = every('Barrier', (e) => new Barrier(e, this));
-    const mast = every('Floodlight', (e) => new Mast(e, this));
-    const box = every('Cabinet', (e) => new Cabinet(e, this));
-    this.things = [...barriers, ...mast, ...box, ...this.shots];
-    this.street = [...barriers, ...mast, ...box, ...this.shots];
-    this.waters = new Waters();
-    this.street.push(this.waters);
-    // They come up in the scene at the beginning.
-    this.waters.much = this.check ? 1 : 0;
+    this.foes = [
+      ...every('Siltbound', (e) => new Silt(e, this)),
+      ...every('Glass Echo', (e) => new GlassEcho(e, this)),
+      ...every('Echo Wisp', (e) => new Wisp(e, this, this.shots)),
+    ];
+    const pools = [
+      [-128.5, 94.4],
+      [-120, 90],
+      [-137, 92.6],
+      [15, 149.6],
+      [21, 143],
+      [27, 152],
+    ] as const;
+    this.mouths = every('Mouth', (e) => new Mouth(e, this, pools));
+    const things = [
+      ...every('Barrier', (e) => new Barrier(e, this)),
+      ...every('Floodlight', (e) => new Mast(e, this)),
+      ...every('Cabinet', (e) => new Cabinet(e, this)),
+      ...this.shots,
+      ...this.mouths,
+    ];
+    this.things = things;
+    [this.stopWater, this.stepWater] = [new Waters('Metro water'), new Waters('Water wall')];
+    [this.stopWater.much, this.stepWater.much] = [0, 0];
+    this.street = [...things, this.stopWater, this.stepWater];
+    [this.tram, this.metro] = [world.find('Tram'), world.find('Metro')];
     const r = world.find('Rania');
     if (!r) throw new Error('Rania is not here');
     this.rania = new Friend(r);
     this.rania.look = this.hero;
+    [this.crowd2, this.traffic] = [new Crowd(this.hero), new Traffic(this.hero)];
     audio.ambience('air-street', { fade: 2, volume: 0.6 });
   }
 
   override inside(x: number, z: number, radius: number): readonly [number, number] {
-    const { west, east, north, south, siteX, siteZ } = AREA;
-    let [ax, az] = [Math.min(east - radius, Math.max(west + radius, x)), Math.min(south - radius, Math.max(north + radius, z))];
-    if (this.open && ax > GATE.x - 1.2 && ax < GATE.x + 1.2 && az < 163.7) return [Math.min(GATE.x + 1.2 - radius, Math.max(GATE.x - 1.2 + radius, ax)), az];
-    if (ax > siteX - radius && az > siteZ - radius) {
-      // Out of the corner of the building site, the short way.
-      if (ax - siteX < az - siteZ) ax = siteX - radius;
-      else az = siteZ - radius;
+    const keep = (v: number, a: number, b: number): number => Math.min(b - radius, Math.max(a + radius, v));
+    if (this.where === 'stop') return [keep(x, STOP.west, STOP.east), keep(z, STOP.north, STOP.south)];
+    if (this.where === 'steps') {
+      let [ax, az] = [keep(x, STEPS.west, STEPS.east), keep(z, STEPS.north, STEPS.south)];
+      if (ax > STEPS.siteX - radius && az > STEPS.siteZ - radius) {
+        // Out of the corner of the building site, the short way.
+        if (ax - STEPS.siteX < az - STEPS.siteZ) ax = STEPS.siteX - radius;
+        else az = STEPS.siteZ - radius;
+      }
+      return [ax, az];
     }
-    return [ax, az];
-  }
-
-  /** What happens in the street while the scene at the beginning plays by itself. */
-  onCinematicEvent(name: string): void {
-    if (name === 'cracks') {
-      this.fx.shake(0.12, 0.6);
-      for (const [x, z] of [
-        [12.6, 143.6],
-        [17.9, 149.9],
-        [23.4, 156.8],
-      ] as const)
-        this.fx.dust(x, 0.1, z, 14);
-    }
-    if (name !== 'rise' && name !== 'fall') return;
-    for (const i of [1, 2]) {
-      const drops = world.find(`Drops going up ${i}`)?.particles;
-      if (drops) drops.playing = name === 'rise';
-    }
+    // The avenue from the clock to the theatre, and the piece of Avenue de Paris up to the stop.
+    if (x < -29 + radius && (this.hero.x < -28 || (z > STOP.north && z < STOP.south))) return [keep(x, STOP.west, 40), keep(z, STOP.north, STOP.south)];
+    return [keep(x, -29, 33.6), keep(z, -262, 212)];
   }
 
   protected override always(dt: number): void {
     for (const s of this.street) s.update(dt);
+    for (const r of this.runners) r.update(dt);
+    this.crowd2.update(dt);
+    this.traffic.update(dt);
     this.rania.update(dt);
+    this.pumps(dt);
+    if (this.metroRuns) {
+      this.metroX += 9 * dt;
+      const t = this.metro?.transform3D;
+      if (t) t.x = this.metroX;
+      if (this.metroX > 120) this.metroRuns = false;
+    }
+  }
+
+  private puts(e: Entity | undefined, x: number): void {
+    const t = e?.transform3D;
+    if (t) t.x = x;
   }
 
   protected *tale(): Tale {
-    const { hero, hud, rania } = this;
-    const from = Math.max(0, STEPS.indexOf(this.check as (typeof STEPS)[number]));
-    rania.put(30.2, 0, 162.9, bearing(-8, -8));
-    if (from === 0) {
+    const { hero, rania } = this;
+    const from = Math.max(0, CHECKS.indexOf(this.check as (typeof CHECKS)[number]));
+    if (from <= 1) {
       hero.carry(false);
-      if (!this.check && this.number('bot') === 0) yield* this.title();
-      yield* this.scene('cin-ch01-01', () => {
-        hero.put(20, 0.06, 154, bearing(-4, -8));
-        rania.put(30.2, 0, 162.9, bearing(-8, -8));
-        this.waters.much = 1;
-      });
-      yield* this.unarmed();
+      yield* this.evening(from === 0 && this.number('bot') === 0);
+      yield* this.rails();
     } else {
-      hero.put(20, 0.06, 154, bearing(-4, -8));
+      this.crowd2.empty();
+      this.traffic.empty();
+      this.puts(this.tram, TRAM.x);
+      this.lampsOut();
+      for (let i = 1; i < 5; i += 1) world.find(`Waiting ${i}`)?.teleport(0, -40, 0);
+    }
+    if (from <= 4) {
+      if (from > 1) {
+        this.where = 'stop';
+        hero.put(-109, HIGH + 0.04, 87, bearing(-10, 4));
+        rania.put(-107.4, HIGH, 86.2, bearing(-10, 4));
+        this.stopWater.much = 1;
+        if (from === 2) this.mouths[0]?.opens('sss', 1);
+        hero.carry(from > 2);
+        this.eye.settle(hero.yaw);
+        this.run(this.dawn(0.8));
+        yield* wait(0.8);
+      }
+      if (from <= 2) yield* this.unarmed();
+      this.take();
+      audio.music('battle', { fade: 1.5, volume: 0.55 });
+      if (from <= 3) yield* this.light();
+      if (from <= 4) yield* this.doors();
+      yield* this.leaves();
+    } else {
+      this.take();
+      hero.put(12, 0.06, 131, PI);
+      rania.put(13.4, 0, 130, PI);
+      hero.carry(true);
       this.eye.settle(hero.yaw);
       this.run(this.dawn(0.8));
-      yield* wait(0.8);
     }
-    audio.music('battle', { fade: 1.5, volume: 0.55 });
-    if (from <= 1) yield* this.first();
-    if (from <= 2) yield* this.three();
-    if (from <= 3) yield* this.mirrors();
-    if (from <= 4) yield* this.drops();
-    if (from <= 5) yield* this.all();
+    if (from <= 6) yield* this.steps(from === 6);
     this.keep('after');
-    hud.hint('', 0);
     yield* this.quiet();
   }
 
-  /** The name of the game over the empty walk, before anything has happened. */
+  private take(): void {
+    const m = world.find('Points iron')?.mesh;
+    if (m) m.visible = false;
+  }
+
+  // ---- the walk ----
+
+  private *evening(title: boolean): Tale {
+    const { hero, rania, eye, hud } = this;
+    hero.put(-0.95, 0.06, -240, 0);
+    rania.put(0.95, 0, -240.3, 0);
+    rania.look = { x: 2, z: -340 };
+    hero.hold('calm');
+    const first = [[0.5, 1.5, -231.5], [0.6, 4.6, -300], 0.86] as const;
+    eye.still = view(first[0], first[1], first[2]);
+    if (title) yield* this.title();
+    else this.run(this.dawn(1));
+    hud.shown = false;
+    this.run(
+      this.talk(
+        ['Youssef', 'You said ten minutes.'],
+        ['Rania', 'And?'],
+        ['Youssef', "It's been forty."],
+        ['Rania', "You're getting good at counting."],
+        ['Youssef', "I'm getting good at regretting things."],
+      ),
+    );
+    yield* this.film([
+      { from: first[0], to: first[1], fov: first[2], seconds: 2.6, ends: [[0.4, 1.55, -234.4], [0.2, 2.6, -262], 0.8] },
+      { from: [-3.2, 1.55, -243.4], to: [0.1, 1.35, -240.1], fov: 0.72, seconds: 3.4, ends: [[-2.6, 1.5, -243.6], [0.2, 1.4, -240.1], 0.66] },
+    ]);
+    hero.yaw = PI;
+    eye.settle(PI, 0.1);
+    this.keep('begin');
+    rania.look = hero;
+    rania.walksWith(hero);
+    hud.task('Walk with Rania to the metro', 8);
+    hud.hint('Walk:  W A S D,  the arrows,  or the left stick.   Look:  the mouse or the right stick', 8);
+    for (const c of CARDS.slice(0, 4)) this.card(c);
+    this.run(this.walks());
+    yield* this.reach({ x: 0, y: 0, z: 88, near: 5, prompt: '' });
+    this.metroRuns = true;
+    this.metroX = -150;
+    yield* this.reach({ x: -34, y: 0, z: 97.6, near: 5, prompt: '' });
+    yield* this.reach({ x: -108.6, y: HIGH, z: 86.9, near: 1.6, prompt: '' });
+  }
+
+  /** What they talk about on the way. Each talk belongs to a place. */
+  private *walks(): Tale {
+    const { hero } = this;
+    const at: readonly (readonly [number, readonly Line[]])[] = [
+      [
+        -212,
+        [
+          ['Rania', 'He walked this every evening. Clock to cathedral.'],
+          ['Youssef', 'I know. I was always too slow for him.'],
+          ['Rania', 'Ten years tonight.'],
+        ],
+      ],
+      [
+        -128,
+        [
+          ['Youssef', 'Three days of rain. Where does it all go?'],
+          ['Rania', "Into the cellars. They've been pumping at the theatre since morning."],
+        ],
+      ],
+      [
+        -52,
+        [
+          ['Rania', 'Look around. You live here and never look.'],
+          ['Youssef', 'I look. Mostly for the metro.'],
+        ],
+      ],
+      [
+        28,
+        [
+          ['Rania', 'In old times the lake came up to here.'],
+          ['Youssef', 'And now?'],
+          ['Rania', "Now there's a metro on top."],
+        ],
+      ],
+    ];
+    for (const [z, lines] of at) {
+      yield* until(() => hero.z > z);
+      yield* until(() => !this.hud.talking);
+      this.chat(...lines);
+    }
+  }
+
+  /** The name of the game over the clock tower, before anything has happened. */
   private *title(): Tale {
     const [page, { eye, hud }] = [new Page(), this];
     hud.shown = false;
-    this.hero.hold();
     world.look.fadeColor = 0x04060cff;
+    const lines = [
+      'In the spring of 146 BC, Carthage burned for seventeen days.',
+      'Those who could not flee hid under the ground.',
+      'Nobody came back to open the door.',
+      'Tunis, tonight.',
+    ];
+    const drift = (t: number): void => {
+      eye.still = view([0.5 + math.sin(t * 0.1) * 0.25, 1.5, -231.5], [0.6, 4.6, -300], 0.86);
+    };
+    let all = 0;
     for (let t = 0; ; t += 1 / 60) {
-      eye.still = { x: -1.6, y: 1.5, z: 196, yaw: PI, pitch: -0.06, fov: 0.86 };
+      drift(t);
       world.look.fade = 1 - smooth(t / 1.6);
       page.heading('ECHOES OF CARTHAGE', 'Chapter I:  The Night That Never Ended', smooth((t - 0.6) / 1.2));
       if (t > 1.8) break;
@@ -144,25 +288,143 @@ export default class Avenue extends Stage {
       page.heading('ECHOES OF CARTHAGE', 'Chapter I:  The Night That Never Ended', 1);
     }
     page.fresh();
-    this.keep('begin');
     for (let t = 0; t < 1; t += 1 / 50) {
       world.look.fade = smooth(t);
       page.heading('ECHOES OF CARTHAGE', 'Chapter I:  The Night That Never Ended', 1 - smooth(t));
       yield;
     }
     page.heading('', '', 0);
-    eye.still = undefined;
+    // What happened once, white on black. Any button goes on.
+    for (const words of lines) {
+      for (let t = 0; t < 3.6; t += 1 / 60) {
+        page.heading('', words, smooth(t / 0.6) * (1 - smooth((t - 3) / 0.6)));
+        world.look.fade = 1;
+        all += 1 / 60;
+        yield;
+        if (t > 0.4 && (this.pad.want('use', 1) || this.pad.want('light', 1) || this.pad.want('jump', 1))) break;
+      }
+    }
+    page.heading('', '', 0);
+    drift(all * 0);
+    this.run(this.dawn(1.4));
+  }
+
+  // ---- the stop ----
+
+  private lampsOut(): void {
+    for (let i = 1; i < 200; i += 1) {
+      const e = world.find(`Light ${i}`);
+      const t = e?.transform3D;
+      if (e?.light && t && t.x < -34) e.light.intensity = 0.25;
+    }
+  }
+
+  /** A knock from below, the lamps, the metro, and what comes up between the rails. */
+  private *rails(): Tale {
+    const { hero, rania, fx } = this;
+    this.offers = [];
+    rania.goes(-107, 86.6);
+    hero.hold('calm');
+    this.faces(-108.6, 95);
+    yield* this.talk(['Youssef', "There's my metro. Goodnight."], ['Rania', 'Be quiet. Listen.']);
+    yield* this.knocks();
+    yield* wait(0.5);
+    yield* this.talk(
+      ['Youssef', "That's how Dad knocked. When he'd forgotten his key."],
+      ['Rania', 'Every evening.'],
+      ['Youssef', "Rania. Dad's been dead for ten years."],
+      ['Rania', "I know. So who's knocking?"],
+    );
+    const lamps: { e: Entity; x: number; was: number }[] = [];
+    for (let i = 1; i < 200; i += 1) {
+      const e = world.find(`Light ${i}`);
+      const t = e?.transform3D;
+      if (e?.light && t && t.x < -34) lamps.push({ e, x: t.x, was: e.light.intensity });
+    }
+    const mouth = this.mouths[0];
+    const once = (t: number, was: number, at: number, what: () => void): void => {
+      if (was < at && t >= at) what();
+    };
+    this.puts(this.tram, TRAM.from);
+    yield* this.film(
+      [
+        { from: [-103.5, 1.5, 95.6], to: [-60, 3.2, 90], fov: 0.8, seconds: 3.4, ends: [[-104.5, 1.4, 95.2], [-60, 2.6, 91], 0.72] },
+        { from: [-121.5, 0.55, 93.6], to: [-100, 1.6, 90.6], fov: 0.95, seconds: 2.6, ends: [[-122, 0.5, 93.9], [-104, 1.5, 90.8], 0.85] },
+        { from: [-116.4, 0.7, 94.6], to: [-124, 0.6, 92.2], fov: 0.8, seconds: 4.2, ends: [[-117.4, 1, 94.4], [-124, 1.25, 92.2], 0.62] },
+        { from: [-112.6, 1.6, 89.6], to: [-108.6, 1.5, 86.9], fov: 0.72, seconds: 2.4, ends: [[-112.2, 1.6, 89.4], [-108.6, 1.55, 86.9], 0.66] },
+      ],
+      (shot, t, was) => {
+        if (shot === 0) {
+          for (const l of lamps) if (l.e.light) l.e.light.intensity = t * 34 > l.x + 140 ? 0.25 : l.was;
+          this.puts(this.tram, math.lerp(TRAM.from, 0, t / 3.4));
+          once(t, was, 0.5, () => audio.play('spark', { volume: 0.7 }));
+          once(t, was, 1.6, () => audio.play('sparks', { volume: 0.6 }));
+        } else if (shot === 1) {
+          this.lampsOut();
+          this.puts(this.tram, math.lerp(-8, TRAM.x, 1 - (1 - t / 2.6) * (1 - t / 2.6)));
+          once(t, was, 0.3, () => audio.play('scrape', { volume: 1 }));
+          if (t < 2.2) fx.sparks(-112.5, 0.15, 89.9, 2);
+        } else {
+          this.puts(this.tram, TRAM.x);
+          if (shot === 2) {
+            once(t, was, 0.4, () => mouth?.opens('sss', 1));
+            once(t, was, 0.05, () => audio.play('drum', { volume: 1, pitch: 0.75 }));
+          } else once(t, was, 0.4, () => this.chat(['Youssef', 'No. No, no. Absolutely not.']));
+        }
+      },
+    );
+    this.lampsOut();
+    this.puts(this.tram, TRAM.x);
+    if (mouth?.doing === 'shut') mouth.opens('sss', 1);
+    this.crowd2.flee(-122, 92);
+    this.traffic.closed = true;
+    this.waiters();
+    this.where = 'stop';
+    this.run(this.rises(this.stopWater));
+    rania.look = hero;
+    this.keep('stop');
+  }
+
+  /** Whoever stood at the stop runs, straight through the water. It lets them. */
+  private waiters(): void {
+    for (let i = 1; i < 5; i += 1) {
+      const e = world.find(`Waiting ${i}`);
+      const t = e?.transform3D;
+      if (e && t)
+        this.runners.push(
+          new Runner(e, [
+            [t.x, t.z],
+            [-104, t.z < 92 ? 86 : 97.4],
+            [-60, t.z < 92 ? 88 : 97],
+          ]),
+        );
+    }
+  }
+
+  private *rises(w: Waters): Tale {
+    audio.play('splash', { volume: 0.9 });
+    for (let t = 0; t < 1.4; t += 1 / 60) {
+      w.much = smooth(t / 1.4);
+      yield;
+    }
+    w.much = 1;
+  }
+
+  private *falls2(w: Waters): Tale {
+    for (let t = 0; t < 1.6; t += 1 / 60) {
+      w.much = 1 - smooth(t / 1.6);
+      yield;
+    }
+    w.much = 0;
   }
 
   /** The first of them, and nothing in his hands: he can only step aside, until he has something. */
   private *unarmed(): Tale {
     const { hero, hud, rania } = this;
-    const [one] = this.silts;
-    if (!one) return;
-    one.wake(17.5, 148.5);
-    this.chat(['Rania', "Don't let it touch you!"], ['Youssef', 'That was the plan!']);
-    rania.act('look', 2);
-    yield* wait(0.8);
+    yield* until(() => this.fighting);
+    yield* wait(0.6);
+    this.chat(['Youssef', 'They walked right past you!'], ['Rania', 'They only want you!'], ['Youssef', "I'm flattered!"]);
+    rania.goes(-105.4, 86);
     hud.hint('Dodge:  Shift  or  B,  and the way you want to go', 8);
     let stepped = 0;
     let was = '';
@@ -171,146 +433,233 @@ export default class Avenue extends Stage {
       was = hero.doing;
       return stepped >= 2;
     });
-    this.chat(['Rania', 'The fence! There is a loose bar!'], ['Youssef', 'A loose bar. Of course.']);
+    this.chat(['Rania', 'The points iron! On the other platform!']);
     hud.hint('Interact:  E,  Enter  or  LT,  where something can be done', 9);
-    yield* this.reach({ x: 25.2, y: 0, z: 159.2, near: 1.5, prompt: 'Take the bar' });
+    yield* this.reach({ x: -113.2, y: HIGH, z: 96.8, near: 1.6, prompt: 'Take the points iron' });
     hero.hold('pick', 0.1);
     hero.safe = 2;
     yield* wait(0.45);
-    const loose = world.find('Loose bar')?.mesh;
-    if (loose) loose.visible = false;
+    this.take();
     hero.carry(true);
-    this.fx.sparks(25.2, 1, 159.6, 12);
+    this.fx.sparks(-113.2, 1, 96.2, 12);
     audio.play('clang', { at: hero.entity, volume: 0.7, pitch: 1.1 });
     yield* wait(0.35);
     hero.release();
+    this.chat(['Youssef', "What's this for?"], ['Rania', 'Moving the points.'], ['Youssef', 'Not tonight.']);
     this.keep('bar');
   }
 
-  private *first(): Tale {
+  /** They come where a light burns. So the light has to go out. */
+  private *light(): Tale {
     const { hud } = this;
-    const [one] = this.silts;
-    const loose = world.find('Loose bar')?.mesh;
-    if (loose) loose.visible = false;
-    if (one && one.doing === 'asleep') one.wake(17.5, 148.5);
+    const mouth = this.mouths[0];
+    if (!mouth) return;
+    if (mouth.doing === 'shut') mouth.opens('sss', 1);
     hud.hint('Strike:  left mouse button,  J  or  X.   Three in a row belong together', 9);
+    yield* before(16, () => this.standing === 0 && mouth.left < 2);
+    this.chat(['Rania', 'The light in its hand! They come where it burns!'], ['Youssef', 'Then I put it out.']);
+    hud.task('Put out the lamp', 10);
+    this.goal = { x: mouth.x, y: 0, z: mouth.z, near: 1, prompt: '', strike: true };
+    yield* until(() => mouth.over);
+    this.goal = undefined;
     yield* until(() => this.standing === 0);
-    this.chat(['Youssef', "It's mud. I hit mud."], ['Rania', 'It hit back.']);
-    yield* wait(1.4);
-    hud.hint('Lock on:  Q,  middle mouse button  or  RB.   It keeps one of them in view', 8);
-    yield* this.flood('ss', 2);
-    this.keep('three');
+    yield* wait(0.6);
+    yield* this.talk(['Rania', 'That lamp is Punic. More than two thousand years old.'], ['Youssef', 'And?'], ['Rania', "It's still warm."]);
+    this.keep('door');
     this.mend(25);
-    yield* wait(1.2);
   }
 
-  /** Many of them, and what stands in the street helps. */
-  private *three(): Tale {
-    const { hud } = this;
-    this.run(this.flood('sssss', 3));
-    yield* wait(1.2);
-    hud.hint('Heavy blow:  right mouse button,  K  or  Y.   Hold it, and it gets heavier', 8);
-    yield* wait(5);
-    this.chat(['Rania', 'The barriers have wheels! Push one into them!'], ['Youssef', 'You could have said that earlier.']);
-    yield* until(() => this.standing === 0);
-    yield* wait(1);
-    this.keep('echoes');
-    this.mend(30);
-  }
-
-  /** The second kind: fast, and what is red cannot be stopped with a bar. */
-  private *mirrors(): Tale {
-    const { hud, echoes } = this;
+  /** People are shut in the metro. Then two more holes, and the second kind. */
+  private *doors(): Tale {
+    const { hero, hud } = this;
+    this.chat(['A passenger', 'The door! Please, the door!']);
+    hud.task('Lever the door of the metro open', 10);
+    yield* this.reach({ x: -108.2, y: 0, z: 92.6, near: 1.5, prompt: 'Lever the door open' });
+    this.faces(-108.2, 90);
+    hero.hold('pick', 0.1);
+    audio.play('creak', { at: hero.entity, volume: 0.9 });
+    this.fx.sparks(-108.2, 1.2, 91.9, 16);
+    yield* wait(0.9);
+    hero.release();
+    for (let i = 1; i < 4; i += 1) {
+      const e = world.find(`Passenger ${i}`);
+      if (!e) continue;
+      this.runners.push(
+        new Runner(e, [
+          [-108.2, 91.8],
+          [-106.5, 94 + i * 0.6],
+          [-99, 95 + i * 0.5],
+          [-55, 96],
+        ]),
+      );
+      if (i === 2) this.chat(['A passenger', "Your sister! She's still in there!"], ['Youssef', "I know. She won't leave."]);
+      yield* wait(0.8);
+    }
     yield* this.knocks();
-    echoes[0]?.wake(11.2, 146);
-    this.eye.watch = { x: 11.2, y: 1.2, z: 146, much: 1 };
-    yield* wait(1.1);
+    const [, b, c] = this.mouths;
+    b?.opens('sssgs', 3, 2);
+    yield* wait(1.5);
+    hud.hint('Lock on:  Q,  middle mouse button  or  RB.   It keeps one of them in view', 8);
+    yield* before(20, () => (b?.left ?? 0) < 2 && this.standing < 2);
+    c?.opens('gsgsg', 3, 2);
+    this.eye.watch = { x: c?.x ?? 0, y: 1.2, z: c?.z ?? 0, much: 1 };
+    yield* wait(1.2);
     this.eye.watch = undefined;
     this.chat(['Youssef', 'That one looks like me.'], ['Rania', 'It runs better.']);
     hud.hint('Red light:  no bar stops that.   Dodge to the side at the last moment', 9);
-    yield* until(() => this.standing === 0);
-    yield* wait(0.8);
-    this.run(this.flood('gsgs', 3, 5, 8));
-    yield* wait(2.5);
-    hud.hint('Guard:  F  or  LB.   Hold it early.   Press it at the last moment, and a pale blow is turned aside', 8);
-    yield* until(() => this.standing === 0);
+    yield* this.out([b, c]);
     yield* wait(1);
-    this.keep('wisps');
-    this.mend(30);
+    this.mend(40);
   }
 
-  /** The third: out of reach, until he comes to them, or sends back what they throw. */
-  private *drops(): Tale {
-    const { hud } = this;
-    this.run(this.flood('wswsws', 4, 5, 8));
-    yield* wait(1.4);
-    this.chat(['Rania', "Above you! It's gathering something!"], ['Youssef', 'They throw things now?']);
-    hud.hint('Meet a drop with the bar, and it flies back', 8);
-    yield* before(9, () => this.standing === 0);
-    if (this.standing > 0) {
-      this.chat(['Rania', 'That box is live! Get them close to it!'], ['Youssef', 'Now you tell me.']);
-      hud.hint('Strike the cabinet when they stand in the puddle', 7);
+  /** Until these lamps are out and nobody is left. The light of the goal stands on the nearest one that still burns. */
+  private *out(mouths: readonly (Mouth | undefined)[]): Tale {
+    for (;;) {
+      const left = mouths.filter((m): m is Mouth => m !== undefined && !m.over);
+      if (left.length === 0 && this.standing === 0) break;
+      const { hero } = this;
+      const far = (m: Mouth): number => long(m.x - hero.x, m.z - hero.z);
+      const near = left.filter((m) => m.ready).sort((p, q) => far(p) - far(q))[0];
+      this.goal = near ? { x: near.x, y: 0, z: near.z, near: 1, prompt: '', strike: true } : undefined;
+      yield;
     }
-    yield* until(() => this.standing === 0);
-    yield* wait(1);
-    this.keep('last');
-    this.mend(35);
+    this.goal = undefined;
   }
 
-  /** Everybody. */
-  private *all(): Tale {
-    const { hud } = this;
-    yield* this.knocks();
-    this.run(this.flood('ssgswsgws', 4, 4, 8));
-    yield* wait(6);
+  /** It comes where he is. So they go where nobody is. */
+  private *leaves(): Tale {
+    const { hero, rania, hud } = this;
+    audio.music(undefined, { fade: 3 });
+    yield* this.talk(
+      ['Youssef', 'It comes where I am.'],
+      ['Rania', 'Yes.'],
+      ['Youssef', "There's a whole city here."],
+      ['Rania', "Then let's go where nobody is."],
+    );
+    this.run(this.falls2(this.stopWater));
+    this.where = 'open';
+    this.crowd2.empty();
+    this.traffic.empty();
+    yield* this.knocks(0.55);
+    rania.follows(hero);
+    this.chat(['Rania', 'The pump at the theatre. Three short, one long.'], ['Youssef', 'Somebody should switch that off.']);
+    hud.task('Go to the theatre', 10);
+    yield* this.reach({ x: -60, y: 0, z: 97, near: 6, prompt: '' });
+    yield* this.reach({ x: -16, y: 0, z: 98.4, near: 6, prompt: '' });
+    yield* this.reach({ x: 12, y: 0, z: 130, near: 4, prompt: '' });
+  }
+
+  // ---- the theatre ----
+
+  /** The pump beats three times short, once long. With the long one, whoever is in the holes is pushed out. */
+  private pumps(dt: number): void {
+    if (this.stroke < 0) return;
+    this.stroke += dt;
+    const beat = [0, 0.34, 0.68, 1.3] as const;
+    for (const [i, at] of beat.entries()) {
+      if (!(this.stroke >= at && this.stroke - dt < at)) continue;
+      const long = i === 3;
+      audio.play('drum', { at: { x: 31.6, y: 1, z: 163.8 }, volume: long ? 1 : 0.7, pitch: long ? 0.75 : 1, far: 60 });
+      if (!long) continue;
+      this.fx.shake(0.06, 0.4);
+      this.fx.water(31.6, 0.6, 163.8, 10);
+      for (const m of this.mouths.slice(3)) if (m.lets()) break;
+    }
+    if (this.stroke > (this.standing < 2 ? 2.6 : 4.4)) this.stroke = 0;
+  }
+
+  private *steps(late: boolean): Tale {
+    const { hero, rania, hud } = this;
+    const [a, b, c] = this.mouths.slice(3);
+    this.keep(late ? 'last' : 'steps');
+    this.where = 'steps';
+    hero.x = Math.max(hero.x, STEPS.west + 0.5);
+    this.run(this.rises(this.stepWater));
+    rania.goes(27.9, 158.8, true);
+    this.gates();
+    audio.music('battle', { fade: 1.5, volume: 0.6 });
+    for (const m of [a, b, c]) if (m) m.paced = true;
+    if (!late) {
+      a?.opens('ssgsss', 3, 2);
+      this.stroke = 0;
+      this.chat(['Rania', "The pump drives them up! I'll switch it off!"], ['Youssef', 'Take your time!']);
+      hud.hint('Heavy blow:  right mouse button,  K  or  Y.   Hold it, and it gets heavier', 8);
+      yield* wait(5);
+      rania.goes(30.2, 164.9);
+      yield* before(26, () => (a?.over ?? true) && this.standing < 2);
+      b?.opens('wsgwsg', 3, 2);
+      this.chat(['Rania', 'The switch is stuck! Keep them off me!'], ['Youssef', "They're not ON you!"]);
+      hud.hint('Guard:  F  or  LB.   Hold it early.   Press it at the last moment, and a pale blow is turned aside', 8);
+      yield* before(30, () => (b?.over ?? true) && this.standing < 2);
+      this.chat(['Rania', 'The barriers have wheels! Push one into them!'], ['Youssef', 'You could have said that earlier.']);
+      yield* this.out([a, b]);
+      this.keep('last');
+      this.mend(35);
+      yield* wait(1);
+    } else {
+      for (const m of [a, b]) m?.lies();
+      this.stroke = 0;
+    }
+    c?.opens('sgwssgsgs', 4, 3);
+    yield* wait(3);
     this.chat(['Rania', "The mast! It won't stand much longer!"], ['Youssef', 'Neither will I!']);
     hud.hint('Two blows bring the mast down.   Mind where it falls', 7);
+    yield* before(120, () => c?.over ?? true);
+    // She gets it off: what is still down there stays there, and what is up here has nothing left that drives it.
+    this.goal = undefined;
+    this.stroke = -1;
+    this.chat(['Rania', 'Got it!']);
+    audio.play('sink', { volume: 1, pitch: 0.5 });
+    c?.breaks();
+    for (const f of this.foes) if (f.solid) f.life = Math.min(f.life, 1);
     yield* until(() => this.standing === 0);
     world.pace(0.3, 0.7);
   }
 
   /** Three short, one long. */
-  private *knocks(): Tale {
+  private *knocks(loud = 1): Tale {
     for (const after of [0.32, 0.32, 0.55, 0.9]) {
-      audio.play('drum', { volume: after > 0.8 ? 1 : 0.75, pitch: after > 0.8 ? 0.75 : 1 });
-      this.fx.shake(after > 0.8 ? 0.08 : 0.04, after);
+      audio.play('drum', { volume: (after > 0.8 ? 1 : 0.75) * loud, pitch: after > 0.8 ? 0.75 : 1 });
+      audio.play('knock', { volume: 0.8 * loud, pitch: after > 0.8 ? 0.8 : 1 });
+      this.fx.shake((after > 0.8 ? 0.08 : 0.04) * loud, after);
       yield* wait(after);
     }
   }
 
-  /** Nobody is left. What lies in the mud, and then the way down. */
+  /** Nobody is left, the pump stands still, and it knocks all the same. */
   private *quiet(): Tale {
-    const { hero, rania } = this;
+    const { hero, rania, hud } = this;
+    this.where = 'steps';
+    this.gates();
+    for (const m of this.mouths) m.lies();
     audio.music(undefined, { fade: 3 });
     this.mend(100);
+    rania.goes(24.6, 157.8);
+    this.run(this.falls2(this.stepWater));
     yield* wait(1.6);
-    this.left('Lost shoe', 1.3, ['Youssef', 'A shoe. Somebody walked home on one foot.']);
-    this.left('Lost glasses', 1.3, ['Youssef', 'Glasses. Not even broken.']);
-    this.left('Lost ticket', 1.3, ['Youssef', 'A tram ticket. Punched in October 2016.']);
-    this.chat(['Youssef', 'Is that all?']);
-    yield* wait(2.4);
-    yield* this.knocks();
-    this.chat(['Youssef', 'I take it back.']);
-    yield* wait(0.8);
-    yield* this.gate();
-    yield* this.reach({ x: 28, y: 0, z: 161.6, near: 1.6, prompt: '' });
-    rania.goes(29.7, 163.2);
-    this.faces(28, 165);
-    hero.hold('calm');
-    yield* this.talk(['Youssef', 'Tell me you saw that.'], ['Rania', 'I saw that.'], ['Youssef', 'Good. I was hoping it was only me.']);
-    rania.look = { x: 28, z: 165.5 };
-    rania.act('bend', 3);
-    yield* this.talk(['Rania', 'It comes from down there.'], ['Youssef', 'Then we go the other way.']);
-    rania.look = hero;
-    yield* this.talk(['Rania', "Youssef. It's Mum's signal."]);
-    hero.release();
-    yield* this.reach({ x: 28, y: 0, z: 163.4, near: 1.5, prompt: 'Climb down' });
-    this.chat(['Youssef', 'Ten minutes.']);
-    yield* wait(0.7);
-    yield* this.leave('beneath');
+    this.left(
+      'Lost bead',
+      1.4,
+      ['Youssef', 'A bead. With a face on it.'],
+      ['Rania', 'Glass, from Carthage. People wore them against bad luck.'],
+      ['Youssef', "It didn't work."],
+    );
+    this.left('Lost key', 1.4, ['Youssef', 'A key.'], ['Rania', "They locked up. They thought they'd be back."]);
+    const theatre = CARDS.find((c) => c.id === 'theatre');
+    if (theatre) this.card(theatre);
+    this.chat(['Youssef', "It's off. So that was that."]);
+    yield* wait(3.2);
+    yield* this.knocks(0.7);
+    yield* this.talk(['Youssef', 'I take it back.'], ['Rania', "That wasn't the pump."], ['Youssef', 'Where?'], ['Rania', 'Further west. By the old gate.']);
+    this.where = 'open';
+    rania.follows(hero);
+    this.chat(['Youssef', 'Ten minutes.'], ['Rania', 'Ten minutes.']);
+    hud.task('Go west, to the cathedral and the old gate', 10);
+    yield* this.reach({ x: 0, y: 0, z: 200, near: 6, prompt: '' });
+    yield* this.leave(String(vars.get('test')) === 'old' ? 'beneath' : 'gate');
   }
 
-  /** Something that one of them has left in the mud. */
+  /** Something that lies in the mud. */
   private left(name: string, near: number, ...lines: Line[]): void {
     const [t, m] = [world.find(name)?.transform3D, world.find(name)?.mesh];
     if (!t || !m) return;
@@ -327,21 +676,9 @@ export default class Avenue extends Stage {
     });
   }
 
-  /** She gets the gate open, and the plate slides off the shaft. */
-  private *gate(): Tale {
-    const [gate, lid, wall] = [world.find('Gate')?.transform3D, world.find('Lid')?.transform3D, world.find('Gate wall')];
-    audio.play('creak', { at: { x: 28, y: 1, z: 160 }, volume: 0.9 });
-    this.rania.goes(29.4, 161.4);
-    const [turn, x] = [gate?.yaw ?? 0, lid?.x ?? 0];
-    this.eye.watch = { x: 28, y: 1.2, z: 161, much: 1 };
-    for (let t = 0; t < 1; t += 1 / 80) {
-      if (gate) gate.yaw = turn + 1.9 * t * t * (3 - 2 * t);
-      if (lid) lid.x = x - 2.1 * t;
-      yield;
-    }
-    wall?.destroy();
-    this.open = true;
-    this.eye.watch = undefined;
-    this.chat(['Rania', 'Youssef! Over here!']);
+  /** The gate of the site stands open for her. */
+  private gates(): void {
+    const g = world.find('Gate')?.transform3D;
+    if (g) g.yaw = 1.9;
   }
 }
