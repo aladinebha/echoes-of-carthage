@@ -7602,7 +7602,7 @@ var ThinThings = class {
       const had = this.all.find((o) => Math.abs(o.x - x) < 0.01 && Math.abs(o.z - z) < 0.01);
       if (had) had.parts.push(e);
       else {
-        const [w, d] = e.name.startsWith("Shelter") ? [3.3, 1.1] : e.name.startsWith("Stop name") ? [1, 0.05] : [0.1, 0.1];
+        const [w, d] = e.name.startsWith("Shelter") ? [3.3, 1.1] : e.name.startsWith("Stop name") ? [1, 0.05] : e.name.startsWith("Clipped") || e.name.startsWith("Palm") ? [0.28, 0.28] : [0.1, 0.1];
         this.all.push({ parts: [e], x, z, w, d, away: false });
       }
     }
@@ -9620,7 +9620,7 @@ var WAY2 = [
   ["avenue", ["", "begin", "bar", "stop", "door", "steps", "last", "after"]],
   ["gate", ["", "france", "gate"]],
   ["beneath", [""]],
-  ["chamber", ["", "echo", "herald", "second", "third"]],
+  ["chamber", ["", "basin", "wheels", "shard", "echo", "herald", "second", "third"]],
   ["surface", [""]]
 ];
 var NOTES = [
@@ -9673,6 +9673,41 @@ var NOTES = [
     scene: "beneath",
     check: "",
     lines: ["Dad walled up the door below the theatre ten years ago.", "Water stood before the wall until tonight.", "NORIA pumped it away."]
+  },
+  {
+    name: "The round harbour",
+    kind: "True",
+    scene: "chamber",
+    check: "basin",
+    lines: [
+      "Carthage had a round war harbour with an island in the middle.",
+      "Two columns stood before the shed of every ship. From the island",
+      "a herald called out the orders. Appian tells of it.",
+      "Today it is a quiet pond between the houses of Carthage."
+    ]
+  },
+  {
+    name: "The hammering",
+    kind: "True",
+    scene: "chamber",
+    check: "wheels",
+    lines: [
+      "In the last war Rome shut the harbour with a wall of stones in the sea.",
+      "The people of Carthage dug a new way out, and built ships from old wood.",
+      "The Romans heard the noise day and night. Nobody could tell them why.",
+      "Appian, The Punic Wars, 121."
+    ]
+  },
+  {
+    name: "The hall under the avenue",
+    kind: "Invented for this story",
+    scene: "chamber",
+    check: "shard",
+    lines: [
+      "No such harbour has been found under Tunis. We made it up.",
+      "In our story, those who hid built their ships there, to get away.",
+      "Somebody should have opened the gate and called them out. Nobody came."
+    ]
   },
   {
     name: "The Hinge",
@@ -10795,6 +10830,9 @@ var Waters = class {
 var VOICES = {
   "Youssef: People eat ice cream right above us.": ["say-76abf58f", 1.89, "say-76abf58f", 1.89],
   "Rania: It's on Dad's plan. He crossed it out.": ["say-f3e19a83", 2.4, "say-f3e19a83", 2.4],
+  "Rania: Look between the columns. Those are ships.": ["say-6746d657", 2.49, "say-6746d657", 2.49],
+  "Youssef: Ships. Under the avenue.": ["say-69d338a5", 1.77, "say-69d338a5", 1.77],
+  "Rania: Half of them were never finished.": ["say-3b8c7e65", 1.78, "say-3b8c7e65", 1.78],
   "The Keeper: Your name?": ["say-c761c843", 0.91, "say-c761c843", 0.91],
   "Youssef: Youssef.": ["say-edabfc7f", 0.59, "say-edabfc7f", 0.59],
   "The Keeper: And who is with you?": ["say-e1db5f54", 1.35, "say-e1db5f54", 1.35],
@@ -10807,12 +10845,20 @@ var VOICES = {
   "Rania: Those channels should be full. Only one still runs.": ["say-d3e759b4", 2.64, "say-d3e759b4", 2.64],
   "Rania: There are two more wheels. Both of them up there.": ["say-9e623012", 2.76, "say-9e623012", 2.76],
   "Youssef: Why is it always up there?": ["say-aa357687", 1.33, "say-aa357687", 1.33],
+  "Rania: Rome blocked the harbour. So Carthage built a fleet in secret.": ["say-1366d717", 2.98, "say-1366d717", 2.98],
+  "Rania: The Romans heard hammering, day and night. Nobody knew why.": ["say-37e2b1c0", 3.21, "say-37e2b1c0", 3.21],
+  "Youssef: Hammering from below, all night. Sounds familiar.": ["say-046fd571", 2.58, "say-046fd571", 2.58],
   "Rania: It's turning! That's the first one!": ["say-8885cdaa", 2.49, "say-8885cdaa", 2.49],
   "Youssef: I hit it. That's all I did.": ["say-72440657", 2.32, "say-72440657", 2.32],
   "Youssef: Water!": ["say-f63ff843", 0.44, "say-f63ff843", 0.44],
   "Rania: That's engineering!": ["say-c5cd6c9f", 0.93, "say-c5cd6c9f", 0.93],
   "Youssef: That's Dad's knock. Written on a wall.": ["say-5da351ce", 2.25, "say-5da351ce", 2.25],
   "Rania: Now you know where he got it from.": ["say-29485f8f", 1.48, "say-29485f8f", 1.48],
+  "Rania: A round harbour, an island in the middle. Just like Carthage.": ["say-7d05bc7b", 3.11, "say-7d05bc7b", 3.11],
+  "Youssef: What was the island for?": ["say-8abd2968", 1.29, "say-8abd2968", 1.29],
+  "Rania: The herald stood there. He called the ships out, one by one.": ["say-e20b047b", 3.03, "say-e20b047b", 3.03],
+  "Youssef: And these?": ["say-05893de6", 0.63, "say-05893de6", 0.63],
+  "Rania: Nobody ever called them.": ["say-cf08e2de", 1.12, "say-cf08e2de", 1.12],
   "Rania: Wait, don't!": ["say-7747048c", 1.07, "say-7747048c", 1.07],
   "Youssef: Too late?": ["say-6e6da6c6", 0.55, "say-6e6da6c6", 0.55],
   "Voices: Hinge.": ["say-4ced3fba", 0.59, "say-4ced3fba", 0.59],
@@ -11319,6 +11365,7 @@ var Beat = class {
 var ROOM = 22.3;
 var ROUND = 7;
 var RING = 2.3;
+var EYE = { x: 0, y: 0.5, z: 0 };
 var DOOR = { x: -19.6, from: -13, to: -10.6 };
 var EAST = { x0: 13.9, x1: 20.1, z0: -7.6, z1: 5.9, y: 3 };
 var WEST = { x0: -19.9, x1: -13.7, z0: -6.2, z1: 7.7, y: 4.2 };
@@ -11383,6 +11430,7 @@ var Chamber = class extends Stage {
     this.beat.struck = (long1) => this.beats(long1);
     this.air.has("fx-motes");
     this.air.drips = 1.3;
+    this.pours(from >= 6 ? "hangs" : "falls");
     world.effect("fx-glimmer", { x: 0, y: 0.5, z: 0 }, { size: 0.42 });
     audio.ambience("air-cave", { fade: 2, volume: 0.7 });
   }
@@ -11467,6 +11515,7 @@ var Chamber = class extends Stage {
     this.rania.update(dt, this.eye);
     const a = this.wheel?.animation;
     if (a) a.speed = this.spin;
+    if (this.column && !this.column.exists) this.column = world.effect(this.rains === "hangs" ? "fx-pours-hangs" : "fx-pours", EYE);
     eye.within(0, 0, hero.x < -18.4 && hero.z < -9.9 ? 99 : ROOM);
     eye.glance = herald.rises;
     if (!hud.boss) return;
@@ -11537,11 +11586,18 @@ var Chamber = class extends Stage {
     yield* this.film(
       [
         { from: [4.4, 6.6, 17.6], to: [-1.5, 1.6, -4], fov: 0.95, seconds: 4.4, ends: [[2.4, 5.4, 13.4], [1.5, 1.4, -6], 0.86] },
-        { from: [-3.4, 1.1, 9.2], to: [0.7, 4.6, 18.9], fov: 0.72, seconds: 3.4, ends: [[-2.6, 1.3, 9.6], [0.7, 4.7, 18.9], 0.62] }
+        { from: [-3.4, 1.1, 9.2], to: [0.7, 4.6, 18.9], fov: 0.72, seconds: 2.8, ends: [[-2.6, 1.3, 9.6], [0.7, 4.7, 18.9], 0.62] },
+        { from: [2.2, 1.5, -9.4], to: [10.4, 2.6, -18.6], fov: 0.86, seconds: 4.8, ends: [[4.4, 1.7, -10.2], [11.2, 2.4, -18.4], 0.8] }
       ],
       (shot, t, was) => {
-        if (shot === 1 && was < 0.3 && t >= 0.3)
+        if (shot === 0 && was < 1.6 && t >= 1.6)
           this.chat(["Youssef", "People eat ice cream right above us."], ["Rania", "It's on Dad's plan. He crossed it out."]);
+        if (shot === 2 && was < 0.4 && t >= 0.4)
+          this.chat(
+            ["Rania", "Look between the columns. Those are ships."],
+            ["Youssef", "Ships. Under the avenue."],
+            ["Rania", "Half of them were never finished."]
+          );
       }
     );
     hud.task("A basin with water: look into it", 6);
@@ -11610,7 +11666,12 @@ var Chamber = class extends Stage {
     eye.watch = { x: 9.5, y: 4, z: -14.5, much: 1 };
     yield* this.talk(["Rania", "Those channels should be full. Only one still runs."], ["Rania", "There are two more wheels. Both of them up there."]);
     eye.watch = void 0;
-    this.chat(["Youssef", "Why is it always up there?"]);
+    this.chat(
+      ["Youssef", "Why is it always up there?"],
+      ["Rania", "Rome blocked the harbour. So Carthage built a fleet in secret."],
+      ["Rania", "The Romans heard hammering, day and night. Nobody knew why."],
+      ["Youssef", "Hammering from below, all night. Sounds familiar."]
+    );
     hud.task("Open the two sluices", 7);
     const done = this.number("sluices");
     for (const [i, s] of sluices.entries())
@@ -11685,11 +11746,24 @@ var Chamber = class extends Stage {
     eye.watch = void 0;
     if (hero.y > 2) this.rania.goes(1.5, 9.2);
   }
+  /** What stood on the island of the real harbour. He hears it on the way to the ring. */
+  *island() {
+    yield* wait(this.check === "shard" ? 0.6 : 3.6);
+    if (this.can.echo) return;
+    this.chat(
+      ["Rania", "A round harbour, an island in the middle. Just like Carthage."],
+      ["Youssef", "What was the island for?"],
+      ["Rania", "The herald stood there. He called the ships out, one by one."],
+      ["Youssef", "And these?"],
+      ["Rania", "Nobody ever called them."]
+    );
+  }
   /** What lies in the ring. */
   *shard() {
     const { hero, rania, fx, eye, hud } = this;
     hud.task("Something lies in the ring", 6);
     rania.goes(1.6, 8.8);
+    this.run(this.island());
     yield* this.reach({ x: 0, y: 0.44, z: 2.9, near: 1.5, prompt: "Take it" });
     this.faces(0, 0);
     hero.hold("pick", 0.15);
@@ -11813,10 +11887,13 @@ var Chamber = class extends Stage {
   onCinematicEvent(name) {
     const { fx, beat, knots } = this;
     const [lamp, floor] = [world.find("Light of the ring")?.light, world.find("Hall round")?.mesh];
-    if (name === "red") beat.red = true;
+    if (name === "red") {
+      beat.red = true;
+      this.pours("hangs");
+    }
     if (name === "beat" || name === "long") {
       if (floor) floor.glowStrength = name === "long" ? 1.6 : 0.9;
-      if (lamp) [lamp.color, lamp.intensity] = [beat.red ? 4285156607 : 2144927743, name === "long" ? 1.7 : 1.1];
+      if (lamp) [lamp.color, lamp.intensity] = [beat.red ? 4285156607 : 2144927743, name === "long" ? 0.95 : 0.65];
     }
     if (name === "long") fx.awakens(0, 0.45, 0, beat.red ? 0.8 : 1.2);
     if (name === "bursts") {
@@ -11841,7 +11918,10 @@ var Chamber = class extends Stage {
       fx.glass(0, 2.4, 3.4, 8);
       fx.flash(0, 2.3, 3.8, 4289757439, 1.6, 0.3);
     }
-    if (name === "dissolves") world.effect("fx-dissolves", { x: 0, y: 0.5, z: 3.4 });
+    if (name === "dissolves") {
+      world.effect("fx-dissolves", { x: 0, y: 0.5, z: 3.4 });
+      this.pours("falls");
+    }
     if (name === "falls") {
       fx.silt(0, 1.6, 3.4, 40);
       fx.dust(0, 0.6, 3.4, 24);
@@ -11867,6 +11947,7 @@ var Chamber = class extends Stage {
   *awakening(test) {
     const { herald, hud } = this;
     this.places();
+    this.pours("hangs");
     herald.only = test;
     this.begins(1, test ? 0 : AFTER[0]);
     this.run(this.advice());
@@ -12025,6 +12106,7 @@ var Chamber = class extends Stage {
   /** He is gone, and now one hears whom he has kept from coming up. They shut the door again. */
   *shuts() {
     const { hero, rania, hud, fx, beat } = this;
+    this.pours("falls");
     hero.safe = 0;
     this.locked = void 0;
     this.eye.back = 0;
@@ -12065,6 +12147,22 @@ var Chamber = class extends Stage {
     yield* wait(0.6);
   }
   calm = false;
+  /** What the rain does that falls through the round eye of the roof into the ring. As long as the Herald is awake it stands still in the air. */
+  rains;
+  column;
+  patter;
+  pours(how) {
+    if (how === this.rains) return;
+    const was = this.rains;
+    this.rains = how;
+    this.column?.stop();
+    this.column = world.effect(how === "falls" ? "fx-pours" : "fx-pours-hangs", EYE);
+    this.patter?.stop(how === "hangs" ? 0.04 : 0.5);
+    this.patter = how === "falls" ? audio.play("rain", { at: { x: 0, y: 1, z: 0 }, near: 3, far: 26, loop: true, volume: 0.6, fade: 1 }) : void 0;
+    if (was !== "hangs") return;
+    world.effect("fx-pours-falls", EYE);
+    audio.play("rain-falls", { at: { x: 0, y: 1, z: 0 }, near: 8, far: 60, volume: 1 });
+  }
   /** The knock, and hundreds that answer it, nearer every time. */
   *many() {
     let n = 0;

@@ -58,7 +58,7 @@ var ThinThings = class {
       const had = this.all.find((o) => Math.abs(o.x - x) < 0.01 && Math.abs(o.z - z) < 0.01);
       if (had) had.parts.push(e);
       else {
-        const [w, d] = e.name.startsWith("Shelter") ? [3.3, 1.1] : e.name.startsWith("Stop name") ? [1, 0.05] : [0.1, 0.1];
+        const [w, d] = e.name.startsWith("Shelter") ? [3.3, 1.1] : e.name.startsWith("Stop name") ? [1, 0.05] : e.name.startsWith("Clipped") || e.name.startsWith("Palm") ? [0.28, 0.28] : [0.1, 0.1];
         this.all.push({ parts: [e], x, z, w, d, away: false });
       }
     }
@@ -9829,7 +9829,7 @@ var WAY2 = [
   ["avenue", ["", "begin", "bar", "stop", "door", "steps", "last", "after"]],
   ["gate", ["", "france", "gate"]],
   ["beneath", [""]],
-  ["chamber", ["", "echo", "herald", "second", "third"]],
+  ["chamber", ["", "basin", "wheels", "shard", "echo", "herald", "second", "third"]],
   ["surface", [""]]
 ];
 var NOTES = [
@@ -9882,6 +9882,41 @@ var NOTES = [
     scene: "beneath",
     check: "",
     lines: ["Dad walled up the door below the theatre ten years ago.", "Water stood before the wall until tonight.", "NORIA pumped it away."]
+  },
+  {
+    name: "The round harbour",
+    kind: "True",
+    scene: "chamber",
+    check: "basin",
+    lines: [
+      "Carthage had a round war harbour with an island in the middle.",
+      "Two columns stood before the shed of every ship. From the island",
+      "a herald called out the orders. Appian tells of it.",
+      "Today it is a quiet pond between the houses of Carthage."
+    ]
+  },
+  {
+    name: "The hammering",
+    kind: "True",
+    scene: "chamber",
+    check: "wheels",
+    lines: [
+      "In the last war Rome shut the harbour with a wall of stones in the sea.",
+      "The people of Carthage dug a new way out, and built ships from old wood.",
+      "The Romans heard the noise day and night. Nobody could tell them why.",
+      "Appian, The Punic Wars, 121."
+    ]
+  },
+  {
+    name: "The hall under the avenue",
+    kind: "Invented for this story",
+    scene: "chamber",
+    check: "shard",
+    lines: [
+      "No such harbour has been found under Tunis. We made it up.",
+      "In our story, those who hid built their ships there, to get away.",
+      "Somebody should have opened the gate and called them out. Nobody came."
+    ]
   },
   {
     name: "The Hinge",
@@ -11319,9 +11354,11 @@ function shotsOf(field) {
 }
 
 // project:scripts/gate.ts
-var BAB = { x: -9.6, z: 610.6 };
+var BAB = { x: -10.1, z: 610.5, yaw: -0.2513, sin: -0.2487, cos: 0.9686 };
+var gate = (u, v) => [BAB.x + u * BAB.cos + v * BAB.sin, BAB.z - u * BAB.sin + v * BAB.cos];
+var WATER = gate(0, 17.2);
 var STREET = { west: -18.2, east: 6, north: 436.6, south: 497.4 };
-var SQUARE = { west: -20, east: 5.6, north: 577, south: 604.4 };
+var SQUARE = { west: -18.6, east: 7.4, north: 574, south: 603.8 };
 var CHECKS = ["", "france", "gate"];
 var LIFE = 1500;
 var Gate = class extends Stage {
@@ -11333,6 +11370,8 @@ var Gate = class extends Stage {
   shots = [];
   water;
   where = "open";
+  /** How much more the light in the arch burns, after a stroke. */
+  stroke = 0;
   ready() {
     this.can = { launch: false, echo: false, climb: false };
     this.shots = shotsOf(this);
@@ -11360,7 +11399,8 @@ var Gate = class extends Stage {
     if (this.where === "street") return [keep(x, STREET.west, STREET.east), keep(z, STREET.north, STREET.south)];
     if (this.where === "square") return [keep(x, SQUARE.west, SQUARE.east), keep(z, SQUARE.north, SQUARE.south)];
     if (z < 346) return [keep(x, -33, 24), keep(z, 206, 700)];
-    return [keep(x, -21.4, 9.2), keep(z, 206, 604.4)];
+    if (z < 504.6) return [keep(x, -21.4, 9.2), keep(z, 206, 604)];
+    return [keep(x, -24.6, z > 507 && z < 535.6 ? 6.8 : 12.2), keep(z, 206, 610)];
   }
   always(dt) {
     for (const m of this.mouths) m.update(dt);
@@ -11370,7 +11410,8 @@ var Gate = class extends Stage {
     this.ripples.update(dt);
     this.rania.update(dt, this.eye);
     const l = world.find("Red light of the gate")?.light;
-    if (l) l.intensity = 2.3 + 0.35 * math.sin(this.clock * 1.7) + 0.2 * math.sin(this.clock * 5.1);
+    this.stroke = Math.max(0, this.stroke - dt * 2.6);
+    if (l) l.intensity = 1.7 + 0.3 * math.sin(this.clock * 1.7) + 0.18 * math.sin(this.clock * 5.1) + this.stroke;
   }
   *tale() {
     const { hero, rania } = this;
@@ -11499,31 +11540,35 @@ var Gate = class extends Stage {
   /** He strikes the ground with his staff: three times short, once long. */
   strikes(loud) {
     const { herald, fx } = this;
+    this.stroke = loud * 2.6;
     audio.play("slam", { at: herald.entity, volume: loud, far: 90 });
     audio.play("drum", { volume: loud, pitch: loud > 0.9 ? 0.7 : 0.9 });
     fx.shake(loud * 0.12, 0.4);
     fx.ring(herald.x, 0.08, herald.z, loud > 0.9 ? 9 : 4, 4283449536, 0.8);
+    fx.ring(WATER[0], 0.06, WATER[1], loud > 0.9 ? 6 : 3.4, 4284500144, 1.1);
   }
   /** Somebody is there already. */
   *gate() {
     const { hero, rania, hud, herald, fx } = this;
     const card = CARDS.find((c) => c.id === "gate");
     if (card) this.card(card);
-    herald.stands(BAB.x, 0.05, BAB.z - 2.2);
-    herald.yaw = 0;
+    const [hx, hz] = gate(0, -2.2);
+    herald.stands(hx, 0.05, hz);
+    herald.yaw = BAB.yaw;
     this.chat(["Rania", "Bab el Bhar. The Sea Gate."], ["Youssef", "There's no sea here."], ["Rania", "There used to be."]);
     yield* this.reach({ x: -8, y: 0, z: 588, near: 4.5, prompt: "", passed: () => hero.z > 584 });
     this.offers = [];
-    rania.goes(-14.5, 582);
-    hero.put(-8, 0.06, 589, bearing(BAB.x + 8, BAB.z - 589));
+    rania.goes(-13.8, 582);
+    hero.put(-7.4, 0.06, 588.6, bearing(BAB.x + 7.4, BAB.z - 588.6));
     const [s1, s2] = this.foes.filter((f) => f instanceof Silt);
-    const beat = [0.5, 0.85, 1.2, 1.9];
+    const beat = [0.7, 1.1, 1.5, 2.3];
     let done = false;
     yield* this.film(
       [
-        { from: [-6.4, 1.5, 584.5], to: [-9.6, 3.6, 610], fov: 0.9, seconds: 3.4, ends: [[-7, 1.3, 588], [-9.6, 3.2, 610], 0.74] },
-        { from: [-6.6, 0.8, 602.6], to: [BAB.x, 1.9, BAB.z - 2.4], fov: 0.8, seconds: 4.4, ends: [[-7.4, 0.9, 603], [BAB.x, 2.1, BAB.z - 2.4], 0.7] },
-        { from: [-10.8, 1.75, 585.6], to: [-7.8, 1.45, 589.4], fov: 0.7, seconds: 2.4, ends: [[-10.6, 1.7, 585.8], [-7.8, 1.5, 589.4], 0.64] }
+        // from the roofs of the Medina, over the square with the black water
+        { from: [-18.7, 16.7, 644], to: [-12, 3.6, 618], fov: 1.1, seconds: 4.4, ends: [[-17.3, 11.4, 637.6], [-11.4, 3.4, 615.4], 0.98] },
+        { from: [-7.1, 0.8, 600.6], to: [hx, 1.9, hz], fov: 0.8, seconds: 4.4, ends: [[-7.7, 0.9, 601.3], [hx, 2.1, hz], 0.7] },
+        { from: [-9.6, 1.6, 592], to: [-7.4, 1.5, 588.6], fov: 0.7, seconds: 2.4, ends: [[-9.3, 1.6, 591.6], [-7.4, 1.55, 588.6], 0.62] }
       ],
       (shot, t, was) => {
         if (shot === 0) {
@@ -11531,8 +11576,8 @@ var Gate = class extends Stage {
         }
         if (shot !== 1) return;
         if (was < 0.1 && t >= 0.1) {
-          s1?.climbs(-12.4, 606, bearing(3, 3));
-          s2?.climbs(-6.6, 605.6, bearing(-3, 3));
+          s1?.climbs(-11.7, 603.6, bearing(3, 3));
+          s2?.climbs(-5.7, 604.9, bearing(-3, 3));
         }
         if (!done && t > 2.6) {
           done = true;
@@ -11544,7 +11589,7 @@ var Gate = class extends Stage {
     );
     if (!done) this.sweeps();
     this.where = "square";
-    herald.stands(BAB.x + 0.6, 0.05, 602.6);
+    herald.stands(-8.2, 0.05, 602.4);
     audio.music("battle", { fade: 0.8, volume: 0.7 });
     [hud.boss, hud.bossLife] = ["Something in the gate", 1];
     hud.hint("What is pale can be turned aside.   What is red cannot", 8);
@@ -11561,14 +11606,14 @@ var Gate = class extends Stage {
     [hud.boss, this.eye.back] = ["", 0];
     this.ripples.clear();
     audio.music(void 0, { fade: 1 });
-    herald.stands(BAB.x, 0.05, 599.4);
-    hero.put(BAB.x + 1.6, 0.06, 595.6, bearing(-1.6, 4));
+    herald.stands(-9.6, 0.05, 599.4);
+    hero.put(-8, 0.06, 595.6, bearing(-1.6, 4));
     rania.put(-13.2, 0, 588, bearing(3, 8));
     const hole = world.find("Broken paving")?.mesh;
     let fell = false;
     yield* this.film(
       [
-        { from: [-5.6, 1.1, 592.6], to: [BAB.x + 0.4, 1.9, 598.6], fov: 0.85, seconds: 2.5, ends: [[-5.8, 1.2, 592.9], [BAB.x + 0.4, 1.7, 598], 0.78] },
+        { from: [-5.6, 1.1, 592.6], to: [-9.2, 1.9, 598.6], fov: 0.85, seconds: 2.5, ends: [[-5.8, 1.2, 592.9], [-9.2, 1.7, 598], 0.78] },
         { from: [-3.4, 5.4, 592.2], to: [-8, 0, 596.6], fov: 0.85, seconds: 2.2, ends: [[-3.6, 6, 592], [-8, -0.6, 596.8], 0.8] }
       ],
       (shot, t, was) => {
@@ -11614,7 +11659,7 @@ var POOLS = [
   [-10, 446],
   [-3, 460],
   [-11, 474],
-  [-1, 486]
+  [-3.6, 487]
 ];
 export {
   Gate as default
