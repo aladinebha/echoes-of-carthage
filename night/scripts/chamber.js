@@ -9674,10 +9674,13 @@ var Bot = class {
   /** What there is to see, in one line, for whoever reads along. */
   report() {
     const { hero, foes, goal, hud, check, clock } = this.stage;
-    const there = foes.filter((f) => f.doing !== "asleep" && f.doing !== "gone").map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing}`);
+    const there = foes.filter((f) => f.doing !== "asleep" && f.doing !== "gone").map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing} ${Math.round(f.x)} ${f.y.toFixed(1)} ${Math.round(f.z)}`);
     vars.set(
       "state",
-      `${clock.toFixed(1)} s, ${check || "beginning"}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(" ") || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : "nothing")}`
+      `${clock.toFixed(1)} s, ${check || "beginning"}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(" ") || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : "nothing")}`.slice(
+        0,
+        127
+      )
     );
   }
   /** For `test=wander`: somebody who walks on to the theatre first, and later past every place instead of into it. */
@@ -9876,10 +9879,25 @@ var Stage = class extends Behavior {
   /** Somebody speaks while the game goes on, one line after the other. */
   *talk(...lines) {
     for (const [who, words, seconds] of lines) {
-      const s = seconds ?? 1.1 + words.length * 0.052;
+      const spoken = this.voices[`${who}: ${words}`];
+      const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[1] + 0.1) : 1.1 + words.length * 0.052);
+      this.voice?.stop(0.08);
+      this.voice = spoken && audio.play(spoken[0]);
       this.hud.say(who, words, VOICE[who], s);
       yield* wait(s + 0.12);
     }
+  }
+  /** What is said in this place: the recording of every line, and how long it takes. */
+  voices = {};
+  voice;
+  hushed = false;
+  /** While somebody speaks, the music steps back. */
+  softens() {
+    const now = this.voice?.playing === true;
+    if (now === this.hushed) return;
+    this.hushed = now;
+    audio.volume("music", now ? 0.45 : 1, now ? 0.25 : 0.9);
+    audio.volume("ambience", now ? 0.65 : 1, now ? 0.25 : 0.9);
   }
   /** The same beside everything else. A new talk takes the place of the last one. */
   chat(...lines) {
@@ -10062,18 +10080,38 @@ var Stage = class extends Behavior {
       if (firm.since > 0.5) this.firm = { x: hero.x, y: hero.y, z: hero.z, since: 0 };
     } else firm.since = 0;
     for (const f of this.foes) {
-      const lost = f.solid && (f.y > this.firm.y + 5.2 || f.y < this.firm.y - 7);
-      const since = lost ? (this.lost.get(f) ?? 0) + dt : 0;
-      this.lost.set(f, since);
-      if (since < 4) continue;
-      const [x, z] = this.around(3, 5);
+      const was = this.lost.get(f);
+      const here = was && long(f.x - was.x, f.z - was.z) < 1.5 ? was : { since: 0, x: f.x, z: f.z, behind: false };
+      this.lost.set(f, here);
+      const far = f.solid && (f.y > this.firm.y + 5.2 || f.y < this.firm.y - 7);
+      if (Math.floor(this.clock * 4) !== Math.floor((this.clock - dt) * 4)) here.behind = f.solid && this.walled(f);
+      here.since = far ? here.since + dt * 2 : here.behind ? here.since + dt : 0;
+      if (here.since < 8) continue;
+      const [x, z] = this.open(2, 4);
       f.put(x, floorAt(x, z, hero) + 0.05, z, bearing(hero.x - x, hero.z - z));
-      this.lost.set(f, 0);
+      here.since = 0;
     }
     if (hero.y > this.firm.y - 14 || hero.doing === "held") return;
     hero.put(this.firm.x, this.firm.y + 0.1, this.firm.z, hero.yaw);
     hero.life = Math.max(1, hero.life - 10);
     this.eye.settle(hero.yaw);
+  }
+  /** There is a wall between the two of them. */
+  walled(at) {
+    const { hero } = this;
+    const [x, y, z] = [at.x - hero.x, at.y - hero.y, at.z - hero.z];
+    const far = long(x, z);
+    if (far < 1 || far > 18) return false;
+    return physics.raycast3D({ x: hero.x, y: hero.y + 1.3, z: hero.z }, { x: x / far, y: y / far, z: z / far }, { maxDistance: far, mask: 1 }) !== void 0;
+  }
+  /** A place near him with nothing between; right beside him when there is none. */
+  open(near, far) {
+    const { hero } = this;
+    for (let i = 0; i < 12; i += 1) {
+      const [x, z] = this.around(near, far);
+      if (!this.walled({ x, y: hero.y, z })) return [x, z];
+    }
+    return [hero.x + math.sin(hero.yaw), hero.z + math.cos(hero.yaw)];
   }
   /** Beginning of a place: out of the dark. */
   *dawn(seconds) {
@@ -10211,6 +10249,7 @@ var Stage = class extends Behavior {
     }
     this.style.update(dt);
     for (const t of [...this.tales]) if (t.next().done) this.tales = this.tales.filter((o) => o !== t);
+    this.softens();
     this.always(dt);
     this.eye.update(dt);
     this.fx.face = this.eye.yaw;
@@ -10332,6 +10371,60 @@ var Waters = class {
       m.visible = this.much > 0.01;
     }
   }
+};
+
+// project:scripts/voices-chamber.ts
+var VOICES = {
+  "Youssef: People eat ice cream up there.": ["say-d539cb06", 1.42],
+  "Rania: It's on Dad's plan. He crossed it out.": ["say-f3e19a83", 2.19],
+  "The Keeper: Name?": ["say-a9d02555", 0.85],
+  "Youssef: Youssef.": ["say-edabfc7f", 0.72],
+  "The Keeper: And the one with you?": ["say-963f738d", 1.38],
+  "Youssef: Rania.": ["say-1f11e4fd", 0.7],
+  "The Keeper: Good. The last time, nobody wrote them down.": ["say-effd2466", 2.64],
+  "Rania: Who are you talking to?": ["say-24b71a00", 1.17],
+  "Youssef: A basin. It has manners.": ["say-c30caa85", 1.37],
+  "Rania: They melt into the ground! Get them off it!": ["say-75afc2ce", 2.01],
+  "Youssef: Up. Naturally.": ["say-740d00a2", 0.93],
+  "Rania: A water wheel. And only one channel is running.": ["say-027c48aa", 2.64],
+  "Rania: There are two more wheels. Up there, and up there.": ["say-c769fa15", 2.28],
+  "Youssef: Why is it always up there?": ["say-aa357687", 1.18],
+  "Rania: It runs! That was the first one!": ["say-610f3006", 1.6],
+  "Youssef: I hit it. That was the whole trick.": ["say-d8779f79", 1.35],
+  "Youssef: Water!": ["say-f63ff843", 0.63],
+  "Rania: That's engineering!": ["say-c5cd6c9f", 0.98],
+  "Youssef: That's how Dad knocked. When he'd lost his key.": ["say-893eaa69", 2.08],
+  "Rania: Now you know where he had it from.": ["say-e5945cdd", 1.51],
+  "Rania: Wait, don't": ["say-0e7af152", 0.87],
+  "Youssef: Too late?": ["say-6e6da6c6", 0.74],
+  "Voices: Hinge.": ["say-4ced3fba", 0.96],
+  "Youssef: Wrong number.": ["say-51de6dab", 0.87],
+  "Youssef: I was just over there.": ["say-8a230079", 1.08],
+  "Rania: You still are.": ["say-1985f984", 0.88],
+  "Rania: Youssef! It's closing!": ["say-557701cb", 1.23],
+  "Youssef: I noticed!": ["say-c26ee9ff", 0.76],
+  "Youssef: It called me a hinge.": ["say-e27c8f8a", 1.01],
+  "Rania: That's in Mum's notes. One who was behind the door, and came back.": ["say-93dfb758", 3.34],
+  "Rania: With them, it opens.": ["say-f073b9b1", 1.25],
+  "Youssef: I've never been behind any door.": ["say-99c11e87", 1.48],
+  "Rania: That's all it says.": ["say-1b41dc16", 1.05],
+  "Rania: There is water in that doorway, too.": ["say-60f50c36", 1.61],
+  "Youssef: Later. Or now.": ["say-6b056e45", 0.89],
+  "Rania: It moves like the knocking!": ["say-2b3cf714", 1.23],
+  "Rania: The water goes red where it comes out!": ["say-c55505d3", 1.73],
+  "Youssef: Then tell it to stay in!": ["say-e3f6bd71", 1.08],
+  "Rania: It is tied to the water! Cut it loose!": ["say-a4cafde6", 1.92],
+  "Youssef: With what? Half a bar?": ["say-db101afe", 1.12],
+  "Rania: You are still holding the other half!": ["say-7d40b091", 1.41],
+  "Youssef: One.": ["say-b6e72225", 0.53],
+  "Rania: One more, Youssef!": ["say-86a81a32", 1.02],
+  "Rania: Now!": ["say-814e26cc", 0.58],
+  "Youssef: He wasn't keeping us out.": ["say-b308dd0c", 1.08],
+  "Rania: He was keeping them in!": ["say-f50c086a", 1.05],
+  "Rania: The wheel! It has to stand still!": ["say-8e8c049d", 1.61],
+  "Youssef: They knocked. And we shut the door again.": ["say-74b24cec", 1.64],
+  "Rania: Nobody's knocking there any more. Only the mud.": ["say-605431db", 2.46],
+  "Youssef: You keep saying that.": ["say-fef01109", 0.95]
 };
 
 // project:scripts/wisp.ts
@@ -10825,6 +10918,7 @@ var STEPS = ["", "basin", "wheels", "shard", "echo", "herald", "second", "third"
 var LIFE = 2600;
 var AFTER = [LIFE * 0.66, LIFE * 0.32, 0];
 var Chamber = class extends Stage {
+  voices = VOICES;
   rania;
   shots = [];
   channels = [];
@@ -10871,6 +10965,12 @@ var Chamber = class extends Stage {
     audio.ambience("air-cave", { fade: 2, volume: 0.7 });
   }
   // ---- where one can stand ----
+  /** Never behind the wall of the hall, where the way to the doorway would be free. */
+  room(x, z, radius) {
+    const most = ROOM - radius;
+    const far = long(x, z);
+    return this.pen || far <= most ? this.inside(x, z, radius) : this.inside(x / far * most, z / far * most, radius);
+  }
   inside(x, z, radius, who) {
     let [ax, az] = [x, z];
     const p = this.pen;
