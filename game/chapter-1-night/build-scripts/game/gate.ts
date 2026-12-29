@@ -107,6 +107,7 @@ export default class Gate extends Stage {
       ['Rania', 'That the past is like the future. As one drop is like the next.'],
       ['Youssef', 'Cheerful.'],
     );
+    hud.task('A radio on the building site: answer it', 8);
     yield* this.reach({ x: -28.9, y: 0, z: 296.2, near: 1.7, prompt: 'Answer the radio' });
     this.faces(-29.8, 297.4);
     hero.hold('calm');
@@ -136,7 +137,7 @@ export default class Gate extends Stage {
     rania.follows(hero);
     this.offers = this.offers.filter((o) => o.prompt !== 'Look around');
     hud.task('Through Avenue de France, to the gate', 8);
-    yield* this.reach({ x: -5, y: 0, z: 352, near: 7, prompt: '' });
+    yield* this.reach({ x: -5, y: 0, z: 352, near: 7, prompt: '', passed: () => hero.z > 346 });
     this.keep('france');
   }
 
@@ -145,7 +146,7 @@ export default class Gate extends Stage {
     const { hero, rania, hud } = this;
     const [a, b, c] = this.mouths;
     this.chat(['Rania', 'Avenue de France. After this comes the gate.'], ['Youssef', 'And the shops are open. Of course.']);
-    yield* this.reach({ x: -6, y: 0, z: 446, near: 6, prompt: '' });
+    yield* this.reach({ x: -6, y: 0, z: 446, near: 6, prompt: '', passed: () => hero.z > 441 });
     this.where = 'street';
     rania.goes(-19.6, 449, true);
     this.run(this.flows(1));
@@ -167,7 +168,7 @@ export default class Gate extends Stage {
     yield* wait(1.2);
     this.chat(['Youssef', 'They all looked at me. Every single one.'], ['Rania', 'Not at you. Past you. To the gate.']);
     rania.follows(hero);
-    yield* this.reach({ x: -7, y: 0, z: 540, near: 7, prompt: '' });
+    yield* this.reach({ x: -7, y: 0, z: 540, near: 7, prompt: '', passed: () => hero.z > 534 });
     this.keep('gate');
   }
 
@@ -211,7 +212,7 @@ export default class Gate extends Stage {
     herald.stands(BAB.x, 0.05, BAB.z - 2.2);
     herald.yaw = 0;
     this.chat(['Rania', 'Bab el Bhar. The gate of the sea.'], ['Youssef', "There's no sea here."], ['Rania', 'There was.']);
-    yield* this.reach({ x: -8, y: 0, z: 588, near: 4.5, prompt: '' });
+    yield* this.reach({ x: -8, y: 0, z: 588, near: 4.5, prompt: '', passed: () => hero.z > 584 });
     this.offers = [];
     rania.goes(-14.5, 582);
     hero.put(-8, 0.06, 589, bearing(BAB.x + 8, BAB.z - 589));

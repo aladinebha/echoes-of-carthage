@@ -1,6 +1,7 @@
 import { audio, type Entity, math, rng } from 'retro32';
 import type { Body } from './body';
 import type { Field } from './field';
+import { floorAt } from './floor';
 import { Foe, type Harm, type Struck } from './foe';
 import { bearing, long, smooth, wrap } from './kit';
 import type { Blow } from './moves';
@@ -100,7 +101,7 @@ export class Silt extends Foe {
   wake(x: number, z: number): void {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side] = [this.most, 0, rng.chance(0.5) ? 1 : -1];
-    this.put(x, hero.y > 0.5 ? hero.y : 0.05, z, bearing(hero.x - x, hero.z - z));
+    this.put(x, floorAt(x, z, hero), z, bearing(hero.x - x, hero.z - z));
     this.begin('rises');
     this.play('idle', 1, 0);
     this.tall3(0.03);
@@ -117,7 +118,7 @@ export class Silt extends Foe {
   climbs(x: number, z: number, yaw: number): void {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side, this.climbing] = [this.most, 0, rng.chance(0.5) ? 1 : -1, true];
-    this.put(x + math.sin(yaw) * 0.25, hero.y > 0.5 ? hero.y : 0.05, z + math.cos(yaw) * 0.25, yaw);
+    this.put(x + math.sin(yaw) * 0.25, floorAt(x, z, hero), z + math.cos(yaw) * 0.25, yaw);
     this.begin('rises');
     this.tall3(1);
     this.play('climb', rng.range(1.25, 1.5), 0);

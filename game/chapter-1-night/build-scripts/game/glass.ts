@@ -1,5 +1,6 @@
 import { audio, type Entity, math, rng } from 'retro32';
 import type { Field } from './field';
+import { floorAt } from './floor';
 import { Foe, type Harm } from './foe';
 import { bearing, long, smooth } from './kit';
 import type { Blow } from './moves';
@@ -79,7 +80,7 @@ export class GlassEcho extends Foe {
   wake(x: number, z: number): void {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side] = [this.most, 0, rng.chance(0.5) ? 1 : -1];
-    this.put(x, hero.y > 0.5 ? hero.y : 0.05, z, bearing(hero.x - x, hero.z - z));
+    this.put(x, floorAt(x, z, hero), z, bearing(hero.x - x, hero.z - z));
     this.begin('rises');
     this.play('run', 0.4, 0);
     this.show(0);

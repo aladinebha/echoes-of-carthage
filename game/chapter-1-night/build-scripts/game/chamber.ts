@@ -240,7 +240,7 @@ export default class Chamber extends Stage {
   private *arrive(): Tale {
     const { eye, hud, rania } = this;
     eye.settle(0);
-    hud.task('The forgotten chamber', 6);
+    hud.task('A basin with water: look into it', 6);
     eye.watch = { x: 0, y: 2, z: -6, much: 0.6 };
     yield* this.dawn(1.4);
     this.chat(['Youssef', 'People eat ice cream up there.'], ['Rania', "It's on Dad's plan. He crossed it out."]);

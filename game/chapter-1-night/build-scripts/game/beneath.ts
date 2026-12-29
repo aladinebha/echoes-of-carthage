@@ -57,7 +57,10 @@ export default class Beneath extends Stage {
 
   /** While somebody fights, everybody stays in the hall of the pumps. */
   override inside(x: number, z: number, radius: number): readonly [number, number] {
-    if (!this.fighting) return [x, z];
+    return this.fighting ? this.room(x, z, radius) : [x, z];
+  }
+
+  protected override room(x: number, z: number, radius: number): readonly [number, number] {
     return [Math.min(7.6 - radius, Math.max(-7.4 + radius, x)), Math.min(-60.6 - radius, Math.max(-75 + radius, z))];
   }
 
@@ -193,9 +196,9 @@ export default class Beneath extends Stage {
     rania.look = hero;
     rania.follows(hero);
     hud.hint('Climb:  jump at something that is not higher than you can reach', 7);
-    yield* this.reach({ x: 0, y: 0, z: -24.6, near: 2.2, prompt: '' });
+    yield* this.reach({ x: 0, y: 0, z: -24.6, near: 2.2, prompt: '', passed: () => hero.z < -23.6 });
     this.chat(['Rania', 'Listen. Three short, one long.'], ['Youssef', 'And then it breathes in.'], ['Rania', 'Then you go.']);
-    yield* this.reach({ x: 0, y: 0, z: -39.4, near: 1.8, prompt: '' });
+    yield* this.reach({ x: 0, y: 0, z: -39.4, near: 1.8, prompt: '', passed: () => hero.z < -38.4 });
   }
 
   private *well(): Tale {
@@ -206,7 +209,7 @@ export default class Beneath extends Stage {
     rania.goes(-1.7, -38.4);
     this.run(this.gone());
     this.offers.push();
-    yield* this.reach({ x: 2.8, y: HIGH, z: -52.4, near: 1.6, prompt: '' });
+    yield* this.reach({ x: 2.8, y: HIGH, z: -52.4, near: 1.6, prompt: '', passed: () => hero.z < -51.6 && hero.ground && hero.y > -0.4 });
     hero.life = Math.max(hero.life, 60);
   }
 
@@ -219,7 +222,7 @@ export default class Beneath extends Stage {
 
   private *pumps(): Tale {
     const { hud, eye, rania } = this;
-    yield* this.reach({ x: 1.6, y: HIGH, z: -63.4, near: 2.4, prompt: '' });
+    yield* this.reach({ x: 1.6, y: HIGH, z: -63.4, near: 2.4, prompt: '', passed: () => this.hero.z < -62 && this.hero.ground });
     audio.music('battle', { fade: 1.2, volume: 0.5 });
     eye.back = 0;
     this.chat(['Youssef', 'You again.']);
@@ -334,7 +337,7 @@ export default class Beneath extends Stage {
     const { hero, rania, eye } = this;
     rania.follows(hero);
     eye.back = -0.5;
-    yield* this.reach({ x: 17.4, y: 0, z: -70, near: 1.9, prompt: '' });
+    yield* this.reach({ x: 17.4, y: 0, z: -70, near: 1.9, prompt: '', passed: () => hero.x > 16.2 });
     yield* this.talk(
       ['Rania', 'When Carthage burned, thousands hid down here.'],
       ['Rania', 'They had a sign. Three short, one long: open, it is us.'],
@@ -346,7 +349,7 @@ export default class Beneath extends Stage {
       ['Rania', "No. Those people are gone. That's mud."],
       ['Rania', 'It lay beside them, and it learnt one thing: knock, and get out.'],
     );
-    yield* this.reach({ x: 23.6, y: 0, z: -71.4, near: 1.9, prompt: '' });
+    yield* this.reach({ x: 23.6, y: 0, z: -71.4, near: 1.9, prompt: '', passed: () => hero.x > 22.4 });
     rania.follows(undefined);
     yield* this.scene('cin-ch01-02', () => {
       hero.put(24, 0.05, -71.2, bearing(1, 0.2));
@@ -355,6 +358,6 @@ export default class Beneath extends Stage {
     rania.follows(hero);
     yield* wait(0.4);
     this.chat(['Rania', 'Youssef?'], ['Youssef', 'Nothing. Come.']);
-    yield* this.reach({ x: 29.6, y: 0, z: -70, near: 1.3, prompt: '' });
+    yield* this.reach({ x: 29.6, y: 0, z: -70, near: 2.3, prompt: '' });
   }
 }

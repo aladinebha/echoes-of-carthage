@@ -159,8 +159,8 @@ export default class Avenue extends Stage {
       yield* this.leaves();
     } else {
       this.take();
-      hero.put(12, 0.06, 131, PI);
-      rania.put(13.4, 0, 130, PI);
+      hero.put(13, 0.06, 137, PI);
+      rania.put(14.4, 0, 136.2, PI);
       hero.carry(true);
       this.eye.settle(hero.yaw);
       this.run(this.dawn(0.8));
@@ -210,11 +210,30 @@ export default class Avenue extends Stage {
     hud.hint('Walk:  W A S D,  the arrows,  or the left stick.   Look:  the mouse or the right stick', 8);
     for (const c of CARDS.slice(0, 4)) this.card(c);
     this.run(this.walks());
-    yield* this.reach({ x: 0, y: 0, z: 88, near: 5, prompt: '' });
+    yield* this.reach({ x: 0, y: 0, z: 88, near: 5, prompt: '', passed: () => hero.z > 82 });
+    // Whoever walks on, because the theatre can be seen already, is called back.
+    this.run(this.calls());
     this.metroRuns = true;
     this.metroX = -150;
-    yield* this.reach({ x: -34, y: 0, z: 97.6, near: 5, prompt: '' });
-    yield* this.reach({ x: -108.6, y: HIGH, z: 86.9, near: 1.6, prompt: '' });
+    yield* this.reach({ x: -34, y: 0, z: 95, near: 5, prompt: '', passed: () => hero.x < -30 });
+    yield* this.reach({ x: -108.6, y: HIGH, z: 86.9, near: 1.6, prompt: '', passed: () => hero.x < -103 });
+  }
+
+  /** He has walked past the metro. She says so, again and again, but not all the time. */
+  private *calls(): Tale {
+    const { hero, hud } = this;
+    const lines: readonly Line[] = [
+      ['Rania', 'Youssef! Your metro is back there.'],
+      ['Rania', 'Not that way. The stop is in the side street.'],
+    ];
+    for (let i = 0; this.where === 'walk' && this.check === 'begin'; i += 1) {
+      if (hero.x > -30 && hero.z > 112 && !hud.talking && this.goal) {
+        this.chat(lines[i % 2] as Line);
+        hud.task('Go back to the metro stop, in the side street', 8);
+        yield* wait(9);
+      }
+      yield;
+    }
   }
 
   /** What they talk about on the way. Each talk belongs to a place. */
@@ -347,6 +366,7 @@ export default class Avenue extends Stage {
       if (e?.light && t && t.x < -34) lamps.push({ e, x: t.x, was: e.light.intensity });
     }
     const mouth = this.mouths[0];
+    hero.put(-108.6, HIGH + 0.04, 86.9, hero.yaw);
     const once = (t: number, was: number, at: number, what: () => void): void => {
       if (was < at && t >= at) what();
     };
@@ -502,6 +522,7 @@ export default class Avenue extends Stage {
     }
     yield* this.knocks();
     const [, b, c] = this.mouths;
+    hud.task('Put out the lamps', 8);
     b?.opens('sssgs', 3, 2);
     yield* wait(1.5);
     hud.hint('Lock on:  Q,  middle mouse button  or  RB.   It keeps one of them in view', 8);
@@ -549,9 +570,11 @@ export default class Avenue extends Stage {
     rania.follows(hero);
     this.chat(['Rania', 'The pump at the theatre. Three short, one long.'], ['Youssef', 'Somebody should switch that off.']);
     hud.task('Go to the theatre', 10);
-    yield* this.reach({ x: -60, y: 0, z: 97, near: 6, prompt: '' });
-    yield* this.reach({ x: -16, y: 0, z: 98.4, near: 6, prompt: '' });
-    yield* this.reach({ x: 12, y: 0, z: 130, near: 4, prompt: '' });
+    yield* this.reach({ x: -60, y: 0, z: 97, near: 6, prompt: '', passed: () => hero.x > -64 });
+    yield* this.reach({ x: -16, y: 0, z: 98.4, near: 6, prompt: '', passed: () => hero.x > -24 });
+    // The place where they fight, from whatever side he comes into it.
+    const into = (): boolean => hero.x > STEPS.west + 0.6 && hero.z > STEPS.north + 0.6 && hero.z < STEPS.south;
+    yield* this.reach({ x: 14, y: 0, z: 139, near: 2.5, prompt: '', passed: into });
   }
 
   // ---- the theatre ----
@@ -576,6 +599,7 @@ export default class Avenue extends Stage {
   private *steps(late: boolean): Tale {
     const { hero, rania, hud } = this;
     const [a, b, c] = this.mouths.slice(3);
+    hud.task('Keep them away from Rania, and put out their lamps', 9);
     this.keep(late ? 'last' : 'steps');
     this.where = 'steps';
     hero.x = Math.max(hero.x, STEPS.west + 0.5);
@@ -660,7 +684,7 @@ export default class Avenue extends Stage {
     rania.follows(hero);
     this.chat(['Youssef', 'Ten minutes.'], ['Rania', 'Ten minutes.']);
     hud.task('Go west, to the cathedral and the old gate', 10);
-    yield* this.reach({ x: 0, y: 0, z: 200, near: 6, prompt: '' });
+    yield* this.reach({ x: 0, y: 0, z: 200, near: 6, prompt: '', passed: () => hero.z > 193 });
     yield* this.leave(String(vars.get('test')) === 'old' ? 'beneath' : 'gate');
   }
 

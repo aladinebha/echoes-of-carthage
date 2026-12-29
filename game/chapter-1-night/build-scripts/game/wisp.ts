@@ -1,6 +1,7 @@
 import { audio, type Entity, math, physics, rng, world } from 'retro32';
 import type { Body } from './body';
 import type { Field, Thing } from './field';
+import { floorAt } from './floor';
 import { Foe, type Harm, type Struck } from './foe';
 import { bearing, long, smooth, soft } from './kit';
 import type { Blow } from './moves';
@@ -163,8 +164,8 @@ export class Wisp extends Foe {
   wake(x: number, z: number): void {
     [this.life, this.row, this.next, this.t] = [this.most, 0, rng.range(1.2, 2.4), rng.range(0, 6)];
     this.high = rng.range(1.35, 2.1);
-    this.floor = this.field.hero.ground ? this.field.hero.y : this.floor;
-    this.put(x, this.field.hero.y + 0.2, z, 0);
+    this.floor = floorAt(x, z, this.field.hero);
+    this.put(x, this.floor + 0.2, z, 0);
     [this.wantX, this.wantZ] = [x, z];
     this.begin('rises');
     this.field.fx.water(x, this.y, z, 22);

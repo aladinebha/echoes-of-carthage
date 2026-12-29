@@ -210,6 +210,22 @@ export class Eye {
     if (l) [l.x, l.y, l.z] = [this.x + x * 1.6, this.y + 1.5, this.z + z * 1.6];
   }
 
+  /** Where a place of the world is in the picture, which is 960 wide and 540 high. What is not in it is put at the edge where one has to turn to. */
+  picture(x: number, y: number, z: number): { x: number; y: number; out: boolean } {
+    const [bx, by, bz] = this.back3();
+    const [dx, dy, dz] = [x - this.x - bx * this.far, y - this.y - by * this.far, z - this.z - bz * this.far];
+    const [s, k] = [math.sin(this.yaw), math.cos(this.yaw)];
+    const deep = -(dx * bx + dy * by + dz * bz);
+    const right = dx * k - dz * s;
+    const up = -(dx * s + dz * k) * math.sin(this.pitch) + dy * math.cos(this.pitch);
+    const half = math.clamp(this.fov + this.wide, 0.3, 1.8) / 2;
+    const size = (270 * math.cos(half)) / math.sin(half) / Math.max(0.3, Math.abs(deep));
+    const [px, py] = [480 + right * size, 270 - up * size];
+    if (deep < 0.3) return { x: right < 0 ? 40 : 920, y: 300, out: true };
+    const at = { x: math.clamp(px, 40, 920), y: math.clamp(py, 124, 380) };
+    return { ...at, out: at.x !== px };
+  }
+
   /** Turns by itself towards somebody who has just been locked on. */
   meet(x: number, z: number): void {
     const h = this.field.hero;

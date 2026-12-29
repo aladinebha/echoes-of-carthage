@@ -3,6 +3,7 @@ import { apart, type Body } from './body';
 import { type Card, owned, shows } from './cards';
 import { Eye, view } from './eye';
 import type { Field, Thing } from './field';
+import { floorAt } from './floor';
 import type { Foe } from './foe';
 import { Effects } from './fx';
 import { Ghost, Hero } from './hero';
@@ -40,6 +41,8 @@ export interface Goal {
   readonly prompt: string;
   /** Something stands there that has to be struck. */
   readonly strike?: boolean;
+  /** Whoever comes along beside it has been there as well. */
+  readonly passed?: () => boolean;
 }
 
 /** Something that can be done at a place by whoever wants to: it is offered as long as nobody has done it. */
@@ -274,7 +277,7 @@ export abstract class Stage extends Behavior implements Field {
     for (;;) {
       yield;
       if (this.doing || this.hero.busy) continue;
-      if (goal.prompt ? this.chosen === goal : this.at(goal)) break;
+      if (goal.prompt ? this.chosen === goal : this.at(goal) || goal.passed?.()) break;
     }
     [this.goal, this.chosen] = [undefined, undefined];
   }
@@ -333,6 +336,8 @@ export abstract class Stage extends Behavior implements Field {
     const g = this.hud.shown ? this.goal : undefined;
     if (b) b.visible = g !== undefined;
     if (r) r.visible = g !== undefined;
+    const gone = g ? long(this.hero.x - g.x, this.hero.z - g.z) : 0;
+    this.hud.goal = g && gone > (g.prompt ? 1.5 : 3) ? { ...this.eye.picture(g.x, g.y + 1.7, g.z), far: gone } : undefined;
     if (!g || !b || !r) return;
     const [t, q] = [this.beam?.transform3D, this.beamRing?.transform3D];
     const near = smooth((long(this.hero.x - g.x, this.hero.z - g.z) - g.near) / 4);
@@ -361,6 +366,7 @@ export abstract class Stage extends Behavior implements Field {
   }
 
   /** Where he last stood on firm ground, and for how long he has done so. */
+  private readonly lost = new Map<Foe, number>();
   private firm = { x: 0, y: 0, z: 0, since: 0 };
 
   /** Whoever falls out of the world is put back to where he last stood. It should never be needed. */
@@ -370,6 +376,16 @@ export abstract class Stage extends Behavior implements Field {
       firm.since += dt;
       if (firm.since > 0.5) this.firm = { x: hero.x, y: hero.y, z: hero.z, since: 0 };
     } else firm.since = 0;
+    // Whoever cannot be reached any more, above a ceiling or below the floor, comes back to him. Otherwise a fight would never end.
+    for (const f of this.foes) {
+      const lost = f.solid && (f.y > this.firm.y + 5.2 || f.y < this.firm.y - 7);
+      const since = lost ? (this.lost.get(f) ?? 0) + dt : 0;
+      this.lost.set(f, since);
+      if (since < 4) continue;
+      const [x, z] = this.around(3, 5);
+      f.put(x, floorAt(x, z, hero) + 0.05, z, bearing(hero.x - x, hero.z - z));
+      this.lost.set(f, 0);
+    }
     if (hero.y > this.firm.y - 14 || hero.doing === 'held') return;
     hero.put(this.firm.x, this.firm.y + 0.1, this.firm.z, hero.yaw);
     hero.life = Math.max(1, hero.life - 10);
@@ -622,7 +638,12 @@ export abstract class Stage extends Behavior implements Field {
   around(near: number, far: number): readonly [number, number] {
     const a = this.eye.yaw + rng.range(-1.2, 1.2);
     const r = rng.range(near, far);
-    return this.inside(this.hero.x - math.sin(a) * r, this.hero.z - math.cos(a) * r, 0.8);
+    return this.room(this.hero.x - math.sin(a) * r, this.hero.z - math.cos(a) * r, 0.8);
+  }
+
+  /** Where somebody may come up: inside the room of the fight, also when the fight has not begun yet. */
+  protected room(x: number, z: number, radius: number): readonly [number, number] {
+    return this.inside(x, z, radius);
   }
 
   protected number(name: string): number {

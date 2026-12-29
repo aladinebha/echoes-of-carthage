@@ -103,6 +103,20 @@ export class Hud {
   }
 
   private taskText = '';
+  /** There is a place to go to: then what is to be done can be read all the time, and a mark says where and how far. */
+  goal: { readonly x: number; readonly y: number; readonly far: number; readonly out: boolean } | undefined;
+  private goalIn = 0;
+
+  private mark(dt: number, all: number): void {
+    const g = this.goal;
+    this.goalIn = g ? Math.min(1, this.goalIn + dt * 2.5) : 0;
+    const much = this.goalIn * all;
+    const [p, w] = [this.part('Goal mark')?.transform2D, this.part('Goal far')?.transform2D];
+    if (g && p) [p.x, p.y] = [g.x, g.y - 8];
+    if (g && w) [w.x, w.y] = [g.x, g.y + 20];
+    this.picture('Goal mark', 0xffd89a, much * (g?.out ? 1 : 0.85));
+    this.text('Goal far', g ? `${Math.round(g.far)} m` : '', 0xffe6bc, much * 0.95);
+  }
 
   /** Somebody who cannot be seen raises itself, on this side. */
   beside(side: number, pale: boolean): void {
@@ -161,7 +175,8 @@ export class Hud {
     this.text('Hint', this.hintText, INK, h);
     this.picture('Hint back', 0x05060c, h * 0.55);
     this.taskLeft -= dt;
-    this.text('Task', this.taskText, 0xf0d8a8, math.clamp(this.taskLeft * 2, 0, 1) * all);
+    this.text('Task', this.taskText, 0xf0d8a8, Math.max(math.clamp(this.taskLeft * 2, 0, 1), this.goal ? 0.8 : 0) * all);
+    this.mark(dt, all);
     this.text('Prompt', this.prompt, INK, this.prompt ? all : 0);
     this.picture('Prompt back', 0x05060c, this.prompt ? all * 0.6 : 0);
 

@@ -60,7 +60,7 @@ export class Bot implements Pilot {
       if (long(goal.x - hero.x, goal.z - hero.z) < 1.1 && this.press <= 0) this.tap('heavy', 26);
     } else if (this.stage.fighting) this.fights();
     else if (goal ?? offer) {
-      const to = offer ?? (goal as Goal);
+      const to = offer ?? this.beside(goal as Goal);
       this.travels(to.x, to.z, false, dt);
       if (this.stage.hud.prompt && this.press <= 0) this.tap('use', 20);
     }
@@ -75,6 +75,30 @@ export class Bot implements Pilot {
       `${clock.toFixed(1)} s, ${check || 'beginning'}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(' ') || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : 'nothing')}`,
     );
   }
+
+  /** For `test=wander`: somebody who walks on to the theatre first, and later past every place instead of into it. */
+  private beside(g: Goal): { x: number; z: number } {
+    const { hero, check } = this.stage;
+    if (String(vars.get('test')) !== 'wander' || g.prompt || g.strike) return g;
+    if (check === 'begin' && !this.been) {
+      this.been = hero.z > 149;
+      return { x: 14, z: 152 };
+    }
+    if (this.for !== g) {
+      this.for = g;
+      this.lostSince = this.t;
+      const [x, z] = [g.x - hero.x, g.z - hero.z];
+      const far = Math.max(0.1, long(x, z));
+      this.wrong = { x: g.x + (x * 6 - z * 7) / far, z: g.z + (z * 6 + x * 7) / far };
+    }
+    // After a while everybody looks where the mark is.
+    return this.t - this.lostSince > 12 ? g : this.wrong;
+  }
+
+  private lostSince = 0;
+  private been = false;
+  private for: Goal | undefined;
+  private wrong = { x: 0, z: 0 };
 
   /** Somebody stands so near that he has to see to them first. */
   private threatened(): boolean {
