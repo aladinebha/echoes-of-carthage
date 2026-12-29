@@ -37,6 +37,7 @@
 | Claude | Chapter 6 as one game, all four scenes | `game/chapter-6/` | done, playable from the temple by day to the flood in the evening. First words by Claude, they can be replaced one by one. The director has not judged it |
 | Claude | The end as one game: three cups, three endings, January | `game/the-end/` | done, playable from the spring to the title. First words by Claude, except the finished lines of the story. The director has not judged it |
 | Claude | The seven parts go on into each other | `game/whole-story/` | done, played in Chrome from the first scene to the last by a program. Choices are not carried from one chapter to the next. Not tried on a phone, in Safari or in Firefox |
+| Claude | All models and movements as files to use again | `game/models/` | done, asked for by the director on 29 December: 41 figures with their movements, 68 single movements, 44 things from Meshy, 187 places and objects made by scripts, with a list and pictures. Checked with the validator of Khronos and a viewer in the browser; not tried in Blender |
 | Claude | The game on a website | branch `gh-pages` | done: the whole way, and each place alone |
 | Director | The speed test on both devices | | put off by the director for now |
 

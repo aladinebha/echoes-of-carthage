@@ -26,6 +26,7 @@ A story game that runs in a browser. A brother and a sister from Tunis: one is i
 | `game/reflection/` | The avenue under the water, with the real city overhead, up to the cathedral. It can be walked through | Claude |
 | `game/under-the-church/` | The church, the vaults and the caves with the riddle of the spring. It can be walked through, from the church door to the ladder behind the pool | Claude |
 | `game/older-evening/` | The evening on the avenue in the older street. It can be played, 3 to 4 minutes | Claude |
+| `game/models/` | Every figure, movement, building and thing that was made for the game, as GLB files that Blender and other programs open, with a list and pictures: [the list](game/models/README.md) | Claude |
 | `notes/` | The first draft of the story, and what we know about the look and the models | Claude |
 
 How everybody works at the same time is in [AGENTS.md](AGENTS.md). Where the work stands is in [STATUS.md](STATUS.md).
@@ -36,7 +37,7 @@ How everybody works at the same time is in [AGENTS.md](AGENTS.md). Where the wor
 
 Get the engine, build it as its README says, then open a folder with `project.json` as a project in the editor. To check one: `node tools/src/retro32.ts check <folder>`.
 
-Finished pages as one file are not kept here, because they are larger than GitHub allows. The raw models from Meshy are not here either (about 115 MB). Both are in the files of the Claude project.
+Finished pages as one file are not kept here, because they are larger than GitHub allows. They are in the files of the Claude project. The models are here, in [game/models/](game/models/README.md).
 
 ## Rights
 
