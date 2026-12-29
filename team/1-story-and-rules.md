@@ -157,7 +157,9 @@ A wall with three letters and a date: H. B. S., October 2016. "He walled this up
 
 ### D. The Forgotten Chamber
 
-A round hall as high as a church. "People eat ice cream up there." At the basin the Keeper asks for his name and for that of the one with him, and says: "Good. The last time, nobody wrote them down." Three water wheels set the ring going. In it lies a shard of fired clay. "Wait, don't" "Too late?" "Hinge." "Wrong number."
+A round hall as high as a church. "People eat ice cream right above us." Between its columns stand ships, half of them never finished. It is a yard for ships after the round harbour of Carthage: when Rome had closed the harbour, the city built a fleet in secret, and the Romans heard hammering day and night. "Hammering from below, all night. Sounds familiar." These ships were for those who hid below. On the island in the middle a herald stood and called the ships out, one by one. "And these?" "Nobody ever called them." That is why the knocking has not stopped, and why a Herald stands on that island.
+
+At the basin the Keeper asks for his name and for that of the one with him, and says: "Good. The last time, nobody wrote them down." Three water wheels set the ring going. In it lies a shard of fired clay. "Wait, don't" "Too late?" "Hinge." "Wrong number."
 
 **Echo Step.** "I was just over there." "You still are."
 
@@ -327,6 +329,9 @@ Dialogue and notebook may use these. If you want to use another fact, put it int
 | He hid his face while he searched, and is known only as her father | legend | https://newlinesmag.com/reportage/a-tunisian-force-for-the-oppressed-faces-imminent-demise/ |
 | The wife of Hasdrubal, 146 BC | fact, as ancient historians tell it | https://en.wikipedia.org/wiki/Siege_of_Carthage_(Third_Punic_War) |
 | The serpent at the river Bagradas, today Medjerda, 256 or 255 BC | legend told as history | https://www.ancientworldmagazine.com/articles/regulus-bagradas-dragon/ |
+| The round harbour of Carthage: an island in the middle, docks for 220 ships, two Ionic columns before each dock. From the house of the admiral on the island a trumpeter gave the signals and a herald called out the orders | fact, as Appian tells it (*Punic Wars* 96) | https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-20/ |
+| When Rome had closed the harbour, Carthage dug another way to the sea and built ships out of old timber, in secret. The Romans only heard noise by day and by night | fact, as Appian tells it (*Punic Wars* 121) | https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-25/ |
+| A yard for ships below Tunis, for those who hid | invention | |
 | The Romans ploughed salt into Carthage | a modern myth, no ancient source | https://www.badancient.com/claims/carthage-salted/ |
 | The clock of Testour runs backwards. Many say that its builder, who came from Andalusia, longed to turn back time | fact, and legend for the reason | https://carthagemagazine.com/testour-tunisia/ |
 | Ichkeul: fresh in winter, salty in summer. When dams took its rivers, it turned to salt and the birds left. After heavy rain they came back | fact | http://www.yichuans.me/datasheet/output/site/ichkeul-national-park/ |

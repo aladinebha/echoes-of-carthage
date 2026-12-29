@@ -5,7 +5,7 @@ The new first chapter, made after the director's two briefs of 28 December 2026.
 | Folder | What it is |
 |---|---|
 | `project/` | The chapter as a project of the engine: open this folder in the editor of Retro32 |
-| `build-scripts/` | Everything that makes the project: the places (`site.py`, `under.py`, `hall.py`), the scenes (`avenue.py`, `beneath.py`, `chamber.py`, `surface.py`), the scripts of the game (`game/*.ts`), and the tools with which it is tried (`run.sh`, `whole.sh`) |
+| `build-scripts/` | Everything that makes the project: the places (`site.py`, `under.py`, `hall.py`, `victoire.py`), the scenes (`avenue.py`, `gate.py`, `beneath.py`, `chamber.py`, `surface.py`), the scripts of the game (`game/*.ts`), and the tools with which it is tried (`run.sh`, `whole.sh`) |
 | `figures/` | The figures that existed already, with their new movements in one file each. No figure is new |
 
 What works, and what does not yet, stands in `../../STATUS.md`.
@@ -14,7 +14,10 @@ What works, and what does not yet, stands in `../../STATUS.md`.
 
 The way follows the map (OpenStreetMap, © OpenStreetMap contributors): the clock tower, the avenue, the metro crossing with the stop Ibn Rachiq, the theatre, the cathedral and Ibn Khaldun, Avenue de France, Bab el Bhar. Widths and distances are those of the map. The houses are made after photographs that were only looked at.
 
+**The square at Bab el Bhar** follows a photograph of the director, taken from a roof on the side of the Medina, laid over the map. Looked at from the same place, the gate with its fifteen merlons on each side, the dark pool in the paving, the lamps, the red lanterns over the street, the two rows of clipped trees and the corners of the houses stand where they stand in the photograph. The film in which the Herald is seen first begins at that place.
+
 - *Left out:* the statue of Habib Bourguiba on its horse, because no politician is shown in this game.
+- **The great hall** below the city is made up, but not out of nothing: it is a yard for ships after the round harbour of Carthage as Appian describes it (*Punic Wars* 96 and 121), with an island in the middle, two Ionic columns before each dock, and ships that were never finished. Carthage did build a fleet in secret when Rome had closed its harbour, and the Romans heard the hammering day and night. That a yard lies under Tunis is invented.
 - *Made up:* the shops and their signs, how the houses between the famous ones look in detail, the arcades at the corner of Rue Charles de Gaulle, the loose tables, chairs and barriers where somebody fights, and everything below the ground.
 
 ## What the engine's new parts do here
@@ -27,7 +30,7 @@ The way follows the map (OpenStreetMap, © OpenStreetMap contributors): the cloc
 
 ## The voices
 
-All 234 spoken lines are recorded in English, and the first 19 in Tunisian too, as a test for the director; a line that has no Tunisian recording yet is heard in English. "Voices" on the first page changes the language; the words below the picture stay English. All of it was made by a computer, no person was recorded and no real voice was imitated:
+All 245 spoken lines are recorded in English, and the first 19 in Tunisian too, as a test for the director; a line that has no Tunisian recording yet is heard in English. "Voices" on the first page changes the language; the words below the picture stay English. All of it was made by a computer, no person was recorded and no real voice was imitated:
 
 - **VoxCPM2** (openbmb, Apache-2.0) made one voice for each person of the story out of a description in words.
 - **voxcpm-tn** (Code-Quasar, Apache-2.0), a VoxCPM2 trained for Tunisian, speaks the Tunisian lines in those voices.

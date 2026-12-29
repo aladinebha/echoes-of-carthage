@@ -1,16 +1,23 @@
 """D and E: the forgotten chamber under the avenue, and who waits in it (hall.py has modelled it)"""
 from base import *
+from hall import SHEDS,R as ROUND
 WAYS=(55,180,305)  # where the three channels come in, in degrees: south-east, north, south-west
 SPIN=lambda axis,a,b,sec,loop=False: {'duration':sec,'loop':loop,'tracks':[{'property':f'rotation.{axis}','keys':[[sec*i/8,a+(b-a)*i/8] for i in range(9)]}]}
 def make(g,lab,OUT):
     av=Scene.read(BASE+'/scenes/avenue.json')
-    s=Stage('chamber','The forgotten chamber',{'clearColor':'#04060a','fogColor':'#0a121c','fogNear':14,'fogFar':90,'haze':.3,'wet':{'height':0,'strength':.75,'puddles':.5,'streaks':.35,'ripples':.1}},{**NIGHT,'glow':1.15,'vignette':.36},1.0)
-    s.add('Dark',Light={'kind':'sun','direction':[.18,-.96,.22],'color':'#38486a','ambient':'#28303f','ground':'#17191f'},Tags=['light'])
+    s=Stage('chamber','The forgotten chamber',{'clearColor':'#04060a','fogColor':'#0a121c','fogNear':14,'fogFar':90,'haze':.3,'wet':{'height':0,'strength':.85,'puddles':.66,'streaks':.4,'ripples':.14}},{**NIGHT,'glow':1.15,'vignette':.36},1.0)
+    s.add('Dark',Light={'kind':'sun','direction':[.18,-.96,.22],'color':'#4a5f8c','ambient':'#56606e','ground':'#453832'},Tags=['light'])
     # --- the hall. Its round wall stops whoever walks, and not the camera: that one stays inside a circle
     d=json.load(open(G8+'/hall.json')); solid=d['solid']; look={'round':{'glow':'n-round-glow','glowStrength':0}}
     for m in d['made']:
         t,k=LOOKS.get(m,(None,{})); k={**k,**look.get(m,{})}; t=k.pop('texture',t); s.mesh(f'Hall {m}',(0,0,0),f'hall-{m}',t,**k)
     for i,(x,y,z,w,h,l) in enumerate(solid): (s.fence if h>=8 else s.wall)(f'Hall wall {i+1}',(x,y,z),(w,h,l))
+    # --- the ships in their sheds: half of them ready, half of them as the work stopped. Behind them it is not quite dark
+    for i,a in enumerate(SHEDS):
+        r=math.radians(a); P=lambda on,y=0:(on*math.sin(r),y,on*math.cos(r)); s.built(f'Ship {i+1}','ship' if i%2==0 else 'halfship',at=P(ROUND+5.9),turn=r+math.pi)
+        s.mesh(f'Shed light {i+1}',P(ROUND+5.6,-.3),'fx-curtain','soft',turn=r,scale=[6.4,5.6,1],blend='light',tint=('#2f9c9c70','#c8783070')[i%2],unlit=True,doubleSided=True,fog=False)
+    # --- the eye of the roof: rain falls through it, and what light there is above
+    s.lamp('Light from the roof',(0,10.5,0),'#b4ccff',24,1.05); [s.mesh(f'Shaft of light {i+1}',(0,.4,0),'fx-curtain','n-shaft',turn=i*math.pi/3+.2,scale=[7.5,14.2,1],blend='light',tint='#9fc0ff24',unlit=True,doubleSided=True,fog=False) for i in range(3)] # three sheets, so that it is there from every side
     # --- water in the three channels; one of them runs from the beginning
     for i,a in enumerate(WAYS):
         r=math.radians(a); x,z=15.05*math.sin(r),15.05*math.cos(r)
@@ -21,7 +28,7 @@ def make(g,lab,OUT):
         s.mesh(f'Tie {i+1}',(0,-80,0),'fx-beam','beam',scale=[.5,1,.5],blend='light',tint='#ff3a2400',doubleSided=True,unlit=True,fog=False,visible=False)
     # --- the ring in the middle, and what lies in it
     s.mesh('Ring water',(0,.12,0),'plane','water',scale=[3.2,1,3.2],textureScale=2.4,gloss=.95,edge=.4,blend='glass',tint='#2c5468d0'); s.mesh('Ring glow',(0,.16,0),'plane','wave',scale=[3.2,1,3.2],textureScale=3,blend='light',tint='#5fd0ff30',unlit=True)
-    s.lamp('Light of the ring',(0,1.7,0),'#7fd8ff',10,.9)
+    s.lamp('Light of the ring',(0,1.9,0),'#7fd8ff',10,.65)
     h=s.add('Shard',Transform3D={'position':[0,1.02,0]},AnimationPlayer={'clip':'turns','clips':{'turns':{'duration':6,'loop':True,'tracks':[{'property':'rotation.y','keys':[[6*i/8,math.pi*2*i/8] for i in range(9)]},{'property':'position.y','keys':[[0,1.0],[1.5,1.06],[3,1.0],[4.5,.95],[6,1.0]],}]}}}); s.built('Shard of','shard',look={'clay':{'edge':.8,'glow':'n-clay-glow','glowStrength':1.4}},parent=h)
     # --- the wheel that nobody turns, the first basin, the consoles
     s.built('Bed of the wheel','wheelbed',at=(9.5,0,-14.5)); h=s.add('Great wheel',Transform3D={'position':[9.5,3.62,-14.5]},AnimationPlayer={'clip':'turns','clips':{'turns':SPIN('x',0,-math.pi*2,14,True)}}); s.built('Great wheel of','bigwheel',parent=h)
@@ -38,7 +45,7 @@ def make(g,lab,OUT):
     s.lamp('Light of the side room',(-27.4,3.2,-12.2),'#ffd9a0',8.5,1.15); s.mesh('Water of the high basin',(-28.6,1.2,-12.3),'fx-flat','soft',scale=[2,1,2],blend='light',tint='#7fd8ff60',unlit=True,doubleSided=True)
     for i,z in enumerate((-12.52,-12.12)): s.mesh(f'Hollow {i+1}',(-27.05,.03,z),'fx-flat','soft',scale=[.3,1,.2],tint='#000000c0',blend='glass',unlit=True,doubleSided=True)
     # --- lamps: somebody has been here, a long time ago and yesterday
-    for i,(x,y,z,c,r,n) in enumerate(((0,6.4,18.6,'#ffd0a0',11,1.0),(17.4,6.6,3.6,'#ffb070',12,.9),(-17.6,7.6,5.2,'#ffb070',12,.9),(9.5,7.2,-10.2,'#8fc4ff',13,1.1),(-9,8.5,-9,'#7fa8ff',15,.9))): s.lamp(f'Lamp {i+1}',(x,y,z),c,r,n)
+    for i,(x,y,z,c,r,n) in enumerate(((0,6.4,18.6,'#ffd0a0',13,1.3),(17.4,6.6,3.6,'#ffb878',16,1.6),(-17.6,7.6,5.2,'#ffb878',16,1.6),(11.5,6.4,-13.5,'#a4ccff',16,1.6),(-11.5,6.6,-13.5,'#ffc890',16,1.5))): s.lamp(f'Lamp {i+1}',(x,y,z),c,r,n)
     # --- a wave that runs over the floor
     for i in range(6): s.built(f'Wave {i+1}','ripple',look={'light':{'texture':'wave','blend':'light','tint':'#ff503800','unlit':True,'doubleSided':True,'visible':False,'fog':False}},at=(0,-80,0))
     s.hero(lab,None,(0,3.46,21),0); s.take(av,'Rania','Rania',p=(1.0,3.4,21.6),turn=0,clips=['idle','walk','run','look','talk','phone','bend'],free=True)
@@ -50,7 +57,7 @@ def make(g,lab,OUT):
     y=next(e['id'] for e in s.all if e['name']=='Youssef' and not e.get('parent')); hand=s.below(y,'RightHand'); T={'position':[-0.0189,0.0905,-0.0142],'rotation':[-0.19257,-0.15538,-0.05691,0.96723]}
     s.add('Half bar',hand,Transform3D=dict(T),MeshRenderer={'mesh':'half-bar','texture':'bar-image-0','doubleSided':True,'edge':.35,'visible':False}); s.add('Echo of the bar',hand,Transform3D=dict(T),MeshRenderer={'mesh':'half-gone','texture':'rim-echo','blend':'glass','tint':'#8fe4ffc0','edge':1,'glow':'rim-echo','glowStrength':2.4,'visible':False})
     s.mesh('Broken off',(0,-70,0),'half-gone','bar-image-0',doubleSided=True,edge=.35); s.add('Red light',Transform3D={'position':[0,-60,0]},Light={'kind':'lamp','color':'#ff4a30','range':12,'intensity':1.5})
-    s.add('Film light',Transform3D={'position':[0,-60,0]},Light={'kind':'lamp','color':'#ffe6c8','range':7.5,'intensity':1.0}); s.built('Heap','heap',at=(0,-70,0),look={'salt':{'texture':'t-plaster','tint':'#dfe8ee','relief':.7,'gloss':.5}}); s.built('House key','housekey',at=(0,-70,0),look={'iron':{'edge':.6,'glow':'rim-hero','glowStrength':.4},'cable':{'texture':'white','tint':'#2f6fd0'}}); s.mesh('Bright shard',(0,-70,0),'shard-clay','n-clay',edge=.9,glow='n-clay-glow',glowStrength=2.2,relief=.8,doubleSided=True)
+    s.add('Film light',Transform3D={'position':[0,-60,0]},Light={'kind':'lamp','color':'#ffe6c8','range':7.5,'intensity':.55}); s.built('Heap','heap',at=(0,-70,0),look={'salt':{'texture':'t-plaster','tint':'#dfe8ee','relief':.7,'gloss':.5}}); s.built('House key','housekey',at=(0,-70,0),look={'iron':{'edge':.6,'glow':'rim-hero','glowStrength':.4},'cable':{'texture':'white','tint':'#2f6fd0'}}); s.mesh('Bright shard',(0,-70,0),'shard-clay','n-clay',edge=.9,glow='n-clay-glow',glowStrength=2.2,relief=.8,doubleSided=True)
     scenes(s,g,{'bar':s.below(y,'Bar'),'half':s.below(y,'Half bar'),'echo':s.below(y,'Echo of the bar')}); s.script('Stage','chamber'); s.save(OUT); print('chamber things',len(s.all))
 def scenes(s,g,B):
     """CIN-CH01-03, 04 and 05"""

@@ -11,7 +11,7 @@ interface Thin {
 }
 
 /**
- * Lamp posts, shelters and signs: things that are too thin to stop the camera, and hide him all the same when they stand right before it. As long as one
+ * Lamp posts, trunks, shelters and signs: things that are too thin to stop the camera, and hide him all the same when they stand right before it. As long as one
  * is between the camera and him it is not drawn.
  */
 export class ThinThings {
@@ -25,7 +25,13 @@ export class ThinThings {
       const had = this.all.find((o) => Math.abs(o.x - x) < 0.01 && Math.abs(o.z - z) < 0.01);
       if (had) had.parts.push(e);
       else {
-        const [w, d] = e.name.startsWith('Shelter') ? [3.3, 1.1] : e.name.startsWith('Stop name') ? [1, 0.05] : [0.1, 0.1];
+        const [w, d] = e.name.startsWith('Shelter')
+          ? [3.3, 1.1]
+          : e.name.startsWith('Stop name')
+            ? [1, 0.05]
+            : e.name.startsWith('Clipped') || e.name.startsWith('Palm')
+              ? [0.28, 0.28]
+              : [0.1, 0.1];
         this.all.push({ parts: [e], x, z, w, d, away: false });
       }
     }

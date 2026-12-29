@@ -356,6 +356,24 @@ EFFECTS={
     node('rings',(16,26),70,(.3,.7),after=9,follow=1,draw='ring',ring=(.02,.24,.02,.04),point=((-9,9),(.03,.05),(-9,9)),turn=(-90,0,0),face=2,color=(204,222,244,170),fade=17),
     node('hops',(12,20),90,(.2,.5),after=9,follow=1,point=((-8,8),(.02,.05),(-8,8)),go=((-.014,.014),(.03,.062),(-.014,.014)),fall=.005,size=(.02,.1,1),face=1,tex='streak',color=(206,224,248,200),fade=6),
     node('spray',(40,70),12,3,after=10,follow=1,point=((-8,8),(.7,.9),(-8,8)),size=((2,2.8),(1.3,1.7),1),grow=((3,3.8),(1.7,2),1),tex='smoke',sheet=(128,2,2,0),add=False,color=(150,166,190,34),fadein=14,fade=34),end=90),
+ # The rain that falls through the round eye in the roof of the hall, fifteen metres down into the ring. y 0 is the water in the ring.
+ 'pours': lambda: project(
+    node('first',(6,52),190,0,point=((-1.6,1.6),(1,14),(-1.6,1.6)),go=(0,(-.3,-.26),0),size=((.02,.03),(.7,1.3),1),face=1,tex='streak',color=(184,206,244,(110,190)),fade=5),
+    node('drops',(48,51),1,.3,forever=True,circle=(0,2.05),go=(0,(-.225,-.215),0),pull=(0,-.0026,0),turned=False,at=(0,14.4,0),size=((.02,.03),(.7,1.3),1),face=1,tex='streak',color=(184,206,244,(110,190)),fadein=5),
+    node('strands',(48,51),1,1.9,forever=True,circle=(2.2,2.34),go=(0,-.22,0),pull=(0,-.0026,0),turned=False,at=(0,14.4,0),size=((.034,.05),(1.1,2.1),1),face=1,tex='streak',color=(206,222,250,(170,235)),fadein=4),
+    node('rings',(20,34),1,3.2,forever=True,draw='ring',ring=(.02,.36,.02,.02),point=((-1.5,1.5),(.02,.04),(-1.5,1.5)),turn=(-90,0,0),face=2,color=(196,216,246,120),fade=24),
+    node('hops',(12,20),1,.9,forever=True,circle=(0,2.1),turned=False,at=(0,.03,0),go=((-.012,.012),(.034,.074),(-.012,.012)),fall=.0056,size=(.02,.09,1),face=1,tex='streak',color=(206,224,250,200),fade=6),
+    node('mist',(90,150),1,15,forever=True,circle=(.4,2.3),turned=False,at=(0,.5,0),go=((-.004,.004),(.002,.006),(-.004,.004)),size=((1.6,2.4),(1,1.4),1),grow=((2.8,3.6),(1.5,2),1),tex='smoke',sheet=(128,2,2,0),add=False,color=(150,170,204,34),fadein=40,fade=70)),
+ 'pours-hangs': lambda: project(
+    node('drops',90000,170,0,point=((-1.6,1.6),(.2,12),(-1.6,1.6)),size=((.03,.05),(.09,.17),1),tex='dot',color=(214,232,255,(160,255))),
+    node('strands',90000,60,0,circle=(2.16,2.34),turned=False,at=(0,(.3,13.5),0),size=((.034,.05),(.2,.5),1),face=1,tex='streak',color=(214,230,255,(160,235))),
+    node('glints',(50,90),1,22,forever=True,point=((-1.7,1.7),(.3,5),(-1.7,1.7)),size=(.1,.24),tex='cross',color=(220,238,255,235),fadein=25,fade=35)),
+ # Everything that stood in the air above the ring comes down.
+ 'pours-falls': lambda: project(
+    node('drops',(24,60),420,0,point=((-1.8,1.8),(.5,14),(-1.8,1.8)),go=(0,-.02,0),pull=(0,-.0062,0),size=((.024,.04),(.4,.9),1),face=1,tex='streak',color=(204,224,255,235),fade=6),
+    node('rings',(18,30),46,(.4,1.1),after=12,draw='ring',ring=(.02,.4,.03,.03),point=((-1.7,1.7),(.02,.05),(-1.7,1.7)),turn=(-90,0,0),face=2,color=(206,224,248,180),fade=20),
+    node('hops',(14,26),130,(.2,.4),after=10,circle=(0,2.2),turned=False,at=(0,.03,0),go=((-.024,.024),(.05,.12),(-.024,.024)),fall=.0056,size=(.028,.13,1),face=1,tex='streak',color=(212,230,255,220),fade=7),
+    node('spray',(44,80),12,4,after=12,circle=(.6,2.4),turned=False,at=(0,.7,0),go=((-.01,.01),(.004,.012),(-.01,.01)),size=((1.8,2.6),(1.2,1.7),1),grow=((3.2,4),(1.9,2.4),1),tex='smoke',sheet=(128,2,2,0),add=False,color=(168,186,214,46),fadein=14,fade=40),end=110),
  # Where the night is wrong altogether, the rain goes back up out of the street.
  'rain-rises': lambda: project(
     node('first',(40,170),330,0,follow=1,point=((-9,9),(.1,5.2),(-9,9)),go=(0,(.02,.042),0),pull=(0,.00006,0),size=((.02,.03),(.18,.42),1),face=1,tex='streak',color=(255,224,220,(160,245)),fade=30),

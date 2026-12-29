@@ -1,4 +1,4 @@
-import { audio, type Entity, math, rng, vars, world } from 'retro32';
+import { audio, type Effect, type Entity, math, type PlayingSound, rng, vars, world } from 'retro32';
 import type { Body } from './body';
 import { Friend } from './friend';
 import { GlassEcho } from './glass';
@@ -15,8 +15,9 @@ import { Beat, Channel, Knot, Sluice } from './works';
 /** How far the hall goes, and where the water stands around the platform. */
 const ROOM = 22.3;
 const ROUND = 7;
-/** The ring of stone in the middle. */
+/** The ring of stone in the middle, and the water in it: the round eye of the roof is right above. */
 const RING = 2.3;
+const EYE = { x: 0, y: 0.5, z: 0 } as const;
 /** The doorway in the west, and the water in it. */
 const DOOR = { x: -19.6, from: -13, to: -10.6 } as const;
 const EAST = { x0: 13.9, x1: 20.1, z0: -7.6, z1: 5.9, y: 3 } as const;
@@ -87,6 +88,7 @@ export default class Chamber extends Stage {
     this.beat.struck = (long1) => this.beats(long1);
     this.air.has('fx-motes');
     this.air.drips = 1.3;
+    this.pours(from >= 6 ? 'hangs' : 'falls');
     // The water in the ring is not quite at rest.
     world.effect('fx-glimmer', { x: 0, y: 0.5, z: 0 }, { size: 0.42 });
     audio.ambience('air-cave', { fade: 2, volume: 0.7 });
@@ -185,6 +187,8 @@ export default class Chamber extends Stage {
     this.rania.update(dt, this.eye);
     const a = this.wheel?.animation;
     if (a) a.speed = this.spin;
+    // So many blows at once that it had to make room: it begins again.
+    if (this.column && !this.column.exists) this.column = world.effect(this.rains === 'hangs' ? 'fx-pours-hangs' : 'fx-pours', EYE);
     // Behind the doorway the hall is not round any more.
     eye.within(0, 0, hero.x < -18.4 && hero.z < -9.9 ? 99 : ROOM);
     eye.glance = herald.rises;
@@ -256,15 +260,22 @@ export default class Chamber extends Stage {
     const { eye, hud, rania } = this;
     eye.settle(0);
     this.run(this.dawn(1.4));
-    // The hall first, and then the two of them, small on their terrace.
+    // The hall first, then the two of them, small on their terrace, and then what stands between the columns.
     yield* this.film(
       [
         { from: [4.4, 6.6, 17.6], to: [-1.5, 1.6, -4], fov: 0.95, seconds: 4.4, ends: [[2.4, 5.4, 13.4], [1.5, 1.4, -6], 0.86] },
-        { from: [-3.4, 1.1, 9.2], to: [0.7, 4.6, 18.9], fov: 0.72, seconds: 3.4, ends: [[-2.6, 1.3, 9.6], [0.7, 4.7, 18.9], 0.62] },
+        { from: [-3.4, 1.1, 9.2], to: [0.7, 4.6, 18.9], fov: 0.72, seconds: 2.8, ends: [[-2.6, 1.3, 9.6], [0.7, 4.7, 18.9], 0.62] },
+        { from: [2.2, 1.5, -9.4], to: [10.4, 2.6, -18.6], fov: 0.86, seconds: 4.8, ends: [[4.4, 1.7, -10.2], [11.2, 2.4, -18.4], 0.8] },
       ],
       (shot, t, was) => {
-        if (shot === 1 && was < 0.3 && t >= 0.3)
+        if (shot === 0 && was < 1.6 && t >= 1.6)
           this.chat(['Youssef', 'People eat ice cream right above us.'], ['Rania', "It's on Dad's plan. He crossed it out."]);
+        if (shot === 2 && was < 0.4 && t >= 0.4)
+          this.chat(
+            ['Rania', 'Look between the columns. Those are ships.'],
+            ['Youssef', 'Ships. Under the avenue.'],
+            ['Rania', 'Half of them were never finished.'],
+          );
       },
     );
     hud.task('A basin with water: look into it', 6);
@@ -338,7 +349,12 @@ export default class Chamber extends Stage {
     eye.watch = { x: 9.5, y: 4, z: -14.5, much: 1 };
     yield* this.talk(['Rania', 'Those channels should be full. Only one still runs.'], ['Rania', 'There are two more wheels. Both of them up there.']);
     eye.watch = undefined;
-    this.chat(['Youssef', 'Why is it always up there?']);
+    this.chat(
+      ['Youssef', 'Why is it always up there?'],
+      ['Rania', 'Rome blocked the harbour. So Carthage built a fleet in secret.'],
+      ['Rania', 'The Romans heard hammering, day and night. Nobody knew why.'],
+      ['Youssef', 'Hammering from below, all night. Sounds familiar.'],
+    );
     hud.task('Open the two sluices', 7);
     const done = this.number('sluices');
     for (const [i, s] of sluices.entries())
@@ -420,11 +436,25 @@ export default class Chamber extends Stage {
     if (hero.y > 2) this.rania.goes(1.5, 9.2);
   }
 
+  /** What stood on the island of the real harbour. He hears it on the way to the ring. */
+  private *island(): Tale {
+    yield* wait(this.check === 'shard' ? 0.6 : 3.6);
+    if (this.can.echo) return;
+    this.chat(
+      ['Rania', 'A round harbour, an island in the middle. Just like Carthage.'],
+      ['Youssef', 'What was the island for?'],
+      ['Rania', 'The herald stood there. He called the ships out, one by one.'],
+      ['Youssef', 'And these?'],
+      ['Rania', 'Nobody ever called them.'],
+    );
+  }
+
   /** What lies in the ring. */
   private *shard(): Tale {
     const { hero, rania, fx, eye, hud } = this;
     hud.task('Something lies in the ring', 6);
     rania.goes(1.6, 8.8);
+    this.run(this.island());
     yield* this.reach({ x: 0, y: 0.44, z: 2.9, near: 1.5, prompt: 'Take it' });
     this.faces(0, 0);
     hero.hold('pick', 0.15);
@@ -559,10 +589,13 @@ export default class Chamber extends Stage {
   onCinematicEvent(name: string): void {
     const { fx, beat, knots } = this;
     const [lamp, floor] = [world.find('Light of the ring')?.light, world.find('Hall round')?.mesh];
-    if (name === 'red') beat.red = true;
+    if (name === 'red') {
+      beat.red = true;
+      this.pours('hangs');
+    }
     if (name === 'beat' || name === 'long') {
       if (floor) floor.glowStrength = name === 'long' ? 1.6 : 0.9;
-      if (lamp) [lamp.color, lamp.intensity] = [beat.red ? 0xff6a4cff : 0x7fd8ffff, name === 'long' ? 1.7 : 1.1];
+      if (lamp) [lamp.color, lamp.intensity] = [beat.red ? 0xff6a4cff : 0x7fd8ffff, name === 'long' ? 0.95 : 0.65];
     }
     if (name === 'long') fx.awakens(0, 0.45, 0, beat.red ? 0.8 : 1.2);
     if (name === 'bursts') {
@@ -587,7 +620,10 @@ export default class Chamber extends Stage {
       fx.glass(0, 2.4, 3.4, 8);
       fx.flash(0, 2.3, 3.8, 0xffb080ff, 1.6, 0.3);
     }
-    if (name === 'dissolves') world.effect('fx-dissolves', { x: 0, y: 0.5, z: 3.4 });
+    if (name === 'dissolves') {
+      world.effect('fx-dissolves', { x: 0, y: 0.5, z: 3.4 });
+      this.pours('falls');
+    }
     if (name === 'falls') {
       fx.silt(0, 1.6, 3.4, 40);
       fx.dust(0, 0.6, 3.4, 24);
@@ -616,6 +652,7 @@ export default class Chamber extends Stage {
   private *awakening(test: string): Tale {
     const { herald, hud } = this;
     this.places();
+    this.pours('hangs');
     herald.only = test as Herald['only'];
     this.begins(1, test ? 0 : AFTER[0]);
     this.run(this.advice());
@@ -786,6 +823,7 @@ export default class Chamber extends Stage {
   /** He is gone, and now one hears whom he has kept from coming up. They shut the door again. */
   private *shuts(): Tale {
     const { hero, rania, hud, fx, beat } = this;
+    this.pours('falls');
     hero.safe = 0;
     this.locked = undefined;
     this.eye.back = 0;
@@ -827,6 +865,24 @@ export default class Chamber extends Stage {
   }
 
   private calm = false;
+
+  /** What the rain does that falls through the round eye of the roof into the ring. As long as the Herald is awake it stands still in the air. */
+  private rains: 'falls' | 'hangs' | undefined;
+  private column: Effect | undefined;
+  private patter: PlayingSound | undefined;
+
+  private pours(how: 'falls' | 'hangs'): void {
+    if (how === this.rains) return;
+    const was = this.rains;
+    this.rains = how;
+    this.column?.stop();
+    this.column = world.effect(how === 'falls' ? 'fx-pours' : 'fx-pours-hangs', EYE);
+    this.patter?.stop(how === 'hangs' ? 0.04 : 0.5);
+    this.patter = how === 'falls' ? audio.play('rain', { at: { x: 0, y: 1, z: 0 }, near: 3, far: 26, loop: true, volume: 0.6, fade: 1 }) : undefined;
+    if (was !== 'hangs') return;
+    world.effect('fx-pours-falls', EYE);
+    audio.play('rain-falls', { at: { x: 0, y: 1, z: 0 }, near: 8, far: 60, volume: 1 });
+  }
 
   /** The knock, and hundreds that answer it, nearer every time. */
   private *many(): Tale {

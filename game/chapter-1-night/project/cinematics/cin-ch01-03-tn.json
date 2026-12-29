@@ -4,7 +4,7 @@
  "scene": "chamber",
  "seconds": 22.5,
  "skippable": true,
- "skipHint": 850,
+ "skipHint": 918,
  "bars": 0.11,
  "tracks": [
   {
@@ -243,7 +243,7 @@
    "id": "move-1",
    "name": "Youssef goes",
    "type": "move",
-   "entity": 258,
+   "entity": 326,
    "keys": [
     {
      "time": 0,
@@ -277,7 +277,7 @@
    "id": "move-2",
    "name": "Rania goes",
    "type": "move",
-   "entity": 393,
+   "entity": 461,
    "interpolation": "linear",
    "keys": [
     {
@@ -338,7 +338,7 @@
    "id": "move-3",
    "name": "The Crimson Herald goes",
    "type": "move",
-   "entity": 420,
+   "entity": 488,
    "interpolation": "linear",
    "keys": [
     {
@@ -425,7 +425,7 @@
    "id": "move-4",
    "name": "Film light goes",
    "type": "move",
-   "entity": 857,
+   "entity": 925,
    "interpolation": "linear",
    "keys": [
     {
@@ -522,7 +522,7 @@
    "id": "move-5",
    "name": "Red light goes",
    "type": "move",
-   "entity": 856,
+   "entity": 924,
    "interpolation": "linear",
    "keys": [
     {
@@ -595,7 +595,7 @@
    "id": "clip-1",
    "name": "Youssef acts",
    "type": "clip",
-   "entity": 258,
+   "entity": 326,
    "items": [
     {
      "time": 0,
@@ -621,7 +621,7 @@
    "id": "clip-2",
    "name": "Rania acts",
    "type": "clip",
-   "entity": 393,
+   "entity": 461,
    "items": [
     {
      "time": 0,
@@ -641,7 +641,7 @@
    "id": "clip-3",
    "name": "The Crimson Herald acts",
    "type": "clip",
-   "entity": 420,
+   "entity": 488,
    "items": [
     {
      "time": 0,
@@ -678,8 +678,8 @@
   {
    "id": "words",
    "type": "text",
-   "entity": 841,
-   "speaker": 840,
+   "entity": 909,
+   "speaker": 908,
    "items": [
     {
      "time": 0.7,
@@ -710,7 +710,7 @@
   {
    "id": "label",
    "type": "text",
-   "entity": 849,
+   "entity": 917,
    "items": [
     {
      "time": 0,

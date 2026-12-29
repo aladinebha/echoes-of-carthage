@@ -1150,6 +1150,83 @@
 "seconds": 2.508,
 "talk": 2.382
 },
+"say-6746d657": {
+"who": "Rania",
+"text": "Look between the columns. Those are ships.",
+"tn": "شوف بين العرصات. هاذم مراكب.",
+"seconds": 2.612,
+"talk": 2.487
+},
+"say-69d338a5": {
+"who": "Youssef",
+"text": "Ships. Under the avenue.",
+"tn": "مراكب. تحت الشارع.",
+"seconds": 1.881,
+"talk": 1.766
+},
+"say-3b8c7e65": {
+"who": "Rania",
+"text": "Half of them were never finished.",
+"tn": "نصفهم ما كمّلوهمش.",
+"seconds": 1.907,
+"talk": 1.776
+},
+"say-1366d717": {
+"who": "Rania",
+"text": "Rome blocked the harbour. So Carthage built a fleet in secret.",
+"tn": "روما سكّرت المرسى. قامت قرطاج بنات مراكب بالسرقة.",
+"seconds": 3.109,
+"talk": 2.985
+},
+"say-37e2b1c0": {
+"who": "Rania",
+"text": "The Romans heard hammering, day and night. Nobody knew why.",
+"tn": "الرومان كانوا يسمعوا في الدڨّان، ليل ونهار. وحدّ ما عرف علاش.",
+"seconds": 3.344,
+"talk": 3.213
+},
+"say-046fd571": {
+"who": "Youssef",
+"text": "Hammering from below, all night. Sounds familiar.",
+"tn": "دڨّان من تحت، الليل الكل. نعرفها الحكاية هاذي.",
+"seconds": 2.691,
+"talk": 2.58
+},
+"say-7d05bc7b": {
+"who": "Rania",
+"text": "A round harbour, an island in the middle. Just like Carthage.",
+"tn": "مرسى مدوّر، وجزيرة في الوسط. كيما في قرطاج.",
+"seconds": 3.239,
+"talk": 3.108
+},
+"say-8abd2968": {
+"who": "Youssef",
+"text": "What was the island for?",
+"tn": "والجزيرة لشنوّة؟",
+"seconds": 1.411,
+"talk": 1.291
+},
+"say-e20b047b": {
+"who": "Rania",
+"text": "The herald stood there. He called the ships out, one by one.",
+"tn": "كان يقف فيها المنادي. يعيّط للمراكب واحد واحد باش يخرجوا.",
+"seconds": 3.161,
+"talk": 3.03
+},
+"say-05893de6": {
+"who": "Youssef",
+"text": "And these?",
+"tn": "وهاذم؟",
+"seconds": 0.758,
+"talk": 0.628
+},
+"say-cf08e2de": {
+"who": "Rania",
+"text": "Nobody ever called them.",
+"tn": "حدّ ما عيّطلهم.",
+"seconds": 1.254,
+"talk": 1.123
+},
 "say-5636309b": {
 "who": "Rania",
 "text": "They're healing in the mud! Get them off it!",

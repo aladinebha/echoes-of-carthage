@@ -4,7 +4,7 @@
  "scene": "chamber",
  "seconds": 29,
  "skippable": true,
- "skipHint": 850,
+ "skipHint": 918,
  "bars": 0.11,
  "tracks": [
   {
@@ -254,7 +254,7 @@
    "id": "move-1",
    "name": "Youssef goes",
    "type": "move",
-   "entity": 258,
+   "entity": 326,
    "keys": [
     {
      "time": 0,
@@ -288,7 +288,7 @@
    "id": "move-2",
    "name": "Rania goes",
    "type": "move",
-   "entity": 393,
+   "entity": 461,
    "interpolation": "linear",
    "keys": [
     {
@@ -349,7 +349,7 @@
    "id": "move-3",
    "name": "Film light goes",
    "type": "move",
-   "entity": 857,
+   "entity": 925,
    "interpolation": "linear",
    "keys": [
     {
@@ -446,7 +446,7 @@
    "id": "move-4",
    "name": "The Crimson Herald goes",
    "type": "move",
-   "entity": 420,
+   "entity": 488,
    "interpolation": "linear",
    "keys": [
     {
@@ -540,7 +540,7 @@
    "id": "move-5",
    "name": "Heap salt goes",
    "type": "move",
-   "entity": 858,
+   "entity": 926,
    "interpolation": "linear",
    "keys": [
     {
@@ -609,7 +609,7 @@
    "id": "move-6",
    "name": "House key iron goes",
    "type": "move",
-   "entity": 859,
+   "entity": 927,
    "interpolation": "linear",
    "keys": [
     {
@@ -726,7 +726,7 @@
    "id": "move-7",
    "name": "House key cable goes",
    "type": "move",
-   "entity": 860,
+   "entity": 928,
    "interpolation": "linear",
    "keys": [
     {
@@ -843,7 +843,7 @@
    "id": "move-8",
    "name": "Bright shard goes",
    "type": "move",
-   "entity": 861,
+   "entity": 929,
    "interpolation": "linear",
    "keys": [
     {
@@ -920,7 +920,7 @@
    "id": "clip-1",
    "name": "Youssef acts",
    "type": "clip",
-   "entity": 258,
+   "entity": 326,
    "items": [
     {
      "time": 0,
@@ -952,7 +952,7 @@
    "id": "clip-2",
    "name": "Rania acts",
    "type": "clip",
-   "entity": 393,
+   "entity": 461,
    "items": [
     {
      "time": 0,
@@ -972,7 +972,7 @@
    "id": "clip-3",
    "name": "The Crimson Herald acts",
    "type": "clip",
-   "entity": 420,
+   "entity": 488,
    "items": [
     {
      "time": 0,
@@ -991,8 +991,8 @@
   {
    "id": "words",
    "type": "text",
-   "entity": 841,
-   "speaker": 840,
+   "entity": 909,
+   "speaker": 908,
    "items": [
     {
      "time": 5.6,
@@ -1017,7 +1017,7 @@
   {
    "id": "label",
    "type": "text",
-   "entity": 849,
+   "entity": 917,
    "items": [
     {
      "time": 0,

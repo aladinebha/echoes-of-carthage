@@ -20,7 +20,7 @@ const WAY: readonly (readonly [string, readonly string[]])[] = [
   ['avenue', ['', 'begin', 'bar', 'stop', 'door', 'steps', 'last', 'after']],
   ['gate', ['', 'france', 'gate']],
   ['beneath', ['']],
-  ['chamber', ['', 'echo', 'herald', 'second', 'third']],
+  ['chamber', ['', 'basin', 'wheels', 'shard', 'echo', 'herald', 'second', 'third']],
   ['surface', ['']],
 ];
 
@@ -74,6 +74,41 @@ const NOTES: readonly Note[] = [
     scene: 'beneath',
     check: '',
     lines: ['Dad walled up the door below the theatre ten years ago.', 'Water stood before the wall until tonight.', 'NORIA pumped it away.'],
+  },
+  {
+    name: 'The round harbour',
+    kind: 'True',
+    scene: 'chamber',
+    check: 'basin',
+    lines: [
+      'Carthage had a round war harbour with an island in the middle.',
+      'Two columns stood before the shed of every ship. From the island',
+      'a herald called out the orders. Appian tells of it.',
+      'Today it is a quiet pond between the houses of Carthage.',
+    ],
+  },
+  {
+    name: 'The hammering',
+    kind: 'True',
+    scene: 'chamber',
+    check: 'wheels',
+    lines: [
+      'In the last war Rome shut the harbour with a wall of stones in the sea.',
+      'The people of Carthage dug a new way out, and built ships from old wood.',
+      'The Romans heard the noise day and night. Nobody could tell them why.',
+      'Appian, The Punic Wars, 121.',
+    ],
+  },
+  {
+    name: 'The hall under the avenue',
+    kind: 'Invented for this story',
+    scene: 'chamber',
+    check: 'shard',
+    lines: [
+      'No such harbour has been found under Tunis. We made it up.',
+      'In our story, those who hid built their ships there, to get away.',
+      'Somebody should have opened the gate and called them out. Nobody came.',
+    ],
   },
   {
     name: 'The Hinge',
