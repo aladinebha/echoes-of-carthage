@@ -98,6 +98,9 @@ var ThinThings = class {
 var WALLS = 1;
 var LOWEST = -0.5;
 var HIGHEST = 1.05;
+var STEEP = 1.1;
+var TIGHT = 2.8;
+var LEANS = [0.2, 0.5, 0.8, 1.1, 1.4];
 function view(from, to, fov, then, much = 0) {
   const mix = (a, b) => a + ((b ?? a) - a) * much;
   const [x, y, z] = [mix(from[0], then?.[0][0]), mix(from[1], then?.[0][1]), mix(from[2], then?.[0][2])];
@@ -128,6 +131,11 @@ var Eye = class {
   /** The opening of the view, in radians. */
   fov = 0.9;
   wide = 0;
+  /** With a wall at his back it goes up and looks down on him, instead of into his neck. */
+  lift = 0;
+  /** Beside which of his shoulders it stands in a fight, in radians, so that no wall is behind it. */
+  lean = 0.2;
+  asked = 0;
   x = 0;
   y = 0;
   z = 0;
@@ -163,6 +171,7 @@ var Eye = class {
     if (this.still) {
       const s = this.still;
       [this.yaw, this.pitch, this.fov, this.wide] = [s.yaw, s.pitch, s.fov, 0];
+      this.lift = 0;
       const k = math.cos(s.pitch);
       [this.x, this.y, this.z] = [s.x - math.sin(s.yaw) * k, s.y - math.sin(s.pitch), s.z - math.cos(s.yaw) * k];
       this.show(1);
@@ -178,7 +187,7 @@ var Eye = class {
     if (locked) {
       const [x, z] = [locked.x - hero.x, locked.z - hero.z];
       const gap = Math.max(0.1, long(x, z));
-      const on = Math.min(gap * 0.42, 2.6);
+      const on = Math.min(gap * 0.42, 2.6) * math.clamp((this.far - 1.5) / 2.7, 0, 1);
       tx += x / gap * on;
       tz += z / gap * on;
       ty = math.lerp(ty, (hero.y + locked.y) / 2 + locked.tall * 0.62, 0.5);
@@ -187,7 +196,9 @@ var Eye = class {
       const off = wrap(this.yaw - to);
       if (Math.abs(off) > 0.12) this.lockSide = off > 0 ? 1 : -1;
       const pull = this.idle > 0.5 ? soft(gap < 1.6 ? 2 : 4.6, dt) : 0;
-      this.yaw = wrap(this.yaw + wrap(to + this.lockSide * 0.2 - this.yaw) * pull);
+      this.asked -= 1;
+      if (this.asked <= 0) [this.asked, this.lean] = [8, this.open(to, want)];
+      this.yaw = wrap(this.yaw + wrap(to + this.lean - this.yaw) * pull);
       const down = math.clamp(0.24 - (locked.y - hero.y) * 0.09, -0.1, 0.4);
       if (this.idle > 0.9) this.pitch += (down - this.pitch) * soft(2.2, dt);
     } else if (fighting) {
@@ -208,6 +219,10 @@ var Eye = class {
         if (Math.abs(off) > 0.5) this.yaw = wrap(this.yaw + (off - Math.sign(off) * 0.5) * soft(1.5, dt));
       }
       if (this.idle > 2) this.pitch += (0.26 - this.pitch) * soft(0.8, dt);
+      if (this.idle > 1.2 && this.far < TIGHT + 0.6) {
+        const [one, other] = [this.room(want, this.pitch, this.yaw + 0.5), this.room(want, this.pitch, this.yaw - 0.5)];
+        if (Math.abs(one - other) > 0.2) this.yaw = wrap(this.yaw + Math.sign(one - other) * soft(1.3, dt) * 0.8);
+      }
     } else if (this.idle > 1 && speed > 1) {
       const off = wrap(bearing(hero.vx, hero.vz) - this.yaw);
       this.yaw = wrap(this.yaw + math.sin(off) * dt * 1.15 * Math.min(1, speed / 5));
@@ -220,11 +235,25 @@ var Eye = class {
       ty += (w.y - ty) * 0.3 * w.much;
     }
     want += this.back;
+    if (this.street) tz = math.clamp(tz, this.street[0], this.street[1]);
     const near = hero.doing === "step" ? 24 : 15;
     this.x += (tx - this.x) * soft(near, dt);
     this.z += (tz - this.z) * soft(near, dt);
     this.y += (ty - this.y) * soft(hero.ground ? 9 : 5, dt);
-    const free = this.room(want);
+    let free = this.room(want, this.pitch + this.lift);
+    let most = 0;
+    if (this.room(want, this.pitch) < TIGHT) {
+      let best = 0;
+      for (const up of [0.25, 0.5, 0.75, 1]) {
+        if (this.pitch + up > STEEP) break;
+        const is = this.room(want, this.pitch + up);
+        if (is > best + 0.15) [best, most] = [is, up];
+        if (is >= TIGHT) break;
+      }
+    }
+    this.lift += (most - this.lift) * soft(most > this.lift ? 7 : 2.5, dt);
+    free = Math.min(free, this.room(want, this.pitch + this.lift));
+    this.wide = Math.max(this.wide, math.clamp((TIGHT - this.far) * 0.16, 0, 0.26));
     if (free < this.far) this.far += (free - this.far) * soft(26, dt);
     else this.far += (Math.min(free, want) - this.far) * soft(3.2, dt);
     this.wide += (0 - this.wide) * soft(5, dt);
@@ -232,9 +261,23 @@ var Eye = class {
     const [bx, , bz] = this.back3();
     this.thin.update(this.x + bx * this.far, this.z + bz * this.far, hero.x, hero.z, locked ?? foes.find((f) => f.solid && hero.gap(f) < 4));
   }
+  /** Beside the line to whom he means: as near to it as there is room for a whole picture. Stays where it is as long as that is good. */
+  open(to, want) {
+    const enough = Math.min(want, 4);
+    if (this.room(want, this.pitch, to + this.lean) >= enough && Math.sign(this.lean) === this.lockSide) return this.lean;
+    let [best, most] = [this.lockSide * 0.2, 0];
+    for (const off of LEANS) {
+      for (const side of [this.lockSide, -this.lockSide]) {
+        const is = this.room(want, this.pitch, to + side * off);
+        if (is >= enough) return side * off;
+        if (is > most + 0.4) [best, most] = [side * off, is];
+      }
+    }
+    return best;
+  }
   /** How far it can go back from where it looks at. */
-  room(want) {
-    const [cx, cy, cz] = this.back3();
+  room(want, pitch, yaw = this.yaw) {
+    const [cx, cy, cz] = this.back3(pitch, yaw);
     let free = want;
     const from = { x: this.x, y: this.y, z: this.z };
     for (const lean of [0, 0.09, -0.09]) {
@@ -244,9 +287,9 @@ var Eye = class {
       if (hit) free = Math.min(free, Math.max(0.7, hit.distance - 0.35));
     }
     const s = this.street;
-    if (s && this.z > s[0] && this.z < s[1]) {
-      if (cz > 0.01) free = Math.min(free, Math.max(0.9, (s[1] - this.z) / cz));
-      else if (cz < -0.01) free = Math.min(free, Math.max(0.9, (s[0] - this.z) / cz));
+    if (s) {
+      if (cz > 0.01) free = Math.min(free, Math.max(0.9, (s[1] + 0.15 - this.z) / cz));
+      else if (cz < -0.01) free = Math.min(free, Math.max(0.9, (s[0] - 0.15 - this.z) / cz));
     }
     const r = this.round;
     if (r) {
@@ -257,9 +300,9 @@ var Eye = class {
     }
     return free;
   }
-  back3() {
-    const k = math.cos(this.pitch);
-    return [math.sin(this.yaw) * k, math.sin(this.pitch), math.cos(this.yaw) * k];
+  back3(pitch = this.pitch + this.lift, yaw = this.yaw) {
+    const k = math.cos(pitch);
+    return [math.sin(yaw) * k, math.sin(pitch), math.cos(yaw) * k];
   }
   show(far) {
     const [me, cam] = [this.entity?.transform3D, this.camera?.camera3D];
@@ -273,18 +316,22 @@ var Eye = class {
   }
   /** Where a place of the world is in the picture, which is 960 wide and 540 high. What is not in it is put at the edge where one has to turn to. */
   picture(x, y, z) {
+    const [px, py, deep] = this.spot(x, y, z);
+    if (deep < 0.3) return { x: px < 480 ? 40 : 920, y: 300, out: true };
+    const at = { x: math.clamp(px, 40, 920), y: math.clamp(py, 124, 380) };
+    return { ...at, out: at.x !== px };
+  }
+  /** The same without the edge, and how far before the camera it is. */
+  spot(x, y, z) {
     const [bx, by, bz] = this.back3();
     const [dx, dy, dz] = [x - this.x - bx * this.far, y - this.y - by * this.far, z - this.z - bz * this.far];
     const [s, k] = [math.sin(this.yaw), math.cos(this.yaw)];
     const deep = -(dx * bx + dy * by + dz * bz);
     const right = dx * k - dz * s;
-    const up = -(dx * s + dz * k) * math.sin(this.pitch) + dy * math.cos(this.pitch);
+    const up = -(dx * s + dz * k) * math.sin(this.pitch + this.lift) + dy * math.cos(this.pitch + this.lift);
     const half = math.clamp(this.fov + this.wide, 0.3, 1.8) / 2;
     const size = 270 * math.cos(half) / math.sin(half) / Math.max(0.3, Math.abs(deep));
-    const [px, py] = [480 + right * size, 270 - up * size];
-    if (deep < 0.3) return { x: right < 0 ? 40 : 920, y: 300, out: true };
-    const at = { x: math.clamp(px, 40, 920), y: math.clamp(py, 124, 380) };
-    return { ...at, out: at.x !== px };
+    return [480 + right * size, 270 - up * size, deep];
   }
   /** Turns by itself towards somebody who has just been locked on. */
   meet(x, z) {
@@ -610,6 +657,32 @@ function floorAt(x, z, near) {
   const hit = physics.raycast3D({ x, y: from, z }, { x: 0, y: -1, z: 0 }, { maxDistance: 9, mask: 1 });
   if (hit && hit.distance > 0.02) return Math.max(from - hit.distance, 0.05);
   return near.y > 0.5 && near.ground ? near.y : 0.05;
+}
+var TURNS = [0, 0.45, -0.45, 0.9, -0.9, 1.5, -1.5, 2.2, -2.2, 3.1];
+function reach(near, x, z, wide) {
+  const [dx, dz] = [x - near.x, z - near.z];
+  const far = long(dx, dz);
+  if (far < 0.01) return 0;
+  const [ux, uz] = [dx / far, dz / far];
+  let is = far;
+  for (const side of [0, 0.3, -0.3]) {
+    const from = { x: near.x - uz * side, y: near.y + 0.9, z: near.z + ux * side };
+    const hit = physics.raycast3D(from, { x: ux, y: 0, z: uz }, { maxDistance: far + wide, mask: 1 });
+    if (hit && hit.distance > 0.02) is = Math.min(is, hit.distance - wide);
+  }
+  return Math.max(0, is);
+}
+function clearPlace(near, yaw, far, wide, keeps) {
+  let best = [near.x, near.z];
+  let most = 0;
+  for (const turn of TURNS) {
+    const [x, z] = keeps(near.x - math.sin(yaw + turn) * far, near.z - math.cos(yaw + turn) * far);
+    const want = long(x - near.x, z - near.z);
+    const is = reach(near, x, z, wide);
+    if (is >= want && want > far * 0.7) return [x, z];
+    if (is > most) [most, best] = [is, [near.x + (x - near.x) / want * is, near.z + (z - near.z) / want * is]];
+  }
+  return best;
 }
 
 // project:scripts/roots.ts
@@ -7498,6 +7571,8 @@ var Mouth = class {
   /** How often the lamp has to be struck down until it breaks. Before that the arm pulls it back into the hole for a while. */
   stages = 1;
   shaken = 0;
+  /** Until the flame is lit anew: one of its effects is a second and a half long. */
+  flares = 0;
   /** They come only when somebody lets them: with a stroke of the pump, say. */
   paced = false;
   arm;
@@ -7551,7 +7626,7 @@ var Mouth = class {
     const m = this.flame?.mesh;
     if (m) m.glowStrength = much * 1.8;
     const p = this.smoke?.particles;
-    if (p) p.playing = much > 0.3;
+    if (p) p.playing = false;
   }
   struck(blow, by) {
     const { fx, style } = this.field;
@@ -7578,8 +7653,7 @@ var Mouth = class {
   breaks() {
     if (this.doing === "broken" || this.doing === "shut") return;
     [this.doing, this.since, this.who] = ["broken", 0, ""];
-    this.field.fx.hit(this.x, 1.4, this.z, true, "#ffb070");
-    this.field.fx.sparks(this.x, 1.4, this.z, 20);
+    this.field.fx.outs(this.x, 1.4, this.z);
     audio.play("shatter", { at: this.entity, volume: 0.9, pitch: 0.8 });
     audio.play("sink", { at: this.entity, volume: 0.8, pitch: 0.7 });
     if (this.lamp?.mesh) this.lamp.mesh.visible = false;
@@ -7592,6 +7666,21 @@ var Mouth = class {
     this.lets();
     this.doing = was;
   }
+  /** The side of the hole on which nobody stands, as near as can be to the way to him. */
+  free(yaw) {
+    let best = yaw;
+    let most = -9;
+    for (const turn of [0, 0.7, -0.7, 1.4, -1.4]) {
+      const to = yaw + turn + rng.range(-0.2, 0.2);
+      const [x, z] = [this.x - math.sin(to) * 1.3, this.z - math.cos(to) * 1.3];
+      let room = 1.6;
+      for (const b of [this.field.hero, ...this.field.foes])
+        if (b === this.field.hero || "solid" in b && b.solid) room = Math.min(room, long(b.x - x, b.z - z));
+      const worth = room - Math.abs(turn) * 0.3;
+      if (worth > most) [best, most] = [to, worth];
+    }
+    return best;
+  }
   /** The next one comes out now, if there is room. */
   lets() {
     const { foes, hero, fx } = this.field;
@@ -7601,9 +7690,9 @@ var Mouth = class {
     if (!f) return false;
     this.who = this.who.slice(1);
     const yaw = bearing(hero.x - this.x, hero.z - this.z);
-    if (kind === "s") f.climbs(this.x, this.z, yaw + rng.range(-0.5, 0.5));
+    if (kind === "s") f.climbs(this.x, this.z, this.free(yaw), 0.95);
     else if (kind === "w") {
-      f.wake(this.x, this.z);
+      f.wake(this.x - math.sin(yaw) * 0.9, this.z - math.cos(yaw) * 0.9);
       fx.sparks(this.x, 1.5, this.z, 20);
     } else {
       const p = [...this.pools].sort((a, b) => long(a[0] - this.x, a[1] - this.z) - long(b[0] - this.x, b[1] - this.z));
@@ -7638,13 +7727,19 @@ var Mouth = class {
       const t = this.arm?.transform3D;
       if (t) t.scaleY = Math.max(0.02, 1 - smooth(this.since / 0.9));
     }
+    this.flares -= dt;
+    if (this.flares <= 0 && this.doing === "burns" && long(this.field.hero.x - this.x, this.field.hero.z - this.z) < 38) {
+      this.flares = 1.35;
+      const yaw = this.entity.transform3D?.yaw ?? 0;
+      this.field.fx.lamp(this.x + 0.16 * math.cos(yaw), 1.44, this.z - 0.16 * math.sin(yaw));
+    }
     const a = this.arm?.transform3D;
     if (a) a.x = this.shaken > 0 ? math.sin(this.since * 60) * 0.05 * (this.shaken / 0.3) : 0;
     if (this.doing === "broken") return;
     for (const b of [this.field.hero, ...this.field.foes]) {
       if ("solid" in b && !b.solid) continue;
       const [x, z] = [b.x - this.x, b.z - this.z];
-      const [far, want] = [long(x, z), this.radius + b.radius - 0.25];
+      const [far, want] = [long(x, z), this.radius + b.radius - (b === this.field.hero ? 0.2 : 0)];
       if (far < want && far > 0.01 && b.y < 1.2) {
         b.asideX += x / far * (want - far) * 0.8;
         b.asideZ += z / far * (want - far) * 0.8;
@@ -7827,16 +7922,17 @@ var Silt = class extends Foe {
   climbing = false;
   shape;
   /** Climbs out of a hole in the ground, hands first. */
-  climbs(x, z, yaw) {
+  climbs(x, z, yaw, out = 0) {
     const { hero, fx } = this.field;
     [this.life, this.row, this.side, this.climbing] = [this.most, 0, rng.chance(0.5) ? 1 : -1, true];
-    this.put(x + math.sin(yaw) * 0.25, floorAt(x, z, hero), z + math.cos(yaw) * 0.25, yaw);
+    this.put(x - math.sin(yaw) * out, floorAt(x, z, hero), z - math.cos(yaw) * out, yaw);
     this.begin("rises");
     this.tall3(1);
     this.play("climb", rng.range(1.25, 1.5), 0);
     this.rooted = true;
     this.deep(0);
-    fx.silt(x, this.y + 0.15, z, 18);
+    fx.silt(x, this.y + 0.15, z, 10);
+    fx.climbs(this.x, this.y + 0.05, this.z);
     audio.play("rise", { at: this.entity, volume: 0.7, pitch: rng.range(0.8, 1) });
     this.next = rng.range(0.3, 1.2);
   }
@@ -7926,10 +8022,10 @@ var Silt = class extends Foe {
     if (this.under < 0.55) this.tall3(1 - smooth(this.under / 0.5));
     else if (was < 0.55) {
       const to = wrap(this.field.eye.yaw + rng.range(-0.9, 0.9));
-      [this.toX, this.toZ] = inside(hero.x - math.sin(to) * 3.6, hero.z - math.cos(to) * 3.6, 0.8);
+      [this.toX, this.toZ] = clearPlace(hero, to, 3.6, 0.6, (x, z) => inside(x, z, 0.8));
       fx.silt(this.toX, hero.y + 0.1, this.toZ, 16);
       audio.play("rise", { at: { x: this.toX, y: 1, z: this.toZ }, volume: 0.6 });
-    } else if (this.under > 0.95 && was <= 0.95) this.put(this.toX, this.y, this.toZ, bearing(hero.x - this.toX, hero.z - this.toZ));
+    } else if (this.under > 0.95 && was <= 0.95) this.put(this.toX, floorAt(this.toX, this.toZ, hero), this.toZ, bearing(hero.x - this.toX, hero.z - this.toZ));
     else if (this.under > 0.95) this.tall3(smooth((this.under - 0.95) / 0.5));
     if (this.under > 1.5) {
       this.under = 0;
@@ -8025,6 +8121,7 @@ var Effects = class {
   }
   water(x, y, z, count) {
     this.burst("Water", x, y, z, count);
+    if (count > 20) this.splash(x, y, z, count > 28 ? 1.5 : 1);
   }
   hurt(x, y, z) {
     this.burst("Spark", x, y, z, 10);
@@ -8037,6 +8134,36 @@ var Effects = class {
     this.last(this.rings, e, x, y, z, 0.17, size, 1, tint);
     const t = e.transform3D;
     if (t) t.yaw = this.face;
+  }
+  /** The lamp in the hand of mud burns for the next second and a half. */
+  lamp(x, y, z) {
+    world.effect("fx-lamp", { x, y, z });
+  }
+  /** It goes out for good. */
+  outs(x, y, z) {
+    world.effect("fx-lights-out", { x, y, z });
+    this.flash(x, y, z, 4288303359, 2.4, 0.35);
+  }
+  /** Somebody pulls himself out over the edge of a hole. */
+  climbs(x, y, z) {
+    world.effect("fx-climb", { x, y, z });
+  }
+  /** Electricity that jumps. */
+  arc(x, y, z, size = 1) {
+    world.effect("fx-volt", { x, y, z }, { size });
+    this.flash(x, y, z, 2630418431, 2.6, 0.16);
+  }
+  /** Water that something falls into. */
+  splash(x, y, z, size = 1) {
+    world.effect("fx-splash", { x, y, z }, { size });
+  }
+  /** Feet that push off hard, or land. */
+  kicks(x, y, z, size = 1) {
+    world.effect("fx-kick-up", { x, y: y + 0.05, z }, { size });
+  }
+  /** The chamber wakes round him. */
+  awakens(x, y, z, size = 1) {
+    world.effect("fx-awakens", { x, y, z }, { size });
   }
   /** A blow that lands, in the colour of what it meets. */
   hit(x, y, z, heavy, color) {
@@ -8911,7 +9038,7 @@ var Hero = class extends Body {
       const { fx } = this.field;
       const [x, z] = [this.x + this.aheadX * 0.9, this.z + this.aheadZ * 0.9];
       fx.ring(x, this.y + 0.06, z, 3.2, 4293048575, 0.32);
-      fx.dust(x, this.y, z, 14);
+      fx.kicks(x, this.y, z, 1.9);
       fx.shake(0.12, 0.3);
       audio.play("slam", { at: this.entity, volume: 0.8 });
     }
@@ -8924,7 +9051,7 @@ var Hero = class extends Body {
   }
   lands(want) {
     this.begin("free");
-    this.field.fx.dust(this.x, this.y, this.z, 5);
+    this.field.fx.kicks(this.x, this.y, this.z, 1.1);
     audio.play("step", { at: this.entity, volume: 0.7, pitch: 0.7 });
     if (want < 0.3) {
       this.play("land", 2, 0.06, 0.05);
@@ -8948,7 +9075,7 @@ var Hero = class extends Body {
       this.play("roll", 2.5, 0.05, 0.12);
     }
     audio.play("dodge", { at: this.entity, volume: 0.6, pitch: rng.range(0.95, 1.05) });
-    this.field.fx.dust(this.x, this.y, this.z, 6);
+    this.field.fx.kicks(this.x, this.y, this.z);
   }
   dodging() {
     const t = this.since / DODGE.long;
@@ -9684,6 +9811,15 @@ var Page = class {
     world.loadScene(p.scene);
     yield* wait(9);
   }
+  /** In which language they speak; the words below the picture stay English. */
+  static speech() {
+    const so = String(vars.get("tunisian") ?? "");
+    if (vars.get("speech") === "en") return "Voices:  English   (change)";
+    return so ? `Voices:  Tunisian,  ${so} lines so far   (change)` : "Voices:  Tunisian   (change)";
+  }
+  static speaks() {
+    vars.set("speech", vars.get("speech") === "en" ? "tn" : "en");
+  }
   /** Nothing has been reached yet. */
   fresh() {
     for (const name of ["time", "best", "style", "struck", "found", "tries", "falls"]) vars.set(name, 0);
@@ -9865,6 +10001,9 @@ var Bot = class {
   report() {
     const { hero, foes, goal, hud, check, clock } = this.stage;
     const there = foes.filter((f) => f.doing !== "asleep" && f.doing !== "gone").map((f) => `${f.figure[0]}${Math.round(f.life)}${f.doing} ${Math.round(f.x)} ${f.y.toFixed(1)} ${Math.round(f.z)}`);
+    const { eye } = this.stage;
+    const [head, feet] = [eye.spot(hero.x, hero.y + 1.6, hero.z), eye.spot(hero.x, hero.y + 0.1, hero.z)];
+    vars.set("view", `${eye.far.toFixed(1)} m, head ${head.map((v) => Math.round(v)).join(" ")}, feet ${feet.map((v) => Math.round(v)).join(" ")}`);
     vars.set(
       "state",
       `${clock.toFixed(1)} s, ${check || "beginning"}: at ${hero.x.toFixed(1)} ${hero.y.toFixed(1)} ${hero.z.toFixed(1)}, ${hero.doing}, life ${Math.round(hero.life)}, ${there.join(" ") || (goal ? `goal ${goal.x} ${goal.z} ${hud.prompt}` : "nothing")}`.slice(
@@ -10070,14 +10209,15 @@ var Stage = class extends Behavior {
   *talk(...lines) {
     for (const [who, words, seconds] of lines) {
       const spoken = this.voices[`${who}: ${words}`];
-      const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[1] + 0.1) : 1.1 + words.length * 0.052);
+      const tunisian = vars.get("speech") !== "en";
+      const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[tunisian ? 3 : 1] + 0.1) : 1.1 + words.length * 0.052);
       this.voice?.stop(0.08);
-      this.voice = spoken && audio.play(spoken[0]);
+      this.voice = spoken && audio.play(spoken[tunisian ? 2 : 0]);
       this.hud.say(who, words, VOICE[who], s);
       yield* wait(s + 0.12);
     }
   }
-  /** What is said in this place: the recording of every line, and how long it takes. */
+  /** What is said in this place: the recording of every line and how long it takes, in English and in Tunisian. */
   voices = {};
   voice;
   hushed = false;
@@ -10451,7 +10591,7 @@ var Stage = class extends Behavior {
     this.hud.update(dt);
     this.bot?.report();
     if (!this.opens) return;
-    if (!cinematics.play(this.opens)) throw new Error(`there is no scene ${this.opens} here`);
+    if (!cinematics.play(vars.get("speech") === "en" ? this.opens : `${this.opens}-tn`)) throw new Error(`there is no scene ${this.opens} here`);
     this.opens = "";
   }
   /** Called by the hero when somebody has struck him. */
@@ -10524,7 +10664,7 @@ var Stage = class extends Behavior {
   around(near, far) {
     const a = this.eye.yaw + rng.range(-1.2, 1.2);
     const r = rng.range(near, far);
-    return this.room(this.hero.x - math.sin(a) * r, this.hero.z - math.cos(a) * r, 0.8);
+    return clearPlace(this.hero, a, r, 0.6, (x, z) => this.room(x, z, 0.8));
   }
   /** Where somebody may come up: inside the room of the fight, also when the fight has not begun yet. */
   room(x, z, radius) {
@@ -10565,38 +10705,38 @@ var Waters = class {
 
 // project:scripts/voices-gate.ts
 var VOICES = {
-  "Rania: Look at the sky.": ["say-65149c65", 0.95],
-  "Youssef: That's not the sun. That was hours ago.": ["say-4a262168", 1.84],
-  "Rania: It stands right over Bab el Bhar.": ["say-c7e8433b", 1.83],
-  "Rania: Ibn Khaldun. He was born here, in 1332.": ["say-de23a3e4", 3.04],
-  "Youssef: Did he say anything about nights like this?": ["say-7460e5ef", 2],
-  "Rania: That the past is like the future. As one drop is like the next.": ["say-4035647e", 3.43],
-  "Youssef: Cheerful.": ["say-03f3112a", 0.74],
-  "The radio: Site four! Who switched off the pump?": ["say-4f6e0df5", 2.09],
-  "Youssef: You should have seen what it pumped.": ["say-738f8a19", 1.22],
-  "The radio: …Who is this?": ["say-06febb6f", 1.14],
-  "Rania: Nader? It's Rania. Hatem's Rania.": ["say-1c01926d", 2.16],
-  "The radio: Rania. Go home. Is your brother with you?": ["say-bbda17fe", 2.46],
-  "Rania: Why?": ["say-3f51a573", 0.56],
-  "The radio: Don't let the boy near it. Whatever you do.": ["say-0a22be7d", 2.58],
-  "Youssef: The boy is eighteen. And he heard that.": ["say-d1c1be68", 1.61],
-  "Rania: He was with Dad that night. He ran.": ["say-768f3279", 1.79],
-  "Youssef: From what?": ["say-cf7b023d", 0.71],
-  "Rania: From where we're going.": ["say-e61e31cc", 0.97],
-  "Rania: Avenue de France. After this comes the gate.": ["say-6fa5be67", 2.42],
-  "Youssef: And the shops are open. Of course.": ["say-d96874d4", 1.75],
-  "Youssef: No pump this time!": ["say-20ff6d10", 1.07],
-  "Rania: It doesn't need one! It's near!": ["say-4f763fd0", 1.47],
-  "Youssef: They all looked at me. Every single one.": ["say-d84c2f7b", 2],
-  "Rania: Not at you. Past you. To the gate.": ["say-1461557f", 1.84],
-  "Rania: Bab el Bhar. The gate of the sea.": ["say-97f1e5df", 1.89],
-  "Youssef: There's no sea here.": ["say-6b32968c", 1.03],
-  "Rania: There was.": ["say-afdcf5d8", 0.75],
-  "Rania: He's hitting them, too!": ["say-15b5a9e2", 1.01],
-  "Youssef: Then we have something in common.": ["say-d4206839", 1.29],
-  "Youssef: Big one!": ["say-2c1ab7f3", 0.69],
-  "Rania: It doesn't let anybody near the gate!": ["say-9b3cbb2e", 1.69],
-  "Rania: Youssef!": ["say-c570025d", 0.6]
+  "Rania: Look at the sky.": ["say-65149c65", 0.99, "say-65149c65", 0.99],
+  "Youssef: That's not the sun. It set hours ago.": ["say-c5551a45", 2.81, "say-c5551a45", 2.81],
+  "Rania: It's right above Bab el Bhar.": ["say-4efae0e1", 1.83, "say-4efae0e1", 1.83],
+  "Rania: Ibn Khaldun. Born right here in Tunis, in 1332.": ["say-f6d15941", 3.67, "say-f6d15941", 3.67],
+  "Youssef: Did he write anything about nights like this?": ["say-6affce6c", 2.18, "say-6affce6c", 2.18],
+  "Rania: He wrote that past and future are like two drops of water.": ["say-6441228c", 2.87, "say-6441228c", 2.87],
+  "Youssef: That's comforting.": ["say-68d8bb0f", 0.73, "say-68d8bb0f", 0.73],
+  "The radio: Site four! Who switched off the pump?": ["say-4f6e0df5", 2.31, "say-4f6e0df5", 2.31],
+  "Youssef: You should've seen what it was pumping!": ["say-9093882b", 1.64, "say-9093882b", 1.64],
+  "The radio: Who is this?": ["say-ea54aae8", 0.68, "say-ea54aae8", 0.68],
+  "Rania: Nader? It's Rania. Hatem's daughter.": ["say-2ee7876c", 2.83, "say-2ee7876c", 2.83],
+  "The radio: Rania. Go home. Is your brother with you?": ["say-bbda17fe", 2.85, "say-bbda17fe", 2.85],
+  "Rania: Why?": ["say-3f51a573", 0.42, "say-3f51a573", 0.42],
+  "The radio: Keep the boy away from it. Whatever happens.": ["say-0f2d3fec", 2.23, "say-0f2d3fec", 2.23],
+  "Youssef: The boy is eighteen. And he can hear you.": ["say-a08f2739", 2.73, "say-a08f2739", 2.73],
+  "Rania: He was with Dad that night. He ran away.": ["say-cf9a80d2", 2.64, "say-cf9a80d2", 2.64],
+  "Youssef: From what?": ["say-cf7b023d", 0.49, "say-cf7b023d", 0.49],
+  "Rania: From the place we're going to.": ["say-9c12ef4d", 1.79, "say-9c12ef4d", 1.79],
+  "Rania: Avenue de France. The gate is right after this.": ["say-e53c5113", 2.83, "say-e53c5113", 2.83],
+  "Youssef: And the shops are still open. Of course they are.": ["say-114a279a", 2.54, "say-114a279a", 2.54],
+  "Youssef: There's no pump this time!": ["say-c901284a", 1.27, "say-c901284a", 1.27],
+  "Rania: It doesn't need one! It's close!": ["say-a7b94af4", 2.53, "say-a7b94af4", 2.53],
+  "Youssef: They all looked at me. Every single one.": ["say-d84c2f7b", 2.49, "say-d84c2f7b", 2.49],
+  "Rania: Not at you. Past you. At the gate.": ["say-759ffb74", 2.98, "say-759ffb74", 2.98],
+  "Rania: Bab el Bhar. The Sea Gate.": ["say-e7561cb6", 1.72, "say-e7561cb6", 1.72],
+  "Youssef: There's no sea here.": ["say-6b32968c", 1.13, "say-6b32968c", 1.13],
+  "Rania: There used to be.": ["say-b92774cc", 0.87, "say-b92774cc", 0.87],
+  "Rania: It's hitting the others too!": ["say-df880f3d", 1.27, "say-df880f3d", 1.27],
+  "Youssef: At least we agree on something!": ["say-7cdc3b4f", 1.55, "say-7cdc3b4f", 1.55],
+  "Youssef: That's a big one!": ["say-a167e701", 0.89, "say-a167e701", 0.89],
+  "Rania: It won't let anyone near the gate!": ["say-c91a6468", 1.62, "say-c91a6468", 1.62],
+  "Rania: Youssef!": ["say-c570025d", 0.62, "say-c570025d", 0.62]
 };
 
 // project:scripts/wisp.ts
@@ -10957,14 +11097,14 @@ var Gate = class extends Stage {
     const card = CARDS.find((c) => c.id === "cathedral");
     if (card) this.card(card);
     hud.task("Follow the knocking to the old gate", 8);
-    this.chat(["Rania", "Look at the sky."], ["Youssef", "That's not the sun. That was hours ago."], ["Rania", "It stands right over Bab el Bhar."]);
+    this.chat(["Rania", "Look at the sky."], ["Youssef", "That's not the sun. It set hours ago."], ["Rania", "It's right above Bab el Bhar."]);
     yield* until(() => hero.z > 276);
     yield* until(() => !hud.talking);
     this.chat(
-      ["Rania", "Ibn Khaldun. He was born here, in 1332."],
-      ["Youssef", "Did he say anything about nights like this?"],
-      ["Rania", "That the past is like the future. As one drop is like the next."],
-      ["Youssef", "Cheerful."]
+      ["Rania", "Ibn Khaldun. Born right here in Tunis, in 1332."],
+      ["Youssef", "Did he write anything about nights like this?"],
+      ["Rania", "He wrote that past and future are like two drops of water."],
+      ["Youssef", "That's comforting."]
     );
     hud.task("A radio on the building site: answer it", 8);
     yield* this.reach({ x: -28.9, y: 0, z: 296.2, near: 1.7, prompt: "Answer the radio" });
@@ -10975,21 +11115,21 @@ var Gate = class extends Stage {
     audio.play("spark", { volume: 0.4, pitch: 1.4 });
     yield* this.talk(
       ["The radio", "Site four! Who switched off the pump?"],
-      ["Youssef", "You should have seen what it pumped."],
-      ["The radio", "…Who is this?"],
-      ["Rania", "Nader? It's Rania. Hatem's Rania."]
+      ["Youssef", "You should've seen what it was pumping!"],
+      ["The radio", "Who is this?"],
+      ["Rania", "Nader? It's Rania. Hatem's daughter."]
     );
     yield* this.talk(
       ["The radio", "Rania. Go home. Is your brother with you?"],
       ["Rania", "Why?"],
-      ["The radio", "Don't let the boy near it. Whatever you do."]
+      ["The radio", "Keep the boy away from it. Whatever happens."]
     );
     audio.play("lock", { volume: 0.5 });
     yield* this.talk(
-      ["Youssef", "The boy is eighteen. And he heard that."],
-      ["Rania", "He was with Dad that night. He ran."],
+      ["Youssef", "The boy is eighteen. And he can hear you."],
+      ["Rania", "He was with Dad that night. He ran away."],
       ["Youssef", "From what?"],
-      ["Rania", "From where we're going."]
+      ["Rania", "From the place we're going to."]
     );
     rania.look = hero;
     hero.release();
@@ -11003,7 +11143,7 @@ var Gate = class extends Stage {
   *france() {
     const { hero, rania, hud } = this;
     const [a, b, c] = this.mouths;
-    this.chat(["Rania", "Avenue de France. After this comes the gate."], ["Youssef", "And the shops are open. Of course."]);
+    this.chat(["Rania", "Avenue de France. The gate is right after this."], ["Youssef", "And the shops are still open. Of course they are."]);
     yield* this.reach({ x: -6, y: 0, z: 446, near: 6, prompt: "", passed: () => hero.z > 441 });
     this.where = "street";
     rania.goes(-19.6, 449, true);
@@ -11011,7 +11151,7 @@ var Gate = class extends Stage {
     audio.music("battle", { fade: 1.2, volume: 0.6 });
     a?.opens("ssgsw", 3, 2);
     yield* wait(1.4);
-    this.chat(["Youssef", "No pump this time!"], ["Rania", "It doesn't need one! It's near!"]);
+    this.chat(["Youssef", "There's no pump this time!"], ["Rania", "It doesn't need one! It's close!"]);
     yield* before(24, () => (a?.over ?? true) || (a?.left ?? 0) < 2);
     b?.opens("gsgss", 3, 2);
     yield* before(24, () => (b?.over ?? true) || (b?.left ?? 0) < 2);
@@ -11024,7 +11164,7 @@ var Gate = class extends Stage {
     this.where = "open";
     this.mend(60);
     yield* wait(1.2);
-    this.chat(["Youssef", "They all looked at me. Every single one."], ["Rania", "Not at you. Past you. To the gate."]);
+    this.chat(["Youssef", "They all looked at me. Every single one."], ["Rania", "Not at you. Past you. At the gate."]);
     rania.follows(hero);
     yield* this.reach({ x: -7, y: 0, z: 540, near: 7, prompt: "", passed: () => hero.z > 534 });
     this.keep("gate");
@@ -11065,7 +11205,7 @@ var Gate = class extends Stage {
     if (card) this.card(card);
     herald.stands(BAB.x, 0.05, BAB.z - 2.2);
     herald.yaw = 0;
-    this.chat(["Rania", "Bab el Bhar. The gate of the sea."], ["Youssef", "There's no sea here."], ["Rania", "There was."]);
+    this.chat(["Rania", "Bab el Bhar. The Sea Gate."], ["Youssef", "There's no sea here."], ["Rania", "There used to be."]);
     yield* this.reach({ x: -8, y: 0, z: 588, near: 4.5, prompt: "", passed: () => hero.z > 584 });
     this.offers = [];
     rania.goes(-14.5, 582);
@@ -11093,7 +11233,7 @@ var Gate = class extends Stage {
           herald.play("sweep", 1.2, 0.1, 0.3);
           this.sweeps();
         }
-        if (was < 3.2 && t >= 3.2) this.chat(["Rania", "He's hitting them, too!"], ["Youssef", "Then we have something in common."]);
+        if (was < 3.2 && t >= 3.2) this.chat(["Rania", "It's hitting the others too!"], ["Youssef", "At least we agree on something!"]);
       }
     );
     if (!done) this.sweeps();
@@ -11105,7 +11245,7 @@ var Gate = class extends Stage {
     herald.fights(1, LIFE * 0.78);
     this.locked = herald;
     this.eye.back = 1;
-    this.chat(["Youssef", "Big one!"], ["Rania", "It doesn't let anybody near the gate!"]);
+    this.chat(["Youssef", "That's a big one!"], ["Rania", "It won't let anyone near the gate!"]);
     for (let t = 0; t < 150 && !herald.beaten; t += 1 / 60) {
       hud.bossLife = math.clamp((herald.life / LIFE - 0.78) / 0.22, 0, 1);
       hud.bossDaze = Math.min(1, herald.daze / 100);
