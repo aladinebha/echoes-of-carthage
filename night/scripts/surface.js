@@ -8001,6 +8001,26 @@ var Ghost = class {
   }
 };
 
+// project:scripts/keys.ts
+var KEYS = {
+  walk: ["W A S D  or the arrows", "the left stick", "a thumb on the left half"],
+  look: ["the mouse", "the right stick", "a thumb on the right half"],
+  strike: ["left mouse button  or  J", "X", "the button Strike"],
+  heavy: ["right mouse button  or  K", "Y", "the button Heavy blow"],
+  jump: ["Space", "A", "the button Jump"],
+  dodge: ["Shift", "B", "the button Dodge"],
+  guard: ["F", "LB", "the button Guard"],
+  echo: ["R", "RT", "the button Echo step"],
+  lock: ["Q", "RB", "the button Lock on"],
+  another: ["   The wheel picks another", "   Press the right stick for another", ""],
+  use: ["E", "LT", "the button Interact"],
+  book: ["N", "View,  left of the middle", "the button Interact,  where nothing else is to be done"],
+  /** The same as `use`, short: in front of what can be done here. */
+  do: ["E", "LT", "Interact"]
+};
+var PLACE = { keyboard: 0, gamepad: 1, touch: 2 };
+var named = (line) => line.replace(/\{(\w+)\}/g, (all, what) => KEYS[what]?.[PLACE[input.device]] ?? all);
+
 // project:scripts/hud.ts
 var INK2 = 15921128;
 var RANK_INK = [0, 10467524, 9426148, 8382680, 16769162, 16754784, 16734794];
@@ -8031,6 +8051,8 @@ var Hud = class {
   bossDaze = 0;
   /** What can be done here now. */
   prompt = "";
+  /** Something lies over all of it, like the notebook: words that were being said wait until it is gone. */
+  covered = false;
   /** All of it can be put away, for a scene. */
   shown = true;
   seen = 1;
@@ -8142,19 +8164,19 @@ var Hud = class {
     this.bar("Boss loss", this.bossLoss, 15255712, b);
     this.bar("Boss life", this.bossLife, 13119530, b);
     this.bar("Boss daze", this.bossDaze, 16767120, b * 0.9);
-    this.wordsLeft -= dt;
-    const w = math.clamp(this.wordsLeft * 4, 0, 1);
+    if (!this.covered) this.wordsLeft -= dt;
+    const w = this.covered ? 0 : math.clamp(this.wordsLeft * 4, 0, 1);
     this.text("Speaker", this.speaker, this.speakerInk, w);
     this.text("Words", this.words, INK2, w);
     this.picture("Words back", 329228, w * 0.5);
     this.hintLeft -= dt;
     const h = math.clamp(this.hintLeft * 3, 0, 1) * all;
-    this.text("Hint", this.hintText, INK2, h);
+    this.text("Hint", named(this.hintText), INK2, h);
     this.picture("Hint back", 329228, h * 0.55);
     this.taskLeft -= dt;
     this.text("Task", this.taskText, 15784104, Math.max(math.clamp(this.taskLeft * 2, 0, 1), this.goal ? 0.8 : 0) * all);
     this.mark(dt, all);
-    this.text("Prompt", this.prompt, INK2, this.prompt ? all : 0);
+    this.text("Prompt", named(this.prompt), INK2, this.prompt ? all : 0);
     this.picture("Prompt back", 329228, this.prompt ? all * 0.6 : 0);
     for (const [name, v] of [
       ["Aim left", this.left],
@@ -8163,10 +8185,6 @@ var Hud = class {
       this.picture(name, v < 0 ? 16730680 : 15267071, Math.min(1, Math.abs(v) * 1.6) * all);
     this.left = less(this.left, dt);
     this.right = less(this.right, dt);
-  }
-  /** Whether the player uses the keys or a pad could not be known: the hints name both. */
-  static get idle() {
-    return !held("light");
   }
 };
 function less(v, dt) {
@@ -8448,7 +8466,7 @@ var Bot = class {
     const { hero, goal } = this.stage;
     if (!hero.up) return;
     const { holding, hud } = this.stage;
-    if (holding !== void 0 && holding < 0.3 && (hero.doing === "held" || hud.prompt.startsWith("E   Hold"))) this.holds.add("use");
+    if (holding !== void 0 && holding < 0.3 && (hero.doing === "held" || hud.prompt.endsWith("Hold to turn"))) this.holds.add("use");
     if (hero.doing === "held") return;
     const way = this.stage.route();
     const offer = this.skill > 0.4 ? this.stage.offers.find((o) => !o.again) : void 0;
@@ -8791,7 +8809,7 @@ var Stage = class extends Behavior {
         stage.hud.say("", "", 0, 0);
         stage.hud.shown = true;
         stage.eye.settle(stage.hero.yaw);
-        if (owned().length === 1) stage.hud.hint("Your notebook keeps it:  N,  or  Back", 7);
+        if (owned().length === 1) stage.hud.hint("Your notebook keeps it:  {book}", 7);
       }
     });
   }
@@ -8819,20 +8837,21 @@ var Stage = class extends Behavior {
     const { hero, hud, pad } = this;
     hud.prompt = "";
     if (hero.busy || this.doing || !hud.shown) return;
-    if (input.pressed("notebook") && !this.fighting && hero.ground) {
-      this.reading = notebook(new Page(), world.scene);
-      hud.shown = false;
-      hero.hold();
-      return;
-    }
     let [best, what] = [99, void 0];
     for (const g of [this.goal, ...this.fighting ? [] : this.offers]) {
       if (!g?.prompt || !this.at(g)) continue;
       const far = long(hero.x - g.x, hero.z - g.z);
       if (far < best) [best, what] = [far, g];
     }
+    const opens = input.pressed("notebook") || !what && input.device === "touch" && pressed("use");
+    if (opens && !this.fighting && hero.ground) {
+      this.reading = notebook(new Page(), world.scene);
+      [hud.shown, hud.covered] = [false, true];
+      hero.hold();
+      return;
+    }
     if (!what) return;
-    hud.prompt = `E   ${what.prompt}`;
+    hud.prompt = `{do}   ${what.prompt}`;
     if (!pad.want("use")) return;
     hud.prompt = "";
     if (what === this.goal) {
@@ -9043,7 +9062,7 @@ var Stage = class extends Behavior {
       this.hud.update(dt);
       if (!this.reading.next().done) return;
       this.reading = void 0;
-      this.hud.shown = true;
+      [this.hud.shown, this.hud.covered] = [true, false];
       pad.forget();
       hero.release();
     }
