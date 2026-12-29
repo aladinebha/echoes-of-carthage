@@ -248,7 +248,7 @@ export default class Avenue extends Stage {
     rania.look = hero;
     rania.walksWith(hero);
     hud.task('Walk with Rania to the metro', 8);
-    hud.hint('Walk:  W A S D,  the arrows,  or the left stick.   Look:  the mouse or the right stick', 8);
+    hud.hint('Walk:  {walk}.   Look:  {look}', 8);
     for (const c of CARDS.slice(0, 4)) this.card(c);
     this.run(this.walks());
     yield* this.reach({ x: 0, y: 0, z: 88, near: 5, prompt: '', passed: () => hero.z > 82 });
@@ -504,7 +504,7 @@ export default class Avenue extends Stage {
     yield* wait(0.6);
     this.chat(['Youssef', 'They walked right past you!'], ['Rania', "It's you they want!"], ['Youssef', "I'm flattered!"]);
     rania.goes(-105.4, 86);
-    hud.hint('Dodge:  Shift  or  B,  and the way you want to go', 8);
+    hud.hint('Dodge:  {dodge},  and the way you want to go', 8);
     let stepped = 0;
     let was = '';
     yield* before(9, () => {
@@ -513,7 +513,7 @@ export default class Avenue extends Stage {
       return stepped >= 2;
     });
     this.chat(['Rania', 'There! An iron bar, on the other platform!']);
-    hud.hint('Interact:  E,  Enter  or  LT,  where something can be done', 9);
+    hud.hint('Interact:  {use},  where something can be done', 9);
     yield* this.reach({ x: -113.2, y: HIGH, z: 96.8, near: 1.6, prompt: 'Take the iron bar' });
     hero.hold('pick', 0.1);
     hero.safe = 2;
@@ -534,7 +534,7 @@ export default class Avenue extends Stage {
     const mouth = this.mouths[0];
     if (!mouth) return;
     if (mouth.doing === 'shut') mouth.opens('sss', 1);
-    hud.hint('Strike:  left mouse button,  J  or  X.   Three in a row belong together', 9);
+    hud.hint('Strike:  {strike}.   Three in a row belong together', 9);
     yield* before(16, () => this.standing === 0 && mouth.left < 2);
     this.chat(['Rania', 'That lamp! They keep coming as long as it burns!'], ['Youssef', "Then I'll put it out."]);
     hud.task('Put out the lamp', 10);
@@ -602,7 +602,7 @@ export default class Avenue extends Stage {
     hud.task('Put out the lamps', 8);
     b?.opens('sssgs', 3, 2);
     yield* wait(1.5);
-    hud.hint('Lock on:  Q,  middle mouse button  or  RB.   It keeps one of them in view', 8);
+    hud.hint('Lock on:  {lock}.   It keeps one of them in view.{another}', 8);
     yield* before(20, () => (b?.left ?? 0) < 2 && this.standing < 2);
     c?.opens('gsgsg', 3, 2);
     this.eye.watch = { x: c?.x ?? 0, y: 1.2, z: c?.z ?? 0, much: 1 };
@@ -690,13 +690,13 @@ export default class Avenue extends Stage {
       this.starlings();
       this.stroke = 0;
       this.chat(['Rania', "The pump is waking them! I'll switch it off!"], ['Youssef', 'Take your time!']);
-      hud.hint('Heavy blow:  right mouse button,  K  or  Y.   Hold it, and it gets heavier', 8);
+      hud.hint('Heavy blow:  {heavy}.   Hold it, and it gets heavier', 8);
       yield* wait(5);
       rania.goes(30.2, 164.9);
       yield* before(26, () => (a?.over ?? true) && this.standing < 2);
       b?.opens('wsgwsg', 3, 2);
       this.chat(['Rania', "It's stuck! Keep them away from me!"], ['Youssef', "I'm the one they're after!"]);
-      hud.hint('Guard:  F  or  LB.   Hold it early.   Press it at the last moment, and a pale blow is turned aside', 8);
+      hud.hint('Guard:  {guard}.   Hold it early.   Press it at the last moment, and a pale blow is turned aside', 8);
       yield* before(30, () => (b?.over ?? true) && this.standing < 2);
       this.chat(['Rania', 'Those barriers have wheels! Push one into them!'], ['Youssef', "You could've told me that sooner!"]);
       yield* this.out([a, b]);

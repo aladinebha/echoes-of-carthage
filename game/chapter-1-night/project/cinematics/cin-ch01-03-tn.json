@@ -425,7 +425,7 @@
    "id": "move-4",
    "name": "Film light goes",
    "type": "move",
-   "entity": 925,
+   "entity": 943,
    "interpolation": "linear",
    "keys": [
     {
@@ -522,7 +522,7 @@
    "id": "move-5",
    "name": "Red light goes",
    "type": "move",
-   "entity": 924,
+   "entity": 942,
    "interpolation": "linear",
    "keys": [
     {

@@ -52,7 +52,7 @@ def make(g,lab,OUT):
     for e in s.all:
         if e['name']=='Rania': a=e['components']['AnimationPlayer']; a['blend']=.25; [c.update(loop=k not in('bend',)) for k,c in a['clips'].items()]
     s.herald(lab,'The Crimson Herald',(0,-60,0),0)
-    s.silts(lab,4); s.glasses(lab,2); s.wisps(2); s.pools(); s.camera(130); s.over()
+    s.silts(lab,4); s.glasses(lab,2); s.wisps(2); s.pools(); s.camera(130); s.over(); s.page()
     # --- the bar, when it has broken: the half in his hand, and the echo of the other half
     y=next(e['id'] for e in s.all if e['name']=='Youssef' and not e.get('parent')); hand=s.below(y,'RightHand'); T={'position':[-0.0189,0.0905,-0.0142],'rotation':[-0.19257,-0.15538,-0.05691,0.96723]}
     s.add('Half bar',hand,Transform3D=dict(T),MeshRenderer={'mesh':'half-bar','texture':'bar-image-0','doubleSided':True,'edge':.35,'visible':False}); s.add('Echo of the bar',hand,Transform3D=dict(T),MeshRenderer={'mesh':'half-gone','texture':'rim-echo','blend':'glass','tint':'#8fe4ffc0','edge':1,'glow':'rim-echo','glowStrength':2.4,'visible':False})

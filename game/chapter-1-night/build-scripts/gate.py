@@ -34,7 +34,7 @@ def france(t):
             look={'facade':{'tint':tint[(i*3+side)%5]},'front':{'tint':tint[(i*3+side)%5],'glowStrength':.62},'shop':{'glowStrength':.6},'lamp':{'to':130}}
             t.room(f'Arcade {"south" if side else "north"} {i+1}','arcade',6.2 if side else -18.4,z+12 if side else z,90 if side else -90,look=look); t.solid(f'Arcade {i+1} {side}','arcade',6.2 if side else -18.4,z+12 if side else z,90 if side else -90)
     # where a side street goes off, the ends of the houses have arches and windows, too
-    for n,x,z,a in(('east',18.32,432.1,180),('west',6.32,443.9,0),('Amilcar',18.32,504.1,180),('Poste',-18.32,504.1,180)): t.room(f'Corner {n}','arcade',x,z,a,look={'facade':{'tint':'#f6ecd8'},'front':{'tint':'#f6ecd8','glowStrength':.62},'shop':{'glowStrength':.6}})
+    for n,x,z,a in(('France south',6.32,347.9,0),('France north',-30.32,347.9,0),('east',18.32,432.1,180),('west',6.32,443.9,0),('Amilcar',18.32,504.1,180),('Poste',-18.32,504.1,180)): t.room(f'Corner {n}','arcade',x,z,a,look={'facade':{'tint':'#f6ecd8'},'front':{'tint':'#f6ecd8','glowStrength':.62},'shop':{'glowStrength':.6}})
     # two rows of clipped trees: from Rue Amilcar on exactly where the map has them, before that in line with them. Where one is missing stands a lantern
     W,E=(lambda z:float(ROAD[0](z))-2.6),(lambda z:float(ROAD[1](z))+2.4); lamps=([367,397,427,457,487],[382,412,450,480]); T=[]
     for side,at in((0,W),(1,E)):
@@ -83,7 +83,10 @@ def make(g,lab,OUT):
     t.street_lamps([(x,z,5) for x,z in((-22,282),(-22,324),(15,282),(15,322))]); t.street_lamps([(x,z,1) for x,z in((-5,272),(5,284),(-8,316),(6,330))])
     for i,(x,z) in enumerate(((-33.6,292),(-33.6,300),(-33.6,311),(-33.6,319))): s.lamp(f'Light on the cathedral {i+1}',(x,1,z),'#ffb464',22,1.0)
     s.fence('Scholar wall',(-6,1.5,305),(4,3,4)); s.wall('Cathedral wall',(-74,6,305.5),(72,12,36))
-    s.mesh('Radio',(-29.8,1.02,297.4),'box',None,scale=[.09,.24,.05],tint='#e0b02c',gloss=.5,edge=.6,glow='white',glowStrength=.12); s.mesh('Radio box',(-29.8,.45,297.5),'box','n-yellow',scale=[.8,.9,.5],relief=.3); s.fence('Radio wall',(-29.8,.5,297.5),(.9,1,.6))
+    # the works beside the church, whose pump stands still: the radio is on the cable drum, and the only white light of the square shines on it
+    near={'range':[0,95]}; s.built('Works','sitefour',look={k:{**near,**q} for k,q in {'iron':{},'concrete':{},'board':{},'cable':{'relief':.3},'flame':{'tint':'#ffa83c','glowStrength':.12},'planks':{'doubleSided':False},'wood':{},'black':{'relief':0,'gloss':.95,'tint':'#1a1c22'},'yellow':{},'mud':{'gloss':.7,'tint':'#6a5a4c'},'red':{},'dark':{},'stone':{},'pipe':{},'lamp':{'tint':'#e6f0ff','glowStrength':1.6},'white':{'tint':'#f4f4f0','gloss':.5},'tea':{'texture':'n-clay','gloss':.85,'tint':'#b05a20'},'page':{}}.items()},at=(-29.8,0,297.5),thin=True)
+    s.lamp('Light of the works',(-29.9,1.75,296.7),'#dce8ff',6.5,.62); s.lamp('Warning light',(-26.2,2.3,293.2),'#ff9a30',3.2,.7); s.cones([(-25.3,284.7),(-25.0,293.7),(-27.4,294.1),(-24.6,288.9)])
+    r=s.add('Barrier 1',Transform3D={'position':[-24.4,0,286.2],'rotation':yaw(math.radians(78))},Body3D={'shape':'box','size':[1.8,1.35,.3],'offset':[0,.7,0],'mass':22,'friction':.45,'bounce':.2}); s.built('Barrier 1','barrier',look={'lamp':{'tint':'#ffa83c','glowStrength':.12,'unlit':True}},parent=r)
     s.boxes([(x,y,z,w,a) for x,z,q in ((-17.2,447,1),(-17.4,462,-1),(-17.2,481,1),(5.0,455,1),(4.9,474,-1),(5.1,488,1)) for y,w,a,dx,dz in ((0,.62,8*q,0,0),(0,.55,-14*q,.05,.72),(.48,.5,22*q,.02,.1)) for x,z in [(x+dx,z+dz)]])
     T=((7.4,574.6),(7.2,579.4),(7.5,584.6),(7.3,590.2),(7.4,596.4)); s.tables(T); s.chairs([(x+math.sin(a)*.66,z+math.cos(a)*.66,math.degrees(a)+j) for i,(x,z) in enumerate(T) for a,j in ((.5+i,7),(2.7+i,-12),(4.6+i,4))])
     mouths(s,((-7.8,452,30),(-2.6,470,190),(-10.2,484,80)),1); curtains(s,'Water wall',((-6,436,33,0),(-6,498,33,0)))

@@ -16,9 +16,11 @@ def read(path):
         for p in m['primitives']:
             A=p['attributes']; P=acc(A['POSITION']); out.append((P,acc(A['NORMAL']) if 'NORMAL' in A else None,acc(A['TEXCOORD_0']) if 'TEXCOORD_0' in A else np.zeros((len(P),2)),acc(A['COLOR_0'])[:,:3] if 'COLOR_0' in A else np.ones((len(P),3)),acc(p['indices']).astype(int).reshape(-1,3) if 'indices' in p else np.arange(len(P)).reshape(-1,3)))
     return out
-def front(path,colour,glow,ppm):
-    """the front as it is seen from far away: what lies nearest to the street wins"""
-    parts=read(path); P=np.concatenate([p[0] for p in parts]); lo,hi=P.min(0),P.max(0); W,H=round((hi[0]-lo[0])*ppm),round(hi[1]*ppm); Z=np.full((H,W),-1e9); C=np.zeros((H,W,3)); E=np.zeros((H,W,3)); th,tw=colour.shape[:2]; gh,gw=glow.shape[:2]
+def front(path,colour,glow,ppm,side=None):
+    """the front as it is seen from far away: what lies nearest to the street wins. side: 'left' or 'right' for the wall beside it instead"""
+    parts=read(path)
+    if side: parts=[(np.stack([-P[:,2],P[:,1],P[:,0]] if side=='right' else [P[:,2],P[:,1],-P[:,0]],1),*rest) for P,*rest in parts]
+    P=np.concatenate([p[0] for p in parts]); lo,hi=P.min(0),P.max(0); W,H=round((hi[0]-lo[0])*ppm),round(hi[1]*ppm); Z=np.full((H,W),-1e9); C=np.zeros((H,W,3)); E=np.zeros((H,W,3)); th,tw=colour.shape[:2]; gh,gw=glow.shape[:2]
     for P,N,T,K,I in parts:
         x=(P[:,0]-lo[0])*ppm; y=(hi[1]-P[:,1])*ppm-(hi[1]*ppm-H); z=P[:,2]
         n=np.cross(P[I[:,1]]-P[I[:,0]],P[I[:,2]]-P[I[:,0]]); I=I[n[:,2]>0]
@@ -34,8 +36,9 @@ def front(path,colour,glow,ppm):
     return C,E,lo,hi
 if __name__=='__main__':
     col=np.asarray(Image.open(G4+'p-houses.png' if __import__('os').path.exists(G4+'p-houses.png') else G4+'houses.png').convert('RGB'),float); gl=np.asarray(Image.open(G4+'houses-glow.png').convert('RGB'),float); names=['house-a','house-b','house-c','house-d','house-r','deco-a','deco-b','deco-c']; ppm=32; done=[]
-    for n in names:
-        C,E,lo,hi=front(G4+n+'.glb',col,gl,ppm); print(n,C.shape,lo.round(2),hi.round(2),'empty',round(float((C.sum(2)==0).mean()),3)); done.append((n,Image.fromarray(np.clip(C,0,255).astype('uint8')).resize((C.shape[1]//2,C.shape[0]//2),Image.LANCZOS),Image.fromarray(np.clip(E,0,255).astype('uint8')).resize((C.shape[1]//2,C.shape[0]//2),Image.LANCZOS),lo.tolist(),hi.tolist()))
+    # the fronts; the side of the corner house, which has balconies too; and one plain side wall for all the others
+    for n,file,side in [(n,n,None) for n in names]+[('corner','house-r','right'),('side','house-a','left')]:
+        C,E,lo,hi=front(G4+file+'.glb',col,gl,ppm,side); print(n,C.shape,lo.round(2),hi.round(2),'empty',round(float((C.sum(2)==0).mean()),3)); done.append((n,Image.fromarray(np.clip(C,0,255).astype('uint8')).resize((C.shape[1]//2,C.shape[0]//2),Image.LANCZOS),Image.fromarray(np.clip(E,0,255).astype('uint8')).resize((C.shape[1]//2,C.shape[0]//2),Image.LANCZOS),lo.tolist(),hi.tolist()))
     W=H=0; 
     rows=[[],[]]; w=[0,0]
     for d in sorted(done,key=lambda d:-d[1].size[0]): i=int(w[1]<w[0]); rows[i].append(d); w[i]+=d[1].size[0]+4

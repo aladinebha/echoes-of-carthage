@@ -102,7 +102,7 @@ export class Valve {
       n.time = math.clamp(this.press + (this.loaded ? rng.range(-0.05, 0.05) : 0), 0.01, 0.99);
     }
     const color = this.done ? 0xcfe0ea : this.loaded ? 0xff4630 : 0x5fffc0;
-    if (l) [l.color, l.intensity] = [color, this.done ? 0.5 : this.loaded ? 1.3 : 1.7];
+    if (l) [l.color, l.intensity] = [color, this.done ? 0.35 : this.loaded ? 1.05 : 0.8];
     if (b) b.tint = ((color << 8) | 0xff) >>> 0;
     const much = this.loaded && !this.done;
     if (much && !this.steam) this.steam = world.effect('fx-leak', { x: this.x, y: 4.9, z: -75.1 }, { yaw: math.PI });

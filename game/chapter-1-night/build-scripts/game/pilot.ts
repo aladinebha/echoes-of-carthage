@@ -37,7 +37,7 @@ export class Bot implements Pilot {
     const { hero, goal } = this.stage;
     if (!hero.up) return;
     const { holding, hud } = this.stage;
-    if (holding !== undefined && holding < 0.3 && (hero.doing === 'held' || hud.prompt.startsWith('E   Hold'))) this.holds.add('use');
+    if (holding !== undefined && holding < 0.3 && (hero.doing === 'held' || hud.prompt.endsWith('Hold to turn'))) this.holds.add('use');
     if (hero.doing === 'held') return;
     const way = this.stage.route();
     // Somebody who looks at everything on the way.

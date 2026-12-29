@@ -7,7 +7,7 @@ Everything that was modelled for Echoes of Carthage, one GLB file each, so that 
 | [figures/](figures) | People, enemies and animals, with their skeleton and all their movements | 41 | 160 MB | Meshy |
 | [movements/](movements) | Single movements without a figure, for the skeleton that Meshy gives its figures | 68 | 11 MB | Meshy |
 | [things/](things) | Buildings, vehicles, trees and other things | 44 | 178 MB | Meshy |
-| [places/](places) | Houses, streets and rooms, most of them to scale after the map or after photographs | 68 | 116 MB | scripts by Claude |
+| [places/](places) | Houses, streets and rooms, most of them to scale after the map or after photographs | 69 | 118 MB | scripts by Claude |
 | [objects/](objects) | Lamps, furniture, plants, tools and other small things | 119 | 24 MB | scripts by Claude |
 
 **Careful, this gives things away:** the names and the pictures show figures and places from the whole story.
@@ -22,7 +22,7 @@ Everything that was modelled for Echoes of Carthage, one GLB file each, so that 
 - Houses that stand on the map (Bab el Bhar and the square, the ground of the avenue, the blocks for the distance) have their real size. Pieces of one place fit together when they stand at the same point.
 - A few materials shine by themselves (windows, lamps). A viewer without glow shows them a little paler. Things that only the game can draw, such as running water, sparks and mirrors, are not here.
 
-**Checked on 29 December 2026:** the validator of Khronos finds no error in any of the 340 files, and three.js, an ordinary viewer in the browser, opened every figure, thing, place and object; the pictures below were taken with it. Not tried: Blender, Unity, Unreal and Godot.
+**Checked on 29 December 2026:** the validator of Khronos finds no error in any of the 341 files, and three.js, an ordinary viewer in the browser, opened every figure, thing, place and object; the pictures below were taken with it. Not tried: Blender, Unity, Unreal and Godot.
 
 **Rights:** as for the whole repository, see [the main page](../../README.md#rights). Figures, things and movements were made with the director's own Meshy account. `places/avenue-ground`, `places/avenue-far-houses` and the houses at the gate were built on the map: map data © OpenStreetMap contributors, ODbL.
 
@@ -222,6 +222,7 @@ The models are written by scripts. Whoever changes one in Blender saves it under
 | [avenue-kiosk](places/avenue-kiosk.glb) | Flower and newspaper kiosk of the promenade | 3.48 × 4.92 × 3.48 m | 416 | 0.5 MB |
 | [bab-el-bhar](places/bab-el-bhar.glb) | Bab el Bhar, the gate of the sea: 15.3 by 8.7 metres, after the map and a photograph | 15.6 × 9.66 × 9.40 m | 5,910 | 0.8 MB |
 | [building-site](places/building-site.glb) | Building site on the avenue: container, fence, cable drum, the open shaft | 11.0 × 9.16 × 10.7 m | 4,158 | 0.6 MB |
+| [building-site-cathedral](places/building-site-cathedral.glb) | Building site at the corner of the cathedral: the flooded pit, pump, pipes, and a cable drum as a table with tea and a radio | 15.4 × 2.70 × 14.0 m | 9,502 | 1.7 MB |
 | [cafe-terrace-a](places/cafe-terrace-a.glb) | Terrace of a café, three parasols | 9.75 × 2.90 × 4.68 m | 2,776 | 0.4 MB |
 | [cafe-terrace-b](places/cafe-terrace-b.glb) | Terrace of a café, two parasols | 6.67 × 2.90 × 4.66 m | 1,996 | 0.3 MB |
 | [cafe-terrace-c](places/cafe-terrace-c.glb) | Terrace of a café, two parasols, other order | 6.95 × 2.90 × 3.00 m | 960 | 0.2 MB |

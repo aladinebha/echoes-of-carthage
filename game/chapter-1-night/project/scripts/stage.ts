@@ -11,7 +11,7 @@ import { Ghost, Hero } from './hero';
 import { Hud } from './hud';
 import { bearing, long, smooth, type Tale, wait } from './kit';
 import { notebook } from './notebook';
-import { Pad } from './pad';
+import { Pad, pressed } from './pad';
 import { Page } from './page';
 import { Pieces } from './pieces';
 import { Bot } from './pilot';
@@ -302,7 +302,7 @@ export abstract class Stage extends Behavior implements Field {
         stage.hud.say('', '', 0, 0);
         stage.hud.shown = true;
         stage.eye.settle(stage.hero.yaw);
-        if (owned().length === 1) stage.hud.hint('Your notebook keeps it:  N,  or  Back', 7);
+        if (owned().length === 1) stage.hud.hint('Your notebook keeps it:  {book}', 7);
       },
     });
   }
@@ -335,20 +335,22 @@ export abstract class Stage extends Behavior implements Field {
     const { hero, hud, pad } = this;
     hud.prompt = '';
     if (hero.busy || this.doing || !hud.shown) return;
-    if (input.pressed('notebook') && !this.fighting && hero.ground) {
-      this.reading = notebook(new Page(), world.scene);
-      hud.shown = false;
-      hero.hold();
-      return;
-    }
     let [best, what]: [number, Goal | undefined] = [99, undefined];
     for (const g of [this.goal, ...(this.fighting ? [] : this.offers)]) {
       if (!g?.prompt || !this.at(g)) continue;
       const far = long(hero.x - g.x, hero.z - g.z);
       if (far < best) [best, what] = [far, g];
     }
+    // A screen that is touched has no button for the notebook: there it opens where nothing else is to be done.
+    const opens = input.pressed('notebook') || (!what && input.device === 'touch' && pressed('use'));
+    if (opens && !this.fighting && hero.ground) {
+      this.reading = notebook(new Page(), world.scene);
+      [hud.shown, hud.covered] = [false, true];
+      hero.hold();
+      return;
+    }
     if (!what) return;
-    hud.prompt = `E   ${what.prompt}`;
+    hud.prompt = `{do}   ${what.prompt}`;
     if (!pad.want('use')) return;
     hud.prompt = '';
     if (what === this.goal) {
@@ -583,7 +585,7 @@ export abstract class Stage extends Behavior implements Field {
       this.hud.update(dt);
       if (!this.reading.next().done) return;
       this.reading = undefined;
-      this.hud.shown = true;
+      [this.hud.shown, this.hud.covered] = [true, false];
       pad.forget();
       hero.release();
     }

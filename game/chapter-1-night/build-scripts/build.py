@@ -26,8 +26,8 @@ S['input']={'actions':{
  'look':{'mouse':True,'gamepad':['RightStick']},
  'strike':A(['KeyJ'],['X'],['Left']),'heavyBlow':A(['KeyK'],['Y'],['Right']),'jump':A(['Space'],['A']),'dodge':A(['ShiftLeft','KeyL'],['B']),
  'echoStep':A(['KeyR','KeyO'],['RT']),'guard':A(['KeyF','KeyI'],['LB']),'lockOn':A(['KeyQ','KeyU'],['RB'],['Middle']),'interact':A(['KeyE','Enter'],['LT']),
- 'notebook':A(['KeyN'],['Back']),
- 'nextEnemy':A(['Tab'],['RightStick'],['WheelUp','WheelDown']),'confirm':A(['Enter'],None,['Left']),'pause':A(['Escape'],['Start'])}} # `jump`, `interact` and `confirm` also skip a scene that plays by itself
+ 'notebook':A(['KeyN'],['Select']),
+ 'nextEnemy':A(['Tab'],['RS'],['WheelUp','WheelDown']),'confirm':A(['Enter'],None,['Left']),'pause':A(['Escape'],['Start'])}} # `jump`, `interact` and `confirm` also skip a scene that plays by itself
 V=g.variable
 import saying
 has,every=saying.share(); V('speech','text','tn' if has==every else 'en','In which language they speak: tn or en'); V('tunisian','text','' if has==every else f'{has} of {every}','How many lines are there in Tunisian, when it is not all of them'); V('cards','text','','The postcards that he has'); V('bot','number',0,'Test: how well somebody plays who plays by themselves, 0 to 1'); V('time','number',0,'Seconds that were played'); V('best','number',0,'The best mark'); V('style','number',0,'All points for style'); V('struck','number',0,'How often he was struck'); V('found','number',0,'What he has found'); V('state','text','','Test: what he does'); V('view','text','','Test: the camera, and where he is in the picture (960 by 540)'); V('check','text','','Where the player goes on'); V('health','number',100,'What is left of him'); V('sluices','number',0,'Which wheels in the chamber turn: 1, 2 or both'); V('test','text','','Test: the Herald does only this'); V('tries','number',0,'How often he has died here'); V('falls','number',0,'How often he has died in all')
@@ -48,6 +48,14 @@ for n in own-set(WANT):
 for id,side in(('young-image-0',512),('mother-image-0',512),('friend-image-0',512),('clerk-image-0',512),('p-taxi3',768),('t-rust',512),('n-concrete',512),('p-metal',512),('n-stone',768),('n-dark',512),('n-front-glow',512)):
     if any(q['id']==id for q in g.j['assets']): g.small(id,side) # a scene should not need more than 192 MB of pictures at once
 g.prune()
+# what is laid over the large pictures where somebody comes close: the fine one, how many metres it covers, how much of it is seen
+P_,S_,Q_,G_=('n-fine-plaster',1.3),('n-fine-stone',1.2),('n-fine-ashlar',2.4),('n-fine-ground',.9)
+FINE={'p-cathedral':(Q_,.85),'c-limestone':(Q_,.7),'p-houses':(P_,.7),'p-theatre':(P_,.6),'p-bands':(P_,.6),'p-walls':(P_,.7),'n-front':(P_,.6),'n-fronts':(P_,.6),'t-plaster':(P_,.7),'n-stucco':(P_,.5),'p-scholar':(P_,.35),'n-concrete':(S_,.45),'p-concrete':(S_,.5),'n-stone':(S_,.6),'n-sand':(S_,.5),'t-limestone':(S_,.7),'t-rock':(S_,.5),'p-asphalt':(G_,.7),'n-slabs':(G_,.4),'n-paved':(G_,.3)}
+HAS={a['id']:a for a in g.j['assets']}
+for t_,((f_,m_),s_) in FINE.items():
+    if t_ not in HAS or HAS[t_]['kind']!='texture': continue
+    if f_ not in HAS: g.picture(f_,f'{G8}/{f_}.png'); HAS[f_]=next(a for a in g.j['assets'] if a['id']==f_)
+    HAS[t_]['detail']={'texture':f_,'size':m_,'strength':s_}
 for f in glob.glob(HERE+'/game/*.ts'):
     if os.path.basename(f)[:-3] not in own-set(WANT): shutil.copy(f,f'{OUT}/scripts/') # the shared ones are no assets, and the clean-up takes them for leftovers
 json.dump(g.j,open(OUT+'/project.json','w'),ensure_ascii=False,indent=1)

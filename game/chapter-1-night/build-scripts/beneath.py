@@ -62,7 +62,7 @@ def make(g,lab,OUT):
     ys=lab; r=s.take(ys,'youssef','Youssef in the water',p=(CX+2.6,0,-71.2),turn=2.2,clips=['calm','ready']); q=next(e for e in s.all if e['id']==r); q['components']['AnimationPlayer']['clips']['calm']['loop']=True; next(q for q in s.all if q['id']==s.below(r,'Body'))['components']['MeshRenderer']['otherSide']='part'
     r=s.take(av,'Rania','Rania in the water',p=(CX+1.2,0,-69),turn=2,clips=['idle','bend'],free=True); next(q for q in s.all if q['id']==s.below(r,'Body'))['components']['MeshRenderer']['otherSide']='part'
     r=s.take(kit,'Older Youssef','Older Youssef in the water',p=(CX+3.7,0,-72.5),turn=2.4,clips=['idle'],free=True); next(q for q in s.all if q['id']==s.below(r,'Body'))['components']['MeshRenderer'].update(otherSide='part',tint='#8c96a4')
-    s.silts(lab,3); s.glasses(lab,1); s.wisps(2); s.pools(); s.camera(120); s.over()
+    s.silts(lab,3); s.glasses(lab,1); s.wisps(2); s.pools(); s.camera(120); s.over(); s.page()
     s.script('Stage','beneath'); echo(s,g,CX); s.save(OUT); print('beneath things',len(s.all))
 def echo(s,g,CX):
     """CIN-CH01-02. She kneels at the water, and in it stands the same room, whole"""

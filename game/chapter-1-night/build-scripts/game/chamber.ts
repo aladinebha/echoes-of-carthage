@@ -502,7 +502,7 @@ export default class Chamber extends Stage {
     const { hero, hud, rania } = this;
     if (long(hero.x, hero.z) < ROUND) {
       this.round.much = 1;
-      hud.hint('Echo Step:  R,  O  or  RT,  and the way you want to go.   Water does not stop it', 30);
+      hud.hint('Echo Step:  {echo},  and the way you want to go.   Water does not stop it', 30);
       this.goal = { x: 0, y: 0, z: 9.6, near: 1.2, prompt: '' };
       let was = true;
       yield* until(() => {

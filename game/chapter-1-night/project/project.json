@@ -140,7 +140,7 @@
       "KeyN"
      ],
      "gamepad": [
-      "Back"
+      "Select"
      ]
     },
     "nextEnemy": {
@@ -148,7 +148,7 @@
       "Tab"
      ],
      "gamepad": [
-      "RightStick"
+      "RS"
      ],
      "mouse": [
       "WheelUp",
@@ -564,32 +564,62 @@
   {
    "id": "p-houses",
    "kind": "texture",
-   "source": "assets/p-houses.png"
+   "source": "assets/p-houses.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.7
+   }
   },
   {
    "id": "p-asphalt",
    "kind": "texture",
-   "source": "assets/p-asphalt.png"
+   "source": "assets/p-asphalt.png",
+   "detail": {
+    "texture": "n-fine-ground",
+    "size": 0.9,
+    "strength": 0.7
+   }
   },
   {
    "id": "p-concrete",
    "kind": "texture",
-   "source": "assets/p-concrete.png"
+   "source": "assets/p-concrete.png",
+   "detail": {
+    "texture": "n-fine-stone",
+    "size": 1.2,
+    "strength": 0.5
+   }
   },
   {
    "id": "p-theatre",
    "kind": "texture",
-   "source": "assets/p-theatre.png"
+   "source": "assets/p-theatre.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.6
+   }
   },
   {
    "id": "p-scholar",
    "kind": "texture",
-   "source": "assets/p-scholar.png"
+   "source": "assets/p-scholar.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.35
+   }
   },
   {
    "id": "p-walls",
    "kind": "texture",
-   "source": "assets/p-walls.png"
+   "source": "assets/p-walls.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.7
+   }
   },
   {
    "id": "p-signs",
@@ -200594,12 +200624,22 @@
   {
    "id": "t-limestone",
    "kind": "texture",
-   "source": "assets/t-limestone.png"
+   "source": "assets/t-limestone.png",
+   "detail": {
+    "texture": "n-fine-stone",
+    "size": 1.2,
+    "strength": 0.7
+   }
   },
   {
    "id": "t-rock",
    "kind": "texture",
-   "source": "assets/t-rock.png"
+   "source": "assets/t-rock.png",
+   "detail": {
+    "texture": "n-fine-stone",
+    "size": 1.2,
+    "strength": 0.5
+   }
   },
   {
    "id": "t-wood",
@@ -376418,7 +376458,12 @@
   {
    "id": "n-front",
    "kind": "texture",
-   "source": "assets/n-front.png"
+   "source": "assets/n-front.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.6
+   }
   },
   {
    "id": "n-fronts-glow",
@@ -376428,7 +376473,12 @@
   {
    "id": "n-fronts",
    "kind": "texture",
-   "source": "assets/n-fronts.png"
+   "source": "assets/n-fronts.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.6
+   }
   },
   {
    "id": "n-gorge",
@@ -376478,7 +376528,12 @@
   {
    "id": "n-paved",
    "kind": "texture",
-   "source": "assets/n-paved.png"
+   "source": "assets/n-paved.png",
+   "detail": {
+    "texture": "n-fine-ground",
+    "size": 0.9,
+    "strength": 0.3
+   }
   },
   {
    "id": "n-pavimentum",
@@ -376533,7 +376588,12 @@
   {
    "id": "n-sand",
    "kind": "texture",
-   "source": "assets/n-sand.png"
+   "source": "assets/n-sand.png",
+   "detail": {
+    "texture": "n-fine-stone",
+    "size": 1.2,
+    "strength": 0.5
+   }
   },
   {
    "id": "n-shaft",
@@ -376568,7 +376628,12 @@
   {
    "id": "n-slabs",
    "kind": "texture",
-   "source": "assets/n-slabs.png"
+   "source": "assets/n-slabs.png",
+   "detail": {
+    "texture": "n-fine-ground",
+    "size": 0.9,
+    "strength": 0.4
+   }
   },
   {
    "id": "n-stopname",
@@ -376578,7 +376643,12 @@
   {
    "id": "n-stucco",
    "kind": "texture",
-   "source": "assets/n-stucco.png"
+   "source": "assets/n-stucco.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.5
+   }
   },
   {
    "id": "n-thicket",
@@ -376808,7 +376878,12 @@
   {
    "id": "p-cathedral",
    "kind": "texture",
-   "source": "assets/p-cathedral.png"
+   "source": "assets/p-cathedral.png",
+   "detail": {
+    "texture": "n-fine-ashlar",
+    "size": 2.4,
+    "strength": 0.85
+   }
   },
   {
    "id": "p-citadis",
@@ -376823,7 +376898,12 @@
   {
    "id": "p-bands",
    "kind": "texture",
-   "source": "assets/p-bands.png"
+   "source": "assets/p-bands.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.6
+   }
   },
   {
    "id": "p-car3",
@@ -376833,7 +376913,12 @@
   {
    "id": "t-plaster",
    "kind": "texture",
-   "source": "assets/t-plaster.png"
+   "source": "assets/t-plaster.png",
+   "detail": {
+    "texture": "n-fine-plaster",
+    "size": 1.3,
+    "strength": 0.7
+   }
   },
   {
    "id": "c-rust",
@@ -376843,7 +376928,12 @@
   {
    "id": "c-limestone",
    "kind": "texture",
-   "source": "assets/c-limestone.png"
+   "source": "assets/c-limestone.png",
+   "detail": {
+    "texture": "n-fine-ashlar",
+    "size": 2.4,
+    "strength": 0.7
+   }
   },
   {
    "id": "c-metal",
@@ -383797,6 +383887,11 @@
    "source": "assets/lite-taxi3/mesh.glb"
   },
   {
+   "id": "sitefour-board",
+   "kind": "mesh",
+   "source": "assets/sitefour-board/mesh.glb"
+  },
+  {
    "id": "vic-ground-asphalt",
    "kind": "mesh",
    "source": "assets/vic-ground-asphalt/mesh.glb"
@@ -383842,6 +383937,11 @@
    "source": "assets/vic-floor-setts/mesh.glb"
   },
   {
+   "id": "sitefour-tea",
+   "kind": "mesh",
+   "source": "assets/sitefour-tea/mesh.glb"
+  },
+  {
    "id": "arcade-front",
    "kind": "mesh",
    "source": "assets/arcade-front/mesh.glb"
@@ -383862,6 +383962,11 @@
    "source": "assets/halfship-planks/mesh.glb"
   },
   {
+   "id": "sitefour-mud",
+   "kind": "mesh",
+   "source": "assets/sitefour-mud/mesh.glb"
+  },
+  {
    "id": "clockfence-granite",
    "kind": "mesh",
    "source": "assets/clockfence-granite/mesh.glb"
@@ -383875,6 +383980,16 @@
    "id": "gr-south-23",
    "kind": "mesh",
    "source": "assets/gr-south-23/mesh.glb"
+  },
+  {
+   "id": "sitefour-yellow",
+   "kind": "mesh",
+   "source": "assets/sitefour-yellow/mesh.glb"
+  },
+  {
+   "id": "sitefour-concrete",
+   "kind": "mesh",
+   "source": "assets/sitefour-concrete/mesh.glb"
   },
   {
    "id": "ship-bronze",
@@ -383895,6 +384010,11 @@
    "id": "round-table-cast",
    "kind": "mesh",
    "source": "assets/round-table-cast/mesh.glb"
+  },
+  {
+   "id": "sitefour-wood",
+   "kind": "mesh",
+   "source": "assets/sitefour-wood/mesh.glb"
   },
   {
    "id": "vic-north-shop",
@@ -391758,6 +391878,11 @@
    "source": "assets/bhar-pale/mesh.glb"
   },
   {
+   "id": "sitefour-stone",
+   "kind": "mesh",
+   "source": "assets/sitefour-stone/mesh.glb"
+  },
+  {
    "id": "far-house-a",
    "kind": "mesh",
    "source": "assets/far-house-a/mesh.glb"
@@ -391783,6 +391908,11 @@
    "source": "assets/terrace-b-cloth/mesh.glb"
   },
   {
+   "id": "sitefour-dark",
+   "kind": "mesh",
+   "source": "assets/sitefour-dark/mesh.glb"
+  },
+  {
    "id": "far-deco-a",
    "kind": "mesh",
    "source": "assets/far-deco-a/mesh.glb"
@@ -391801,6 +391931,11 @@
    "id": "vic-north-panes",
    "kind": "mesh",
    "source": "assets/vic-north-panes/mesh.glb"
+  },
+  {
+   "id": "sitefour-iron",
+   "kind": "mesh",
+   "source": "assets/sitefour-iron/mesh.glb"
   },
   {
    "id": "gr-north-18",
@@ -399606,6 +399741,16 @@
    }
   },
   {
+   "id": "sitefour-red",
+   "kind": "mesh",
+   "source": "assets/sitefour-red/mesh.glb"
+  },
+  {
+   "id": "sitefour-lamp",
+   "kind": "mesh",
+   "source": "assets/sitefour-lamp/mesh.glb"
+  },
+  {
    "id": "globe-cast",
    "kind": "mesh",
    "source": "assets/globe-cast/mesh.glb"
@@ -399639,6 +399784,11 @@
    "id": "cone-white",
    "kind": "mesh",
    "source": "assets/cone-white/mesh.glb"
+  },
+  {
+   "id": "sitefour-flame",
+   "kind": "mesh",
+   "source": "assets/sitefour-flame/mesh.glb"
   },
   {
    "id": "gr-south-19",
@@ -407679,6 +407829,11 @@
    "source": "assets/vic-south-dark/mesh.glb"
   },
   {
+   "id": "sitefour-cable",
+   "kind": "mesh",
+   "source": "assets/sitefour-cable/mesh.glb"
+  },
+  {
    "id": "terrace-a-leaf",
    "kind": "mesh",
    "source": "assets/terrace-a-leaf/mesh.glb"
@@ -407727,6 +407882,11 @@
    "id": "flag-flag",
    "kind": "mesh",
    "source": "assets/flag-flag/mesh.glb"
+  },
+  {
+   "id": "sitefour-page",
+   "kind": "mesh",
+   "source": "assets/sitefour-page/mesh.glb"
   },
   {
    "id": "stopname-sign",
@@ -414811,6 +414971,11 @@
    "source": "assets/vic-south2-inside/mesh.glb"
   },
   {
+   "id": "sitefour-black",
+   "kind": "mesh",
+   "source": "assets/sitefour-black/mesh.glb"
+  },
+  {
    "id": "arcade-inside",
    "kind": "mesh",
    "source": "assets/arcade-inside/mesh.glb"
@@ -414824,6 +414989,11 @@
    "id": "shelter-poster",
    "kind": "mesh",
    "source": "assets/shelter-poster/mesh.glb"
+  },
+  {
+   "id": "sitefour-pipe",
+   "kind": "mesh",
+   "source": "assets/sitefour-pipe/mesh.glb"
   },
   {
    "id": "globe-lamp",
@@ -414856,6 +415026,11 @@
    "source": "assets/stop-white/mesh.glb"
   },
   {
+   "id": "sitefour-planks",
+   "kind": "mesh",
+   "source": "assets/sitefour-planks/mesh.glb"
+  },
+  {
    "id": "vic-ground-granite",
    "kind": "mesh",
    "source": "assets/vic-ground-granite/mesh.glb"
@@ -414884,6 +415059,11 @@
    "id": "terrace-b-cane",
    "kind": "mesh",
    "source": "assets/terrace-b-cane/mesh.glb"
+  },
+  {
+   "id": "sitefour-white",
+   "kind": "mesh",
+   "source": "assets/sitefour-white/mesh.glb"
   },
   {
    "id": "gr-south-21",
@@ -429050,7 +429230,12 @@
   {
    "id": "n-concrete",
    "kind": "texture",
-   "source": "assets/n-concrete.png"
+   "source": "assets/n-concrete.png",
+   "detail": {
+    "texture": "n-fine-stone",
+    "size": 1.2,
+    "strength": 0.45
+   }
   },
   {
    "id": "p-metal",
@@ -429060,7 +429245,12 @@
   {
    "id": "n-stone",
    "kind": "texture",
-   "source": "assets/n-stone.png"
+   "source": "assets/n-stone.png",
+   "detail": {
+    "texture": "n-fine-stone",
+    "size": 1.2,
+    "strength": 0.6
+   }
   },
   {
    "id": "n-dark",
@@ -429071,6 +429261,26 @@
    "id": "n-front-glow",
    "kind": "texture",
    "source": "assets/n-front-glow.png"
+  },
+  {
+   "id": "n-fine-ashlar",
+   "kind": "texture",
+   "source": "assets/n-fine-ashlar.png"
+  },
+  {
+   "id": "n-fine-plaster",
+   "kind": "texture",
+   "source": "assets/n-fine-plaster.png"
+  },
+  {
+   "id": "n-fine-stone",
+   "kind": "texture",
+   "source": "assets/n-fine-stone.png"
+  },
+  {
+   "id": "n-fine-ground",
+   "kind": "texture",
+   "source": "assets/n-fine-ground.png"
   },
   {
    "id": "fx-hit-light",
@@ -431955,8 +432165,8 @@
   "assets/n-frieze.png": "4cacd13a112808e9ff1c9dec3aa552af",
   "assets/n-front-glow.png": "84c5d043bb70eef71fd57ab014738253",
   "assets/n-front.png": "fc6b749460c3cea40d8700512f157e42",
-  "assets/n-fronts-glow.png": "10b32015d9eae1bc9687a9fc304a48e4",
-  "assets/n-fronts.png": "694d318a6a8137512490a29b8c192fe2",
+  "assets/n-fronts-glow.png": "91a8dfea6b38d936ba9411539b476231",
+  "assets/n-fronts.png": "385be8eb927af3265700a5a71d08570d",
   "assets/n-gorge.png": "23d6fb95235bca0bda3fc4fb8c49cf3a",
   "assets/n-green.png": "276cbe168d931602aa1984f34f36cbf4",
   "assets/n-grille.png": "a26c76387468e21959055505bc908156",
@@ -432034,10 +432244,11 @@
   "assets/planter-leaf/mesh.glb": "e85f1534b3822e9d10f8686b10657ffa",
   "assets/lite-young/mesh.glb": "a4e90f0e8f71caf2401d74de3e993805",
   "assets/vic-south2-lamp/mesh.glb": "0f4a0aa8ab38a9097b57ad84d13a94fe",
-  "assets/far-deco-b/mesh.glb": "d574e6d0aa7cfd51adc0dba95035637d",
+  "assets/far-deco-b/mesh.glb": "cda43ed82d2aba6b2dbdef020e36da9d",
   "assets/gr-way-20/mesh.glb": "4df297dc6381eeefb843a3e32dd3f6a0",
   "assets/lite-theatre/mesh.glb": "9a4cf64a98c943a3564ee198b86315a0",
   "assets/lite-taxi3/mesh.glb": "96efbb89697015dce303f56f1f218353",
+  "assets/sitefour-board/mesh.glb": "dc9ad17d1a657c1f5c3463bd468f4ac9",
   "assets/vic-ground-asphalt/mesh.glb": "8857f16f510ef7df0a68a1c02f80b109",
   "assets/vic-south-panes/mesh.glb": "690f31489bb8a85ae57bf5e6422f7232",
   "assets/gr-way-21/mesh.glb": "fcf869c7ac3532175764df13778b89d1",
@@ -432047,17 +432258,22 @@
   "assets/arcade-grille/mesh.glb": "6264f720aac489c9ee85e5e3ad6efe5b",
   "assets/column-green/mesh.glb": "bcba9f1a07fd3d7f43e51357781d3dbc",
   "assets/vic-floor-setts/mesh.glb": "257d992091d5975fd6c195a7da45218f",
+  "assets/sitefour-tea/mesh.glb": "a354f21b591d5a5282f062f93ab9ee48",
   "assets/arcade-front/mesh.glb": "093705f5243e16a17c71dbef489681e0",
   "assets/vic-south-lamp/mesh.glb": "1c4bef11eddf0c120562f23caa031e88",
   "assets/gr-corner/mesh.glb": "9461d7836bb48bdeb925d11231b7bb5c",
   "assets/halfship-planks/mesh.glb": "b49cc37d9696babdec37e4e146a13cff",
+  "assets/sitefour-mud/mesh.glb": "b1b433479172d4152f73677230859ab2",
   "assets/clockfence-granite/mesh.glb": "6f1a3ea279a1c7319fad7a205c8ddb1e",
   "assets/gr-way-17/mesh.glb": "93157aeacc7d694c9c8545c9fa3773e6",
   "assets/gr-south-23/mesh.glb": "57e2da9cfaefce55f75c0aa97029d676",
+  "assets/sitefour-yellow/mesh.glb": "d249c86050a8aabb571780a46d74344c",
+  "assets/sitefour-concrete/mesh.glb": "3fb61bfebc62f374565f816f017ea227",
   "assets/ship-bronze/mesh.glb": "18332f09341e38f84eda53ffebc1d5b8",
   "assets/gr-square-27/mesh.glb": "ab26a9deaca7328914248ad8c9e7b0eb",
   "assets/halfship-wood/mesh.glb": "20e38608d0ec6e255bcbb3e4f2c29a27",
   "assets/round-table-cast/mesh.glb": "c46f6a026a6b27593f5b2a1d77e09b87",
+  "assets/sitefour-wood/mesh.glb": "f90b2c3bc563770db9bd25a0b0eebe07",
   "assets/vic-north-shop/mesh.glb": "1bd244c5156fcbb5bebdfb5c0b69f0ce",
   "assets/arcade-dark/mesh.glb": "6cb9f4cd2c268fc2fabed8cae7c23333",
   "assets/vic-floor-pool/mesh.glb": "26cd2b6dd5118191909dd607d888c7d2",
@@ -432066,7 +432282,7 @@
   "assets/gr-south-24/mesh.glb": "d17ee26509510fcb15c3b9d502a9e342",
   "assets/vic-south-steel/mesh.glb": "87b9222b4205808e4ac5cf24c0bf09a5",
   "assets/mouth-slabs/mesh.glb": "13474aa0c107534cb597d2c107f5314a",
-  "assets/far-house-r/mesh.glb": "211ef9debb6075dc270a274b47d665ae",
+  "assets/far-house-r/mesh.glb": "f2356732c19c738fa8967109b34e2e53",
   "assets/lite-mother/mesh.glb": "25b928b71094959cf8cf207ee9033975",
   "assets/gr-france/mesh.glb": "5a5914021ab587b122de5cd1123342a9",
   "assets/gr-rails-iron/mesh.glb": "841365ac4d2a8a0829a2097cf8f32eb3",
@@ -432075,15 +432291,18 @@
   "assets/mouth-granite/mesh.glb": "a979a6a70d14a8ab8fdc717c2a507036",
   "assets/gr-square-26/mesh.glb": "ae63cd45fd6fecffa59294d18b5f6689",
   "assets/bhar-pale/mesh.glb": "785a51a2beeffb72a43d067084dd4643",
-  "assets/far-house-a/mesh.glb": "7344350ba8121ac1d318ccef1f5e5ffb",
+  "assets/sitefour-stone/mesh.glb": "94b65896af35a3edebd1e792a95d5cea",
+  "assets/far-house-a/mesh.glb": "8d5c31271de7bb99b2684e088974d60f",
   "assets/clockfence-cast/mesh.glb": "9b1b06c7c585dc3437cf72a866a525b0",
   "assets/shelter-lamp/mesh.glb": "eba985be476dbff21b84d0712053ab22",
-  "assets/far-deco-c/mesh.glb": "fb3db60e38a7a3c69bac92ca7f9274f0",
+  "assets/far-deco-c/mesh.glb": "9e35ce7f5df0b842348e71b8ffe1fc44",
   "assets/terrace-b-cloth/mesh.glb": "cba903a9aad29d55840b08aa7f58480c",
-  "assets/far-deco-a/mesh.glb": "fc9247e3d8b442afe879965b5902b112",
+  "assets/sitefour-dark/mesh.glb": "615330cbc0eb514f20fcef104946e5ee",
+  "assets/far-deco-a/mesh.glb": "130eaafd91e83cdfd05cf09bf8b2fdcd",
   "assets/gr-north-24/mesh.glb": "d4148d1a3326ef94d640bd6ac2020efa",
   "assets/terrace-a-cast/mesh.glb": "8242d27933d399faba777c6fed7ccf64",
   "assets/vic-north-panes/mesh.glb": "9e3d00cfc5853c55573f5c101ba5864e",
+  "assets/sitefour-iron/mesh.glb": "7531ebafc4a24fa6d12f720204465e9d",
   "assets/gr-north-18/mesh.glb": "a052ce70f84401d9e37117293daec3c9",
   "assets/gr-way-25/mesh.glb": "b952918fd9a924d12daa3d59f3ce4708",
   "assets/cone-red/mesh.glb": "0d71ea30308f0dac3e23b620b55e107e",
@@ -432091,6 +432310,8 @@
   "assets/gr-north-19/mesh.glb": "35c6c5d2ada9e55fed7826af755e3abe",
   "assets/gr-mouth/mesh.glb": "bdd740a631f462d370cef676d563ae82",
   "assets/lite-student/mesh.glb": "fc5324658b98acc55e398393c9d76553",
+  "assets/sitefour-red/mesh.glb": "4892b43ce4b3c25ef7ad3993e4899c93",
+  "assets/sitefour-lamp/mesh.glb": "2dd0c701f081d6c5cf80a5958727259a",
   "assets/globe-cast/mesh.glb": "b83b547d44532be9c705aa924df3fa3f",
   "assets/gr-south-18/mesh.glb": "b8a4870d79437735116a71a128b57180",
   "assets/terrace-b-cast/mesh.glb": "0f1fab8c8cbca7482993663e9da2a9f1",
@@ -432098,6 +432319,7 @@
   "assets/stoplamp-steel/mesh.glb": "ee544f95a8b2d51b66d9d736b3a7690e",
   "assets/gr-south-17/mesh.glb": "ec11183f0fec618943d66424c48f8498",
   "assets/cone-white/mesh.glb": "336d3d78873c247bd0025e17fdcc174e",
+  "assets/sitefour-flame/mesh.glb": "9a822593c29100ca9555113d9f85b6f5",
   "assets/gr-south-19/mesh.glb": "07d9a4669ca2aea628aeda5644cc1882",
   "assets/vic-south2-grille/mesh.glb": "e1919f1ee32b5c55eb747d7ed8083c9d",
   "assets/night-dome/mesh.glb": "62884e76a4364df64ec3912846969f05",
@@ -432120,16 +432342,18 @@
   "assets/gr-france-road/mesh.glb": "1cd7d888a31496fc4001be9405d571f9",
   "assets/ship-planks/mesh.glb": "8f4f8243cab2f4f05e2121dab7dc1149",
   "assets/vic-south-dark/mesh.glb": "e6c70384c28c35b9ded230c498f4af54",
+  "assets/sitefour-cable/mesh.glb": "9739048b27350d702403e6ca3a9784e8",
   "assets/terrace-a-leaf/mesh.glb": "c5994b9c0e98704d8dce402170a3eff5",
   "assets/gr-way-22/mesh.glb": "e155ebaaab2271fef3723dec3067b3b6",
   "assets/gr-way-15/mesh.glb": "cf4094943d729d93ee0a973e690860d2",
   "assets/gr-north-17/mesh.glb": "ae88526e16cac4a52671792640f58aee",
-  "assets/far-house-c/mesh.glb": "ca458b5ba2d023a0319c0dd555176839",
+  "assets/far-house-c/mesh.glb": "c7798824326794fd4babc2ab2396338a",
   "assets/vic-south-cross/mesh.glb": "2ec010b6e94a898acc654f04a6e6e889",
   "assets/vic-south-facade/mesh.glb": "2614e64d22a4b12ccacf6df555c0e376",
   "assets/mouth-arm-mud/mesh.glb": "e18a23e4e78041bca9cf1f0e164d53f7",
   "assets/vic-south2-cloth/mesh.glb": "d0ddd2f9d59dbf117d7c820ae59dc5e7",
   "assets/flag-flag/mesh.glb": "53c7f592e101c4eea5b8368db2718c34",
+  "assets/sitefour-page/mesh.glb": "8834a557beaab2b0cdb23b578731bd22",
   "assets/stopname-sign/mesh.glb": "de59eff0dd281bc0d4b3b84c42165778",
   "assets/gr-way-19/mesh.glb": "a87b8f0eafa64f2dbf4e1c6292761210",
   "assets/bhar-lamp/mesh.glb": "50e65e6f3d24766fcfdc6b52886ea1b1",
@@ -432141,7 +432365,7 @@
   "assets/gr-ring-0/mesh.glb": "16ea93c9acdca28c91b13694eb54e779",
   "assets/terrace-a-lamp/mesh.glb": "87b3e81fcb91ea201cb13f23fdac460e",
   "assets/lite-car3/mesh.glb": "02bb069749a8bf6104d9c4f994b0cbae",
-  "assets/far-house-d/mesh.glb": "40520ee1a2b106b63c34a75a1bb540c7",
+  "assets/far-house-d/mesh.glb": "c289f1e1e622efe808268bfc5c408aaf",
   "assets/column-poster/mesh.glb": "42559a301aa3fada66ef1d90d40bd61d",
   "assets/gr-south-16/mesh.glb": "3480874e1165649aa7d6237c460d2c95",
   "assets/mouth-mud/mesh.glb": "4d51f4fda6b9b6597e16545ce39bf1a0",
@@ -432164,21 +432388,25 @@
   "assets/vic-south2-steel/mesh.glb": "bcedf542337063118240c14be1de4051",
   "assets/gr-north-22/mesh.glb": "3dc78a1777818d24e95189eec1d80500",
   "assets/vic-south2-inside/mesh.glb": "6c807d7b7cb86198c8b4323a160a6351",
+  "assets/sitefour-black/mesh.glb": "d53ab5944f10259ff24241f6eb0ed26f",
   "assets/arcade-inside/mesh.glb": "475723c6ab29f0e714ae7c43dff8516e",
   "assets/vic-west-facade/mesh.glb": "f49bd6e44afbce0d55737a8019921b4d",
   "assets/shelter-poster/mesh.glb": "1373200f0f6b801d1bcfc481c974fdd4",
+  "assets/sitefour-pipe/mesh.glb": "e1d1da4d306b5c64623c66b9b4ba8d6d",
   "assets/globe-lamp/mesh.glb": "91793bef398bae91c0a739bbf0781f71",
-  "assets/far-house-b/mesh.glb": "de81244f7d0ff5e98cf2edf42d73c16b",
+  "assets/far-house-b/mesh.glb": "fdc1c004cd6e09d7ae7a2c29cf4a8f4a",
   "assets/vic-south-grille/mesh.glb": "5cf7ca009f4a93f63b3244c5e924da90",
   "assets/stop-granite/mesh.glb": "101f2158d8647f0fe461a7515941ed9a",
   "assets/mouth-black/mesh.glb": "ed7b5bf9aaee41b421b9151f2bf17e5a",
   "assets/stop-white/mesh.glb": "bccab96b36f5465557b12b11d11eb7f1",
+  "assets/sitefour-planks/mesh.glb": "b1e9ce75feca95aa0e1ba811ce4a9ffa",
   "assets/vic-ground-granite/mesh.glb": "12d990ada1c4755f6ea994b128c5a10e",
   "assets/gr-track/mesh.glb": "68d54b4a3729f3117e4f65ad14b4cfcb",
   "assets/shelter-pane/mesh.glb": "edd3373b198d5588e2055b149c60bbdb",
   "assets/vic-strings-redlamp/mesh.glb": "f4777b44d839c0769299aa2295e71060",
   "assets/vic-south-rail/mesh.glb": "fc3adeacc5bd920a93042661e757d665",
   "assets/terrace-b-cane/mesh.glb": "4a12874cb3e27e18ce5f4977486544cc",
+  "assets/sitefour-white/mesh.glb": "a26e04b49d8e4d0a9cda09a66ae5ce0f",
   "assets/gr-south-21/mesh.glb": "9e469ccf57ed9e4056c44e10ad34404a",
   "assets/lamp5-lamp/mesh.glb": "cd5b9241c39c24f05d905ed863312fde",
   "assets/ship-wood/mesh.glb": "ade1b85db82e2b207e5f3160ea984829",
@@ -432204,6 +432432,10 @@
   "assets/mother-image-0.png": "1d9307d7475fecc93edd55cf7957a0df",
   "assets/friend-image-0.png": "f46f4c007c948727441c5d9386a93253",
   "assets/clerk-image-0.png": "905fcf362c4f255b4fdcdf9e557750eb",
+  "assets/n-fine-ashlar.png": "46b44a9002e6cb405aa00a9144c88c9a",
+  "assets/n-fine-plaster.png": "67528df7320b0a8937ed91361f392aaf",
+  "assets/n-fine-stone.png": "1f9d4e2064a7bd3e9fb833be751d615b",
+  "assets/n-fine-ground.png": "6a755f4230b44a6e8d59299fdb7acd3b",
   "assets/efk-bird.png": "41432597cf4ca7968a6a230bf1b450d6",
   "assets/efk-bolt.png": "638a145a1246ecb158c9b524d8ebe3df",
   "assets/efk-crescent.png": "171f5c4651892752797aa6901bcce22e",

@@ -91846,6 +91846,488 @@
     },
     {
       "id": 921,
+      "name": "Night",
+      "components": {
+        "Transform2D": {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            82,
+            46
+          ]
+        },
+        "SpriteRenderer": {
+          "atlas": "hud",
+          "frame": 8,
+          "space": "screen",
+          "layer": 19,
+          "order": 0,
+          "tint": "#ffffff",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 922,
+      "name": "Mark",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            384
+          ],
+          "scale": [
+            0.62,
+            0.62
+          ]
+        },
+        "Text2D": {
+          "atlas": "serif",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 923,
+      "name": "Title",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            146
+          ],
+          "scale": [
+            0.78,
+            0.78
+          ]
+        },
+        "Text2D": {
+          "atlas": "serif",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 924,
+      "name": "Title below",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            196
+          ],
+          "scale": [
+            0.38,
+            0.38
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 925,
+      "name": "Rows",
+      "components": {
+        "Transform2D": {
+          "position": [
+            468,
+            234
+          ],
+          "scale": [
+            0.38,
+            0.38
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "right",
+          "valign": "top",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 926,
+      "name": "Values",
+      "components": {
+        "Transform2D": {
+          "position": [
+            492,
+            234
+          ],
+          "scale": [
+            0.38,
+            0.38
+          ]
+        },
+        "Text2D": {
+          "atlas": "bold",
+          "text": " ",
+          "align": "left",
+          "valign": "top",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 927,
+      "name": "Chosen",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            300
+          ],
+          "scale": [
+            0.9,
+            0.32
+          ]
+        },
+        "SpriteRenderer": {
+          "atlas": "hud",
+          "frame": 5,
+          "space": "screen",
+          "layer": 21,
+          "order": 0,
+          "tint": "#ffffff",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 928,
+      "name": "Note text",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            262
+          ],
+          "scale": [
+            0.42,
+            0.42
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "top",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 929,
+      "name": "Choice 1",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            300
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 930,
+      "name": "Choice 2",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            327
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 931,
+      "name": "Choice 3",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            354
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 932,
+      "name": "Choice 4",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            381
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 933,
+      "name": "Choice 5",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            408
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 934,
+      "name": "Choice 6",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            435
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 935,
+      "name": "Choice 7",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            462
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 936,
+      "name": "Choice 8",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            489
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 937,
+      "name": "Choice 9",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            516
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 938,
+      "name": "Choice 10",
+      "components": {
+        "Transform2D": {
+          "position": [
+            480,
+            543
+          ],
+          "scale": [
+            0.36,
+            0.36
+          ]
+        },
+        "Text2D": {
+          "atlas": "sans",
+          "text": " ",
+          "align": "center",
+          "valign": "middle",
+          "space": "screen",
+          "layer": 22,
+          "tint": "#ffffff",
+          "shadow": "#05060c",
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": 939,
       "name": "Half bar",
       "parent": 363,
       "components": {
@@ -91872,7 +92354,7 @@
       }
     },
     {
-      "id": 922,
+      "id": 940,
       "name": "Echo of the bar",
       "parent": 363,
       "components": {
@@ -91902,7 +92384,7 @@
       }
     },
     {
-      "id": 923,
+      "id": 941,
       "name": "Broken off",
       "components": {
         "Transform3D": {
@@ -91921,7 +92403,7 @@
       }
     },
     {
-      "id": 924,
+      "id": 942,
       "name": "Red light",
       "components": {
         "Transform3D": {
@@ -91940,7 +92422,7 @@
       }
     },
     {
-      "id": 925,
+      "id": 943,
       "name": "Film light",
       "components": {
         "Transform3D": {
@@ -91959,7 +92441,7 @@
       }
     },
     {
-      "id": 926,
+      "id": 944,
       "name": "Heap salt",
       "components": {
         "Transform3D": {
@@ -91979,7 +92461,7 @@
       }
     },
     {
-      "id": 927,
+      "id": 945,
       "name": "House key iron",
       "components": {
         "Transform3D": {
@@ -92002,7 +92484,7 @@
       }
     },
     {
-      "id": 928,
+      "id": 946,
       "name": "House key cable",
       "components": {
         "Transform3D": {
@@ -92021,7 +92503,7 @@
       }
     },
     {
-      "id": 929,
+      "id": 947,
       "name": "Bright shard",
       "components": {
         "Transform3D": {
@@ -92043,7 +92525,7 @@
       }
     },
     {
-      "id": 930,
+      "id": 948,
       "name": "Stage",
       "components": {
         "Transform3D": {

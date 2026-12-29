@@ -199,7 +199,7 @@ export default class Beneath extends Stage {
     hero.release();
     rania.look = hero;
     rania.follows(hero);
-    hud.hint('Climb:  jump at something that is not higher than you can reach', 7);
+    hud.hint('Climb:  {jump},  at something that is not higher than you can reach', 7);
     yield* this.reach({ x: 0, y: 0, z: -24.6, near: 2.2, prompt: '', passed: () => hero.z < -23.6 });
     this.chat(['Rania', 'Listen. Three short, one long.'], ['Youssef', 'And then it breathes in.'], ['Rania', "That's when you go."]);
     yield* this.reach({ x: 0, y: 0, z: -39.4, near: 1.8, prompt: '', passed: () => hero.z < -38.4 });
@@ -256,7 +256,7 @@ export default class Beneath extends Stage {
       ['Rania', "Then you'll find out why."],
     );
     hud.task('Close the three valves', 8);
-    hud.hint('Hold  E  or  LT  at a valve whose lamp is green', 9);
+    hud.hint('Hold  {use}  at a valve whose lamp is green', 9);
     yield* wait(0.5);
     let turning: Valve | undefined;
     while (valves.some((v) => !v.done)) {
@@ -269,7 +269,7 @@ export default class Beneath extends Stage {
       const best = valves.find((v) => !v.done && !v.loaded);
       this.goal = best && best !== here ? { x: best.x, y: HIGH, z: best.z + 1, near: 0.5, prompt: '' } : undefined;
       const holds = here !== undefined && this.pad.down('use') && (hero.doing === 'free' || turning === here);
-      if (here && !turning) hud.prompt = here.loaded ? 'It shakes. Wait' : 'E   Hold to turn';
+      if (here && !turning) hud.prompt = here.loaded ? 'It shakes. Wait' : '{do}   Hold to turn';
       if (turning && (!holds || turning.done)) {
         turning = undefined;
         hero.release();

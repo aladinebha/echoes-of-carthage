@@ -1,7 +1,7 @@
 import { type Entity, math, world } from 'retro32';
 import type { Field } from './field';
+import { named } from './keys';
 import { smooth, soft } from './kit';
-import { held } from './pad';
 import { RANKS } from './style';
 
 const INK = 0xf2efe8;
@@ -33,6 +33,8 @@ export class Hud {
   bossDaze = 0;
   /** What can be done here now. */
   prompt = '';
+  /** Something lies over all of it, like the notebook: words that were being said wait until it is gone. */
+  covered = false;
   /** All of it can be put away, for a scene. */
   shown = true;
   private seen = 1;
@@ -164,20 +166,20 @@ export class Hud {
     this.bar('Boss life', this.bossLife, 0xc8302a, b);
     this.bar('Boss daze', this.bossDaze, 0xffd890, b * 0.9);
 
-    this.wordsLeft -= dt;
-    const w = math.clamp(this.wordsLeft * 4, 0, 1);
+    if (!this.covered) this.wordsLeft -= dt;
+    const w = this.covered ? 0 : math.clamp(this.wordsLeft * 4, 0, 1);
     this.text('Speaker', this.speaker, this.speakerInk, w);
     this.text('Words', this.words, INK, w);
     this.picture('Words back', 0x05060c, w * 0.5);
 
     this.hintLeft -= dt;
     const h = math.clamp(this.hintLeft * 3, 0, 1) * all;
-    this.text('Hint', this.hintText, INK, h);
+    this.text('Hint', named(this.hintText), INK, h);
     this.picture('Hint back', 0x05060c, h * 0.55);
     this.taskLeft -= dt;
     this.text('Task', this.taskText, 0xf0d8a8, Math.max(math.clamp(this.taskLeft * 2, 0, 1), this.goal ? 0.8 : 0) * all);
     this.mark(dt, all);
-    this.text('Prompt', this.prompt, INK, this.prompt ? all : 0);
+    this.text('Prompt', named(this.prompt), INK, this.prompt ? all : 0);
     this.picture('Prompt back', 0x05060c, this.prompt ? all * 0.6 : 0);
 
     for (const [name, v] of [
@@ -187,11 +189,6 @@ export class Hud {
       this.picture(name, v < 0 ? 0xff4a38 : 0xe8f4ff, Math.min(1, Math.abs(v) * 1.6) * all);
     this.left = less(this.left, dt);
     this.right = less(this.right, dt);
-  }
-
-  /** Whether the player uses the keys or a pad could not be known: the hints name both. */
-  static get idle(): boolean {
-    return !held('light');
   }
 }
 
