@@ -7912,7 +7912,7 @@ var NOTES = [
     kind: "Invented for this story",
     scene: "chamber",
     check: "herald",
-    lines: ["One who was behind the door, and came back.", "I was eight. I was in there for four minutes.", "That is why they only want me."]
+    lines: ["It stands in the notes that Mum left:", "one who was behind the door, and came back.", "They mean me. I was never behind any door."]
   },
   {
     name: "The Herald",
