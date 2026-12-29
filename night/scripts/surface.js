@@ -83,6 +83,7 @@ var Way = class {
 var Friend = class {
   constructor(entity) {
     this.entity = entity;
+    this.body = entity.find("Body");
     const t = entity.transform3D;
     if (t) [this.x, this.y, this.z, this.yaw] = [t.x, t.y, t.z, t.yaw];
   }
@@ -101,6 +102,8 @@ var Friend = class {
   speed = 0;
   way = new Way();
   acting = 0;
+  hidden = false;
+  body;
   put(x, y, z, yaw) {
     [this.x, this.y, this.z, this.yaw, this.to, this.speed] = [x, y, z, yaw, void 0, 0];
     this.crumbs.length = 0;
@@ -139,7 +142,29 @@ var Friend = class {
     a.blend = blend;
     a.play(clip);
   }
-  update(dt) {
+  /** Out of the way of the camera: to the side of the line from it to him, where there is room. */
+  aside(from, to) {
+    const [x, z] = [to.x - from.x, to.z - from.z];
+    const far = Math.max(0.1, long(x, z));
+    const [ux, uz] = [x / far, z / far];
+    const on = (this.x - from.x) * ux + (this.z - from.z) * uz;
+    const off = (this.x - from.x) * uz - (this.z - from.z) * ux;
+    if (on < 0 || on > far + 0.4 || Math.abs(off) > 0.95) return [this.x, this.z, 0];
+    for (const side of off >= 0 ? [1, -1] : [-1, 1]) {
+      const [wx, wz] = [uz * side, -ux * side];
+      const hit = physics.raycast3D({ x: this.x, y: this.y + 0.9, z: this.z }, { x: wx, y: 0, z: wz }, { maxDistance: 1.9, mask: 1 });
+      const down = physics.raycast3D({ x: this.x + wx * 1.3, y: this.y + 0.9, z: this.z + wz * 1.3 }, { x: 0, y: -1, z: 0 }, { maxDistance: 1.3, mask: 1 });
+      if (!hit && down) return [this.x + wx * 1.3, this.z + wz * 1.3, 1.9];
+    }
+    return [this.x, this.z, 0];
+  }
+  /** `eye`: the camera. Right before it she would be all that one sees, so she is not drawn there. */
+  update(dt, eye) {
+    if (eye) {
+      const near = long(eye.place.x - this.x, eye.place.z - this.z) < (this.hidden ? 1.25 : 1.05) && eye.still === void 0;
+      const m = this.body?.mesh;
+      if (m && near !== this.hidden) [m.visible, this.hidden] = [!near, near];
+    }
     this.acting -= dt;
     let [tx, tz, ty, want] = [this.x, this.z, this.y, 0];
     const l = this.leader;
@@ -152,10 +177,12 @@ var Friend = class {
       want = left > 0.35 ? Math.min(7.6, left * 3.2) : 0;
     } else if (l) {
       const last = this.crumbs[this.crumbs.length - 1];
-      if (!last || long(l.x - last.x, l.z - last.z) > 0.35 || Math.abs(l.y - last.y) > 0.3) this.crumbs.push({ x: l.x, y: l.y, z: l.z });
+      const far2 = !last || long(l.x - last.x, l.z - last.z) > 0.35 || Math.abs(l.y - last.y) > 0.3;
+      if (far2 && l.ground !== false) this.crumbs.push({ x: l.x, y: l.y, z: l.z });
       while (this.crumbs.length > 1 && this.crumbs[0] && long(this.crumbs[0].x - this.x, this.crumbs[0].z - this.z) < 0.4) this.crumbs.shift();
       const [next, left] = [this.crumbs[0], long(l.x - this.x, l.z - this.z)];
       if (next && left > 2.1) [tx, tz, ty, want] = [next.x, next.z, next.y, left > 4.5 ? 5.2 : 1.6 + (left - 2.1) * 1.2];
+      else if (eye && left < 4) [tx, tz, want] = this.aside(eye.place, l);
     } else if (this.to) {
       [tx, tz, want] = [this.to.x, this.to.z, this.to.run ? 4.6 : 1.5];
       const left = long(tx - this.x, tz - this.z);
@@ -174,7 +201,11 @@ var Friend = class {
       this.z += z / far * step;
       this.yaw = turned(this.yaw, bearing(x, z), dt * 9);
     } else if (this.look) this.yaw = turned(this.yaw, bearing(this.look.x - this.x, this.look.z - this.z), dt * 4);
-    this.y += math.clamp(ty - this.y, -4 * dt, 4 * dt);
+    if (ty < this.y + 0.5) {
+      const under = physics.raycast3D({ x: this.x, y: this.y + 0.6, z: this.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 6, mask: 1 });
+      if (under && under.distance > 0.02) ty = this.y + 0.6 - under.distance;
+    }
+    this.y += math.clamp(ty - this.y, -5 * dt, 4 * dt);
     const t = this.entity.transform3D;
     if (t) [t.x, t.y, t.z, t.yaw] = [this.x, this.y, this.z, this.yaw];
     if (this.speed > 3) this.play("run", 0.2, this.speed / 4.2);
@@ -444,6 +475,105 @@ var Page = class {
   }
 };
 var FINDS = 6;
+
+// project:scripts/air.ts
+var RAIN = { falls: "fx-rain", hangs: "", rises: "fx-rain-rises", none: "" };
+var TILE = 8;
+var Air = class {
+  all = /* @__PURE__ */ new Map();
+  still = /* @__PURE__ */ new Map();
+  rains = "none";
+  others = [];
+  sound;
+  /** Seconds between two drops from the ceiling, about. 0: it is dry. */
+  drips = 0;
+  nextDrip = 1;
+  lands = [];
+  x = 0;
+  y = 0;
+  z = 0;
+  /** Everything but the rain, by the names of the effects. */
+  has(...names) {
+    this.others = names;
+  }
+  get rain() {
+    return this.rains;
+  }
+  set rain(how) {
+    if (how === this.rains) return;
+    const was = this.rains;
+    this.rains = how;
+    this.drops(RAIN[was]);
+    this.stands();
+    this.sound?.stop(how === "hangs" ? 0.04 : 0.6);
+    this.sound = void 0;
+    if (how === "falls") this.sound = audio.play("rain", { loop: true, volume: 0.42, fade: was === "none" ? 2 : 0.9 });
+    if (was === "hangs" && how === "falls") {
+      world.effect("fx-rain-falls", this);
+      audio.play("rain-falls", { volume: 0.9 });
+    }
+  }
+  drops(name) {
+    this.all.get(name)?.stop();
+    this.all.delete(name);
+  }
+  /** Water finds its way through every ceiling. One hears where it lands. */
+  drop(dt) {
+    this.nextDrip -= dt;
+    if (this.nextDrip <= 0) {
+      this.nextDrip = this.drips * rng.range(0.5, 1.5);
+      const [far, way] = [rng.range(1.2, 6.5), rng.range(-math.PI, math.PI)];
+      const at = { x: this.x + math.sin(way) * far, y: this.y, z: this.z + math.cos(way) * far };
+      world.effect("fx-drip", at);
+      this.lands.push({ at, soon: 0.6 });
+    }
+    for (const d of [...this.lands]) {
+      d.soon -= dt;
+      if (d.soon > 0) continue;
+      this.lands.splice(this.lands.indexOf(d), 1);
+      audio.play("drip", { at: d.at, volume: rng.range(0.25, 0.6), pitch: rng.range(0.85, 1.25), near: 2, far: 14 });
+    }
+  }
+  /** (x, y, z) is the ground at which the camera looks. */
+  update(dt, x, y, z) {
+    const cut = long(x - this.x, z - this.z) > 5;
+    [this.x, this.y, this.z] = [x, y, z];
+    const wanted = [RAIN[this.rains], ...this.others].filter((n) => n !== "");
+    for (const [name, e] of this.all) {
+      if (!e.exists) {
+        this.all.delete(name);
+        continue;
+      }
+      if (wanted.includes(name) && !cut) e.move(this);
+      else if (cut) this.drops(name);
+      else {
+        e.end();
+        this.all.delete(name);
+      }
+    }
+    for (const name of wanted) if (!this.all.has(name)) this.all.set(name, world.effect(name, this));
+    this.stands();
+    if (this.drips > 0) this.drop(dt);
+  }
+  /** The drops that stand still, around the place at which the camera looks. */
+  stands() {
+    const on = this.rains === "hangs";
+    const [i, j] = [Math.floor(this.x / TILE), Math.floor(this.z / TILE)];
+    const near = /* @__PURE__ */ new Set();
+    for (let a = i - 1; on && a <= i + 1; a += 1) {
+      for (let b = j - 1; b <= j + 1; b += 1) {
+        const k = `${a} ${b}`;
+        near.add(k);
+        if (!this.still.get(k)?.exists) this.still.set(k, world.effect("fx-rain-hangs", { x: (a + 0.5) * TILE, y: this.y, z: (b + 0.5) * TILE }));
+      }
+    }
+    for (const [k, e] of this.still) {
+      if (near.has(k)) continue;
+      e.stop();
+      this.still.delete(k);
+    }
+  }
+};
 
 // project:scripts/roots.ts
 var WAY = {
@@ -6169,6 +6299,8 @@ var Eye = class {
   far = 4.4;
   /** Set by a scene: a place that it should look at, and how much. */
   watch;
+  /** Something that is about to happen: it turns there by itself, unless the player turns it. */
+  glance;
   /** A view that stands still, behind a page: where it is, and which way it looks. */
   still;
   /** A street between two rows of houses along x: from this z to that one it stays in it, and does not go under their arches. */
@@ -6275,6 +6407,10 @@ var Eye = class {
       this.yaw = wrap(this.yaw + math.sin(off) * dt * 1.15 * Math.min(1, speed / 5));
       if (this.idle > 2.5) this.pitch += (0.17 - this.pitch) * soft(0.7, dt);
     }
+    if (this.glance && this.idle > 0.5) {
+      const off = wrap(bearing(this.glance.x - hero.x, this.glance.z - hero.z) - this.yaw);
+      if (Math.abs(off) > 0.3) this.yaw = wrap(this.yaw + (off - Math.sign(off) * 0.3) * soft(4.2, dt));
+    }
     if (this.watch) {
       const w = this.watch;
       const off = wrap(bearing(w.x - hero.x, w.z - hero.z) - this.yaw);
@@ -6360,6 +6496,16 @@ var Eye = class {
     cam.fovY = math.clamp(this.fov + this.wide, 0.3, 1.8);
     const l = this.light?.transform3D;
     if (l) [l.x, l.y, l.z] = [this.x + x * 1.6, this.y + 1.5, this.z + z * 1.6];
+  }
+  /** Where the camera itself is. */
+  get place() {
+    const [x, , z] = this.back3();
+    return { x: this.x + x * (this.still ? 1 : this.far), z: this.z + z * (this.still ? 1 : this.far) };
+  }
+  /** The place at which it looks, for what is in the air there. */
+  get middle() {
+    const on = this.still ? 4 : 0.5;
+    return { x: this.x - math.sin(this.yaw) * on, z: this.z - math.cos(this.yaw) * on };
   }
   /** Where a place of the world is in the picture, which is 960 wide and 540 high. What is not in it is put at the edge where one has to turn to. */
   picture(x, y, z) {
@@ -6632,6 +6778,24 @@ var Effects = class {
     world.effect(heavy ? "fx-hit-heavy" : "fx-hit-light", { x, y, z }, { color, size: heavy ? 0.85 : 1 });
     this.flash(x, y, z, 4292915455, heavy ? 0.8 : 0.4, heavy ? 0.12 : 0.08);
   }
+  /** The arc of light of a heavy blow, turned as the bar goes. */
+  slash(x, y, z, yaw, pitch, roll, size, color) {
+    world.effect("fx-slash", { x, y, z }, { yaw, pitch, roll, size, color });
+  }
+  /** The spear of light of a thrust. */
+  pierce(x, y, z, yaw, color) {
+    world.effect("fx-pierce", { x, y, z }, { yaw, color });
+  }
+  /** What a blow knocks out of somebody flies on the way that the blow went. */
+  sprays(x, y, z, yaw, blow, color) {
+    const pitch = blow.kind === "launch" ? 0.95 : blow.kind === "slam" ? -0.7 : 0;
+    world.effect("fx-spray", { x, y, z }, { yaw, pitch, color, size: blow.kind === "light" ? 0.8 : 1.25 });
+  }
+  /** Somebody is about to strike. Pale: it can be turned aside. Red: it cannot. */
+  warns(x, y, z, pale) {
+    world.effect("fx-warn", { x, y, z }, { color: pale ? "#e8f4ff" : "#ff4a34", size: pale ? 0.8 : 1.15 });
+    this.flash(x, y, z, pale ? 3706519551 : 4283052287, pale ? 0.7 : 1.6, 0.3);
+  }
   /** Iron that is met by iron in the right moment. */
   parry(x, y, z) {
     world.effect("fx-parry", { x, y, z });
@@ -6752,8 +6916,7 @@ var MOVES = {
     reach: 1.95,
     arc: 1.5,
     high: 2.2,
-    step: 1.6,
-    sweep: "flat"
+    step: 1.6
   },
   two: {
     ...LIGHT,
@@ -6770,8 +6933,7 @@ var MOVES = {
     reach: 1.95,
     arc: 1.5,
     high: 2.2,
-    step: 1.5,
-    sweep: "flat"
+    step: 1.5
   },
   three: {
     ...LIGHT,
@@ -6795,7 +6957,7 @@ var MOVES = {
     arc: 1.4,
     high: 2.6,
     step: 1.5,
-    sweep: "up"
+    light: [0.13, 0.18, 0.45, 1.5]
   },
   launch: {
     ...HEAVY,
@@ -6817,7 +6979,7 @@ var MOVES = {
     arc: 1.1,
     high: 3,
     step: 1.6,
-    sweep: "up"
+    light: [0.31, -0.19, 0.93, 1.6]
   },
   sweep: {
     ...HEAVY,
@@ -6838,7 +7000,7 @@ var MOVES = {
     arc: 2.5,
     high: 2,
     step: 0.9,
-    sweep: "flat"
+    light: [0.36, 0.13, 0.02, 1.3]
   },
   chop: {
     ...HEAVY,
@@ -6861,7 +7023,7 @@ var MOVES = {
     arc: 0.9,
     high: 2.6,
     step: 1.5,
-    sweep: "down"
+    light: [0.1, 0.53, -1.84, 0.9]
   },
   leap: {
     ...HEAVY,
@@ -6880,7 +7042,7 @@ var MOVES = {
     arc: 1.4,
     high: 2.4,
     step: 1.8,
-    sweep: "down"
+    light: [0.78, -0.34, -0.58, 1.5]
   },
   thrust: {
     ...HEAVY,
@@ -6900,8 +7062,7 @@ var MOVES = {
     reach: 2.2,
     arc: 0.7,
     high: 2.2,
-    step: 5.2,
-    sweep: "none"
+    step: 5.2
   },
   counter: {
     ...HEAVY,
@@ -6921,7 +7082,7 @@ var MOVES = {
     arc: 2.2,
     high: 2.4,
     step: 2.2,
-    sweep: "flat"
+    light: [-0.61, -0.45, 3.02, 0.9]
   },
   finish: {
     ...HEAVY,
@@ -6944,7 +7105,7 @@ var MOVES = {
     arc: 1.3,
     high: 2.2,
     step: 2.6,
-    sweep: "down"
+    light: [0.92, -0.16, -0.63, 1.6]
   },
   "air one": {
     ...LIGHT,
@@ -6961,7 +7122,7 @@ var MOVES = {
     arc: 1.5,
     high: 2.4,
     step: 1.8,
-    sweep: "down"
+    light: [0.92, -0.16, -0.63, 1.6]
   },
   "air two": {
     ...LIGHT,
@@ -6979,7 +7140,7 @@ var MOVES = {
     arc: 1.5,
     high: 2.4,
     step: 1.8,
-    sweep: "down"
+    light: [0.92, -0.16, -0.63, 1.6]
   },
   plunge: {
     ...HEAVY,
@@ -7001,7 +7162,7 @@ var MOVES = {
     arc: 3.2,
     high: 2,
     step: 0,
-    sweep: "none"
+    light: [0.48, -0.39, -0.33, 1.6]
   }
 };
 
@@ -7348,7 +7509,10 @@ var Hero = class extends Body {
     this.gravity = high ? 6 : GRAVITY;
     this.trail(this.at > first - 0.1 && this.at < last + 0.06);
     const now = m.hits.findIndex(([a, b]) => this.at >= a && this.at <= b);
-    if (now >= 0 && now !== this.swept) this.field.pieces.blow(this, m.kind);
+    if (now >= 0 && now !== this.swept) {
+      this.field.pieces.blow(this, m.kind);
+      this.lights(m);
+    }
     this.swept = now;
     if (now >= 0) {
       this.hit(m, this.charge > 0.55 ? 1.9 : 1);
@@ -7388,6 +7552,17 @@ var Hero = class extends Body {
     if (this.at >= m.free && (want > 0.3 || pad.down("guard"))) this.ended();
     else if (over) this.ended();
     if (this.doing === "free") fx.dust(this.x, this.y, this.z, 2);
+  }
+  /** The light that a heavy blow leaves in the air, and what it does to the ground. */
+  lights(m) {
+    const { fx } = this.field;
+    const full = this.charge > 0.55;
+    const color = full ? "#a4e6ff" : "#ffe6c8";
+    const [x, z] = [this.x + this.aheadX * 0.25, this.z + this.aheadZ * 0.25];
+    if (m.light) fx.slash(x, this.y + m.light[3], z, this.yaw + m.light[0], m.light[1], m.light[2], full ? 1.2 : 0.95, color);
+    else if (this.name === "thrust") fx.pierce(x, this.y + 1.05, z, this.yaw, color);
+    if (this.ground && (this.name === "chop" || this.name === "finish"))
+      fx.kicks(this.x + this.aheadX * 1.4, this.y, this.z + this.aheadZ * 1.4, full ? 2 : 1.3);
   }
   ended() {
     this.late = 0;
@@ -8383,6 +8558,9 @@ var Stage = class extends Behavior {
   pad;
   eye;
   fx;
+  /** Rain, leaves, dust: what is in the air here. */
+  air = new Air();
+  ground = 0;
   pieces;
   style;
   hud;
@@ -8468,7 +8646,17 @@ var Stage = class extends Behavior {
   // ---- what can be told in a tale ----
   /** Somebody speaks while the game goes on, one line after the other. */
   *talk(...lines) {
+    this.talks += 1;
+    this.chats += 1;
+    yield* this.speaks(lines);
+    this.talks -= 1;
+  }
+  /** How many talks are going on, and which chat was the last one. */
+  talks = 0;
+  chats = 0;
+  *speaks(lines, may = () => true) {
     for (const [who, words, seconds] of lines) {
+      if (!may()) return;
       const spoken = this.voices[`${who}: ${words}`];
       const tunisian = vars.get("speech") !== "en";
       const s = Math.max(seconds ?? 0, spoken ? Math.max(0.8, spoken[tunisian ? 3 : 1] + 0.1) : 1.1 + words.length * 0.052);
@@ -8490,13 +8678,15 @@ var Stage = class extends Behavior {
     audio.volume("music", now ? 0.45 : 1, now ? 0.25 : 0.9);
     audio.volume("ambience", now ? 0.65 : 1, now ? 0.25 : 0.9);
   }
-  /** The same beside everything else. A new talk takes the place of the last one. */
+  /** The same beside everything else. It waits for the end of a talk. A new chat, or a talk, takes the place of the last one. */
   chat(...lines) {
-    this.tales = this.tales.filter((t) => t !== this.chatting);
-    this.chatting = this.talk(...lines);
-    this.run(this.chatting);
+    this.chats += 1;
+    this.run(this.beside(this.chats, lines));
   }
-  chatting;
+  *beside(chat, lines) {
+    while (this.talks > 0) yield;
+    yield* this.speaks(lines, () => chat === this.chats);
+  }
   /**
    * One of the scenes that play by themselves. The game waits for it, and goes on where `after` says: the same place whether somebody has watched it or
    * skipped it.
@@ -8506,6 +8696,9 @@ var Stage = class extends Behavior {
     this.hud.shown = false;
     this.goal = void 0;
     this.hud.prompt = "";
+    this.locked = void 0;
+    const mark = world.find("Lock mark")?.mesh;
+    if (mark) mark.visible = false;
     this.opens = id;
     yield;
     yield* this.till(() => cinematics.playing === void 0);
@@ -8843,6 +9036,9 @@ var Stage = class extends Behavior {
     this.softens();
     this.always(dt);
     this.eye.update(dt);
+    if (hero.ground) this.ground = hero.y;
+    const { x, z } = this.eye.middle;
+    this.air.update(dt, x, this.ground, z);
     this.fx.face = this.eye.yaw;
     this.fx.follow(hero.x, hero.y, hero.z);
     this.fx.update(dt);
@@ -8963,6 +9159,7 @@ var Surface = class extends Stage {
   voices = VOICES;
   rania;
   leads = 0;
+  ended = false;
   tram = 0;
   ready() {
     this.can = { launch: true, echo: true, climb: false };
@@ -8990,13 +9187,15 @@ var Surface = class extends Stage {
   }
   always(dt) {
     const { rania } = this;
+    this.air.rain = this.ended ? "none" : "falls";
+    this.air.has(...this.ended ? [] : ["fx-leaves"]);
     const to = WAY3[this.leads];
     if (to && rania.there && (this.leads < 1 || long(this.hero.x - rania.x, this.hero.z - rania.z) < 6.5)) {
       rania.goes(to[0], to[1]);
       this.leads += 1;
       if (this.leads === WAY3.length) this.run(this.opens2());
     }
-    rania.update(dt);
+    rania.update(dt, this.eye);
     this.tram += dt;
     const t = world.find("Metro")?.transform3D;
     if (t) t.x = 60 - Math.min(120, this.tram * 5.5);
@@ -9062,6 +9261,7 @@ var Surface = class extends Stage {
   /** The page at the end. */
   *end() {
     const page = new Page();
+    this.ended = true;
     this.hud.shown = false;
     this.hero.hold();
     this.count();
